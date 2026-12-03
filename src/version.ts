@@ -11,9 +11,24 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.0',
+  version: '1.3.2',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.2',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Tinh chỉnh nút tìm kiếm bung mượt thành thanh nhập nền trắng có nút đóng (×), thêm nút Xuất cây ngay sau nút (+) và thu gọn nút quay lại các dòng thành biểu tượng mũi tên.',
+        'Loại bỏ cụm hiển thị phiên bản dưới tiêu đề Các dòng truyền thừa ở cửa sổ chính.',
+      ],
+    },
+    {
+      version: '1.3.1',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Thu gọn thanh tìm kiếm ở cửa sổ cây thành nút biểu tượng kính lúp và giữ nguyên toàn bộ thao tác tìm kiếm, lọc danh mục và phím tắt.',
+      ],
+    },
     {
       version: '1.3.0',
       updatedAt: '2026-12-03',
