@@ -151,9 +151,22 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 #em .egrid button{padding:12px 8px;font-size:13px}
 #md textarea{height:260px;font:12px monospace}
 body.home .ln,body.home #cv,body.home aside,body.home #visualizationPanel,body.home #navMap,body.home #miniMapRestore,body.home #treeLegend,body.home #legendRestore{display:none!important}
-body.tree-tools-hidden:not(.home):not(.presentation-mode) .app-header{display:none!important}
-.tree-tools-restore{position:fixed;z-index:75;top:10px;left:12px;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--card) 94%,transparent);color:var(--ink);box-shadow:0 3px 14px #0003;font-size:12px;opacity:.86}
-.tree-tools-restore:hover{opacity:1}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .app-header{padding:7px clamp(10px,2vw,22px)}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-identity,
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-canvas-tools,
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-tools{display:none!important}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-main{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-main-actions{flex:1 1 auto;flex-direction:row;align-items:center;justify-content:flex-end;min-width:0}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-primary{flex:1 1 auto;justify-content:flex-end;min-width:0}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-primary #q{flex:0 1 320px;width:min(100%,320px);min-width:90px;max-width:320px}
+.tree-tools-restore{flex:none;height:34px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:500;white-space:nowrap}
+.tree-tools-restore:hover{border-color:var(--moss);background:var(--soft)}
+@media(max-width:639px){
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .app-header{padding:7px 10px}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-main{gap:6px}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .tree-tools-restore{padding:0 8px;font-size:12px}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-primary #q{flex:1 1 0;width:auto;max-width:none;min-width:0}
+}
 .tree-tools-restore[hidden],body.home #treeToolsRestore,body.presentation-mode #treeToolsRestore{display:none!important}body:not(.home) .hm,body:not(.home) #hm{display:none}
 #hm{flex:1;overflow:auto;padding:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}
@@ -304,6 +317,7 @@ body.home .header-primary,body.home .header-canvas-tools,body.home .header-main-
 <body class="home">
 <header class="app-header">
 <div class="header-main">
+  <button type="button" id="treeToolsRestore" class="tree-tools-restore" data-a="toggleTreeTools" aria-label="Hiện công cụ" title="Hiện công cụ" hidden>☰ Hiện Công cụ</button>
   <div class="header-identity">
     <button class="ln" data-a="home">← Các dòng</button>
     <div class="header-title-wrap">
@@ -348,7 +362,6 @@ body.home .header-primary,body.home .header-canvas-tools,body.home .header-main-
 </div>
 <input id="lineFile" type="file" accept="application/json,.json,image/*" multiple hidden>
 </header>
-<button type="button" id="treeToolsRestore" class="tree-tools-restore" data-a="toggleTreeTools" aria-label="Hiện công cụ" title="Hiện công cụ">☰ Hiện Công cụ</button>
 <main><div id="hm"></div><section id="visualizationPanel" class="visualization-panel" hidden aria-live="polite"></section><div id="cv" title="Kéo nền để di chuyển · Ctrl/⌘ + cuộn để thu phóng · cảm ứng: kéo hoặc chụm"></div><aside id="pn"></aside><div id="navMap" hidden><div class="nav-head"><div class="nav-title">Toàn cảnh · kéo để di chuyển</div><div class="nav-actions"><button type="button" data-a="miniMapCollapse" aria-expanded="true" aria-controls="navMapContents" title="Thu gọn mini map">−</button><button type="button" data-a="miniMapHide" aria-label="Ẩn mini map" title="Ẩn mini map">×</button></div></div><div id="navMapContents"><svg id="navSvg" preserveAspectRatio="none" aria-label="Bản đồ thu nhỏ của cây"></svg></div></div><button type="button" id="miniMapRestore" class="mini-map-restore" data-a="toggleMiniMap" hidden>▦ Mini map</button><section id="treeLegend" class="tree-legend" aria-label="Chú giải ký hiệu sơ đồ" hidden><div class="tree-legend-head"><strong>Chú giải sơ đồ</strong><div><button type="button" data-a="legendCollapse" aria-expanded="true" aria-controls="treeLegendItems" title="Thu gọn chú giải">−</button><button type="button" data-a="legendHide" aria-label="Ẩn chú giải" title="Ẩn chú giải">×</button></div></div><div id="treeLegendItems" class="tree-legend-items"><div class="tree-legend-row"><span class="legend-gender tang" aria-hidden="true"></span><span><b>Tăng</b> · nền đậm, viền liền</span></div><div class="tree-legend-row"><span class="legend-gender ni" aria-hidden="true"></span><span><b>Ni</b> · nền nhạt, viền đứt</span></div><div class="tree-legend-row"><span class="legend-badge lead" aria-hidden="true">1</span><span>Đại đệ tử</span></div><div class="tree-legend-row"><span class="legend-badge successor" aria-hidden="true">🏆</span><span>Đệ tử kế thế</span></div><div class="tree-legend-row"><span id="legendExpansionIcon" class="legend-badge expansion" aria-hidden="true"></span><span>Mở rộng Pháp mạch</span></div><div class="tree-legend-row"><span class="legend-line yishi" aria-hidden="true"></span><span>Nét đứt · quan hệ Y Chỉ Sư</span></div><div class="tree-legend-row"><span class="legend-line gap" aria-hidden="true"></span><span>Đứt quãng · đời hoặc nhánh bị ẩn</span></div><div class="tree-legend-row"><span class="legend-badge" aria-hidden="true">DL</span><span><b>DL</b> · Dương Lịch &nbsp; <b>ÂL</b> · Âm Lịch</span></div></div></section><button type="button" id="legendRestore" class="legend-restore" data-a="toggleLegend" hidden>▤ Chú giải</button></main>
 <div id="generationRail" hidden aria-label="Mốc đời cố định"></div>
 <section id="presentationControls" class="presentation-controls" hidden aria-label="Điều khiển trình chiếu"><div class="presentation-nav"><button type="button" data-a="presentPrev" aria-label="Thành viên trước">← Trước</button><button type="button" data-a="presentNext" aria-label="Thành viên tiếp theo">Tiếp →</button></div><div class="presentation-person" aria-live="polite"><strong id="presentationName"></strong><span id="presentationMeta"></span></div><div class="presentation-nav"><span id="presentationCounter" class="presentation-counter"></span><button type="button" class="presentation-exit" data-a="exitPresentation">Thoát · Esc</button></div></section>
