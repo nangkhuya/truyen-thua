@@ -11,9 +11,16 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.2.1',
+  version: '1.3.0',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.0',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Thay nút thêm thành viên ở góc phải cửa sổ cây bằng nút tròn viền đỏ (+) mở menu tỏa tròn 3 tác vụ nhanh: Thêm thành viên, Thêm thông tin và Thêm ghi chú.',
+      ],
+    },
     {
       version: '1.2.1',
       updatedAt: '2026-12-03',
