@@ -11,9 +11,16 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.9',
+  version: '1.3.10',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.10',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Xuất lịch .ics: Bổ sung nút biểu tượng lịch trong mục Ngày giỗ / Sinh nhật và Nhắc sự kiện (hằng năm & chu kỳ 5 năm) kèm bộ chọn 1 năm / 2 năm / 3 năm để xuất file iCalendar (.ics) chuẩn RFC 5545, tự quy đổi ngày Âm lịch sang Dương lịch.',
+      ],
+    },
     {
       version: '1.3.9',
       updatedAt: '2026-12-03',
