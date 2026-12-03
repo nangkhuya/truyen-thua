@@ -152,26 +152,40 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 #md textarea{height:260px;font:12px monospace}
 body.home .ln,body.home #treeLeftSidebar,body.home #treeSidebarBackdrop,body.home #treeBottomBar,body.home #cv,body.home aside,body.home #visualizationPanel,body.home #navMap,body.home #miniMapRestore,body.home #treeLegend,body.home #legendRestore{display:none!important}
 body.tree-tools-hidden:not(.home):not(.presentation-mode) .app-header{padding:7px clamp(10px,2vw,22px)}
-body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-identity,
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
 body.tree-tools-hidden:not(.home):not(.presentation-mode) .app-header .header-canvas-tools,
 body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-tools{display:none!important}
-body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-main{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
-body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-main-actions{flex:1 1 auto;flex-direction:row;align-items:center;justify-content:flex-end;min-width:0}
-body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-primary{flex:1 1 auto;justify-content:flex-end;min-width:0}
-body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-primary #q{flex:0 1 320px;width:min(100%,320px);min-width:90px;max-width:320px}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-main{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-identity{display:flex;align-items:center;gap:0;flex:1 1 auto;min-width:0}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-title-wrap{display:flex;align-items:baseline;gap:6px 10px;flex:1 1 auto;min-width:0}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-identity h1{max-width:100%;font-size:clamp(16px,1.5vw,19px)}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-meta-group{flex:none}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-main-actions{flex:0 1 auto;flex-direction:row;align-items:center;justify-content:flex-end;min-width:0;margin-left:auto}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-primary{flex:0 1 auto;justify-content:flex-end;min-width:0}
+body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-primary #q{flex:0 1 280px;width:clamp(150px,21vw,280px);min-width:110px;max-width:280px}
 .tree-hidden-controls{display:none;align-items:center;gap:6px;flex:none}
 body.tree-tools-hidden:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-flex}
 .tree-sidebar-toggle,.tree-tools-restore{flex:none;height:34px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:500;white-space:nowrap}
 .tree-sidebar-toggle{min-width:36px;padding:0 10px;font-size:15px}
 .tree-sidebar-toggle[aria-expanded="true"]{background:var(--soft);border-color:var(--moss)}
 .tree-sidebar-toggle:hover,.tree-tools-restore:hover{border-color:var(--moss);background:var(--soft)}
-@media(max-width:639px){
+@media(max-width:760px){
   body.tree-tools-hidden:not(.home):not(.presentation-mode) .app-header{padding:7px 10px}
-  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-main{gap:6px}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-main{flex-wrap:wrap;gap:6px 8px}
   .tree-hidden-controls{gap:5px}
-  body.tree-tools-hidden:not(.home):not(.presentation-mode) .tree-sidebar-toggle{min-width:34px;padding:0 8px}
-  body.tree-tools-hidden:not(.home):not(.presentation-mode) .tree-tools-restore{padding:0 8px;font-size:12px}
-  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-primary #q{flex:1 1 0;width:auto;max-width:none;min-width:0}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .tree-sidebar-toggle{min-width:32px;height:32px;padding:0 7px;font-size:14px}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .tree-tools-restore{height:32px;padding:0 8px;font-size:12px}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-identity{flex:1 1 0;min-width:0}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-title-wrap{align-items:baseline;flex-wrap:nowrap;gap:4px 6px}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-identity h1{font-size:15px;flex:0 1 auto;max-width:none}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-identity .stat{font-size:11.5px}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-main-actions{flex:1 1 100%;flex-direction:row;margin-left:0}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-primary{width:100%;gap:6px}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-primary #q{flex:1 1 0;width:auto;max-width:none;min-width:0;height:34px}
+}
+@media(max-width:420px){
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-identity h1{font-size:14px}
+  body.tree-tools-hidden:not(.home):not(.presentation-mode) .header-identity .stat{font-size:11px}
 }
 .tree-sidebar-toggle[hidden],.tree-tools-restore[hidden],body.home #treeSidebarToggle,body.home #treeToolsRestore,body.presentation-mode #treeSidebarToggle,body.presentation-mode #treeToolsRestore{display:none!important}
 .tree-left-sidebar{width:272px;flex:none;display:flex;flex-direction:column;gap:10px;padding:12px;border-right:1px solid var(--line);background:var(--card);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;z-index:12}
@@ -192,8 +206,15 @@ body.tree-tools-hidden:not(.home):not(.presentation-mode) .tree-hidden-controls{
 .tree-left-sidebar .tool-submenu-panel::before{display:none}
 .tree-left-sidebar .header-context{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .tree-left-sidebar .header-context button{width:100%;height:34px;padding:0 8px}
-.tree-left-sidebar .header-tail{display:flex;flex-direction:column;gap:6px;width:100%;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.tree-left-sidebar .header-tail button{width:100%;height:34px}
+.tree-left-sidebar .header-tail{display:flex;flex-direction:row;align-items:center;gap:6px;width:100%;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.tree-left-sidebar .header-tail .hm{display:none!important}
+.tree-left-sidebar .header-tail button{flex:1 1 auto;min-width:0;width:auto;height:34px;padding:0 9px;border-radius:7px;font-size:12px;font-weight:500;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-left-sidebar .header-tail .view-only-status{border-radius:999px;padding:0 10px;border-color:var(--gold);color:var(--gold)}
+.tree-left-sidebar .header-tail .view-only-status:hover:not(:disabled){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+@media(max-width:760px){
+  .tree-left-sidebar .header-tail button{padding:0 8px;font-size:11.5px}
+  .tree-left-sidebar .header-tail .view-only-status{padding:0 9px}
+}
 .tree-sidebar-backdrop{position:fixed;inset:0;z-index:34;background:#0006}
 .tree-sidebar-backdrop[hidden],body.home #treeSidebarBackdrop,body.presentation-mode #treeSidebarBackdrop,body:not(.tree-tools-hidden) #treeSidebarBackdrop{display:none!important}
 @media(min-width:761px){.tree-sidebar-backdrop{display:none!important}}
@@ -499,7 +520,7 @@ function closeAllToolMenus(){document.querySelectorAll('.tool-menu[open],.tool-s
 function syncTreeBottomBarMetrics(){const bar=$('#treeBottomBar'),barActive=!!bar&&!bar.hidden&&document.body.classList.contains('tree-tools-hidden')&&!document.body.classList.contains('home')&&!document.body.classList.contains('presentation-mode'),bh=barActive?Math.ceil(bar.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--tree-bottom-bar-h',bh+'px');const sb=$('#treeLeftSidebar'),sbDocked=!!sb&&!sb.hidden&&window.innerWidth>760&&document.body.classList.contains('tree-tools-hidden')&&!document.body.classList.contains('home')&&!document.body.classList.contains('presentation-mode'),sw=sbDocked?Math.ceil(sb.getBoundingClientRect().width):0;document.documentElement.style.setProperty('--tree-left-sidebar-w',sw+'px')}
 function setTreeSidebarOpen(open){const active=!!cur&&!document.body.classList.contains('home')&&!treeToolsVisible&&!presentationMode;treeSidebarOpen=!!(open&&active);const sidebar=$('#treeLeftSidebar'),backdrop=$('#treeSidebarBackdrop'),toggle=$('#treeSidebarToggle');if(sidebar)sidebar.hidden=!treeSidebarOpen;if(backdrop)backdrop.hidden=!treeSidebarOpen;if(toggle){toggle.setAttribute('aria-expanded',String(treeSidebarOpen));toggle.title=treeSidebarOpen?'Đóng thanh công cụ bên trái':'Mở thanh công cụ bên trái'}syncTreeBottomBarMetrics();requestAnimationFrame(syncTreeBottomBarMetrics)}
 function toggleTreeSidebar(){setTreeSidebarOpen(!treeSidebarOpen)}
-function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),hidden=active&&!treeToolsVisible;document.body.classList.toggle('tree-tools-hidden',hidden);const restore=$('#treeToolsRestore'),sidebarToggle=$('#treeSidebarToggle'),toggle=$('#treeToolsToggle'),filters=$('.tools-row-filters'),headerTools=$('.header-tools'),bottomBar=$('#treeBottomBar'),sidebarBody=$('#treeSidebarBody'),mainActions=$('.header-main-actions'),canvasTools=$('.header-canvas-tools'),toolsRowPrimary=$('.tools-row-primary'),toolGroups=$('.tool-groups'),headerContext=$('.header-context'),toolsUtilities=$('.tools-utilities'),headerTail=$('.header-tail');if(restore)restore.hidden=!hidden;if(sidebarToggle)sidebarToggle.hidden=!hidden;if(toggle){toggle.textContent=treeToolsVisible?'Ẩn Công cụ':'Hiện Công cụ';toggle.setAttribute('aria-expanded',String(treeToolsVisible));toggle.title=treeToolsVisible?'Ẩn thanh công cụ':'Hiện thanh công cụ'}if(hidden){if(sidebarBody){if(canvasTools&&canvasTools.parentElement!==sidebarBody)sidebarBody.appendChild(canvasTools);if(toolGroups&&toolGroups.parentElement!==sidebarBody)sidebarBody.appendChild(toolGroups);if(headerContext&&headerContext.parentElement!==sidebarBody)sidebarBody.appendChild(headerContext);if(headerTail&&headerTail.parentElement!==sidebarBody)sidebarBody.appendChild(headerTail)}}else{closeAllToolMenus();if(mainActions&&canvasTools&&canvasTools.parentElement!==mainActions)mainActions.appendChild(canvasTools);if(toolsRowPrimary){if(toolGroups&&toolGroups.parentElement!==toolsRowPrimary)toolsRowPrimary.insertBefore(toolGroups,toolsUtilities||null);if(headerContext&&headerContext.parentElement!==toolsRowPrimary)toolsRowPrimary.insertBefore(headerContext,toolsUtilities||null)}if(toolsUtilities&&headerTail&&headerTail.parentElement!==toolsUtilities)toolsUtilities.appendChild(headerTail)}if(filters&&headerTools&&bottomBar){const target=hidden?bottomBar:headerTools;if(filters.parentElement!==target)target.appendChild(filters);bottomBar.hidden=!hidden}if(!hidden)treeSidebarOpen=false;setTreeSidebarOpen(hidden&&treeSidebarOpen);syncTreeBottomBarMetrics();requestAnimationFrame(syncTreeBottomBarMetrics)}
+function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),hidden=active&&!treeToolsVisible;document.body.classList.toggle('tree-tools-hidden',hidden);const restore=$('#treeToolsRestore'),sidebarToggle=$('#treeSidebarToggle'),toggle=$('#treeToolsToggle'),filters=$('.tools-row-filters'),headerTools=$('.header-tools'),bottomBar=$('#treeBottomBar'),sidebarBody=$('#treeSidebarBody'),mainActions=$('.header-main-actions'),canvasTools=$('.header-canvas-tools'),toolsRowPrimary=$('.tools-row-primary'),toolGroups=$('.tool-groups'),headerContext=$('.header-context'),toolsUtilities=$('.tools-utilities'),headerTail=$('.header-tail'),headerMetaGroup=$('.header-meta-group'),viewOnlyStatus=$('#viewOnlyStatus');if(restore)restore.hidden=!hidden;if(sidebarToggle)sidebarToggle.hidden=!hidden;if(toggle){toggle.textContent=treeToolsVisible?'Ẩn Công cụ':'Hiện Công cụ';toggle.setAttribute('aria-expanded',String(treeToolsVisible));toggle.title=treeToolsVisible?'Ẩn thanh công cụ':'Hiện thanh công cụ'}if(hidden){if(sidebarBody){if(canvasTools&&canvasTools.parentElement!==sidebarBody)sidebarBody.appendChild(canvasTools);if(toolGroups&&toolGroups.parentElement!==sidebarBody)sidebarBody.appendChild(toolGroups);if(headerContext&&headerContext.parentElement!==sidebarBody)sidebarBody.appendChild(headerContext);if(headerTail){if(headerTail.parentElement!==sidebarBody)sidebarBody.appendChild(headerTail);if(viewOnlyStatus&&viewOnlyStatus.parentElement!==headerTail)headerTail.appendChild(viewOnlyStatus)}}}else{closeAllToolMenus();if(mainActions&&canvasTools&&canvasTools.parentElement!==mainActions)mainActions.appendChild(canvasTools);if(toolsRowPrimary){if(toolGroups&&toolGroups.parentElement!==toolsRowPrimary)toolsRowPrimary.insertBefore(toolGroups,toolsUtilities||null);if(headerContext&&headerContext.parentElement!==toolsRowPrimary)toolsRowPrimary.insertBefore(headerContext,toolsUtilities||null)}if(headerMetaGroup&&viewOnlyStatus&&viewOnlyStatus.parentElement!==headerMetaGroup)headerMetaGroup.appendChild(viewOnlyStatus);if(toolsUtilities&&headerTail&&headerTail.parentElement!==toolsUtilities)toolsUtilities.appendChild(headerTail)}if(filters&&headerTools&&bottomBar){const target=hidden?bottomBar:headerTools;if(filters.parentElement!==target)target.appendChild(filters);bottomBar.hidden=!hidden}if(!hidden)treeSidebarOpen=false;setTreeSidebarOpen(hidden&&treeSidebarOpen);syncTreeBottomBarMetrics();requestAnimationFrame(syncTreeBottomBarMetrics)}
 function toggleTreeTools(){treeToolsVisible=!treeToolsVisible;try{localStorage.setItem(TREE_TOOLS_KEY,treeToolsVisible?'1':'0')}catch(e){}syncTreeToolsVisibility()}
 if(window.ResizeObserver){const chromeRo=new ResizeObserver(()=>syncTreeBottomBarMetrics());if($('#treeBottomBar'))chromeRo.observe($('#treeBottomBar'));if($('#treeLeftSidebar'))chromeRo.observe($('#treeLeftSidebar'))}
 window.addEventListener('resize',syncTreeBottomBarMetrics);
