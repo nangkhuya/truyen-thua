@@ -11,9 +11,16 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.10',
+  version: '1.3.11',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.11',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Sao lưu Google Drive: Kết nối tài khoản Google cá nhân để tự động hoặc chủ động tải tệp JSON dự phòng vào thư mục riêng trên Google Drive, xem danh sách bản sao lưu và khôi phục an toàn.',
+      ],
+    },
     {
       version: '1.3.10',
       updatedAt: '2026-12-03',

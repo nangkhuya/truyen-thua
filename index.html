@@ -29,6 +29,7 @@
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif:wght@500;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="/gdrive-auth.js" defer></script>
 <!--APP_META-->
 <style>
 :root{--bg:#eceee9;--card:#fbfbf8;--ink:#1f2a2e;--mute:#667276;--line:#c9cfc8;--moss:#4f6b55;--gold:#b97d10;--soft:#dfe5dc;--import-mark:#c62828;--import-mark-bg:#fff1f0;--import-mark-border:#d9483b;--btn-c-bezel:rgba(255,255,255,.94);--btn-c-ring:color-mix(in srgb,var(--ink) 28%,var(--line));--btn-c-edge:rgba(255,255,255,.96);--btn-c-gloss-hi:rgba(255,255,255,.88);--btn-c-gloss-lo:rgba(31,42,46,.07);--btn-c-shadow:0 2px 6px rgba(31,42,46,.12),0 1px 2px rgba(31,42,46,.06);--btn-c-shadow-hv:0 4px 10px rgba(31,42,46,.17),0 1px 3px rgba(31,42,46,.08);--btn-sq-grad-hi:rgba(255,255,255,.78);--btn-sq-grad-lo:rgba(31,42,46,.065);--btn-sq-hi:rgba(255,255,255,.92);--btn-sq-lo:rgba(31,42,46,.08);--btn-sq-shadow:0 2px 5px rgba(31,42,46,.11),0 1px 2px rgba(31,42,46,.06);--btn-sq-shadow-hv:0 3px 8px rgba(31,42,46,.16),0 1px 2px rgba(31,42,46,.08)}
@@ -85,8 +86,10 @@ button.generation-rail-label{cursor:pointer;text-decoration:underline;text-decor
 button.generation-rail-label:hover{background:var(--soft);color:var(--ink)}
 .sibling-group{cursor:pointer}.sibling-group rect{fill:color-mix(in srgb,var(--gold) 12%,var(--card));stroke:var(--gold);stroke-width:1.7;stroke-dasharray:6 3}.sibling-group text{fill:var(--ink);text-anchor:middle;pointer-events:none}.sibling-group .group-count{font:700 14px "Be Vietnam Pro",system-ui,sans-serif}.sibling-group .group-hint{fill:var(--mute);font:10px "Be Vietnam Pro",system-ui,sans-serif}.sibling-group:hover rect{fill:color-mix(in srgb,var(--gold) 22%,var(--card));stroke-width:2.4}.country-picker{position:relative}.country-picker-input{width:100%}.admin-level-picker{position:relative;display:grid;grid-template-columns:1fr;gap:4px;margin:3px 0 8px}.admin-level-picker input{width:100%}.admin-level-picker select{width:100%}.admin-level-picker select[hidden]{display:none!important}.place-export-menu{position:relative;display:inline-block;z-index:8}.place-export-menu>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-weight:600;color:var(--ink);background:var(--card)}.place-export-menu>summary::-webkit-details-marker{display:none}.place-export-options{position:absolute;right:0;top:calc(100% + 4px);min-width:150px;display:grid;gap:3px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0005}.place-export-options button{width:100%;text-align:left;padding:6px 9px}.temple-entity-actions .place-export-menu{grid-column:1/-1;justify-self:start}.hometown-place-picker{position:relative}.hometown-place-picker>[data-hometown-country-search]{width:100%}.hometown-admin-picker{display:grid;gap:5px;margin-top:5px}.hometown-admin-picker .admin-level-picker{margin:0}.country-picker-options{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:45;max-height:250px;overflow:auto;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0005}.country-picker-options[hidden]{display:none!important}.country-picker-options button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:7px 9px;border-radius:5px}.country-picker-options button:hover,.country-picker-options button:focus{background:var(--soft)}.country-picker-options .country-picker-empty{padding:9px;color:var(--mute);font-size:12px}
 .group-threshold-control{display:block;padding:6px 9px;color:var(--mute);font-size:11px}.group-threshold-control select{margin-top:4px}.sibling-group-sort{margin:10px 0}.sibling-group-sort label{margin:0 0 4px}.sibling-group-list{display:grid;gap:6px;max-height:55vh;overflow:auto;margin:12px 0;padding:0;list-style:none}.sibling-group-list button{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;padding:9px 11px}.sibling-group-divider{list-style:none;margin-top:8px;padding:9px 4px 3px;border-top:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:600}.sibling-group-list button span:last-child{color:var(--mute);white-space:nowrap}.sibling-group-current{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}.sibling-group-current button{padding:5px 8px}
-#md,#cm,#lm,#em,#im,#gm,#infom,#jm,#remindm,#sgm,#notesm,#lockm,#yishiPlacementModal,#backupm,#templem,#hometownm,#changelogm,#guidem,#notifm,#settingm,#integritym{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-#md.open,#cm.open,#lm.open,#em.open,#im.open,#gm.open,#infom.open,#jm.open,#remindm.open,#sgm.open,#notesm.open,#lockm.open,#yishiPlacementModal.open,#backupm.open,#templem.open,#hometownm.open,#changelogm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open{display:flex}#cm>div,#lm>div,#lockm>div{background:var(--card);border-radius:10px;padding:16px;width:min(420px,100%);max-height:85vh;overflow:auto}#changelogm>div{background:var(--card);border-radius:10px;padding:18px;width:min(540px,100%);max-height:85vh;overflow:auto}#templem>div,#hometownm>div{background:var(--card);border-radius:10px;padding:18px;width:min(620px,100%);max-height:88vh;overflow:auto}.crow{display:flex;align-items:center;gap:10px;margin:6px 0}.crow input[type=color]{width:44px;height:30px;padding:2px}#md div{background:var(--card);border-radius:10px;padding:16px;width:min(560px,100%)}
+#md,#cm,#lm,#em,#im,#gm,#infom,#jm,#remindm,#sgm,#notesm,#lockm,#yishiPlacementModal,#backupm,#gdrivem,#gdriveConfirmModal,#templem,#hometownm,#changelogm,#guidem,#notifm,#settingm,#integritym{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#gdrivem{z-index:55}
+#gdriveConfirmModal{z-index:68}
+#md.open,#cm.open,#lm.open,#em.open,#im.open,#gm.open,#infom.open,#jm.open,#remindm.open,#sgm.open,#notesm.open,#lockm.open,#yishiPlacementModal.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#templem.open,#hometownm.open,#changelogm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open{display:flex}#cm>div,#lm>div,#lockm>div{background:var(--card);border-radius:10px;padding:16px;width:min(420px,100%);max-height:85vh;overflow:auto}#changelogm>div{background:var(--card);border-radius:10px;padding:18px;width:min(540px,100%);max-height:85vh;overflow:auto}#templem>div,#hometownm>div{background:var(--card);border-radius:10px;padding:18px;width:min(620px,100%);max-height:88vh;overflow:auto}#gdrivem>div{background:var(--card);border-radius:10px;padding:18px;width:min(740px,100%);max-height:90vh;overflow:auto}#gdriveConfirmModal>div{background:var(--card);border-radius:12px;padding:18px;width:min(480px,100%);max-height:86vh;overflow:auto}.crow{display:flex;align-items:center;gap:10px;margin:6px 0}.crow input[type=color]{width:44px;height:30px;padding:2px}#md div{background:var(--card);border-radius:10px;padding:16px;width:min(560px,100%)}
 .color-modal-actions{position:sticky;top:-16px;z-index:2;background:var(--card);padding:8px 38px 8px 0;margin:0 0 8px;border-bottom:1px solid var(--line)}
 .modal-close-x{float:right;position:sticky;top:-4px;z-index:6;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;margin:-4px -4px 6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--mute);font-size:18px;line-height:1;cursor:pointer}
 .modal-close-x:hover{color:var(--ink);border-color:var(--moss);background:var(--soft)}
@@ -237,7 +240,45 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 .kd-quick-main{font-weight:600;color:var(--ink)}
 .kd-quick-sub{color:var(--mute);margin-top:2px;font-size:11.5px}
 .kd-quick-note{color:var(--mute);margin-top:2px;font-size:11px;font-style:italic}
-@media(max-width:560px){.ref-input-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ref-leap-label{grid-column:1/-1;justify-content:center}.ref-kv-grid{grid-template-columns:1fr}.ref-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.header-gdrive-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.header-gdrive-btn .gdrive-cloud-icon{font-size:13px;line-height:1}
+.header-gdrive-btn .gdrive-dot{width:7px;height:7px;border-radius:50%;background:var(--moss);flex:none}
+.header-gdrive-btn .gdrive-dot.is-warn{background:var(--gold)}
+.header-gdrive-btn .gdrive-dot[hidden]{display:none!important}
+.gdrive-account-card,.gdrive-auto-card{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:10px 0;background:color-mix(in srgb,var(--bg) 45%,var(--card))}
+.gdrive-account-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gdrive-user-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 210px}
+.gdrive-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none;background:var(--soft)}
+.gdrive-user-copy{min-width:0}
+.gdrive-user-name{display:block;font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gdrive-user-email{display:block;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gdrive-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--mute)}
+.gdrive-badge.is-ok{border-color:color-mix(in srgb,var(--moss) 55%,var(--line));color:var(--moss);background:color-mix(in srgb,var(--moss) 10%,var(--card))}
+.gdrive-badge.is-warn{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.gdrive-auto-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gdrive-auto-check{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-weight:600;color:var(--ink)}
+.gdrive-auto-check input[type="checkbox"]{width:auto;margin:0;accent-color:var(--moss)}
+.gdrive-auto-grid{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;margin-top:8px}
+.gdrive-auto-grid label{margin:0;font-size:12px;color:var(--mute)}
+.gdrive-auto-grid select{width:auto;min-width:190px;margin-top:3px}
+.gdrive-status-banner{margin:8px 0;padding:9px 12px;border:1px solid var(--line);border-left:4px solid var(--moss);border-radius:8px;background:color-mix(in srgb,var(--soft) 50%,var(--card));font-size:12.5px;line-height:1.45}
+.gdrive-status-banner:empty{display:none}
+.gdrive-status-banner.is-err{border-left-color:#b3392b;background:color-mix(in srgb,#b3392b 8%,var(--card));color:#b3392b}
+.gdrive-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.gdrive-link-btn{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:12px;text-decoration:none}
+.gdrive-link-btn:hover{border-color:var(--moss);color:var(--moss)}
+.gdrive-confirm-warn{margin:10px 0 12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--gold) 48%,var(--line));border-left:4px solid var(--gold);border-radius:8px;background:color-mix(in srgb,var(--gold) 8%,var(--card));font-size:12.5px;line-height:1.5;color:var(--ink)}
+.gdrive-confirm-warn.is-danger{border-color:color-mix(in srgb,#b3392b 45%,var(--line));border-left-color:#b3392b;background:color-mix(in srgb,#b3392b 7%,var(--card))}
+.gsi-material-button{-moz-user-select:none;-webkit-user-select:none;-ms-user-select:none;-webkit-appearance:none;background-color:#ffffff;background-image:none;border:1px solid #747775;border-radius:20px;box-sizing:border-box;color:#1f1f1f;cursor:pointer;font-family:'Roboto','Be Vietnam Pro',arial,sans-serif;font-size:14px;height:40px;letter-spacing:.25px;outline:none;overflow:hidden;padding:0 16px 0 12px;position:relative;text-align:center;transition:background-color .218s,border-color .218s,box-shadow .218s;vertical-align:middle;white-space:nowrap;width:auto;max-width:400px;min-width:min-content;display:inline-flex;align-items:center;justify-content:center}
+.gsi-material-button .gsi-material-button-icon{height:20px;margin-right:10px;min-width:20px;width:20px}
+.gsi-material-button .gsi-material-button-content-wrapper{align-items:center;display:flex;flex-direction:row;flex-wrap:nowrap;height:100%;justify-content:space-between;position:relative;width:100%}
+.gsi-material-button .gsi-material-button-contents{flex-grow:1;font-family:'Roboto','Be Vietnam Pro',arial,sans-serif;font-weight:500;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.gsi-material-button .gsi-material-button-state{transition:opacity .218s;bottom:0;left:0;opacity:0;position:absolute;right:0;top:0}
+.gsi-material-button:disabled{cursor:default;background-color:#ffffff61;border-color:#1f1f1f1f}
+.gsi-material-button:not(:disabled):hover{box-shadow:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);border-color:#747775}
+.gsi-material-button:not(:disabled):hover .gsi-material-button-state{background-color:#303030;opacity:8%}
+.gsi-material-button:not(:disabled):active .gsi-material-button-state,.gsi-material-button:not(:disabled):focus .gsi-material-button-state{background-color:#303030;opacity:12%}
+@media(max-width:560px){.ref-input-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ref-leap-label{grid-column:1/-1;justify-content:center}.ref-kv-grid{grid-template-columns:1fr}.ref-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gdrive-auto-grid{grid-template-columns:1fr}.gdrive-auto-grid select{width:100%}}
 .advgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.advgrid label{margin-top:4px}
 .filterCount{margin:8px 0;color:var(--mute);font-size:12px}.deaths{list-style:none;padding:0;margin:12px 0}.deaths li{border-bottom:1px solid var(--line);padding:8px 0}.deathrow{display:flex;gap:10px;align-items:center}.deathrow span{flex:1}.deathdate{font-size:12px;color:var(--mute)}
 .quick-filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.quick-filters[hidden]{display:none!important}.quick-filters button{font-size:12px}.timeline-list,.audit-list{list-style:none;padding:0;margin:12px 0}.timeline-item{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:11px 6px;border-bottom:1px solid var(--line)}.timeline-item>:nth-child(2){min-width:0}.timeline-year{font:700 clamp(15px,2vw,17px)/1.25 "Noto Serif",Georgia,serif;color:var(--moss);white-space:nowrap}.timeline-title{display:block;font-weight:600;line-height:1.4;overflow-wrap:break-word}.timeline-detail,.audit-reasons{font-size:12px;color:var(--mute);line-height:1.45;margin-top:2px}.timeline-item>button,.deathrow>button{white-space:nowrap;flex:none}.audit-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}.audit-reasons{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.audit-tag{border:1px solid var(--line);border-radius:10px;padding:1px 7px}.audit-tag.warn{border-color:#c98523;color:#91600d}.audit-tag.low{border-color:#b3392b;color:#b3392b}.audit-integrity-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 6px;padding:10px 12px;border:1px solid color-mix(in srgb,#c98523 55%,var(--line));border-left:4px solid #c98523;border-radius:9px;background:color-mix(in srgb,var(--gold) 9%,var(--card));font-size:12.5px}.audit-integrity-banner[hidden]{display:none!important}.audit-integrity-banner button{white-space:nowrap}#integritym>div{background:var(--card);border-radius:12px;padding:18px;width:min(760px,100%);max-height:90vh;overflow:auto}.integrity-lead{margin:8px 0 10px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));border-left:4px solid var(--gold);border-radius:8px;background:color-mix(in srgb,var(--gold) 8%,var(--card));font-size:12.5px;line-height:1.5;color:var(--ink)}.integrity-lock-notice{margin:8px 0;padding:8px 11px;border:1px solid color-mix(in srgb,#b3392b 45%,var(--line));border-radius:8px;background:color-mix(in srgb,#b3392b 7%,var(--card));color:#b3392b;font-size:12px;line-height:1.45}.integrity-lock-notice[hidden]{display:none!important}.integrity-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0 8px}.integrity-toolbar-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.integrity-toolbar-actions button{font-size:12px;padding:5px 10px}.integrity-selected-count{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.integrity-list{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:9px;max-height:48vh;overflow:auto}.integrity-item{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:9px;padding:10px 12px;background:color-mix(in srgb,var(--bg) 42%,var(--card));display:grid;gap:6px}.integrity-item.is-high{border-left-color:#b3392b}.integrity-item.is-locked{opacity:.86}.integrity-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}.integrity-item-check{display:flex;align-items:flex-start;gap:9px;margin:0;cursor:pointer;flex:1;min-width:0;color:var(--ink)}.integrity-item-check input[type="checkbox"]{width:auto;margin:3px 0 0;flex:none;accent-color:var(--moss)}.integrity-item-title{font-weight:600;font-size:13.5px;line-height:1.35;color:var(--ink)}.integrity-item-badges{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}.integrity-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:99px;border:1px solid var(--line);font-size:11px;color:var(--mute);background:var(--card)}.integrity-badge.is-high{border-color:color-mix(in srgb,#b3392b 55%,var(--line));color:#b3392b}.integrity-badge.is-lock{border-color:color-mix(in srgb,#c98523 55%,var(--line));color:#91600d}.integrity-item-detail{font-size:12.5px;color:var(--mute);line-height:1.45;padding-left:24px;overflow-wrap:anywhere}.integrity-fix-box{margin-left:24px;padding:7px 9px;border-radius:7px;border:1px dashed var(--line);background:color-mix(in srgb,var(--card) 82%,transparent);font-size:12px;line-height:1.45;display:grid;gap:6px}.integrity-fix-label{color:var(--moss);font-weight:600}.integrity-loop-select{width:100%;font-size:12.5px}.integrity-item-actions{display:flex;gap:6px;flex:none}.integrity-item-actions button{font-size:12px;padding:4px 9px;white-space:nowrap}.anniv-tabs{display:flex;gap:8px;margin:10px 0}.anniv-tabs button{white-space:nowrap}.anniv-tabs button.active{background:var(--moss);color:#fff;border-color:var(--moss)}.milestone-panel{border:1px solid var(--line);border-radius:10px;padding:14px;margin:18px 0;background:color-mix(in srgb,var(--card) 88%,var(--soft))}.milestone-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.milestone-items{list-style:none;padding:0;margin:8px 0}.milestone-item{padding:9px 0;border-bottom:1px solid var(--line)}.milestone-meta{font-size:12px;color:var(--mute);margin-top:3px}.milestone-form{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.milestone-form[hidden]{display:none!important}.milestone-actions{display:flex;gap:6px;margin-top:6px}
@@ -503,7 +544,7 @@ body:not(.home) .hm,body:not(.home) #hm{display:none}
 @media (max-width:760px){aside.open{position:fixed;left:0;right:0;bottom:0;height:min(76dvh,calc(100dvh - 54px));width:auto;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -10px 34px #0004;z-index:28;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#q{width:130px}.info-title{font-size:29px;margin-top:26px}}
 @media print{
   @page{margin:10mm}
-  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomBar,aside,#hm,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#hometownm,#integritym,#personCardModal,#toast,#azTourLayer,#sm,.tg{display:none!important}
+  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomBar,aside,#hm,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#hometownm,#integritym,#personCardModal,#toast,#azTourLayer,#sm,.tg{display:none!important}
   body{background:#fff!important}
   #cv{overflow:visible!important}
   #cv svg{width:100%!important;height:auto!important}
@@ -1574,6 +1615,8 @@ body.old-mode #referencem>div,
 body.old-mode #jm>div,
 body.old-mode #remindm>.reminder-dialog,
 body.old-mode #backupm>div,
+body.old-mode #gdrivem>div,
+body.old-mode #gdriveConfirmModal>div,
 body.old-mode #templem>div,
 body.old-mode #hometownm>div,
 body.old-mode #lockm>div,
@@ -2029,6 +2072,8 @@ body.mint-mode #referencem>div,
 body.mint-mode #jm>div,
 body.mint-mode #remindm>.reminder-dialog,
 body.mint-mode #backupm>div,
+body.mint-mode #gdrivem>div,
+body.mint-mode #gdriveConfirmModal>div,
 body.mint-mode #templem>div,
 body.mint-mode #hometownm>div,
 body.mint-mode #lockm>div,
@@ -2154,7 +2199,7 @@ body.mint-mode .graph3d-stage.is-theme-bg .graph3d-dock{border-color:var(--line)
 /* === TỐI ƯU TOÀN DIỆN TRÊN TỪNG THIẾT BỊ === */
 .stat,.card-created-at,.timeline-year,.viz-timeline-scale,.abbot-tenure-badge,.presentation-counter,.zoom-ind,.generation-range-stats{font-variant-numeric:tabular-nums}
 aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-panel,.sidebar-recent-body,.integrity-list,
-#md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#fm>div,#rm>div,#tm>div,#audm>div,#relm>div,#referencem>div,#jm>div,#remindm>.reminder-dialog,#backupm>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{
+#md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#fm>div,#rm>div,#tm>div,#audm>div,#relm>div,#referencem>div,#jm>div,#remindm>.reminder-dialog,#backupm>div,#gdrivem>div,#gdriveConfirmModal>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{
   -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
 }
@@ -2175,7 +2220,7 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
   #fm input,#fm select,#rm input,#rm select,#tm input,#tm select,
   #audm input,#audm select,#relm input,#relm select,#referencem input,#referencem select,#im input,
   #templem input,#templem select,#templem textarea,#hometownm input,#hometownm textarea,
-  #lockm input,#em select,#backupm select,#sgm select,#guidem input,#settingm select,#integritym select,
+  #lockm input,#em select,#backupm select,#gdrivem select,#sgm select,#guidem input,#settingm select,#integritym select,
   #infom input,#infom select,#infom textarea,#notesm input,#memberImportModal input,#memberImportModal select,#memberImportModal textarea{font-size:16px}
   .member-form-head{top:-14px;padding-top:10px;margin-top:-10px}
   .modal-close-x{width:32px;height:32px}
@@ -2193,8 +2238,8 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
   .info-doc{padding:16px 14px calc(44px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:600px){
-  #md,#cm,#lm,#em,#im,#gm,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#templem,#hometownm,#changelogm,#guidem,#notifm,#settingm,#integritym,#personCardModal{padding:10px 10px max(12px,env(safe-area-inset-bottom,12px))}
-  #md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#fm>div,#rm>div,#tm>div,#audm>div,#relm>div,#referencem>div,#jm>div,#backupm>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{padding:14px;max-height:90dvh}
+  #md,#cm,#lm,#em,#im,#gm,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#templem,#hometownm,#changelogm,#guidem,#notifm,#settingm,#integritym,#personCardModal{padding:10px 10px max(12px,env(safe-area-inset-bottom,12px))}
+  #md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#fm>div,#rm>div,#tm>div,#audm>div,#relm>div,#referencem>div,#jm>div,#backupm>div,#gdrivem>div,#gdriveConfirmModal>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{padding:14px;max-height:90dvh}
   .advgrid,.diff-files,.temple-stay-entry,.temple-stay-role-row{grid-template-columns:minmax(0,1fr)}
   .anniv-tabs{display:flex;width:100%}
   .info-title{font-size:26px;margin-top:20px}
@@ -2634,6 +2679,11 @@ body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:active:not(:disabled){
     </div>
   </div>
   <div class="header-tail">
+    <button type="button" id="headerGDriveBtn" class="header-gdrive-btn" data-a="openGDriveBackup" title="Sao lưu lên Google Drive" aria-label="Sao lưu lên Google Drive">
+      <span class="gdrive-cloud-icon" aria-hidden="true">☁</span>
+      <span class="gdrive-btn-label">Drive</span>
+      <span id="headerGDriveDot" class="gdrive-dot" hidden aria-hidden="true"></span>
+    </button>
     <button type="button" id="appThemeToggle" class="theme-picker-btn" data-a="toggleAppTheme" title="Đổi giao diện (Mặc định / old / mint)" aria-label="Đổi giao diện">
       <svg class="theme-picker-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12h1.2a1.6 1.6 0 0 0 1.6-1.6c0-.4-.16-.8-.42-1.08a1.5 1.5 0 0 1 1.12-2.52H12A2 2 0 0 0 14 6.8 4.8 4.8 0 0 0 8 2Z"/><circle cx="5.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="8" cy="5.2" r=".8" fill="currentColor" stroke="none"/><circle cx="10.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="5.2" cy="9.4" r=".8" fill="currentColor" stroke="none"/></svg>
       <span id="appThemeLabel">Mặc định</span>
@@ -2668,7 +2718,7 @@ body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:active:not(:disabled){
     <details class="tool-menu"><summary>Tra cứu</summary><div class="tool-menu-panel"><button data-a="advanced">Lọc nâng cao</button><button data-a="relation">Tra quan hệ hai vị</button><button data-a="audit">Kiểm tra hồ sơ</button><hr class="tool-menu-divider is-dashed" aria-hidden="true"><button data-a="timeline">Niên biểu</button><button data-a="anniversaries">Ngày giỗ &amp; sinh nhật</button><button data-a="reminders">Nhắc</button><button data-a="openReference"><span aria-hidden="true">☯</span> Tham khảo</button><hr class="tool-menu-divider is-dashed" aria-hidden="true"><button data-a="toggleEvidence" aria-pressed="false" title="Ẩn hoặc hiện dẫn chứng đã gắn cho thông tin">Ẩn/hiện nguồn</button></div></details>
     <details class="tool-menu"><summary>Sơ đồ cây</summary><div class="tool-menu-panel"><button data-a="foldSubtree" title="Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn">Thu gọn nhánh</button><button data-a="manageFolds">Thu gọn đời</button></div></details>
     <details class="tool-menu"><summary>Trực quan hóa</summary><div class="tool-menu-panel"><details class="tool-submenu"><summary>Dạng cây</summary><div class="tool-submenu-panel"><button data-a="vizMode" data-mode="tree">Cây đứng</button><button data-a="vizMode" data-mode="horizontal">Cây ngang</button><button data-a="vizMode" data-mode="timeline">Dải thời gian</button><button data-a="vizMode" data-mode="map">Bản đồ lan tỏa</button></div></details><hr class="tool-menu-divider" aria-hidden="true"><button data-a="vizMode" data-mode="graph3d">3D</button><hr class="tool-menu-divider" aria-hidden="true"><details class="tool-submenu"><summary>Danh mục</summary><div class="tool-submenu-panel"><button data-a="vizMode" data-mode="table">Bảng thành viên</button><button data-a="vizMode" data-mode="temple">🏛️ Danh mục Chùa</button><button data-a="vizMode" data-mode="hermitage">🪷 Danh mục Tịnh thất / Niệm Phật Đường</button><button data-a="vizMode" data-mode="hometown">📍 Danh mục Quê Quán</button><button data-a="vizMode" data-mode="temple-history">📜 Danh sách cộng trú</button><button data-a="vizMode" data-mode="temple-abbots">👑 Danh sách trụ trì</button></div></details><hr class="tool-menu-divider" aria-hidden="true"><button data-a="startPresentation" title="Trình chiếu sơ đồ cây">▶ Trình chiếu</button></div></details>
-    <details class="tool-menu"><summary>Dữ liệu</summary><div class="tool-menu-panel"><button data-a="ex">Xuất cây <span aria-hidden="true">↓</span></button><hr class="tool-menu-divider" aria-hidden="true"><button data-a="info">Thông tin</button><button data-a="notes">Ghi chú</button><button data-a="invite">Mời tham gia</button><hr class="tool-menu-divider" aria-hidden="true"><button data-a="share">Chia sẻ dòng</button><button data-a="duplicateLine" title="Tạo bản sao của dòng đang mở">Nhân đôi dòng</button><button data-a="bk">Sao lưu / Nạp</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="importLine" title="Nhập JSON và thêm thành dòng mới; dữ liệu đang có được giữ nguyên">Nhập dòng JSON</button></div></details>
+    <details class="tool-menu"><summary>Dữ liệu</summary><div class="tool-menu-panel"><button data-a="ex">Xuất cây <span aria-hidden="true">↓</span></button><hr class="tool-menu-divider" aria-hidden="true"><button data-a="info">Thông tin</button><button data-a="notes">Ghi chú</button><button data-a="invite">Mời tham gia</button><hr class="tool-menu-divider" aria-hidden="true"><button data-a="share">Chia sẻ dòng</button><button data-a="duplicateLine" title="Tạo bản sao của dòng đang mở">Nhân đôi dòng</button><button data-a="bk">Sao lưu / Nạp</button><button data-a="openGDriveBackup"><span aria-hidden="true">☁</span> Sao lưu Google Drive</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="importLine" title="Nhập JSON và thêm thành dòng mới; dữ liệu đang có được giữ nguyên">Nhập dòng JSON</button></div></details>
   </nav>
   <div class="header-context ln" aria-label="Thao tác với vị đang chọn"><button data-a="routeToggle" aria-pressed="false" title="Chọn một vị trên cây để làm nổi mạch truyền">Mạch truyền</button><button data-a="foldPeers" title="Chọn một vị để thu gọn các thành viên cùng đời">Thu gọn cùng đời</button></div>
   <section id="sidebarRecentSection" class="sidebar-recent-section" aria-label="Chỉnh sửa lần trước">
@@ -2717,7 +2767,7 @@ body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:active:not(:disabled){
 <div id="generationRail" hidden aria-label="Mốc đời cố định"></div>
 <section id="presentationControls" class="presentation-controls" hidden aria-label="Điều khiển trình chiếu"><div class="presentation-nav"><button type="button" data-a="presentPrev" aria-label="Thành viên trước">← Trước</button><button type="button" data-a="presentNext" aria-label="Thành viên tiếp theo">Tiếp →</button></div><div class="presentation-person" aria-live="polite"><strong id="presentationName"></strong><span id="presentationMeta"></span></div><div class="presentation-nav"><span id="presentationCounter" class="presentation-counter"></span><button type="button" class="presentation-exit" data-a="exitPresentation">Thoát · Esc</button></div></section>
 <section id="searchResults" hidden aria-label="Kết quả tìm kiếm" aria-live="polite"></section>
-<div id="md"><div><button type="button" class="modal-close-x" data-a="cl" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Sao lưu dữ liệu</b><p class="note">Sao chép đoạn văn bản này để lưu lại, hoặc tải về file. Muốn nạp dữ liệu, dán văn bản vào ô rồi bấm “Nạp dữ liệu”, hoặc chọn file.</p><textarea id="bt"></textarea><div class="btns"><button data-a="cp">Sao chép</button><button data-a="dl">Tải file .json</button><button data-a="ul">Chọn file…</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="cleanupShares" title="Xóa dữ liệu các file chia sẻ không hoạt động trong hơn 24 giờ">Dọn dữ liệu share cũ</button><button data-a="backupHistory">Điểm khôi phục / lịch sử sao lưu</button><button class="pri" data-a="ld">Nạp dữ liệu</button><button data-a="sm">Dữ liệu mẫu</button></div><span class="note" id="bm"></span><input type="file" id="bf" accept="application/json,.json" hidden></div></div>
+<div id="md"><div><button type="button" class="modal-close-x" data-a="cl" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Sao lưu dữ liệu</b><p class="note">Sao chép đoạn văn bản này để lưu lại, hoặc tải về file. Muốn nạp dữ liệu, dán văn bản vào ô rồi bấm “Nạp dữ liệu”, hoặc chọn file.</p><textarea id="bt"></textarea><div class="btns"><button data-a="cp">Sao chép</button><button data-a="dl">Tải file .json</button><button class="pri" data-a="openGDriveBackup">☁ Sao lưu Google Drive…</button><button data-a="ul">Chọn file…</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="cleanupShares" title="Xóa dữ liệu các file chia sẻ không hoạt động trong hơn 24 giờ">Dọn dữ liệu share cũ</button><button data-a="backupHistory">Điểm khôi phục / lịch sử sao lưu</button><button class="pri" data-a="ld">Nạp dữ liệu</button><button data-a="sm">Dữ liệu mẫu</button></div><span class="note" id="bm"></span><input type="file" id="bf" accept="application/json,.json" hidden></div></div>
 <div id="cm"><div><button type="button" class="modal-close-x" data-a="cc" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Màu các đời</b><p class="note">Chọn màu cho từng đời. Ô, đường nối và nhãn đời sẽ đổi theo màu đã chọn.</p><div class="btns color-modal-actions"><button data-a="gp">Gợi ý bảng màu</button><button data-a="ga">Bỏ hết màu</button></div><div id="cl"></div></div></div>
 <div id="yishiPlacementModal" role="dialog" aria-modal="true" aria-labelledby="yishiPlacementTitle"><div><button type="button" class="modal-close-x" data-yishi-choice="cancel" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="yishiPlacementTitle" class="serif" style="font-size:18px">Chọn nhánh hiển thị</b><p id="yishiPlacementPrompt" class="note">Vị này có Y Chỉ Sư. Muốn hiển thị trong nhánh nào?</p><div class="btns"><button type="button" data-yishi-choice="teacher">Nhánh Bổn Sư</button><span id="yishiPlacementTargets" style="display:contents"></span><button type="button" data-yishi-choice="cancel">Quay lại chỉnh sửa</button></div></div></div>
 <div id="memberImportModal" role="dialog" aria-modal="true" aria-labelledby="memberImportTitle"><div><button type="button" class="modal-close-x" data-a="closeMemberImport" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="memberImportTitle" class="serif" style="font-size:18px">Nhập liệu hồ sơ thành viên</b><p class="note">Hỗ trợ dán văn bản tiểu sử, bảng Excel (.xlsx, .xls) hoặc CSV/TSV. Hệ thống sẽ tự điền vào các trường thông tin bên dưới và tự động bỏ qua các mục thiếu hoặc chưa rõ.</p><div id="memberImportDropzone" class="member-import-dropzone"><div class="member-import-drop-info"><strong>Tải file Excel / CSV / Văn bản hoặc kéo thả vào đây</strong><span class="note">Định dạng hỗ trợ: .xlsx, .xls, .csv, .tsv, .txt</span><div><span id="memberImportFileBadge" class="member-import-file-badge" hidden></span></div></div><button type="button" data-a="pickMemberImportFile">Chọn file…</button><input id="memberImportFile" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt,text/plain,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div><div id="memberImportTableControls" class="member-import-table-controls" hidden><div id="memberImportSheetWrap" hidden><label for="memberImportSheetSelect">Trang tính (Sheet)</label><select id="memberImportSheetSelect"></select></div><div><label for="memberImportRowSelect">Dòng dữ liệu cần điền</label><select id="memberImportRowSelect"></select></div></div><label for="memberImportText">Nội dung văn bản / dữ liệu bảng</label><textarea id="memberImportText" placeholder="Dán văn bản hồ sơ hoặc chọn file Excel / CSV bên trên…&#10;&#10;Ví dụ:&#10;Pháp danh: Thích Minh Tâm&#10;Pháp tự - Pháp hiệu: Tự Nguyên An, Hiệu Tịnh Đức&#10;Thế danh: Nguyễn Văn An&#10;Giới tính: Tăng&#10;Giới phẩm: Hòa thượng&#10;Ngày sinh: 12/03/1945 (ÂL)&#10;Xuất gia: 1962&#10;Trụ trì: 1978 - 2010 tại Chùa Linh Sơn&#10;Quê quán: Xã An Hải, Tuy An, Phú Yên"></textarea><div id="memberImportStatus" class="member-import-status" aria-live="polite"></div><div class="btns"><button type="button" class="pri" data-a="applyMemberImport">Phân tích &amp; Điền vào hồ sơ</button><button type="button" data-a="clearMemberImport">Xóa nội dung</button><button type="button" data-a="closeMemberImport">Hủy</button></div></div></div>
@@ -2735,7 +2785,9 @@ body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:active:not(:disabled){
 <div id="lm"><div><button type="button" class="modal-close-x" data-a="lcl" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lt">Dòng truyền thừa</b><label>Tên dòng</label><input id="ln1"><label>Mô tả (tông phái, nguồn gốc…)</label><textarea id="ld" rows="3"></textarea><div class="btns"><button class="pri" data-a="lsv">Lưu</button><button data-a="lcl">Hủy</button></div></div></div>
 <div id="templem" role="dialog" aria-modal="true" aria-labelledby="templeModalTitle"><div><button type="button" class="modal-close-x" data-a="templeClose" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="templeModalTitle" class="serif" style="font-size:18px">Chùa / Địa điểm</b><p class="note">Thông tin chi tiết về thực thể chùa, tổ đình, tự viện hoặc trú xứ trong dòng truyền thừa.</p><form id="templeForm" onsubmit="return false;"><input type="hidden" id="templeEditId"><div class="advgrid"><div><label for="templeKindSelect">Danh mục</label><select id="templeKindSelect" disabled><option value="temple">Cơ sở Chùa / Tổ đình</option><option value="hermitage">Cơ sở Tịnh thất / Niệm Phật Đường</option></select></div><div style="grid-column:1/-1"><label for="templeNameInput">Tên địa điểm *</label><input id="templeNameInput" required placeholder="Ví dụ: Chùa Linh Sơn, Tổ đình Thập Tháp"></div><div style="grid-column:1/-1"><label for="templeAddressInput">Địa chỉ</label><input id="templeAddressInput" placeholder="Ví dụ: Xã Tân Hải, Thị xã Phú Mỹ, Tỉnh Bà Rịa - Vũng Tàu"></div><div><label for="templeLatInput">Vĩ độ (Latitude)</label><input id="templeLatInput" type="number" step="any" placeholder="Ví dụ: 10.5123"></div><div><label for="templeLonInput">Kinh độ (Longitude)</label><input id="templeLonInput" type="number" step="any" placeholder="Ví dụ: 107.1234"></div><div><label for="templeFoundedYearInput">Năm thành lập / Khai sơn</label><input id="templeFoundedYearInput" placeholder="Ví dụ: 1840 hoặc Thời Hậu Lê"></div><div><label for="templeBranchInput">Tông phong / Nhánh</label><input id="templeBranchInput" placeholder="Ví dụ: Lâm Tế Chánh Tông, Liễu Quán, Chúc Thánh"></div><div style="grid-column:1/-1"><label for="templeFounderInput">Vị khai sơn / Tổ đình</label><input id="templeFounderInput" placeholder="Ví dụ: Thiền sư Thích Tịnh Quang"></div><div style="grid-column:1/-1"><label for="templeNotesInput">Ghi chú &amp; Lịch sử chùa</label><textarea id="templeNotesInput" rows="3" placeholder="Lịch sử hình thành, trùng tu, đặc điểm kiến trúc, văn bia..."></textarea></div></div><div class="btns"><button type="button" class="pri" data-a="templeSave">Lưu thông tin địa điểm</button><button type="button" data-a="templeClose">Hủy</button></div></form></div></div>
 <div id="hometownm" role="dialog" aria-modal="true" aria-labelledby="hometownModalTitle"><div><button type="button" class="modal-close-x" data-a="hometownClose" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="hometownModalTitle" class="serif" style="font-size:18px">Thêm Quê quán</b><p class="note">Tạo một quê quán hiện nay. Nếu trùng một mục đã có, tên mới và địa chỉ cũ sẽ được gộp vào mục đó sau khi bạn xác nhận.</p><label for="hometownNameInput">Tên Quê quán *</label><input id="hometownNameInput" required placeholder="Ví dụ: làng An Hải, tỉnh Khánh Hòa"><label for="hometownOldAddressesInput">Tên / địa chỉ hành chính cũ (mỗi dòng một mục)</label><textarea id="hometownOldAddressesInput" rows="4" placeholder="Nhập từng địa chỉ cũ trên một dòng"></textarea><label for="hometownNotesInput">Ghi chú</label><textarea id="hometownNotesInput" rows="3" placeholder="Thông tin bổ sung nếu có"></textarea><div class="btns"><button type="button" class="pri" data-a="hometownSave">Lưu Quê quán</button><button type="button" data-a="hometownClose">Hủy</button></div></div></div>
-<div id="backupm" role="dialog" aria-modal="true" aria-labelledby="backupTitle"><div><button type="button" class="modal-close-x" data-a="closeRecovery" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="backupTitle" class="serif" style="font-size:18px">Điểm khôi phục</b><p class="note">Bản sao được lưu riêng trong bộ nhớ của trình duyệt này. Ứng dụng tự tạo bản sao định kỳ khi có thay đổi, và trước khi thay thế hoặc gộp JSON. Hãy tải thêm file sao lưu để giữ một bản ngoài thiết bị.</p><div class="ttd-panel"><label><input type="checkbox" id="abOn"> Tự động sao lưu</label><label>mỗi <select id="abMin"><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option><option value="180">3 giờ</option></select></label><button type="button" id="ttdPersistBtn">Yêu cầu lưu bền</button><div id="ttdStatus" class="note" aria-live="polite"></div></div><div class="btns"><button class="pri" data-a="createRecovery">Tạo bản sao ngay</button></div><div id="recoveryStatus" class="note" aria-live="polite"></div><ul id="recoveryList" class="recovery-list"></ul></div></div>
+<div id="backupm" role="dialog" aria-modal="true" aria-labelledby="backupTitle"><div><button type="button" class="modal-close-x" data-a="closeRecovery" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="backupTitle" class="serif" style="font-size:18px">Điểm khôi phục</b><p class="note">Bản sao được lưu riêng trong bộ nhớ của trình duyệt này. Ứng dụng tự tạo bản sao định kỳ khi có thay đổi, và trước khi thay thế hoặc gộp JSON. Hãy tải thêm file sao lưu để giữ một bản ngoài thiết bị.</p><div class="ttd-panel"><label><input type="checkbox" id="abOn"> Tự động sao lưu</label><label>mỗi <select id="abMin"><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option><option value="180">3 giờ</option></select></label><button type="button" id="ttdPersistBtn">Yêu cầu lưu bền</button><div id="ttdStatus" class="note" aria-live="polite"></div></div><div class="btns"><button class="pri" data-a="createRecovery">Tạo bản sao ngay</button><button data-a="openGDriveBackup">☁ Sao lưu Google Drive…</button></div><div id="recoveryStatus" class="note" aria-live="polite"></div><ul id="recoveryList" class="recovery-list"></ul></div></div>
+<div id="gdrivem" role="dialog" aria-modal="true" aria-labelledby="gdriveModalTitle"><div><button type="button" class="modal-close-x" data-a="closeGDriveBackup" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="gdriveModalTitle" class="serif" style="font-size:18px"><span aria-hidden="true">☁</span> Sao lưu lên Google Drive</b><p class="note">Gửi tệp JSON dự phòng toàn bộ các dòng truyền thừa vào thư mục riêng <b>Truyền thừa tông môn - Sao lưu</b> trên Google Drive cá nhân của bạn. Ứng dụng chỉ tạo và quản lý các tệp sao lưu do chính ứng dụng tạo ra.</p><div id="gdriveAuthBox" class="gdrive-account-card" aria-live="polite"></div><div id="gdriveAutoBox" class="gdrive-auto-card"></div><div class="btns" id="gdrivePrimaryActions"></div><div id="gdriveStatus" class="gdrive-status-banner" aria-live="polite"></div><div class="gdrive-list-head"><b style="font-size:14px">Các bản sao lưu trên Google Drive</b><button type="button" id="gdriveRefreshBtn" data-a="gdriveRefresh">Làm mới danh sách</button></div><ul id="gdriveFileList" class="recovery-list"></ul></div></div>
+<div id="gdriveConfirmModal" role="dialog" aria-modal="true" aria-labelledby="gdriveConfirmTitle"><div><button type="button" class="modal-close-x" data-a="gdriveCancelConfirm" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="gdriveConfirmTitle" class="serif" style="font-size:17px">Xác nhận thao tác Google Drive</b><div id="gdriveConfirmBody" class="gdrive-confirm-warn"></div><div class="btns"><button type="button" id="gdriveConfirmProceedBtn" class="pri" data-a="gdriveProceedConfirm">Xác nhận</button><button type="button" data-a="gdriveCancelConfirm">Hủy</button></div></div></div>
 <div id="lockm" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div><button type="button" class="modal-close-x" data-a="lineLockCancel" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lockTitle">Mật khẩu dòng truyền thừa</b><p id="lockDescription" class="note"></p><div id="lockCurrentWrap"><label for="lockCurrentPassword">Mật khẩu hiện tại</label><input id="lockCurrentPassword" type="password" autocomplete="current-password"></div><div id="lockNewWrap"><label for="lockNewPassword">Mật khẩu mới</label><input id="lockNewPassword" type="password" autocomplete="new-password"></div><div id="lockConfirmWrap"><label for="lockConfirmPassword">Nhập lại mật khẩu mới</label><input id="lockConfirmPassword" type="password" autocomplete="new-password"></div><p class="note">Mật khẩu khóa thao tác trong ứng dụng này; dữ liệu vẫn được lưu trên thiết bị dưới dạng JSON.</p><div class="btns"><button class="pri" data-a="lineLockSubmit">Xác nhận</button><button class="dng" data-a="lineLockRemove" hidden>Gỡ mật khẩu</button><button data-a="lineLockCancel">Hủy</button></div></div></div>
 <div id="changelogm" role="dialog" aria-modal="true" aria-labelledby="changelogTitle"><div><button type="button" class="modal-close-x" data-a="closeChangelog" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="changelogTitle" class="serif" style="font-size:18px">Lịch sử thay đổi</b><p class="note">Phiên bản hiện tại: <strong id="changelogCurrentVersion"></strong> <span id="changelogUpdatedAt"></span></p><div id="changelogList" class="changelog-list"></div></div></div>
 <div id="guidem" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div><button type="button" class="modal-close-x" data-a="closeGuide" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="guideTitle" class="serif" style="font-size:18px">Hướng dẫn sử dụng hiệu quả</b><p class="note">Tổng hợp quy trình làm việc dành cho người mới. Nhấn vào bất kỳ mục nào dưới đây để đi thẳng tới tính năng tương ứng trên ứng dụng.</p><div class="guide-search-row"><input id="guideSearchInput" type="search" placeholder="Tìm nhanh hướng dẫn (vd: thêm vị, Y Chỉ Sư, 3D, ngày giỗ, sao lưu…)" aria-label="Tìm nhanh hướng dẫn"></div><div id="guideSections" class="guide-sections"></div></div></div>
@@ -3557,7 +3609,7 @@ async function applySelectedIntegrityFixes(){
   }
 }
 const LK='truyenthua-lines';
-function save(){if(cur){P.forEach(p=>{p.lin=cur});ALL=ALL.filter(p=>p.lin!==cur).concat(P)}try{const peopleText=JSON.stringify(ALL,(k,v)=>['_srch','_srt'].includes(k)?undefined:v),linesText=JSON.stringify(LN);if(ttdOn())ttdCommit(peopleText,linesText);else{const projected=projectedStorageBytes({[KEY]:peopleText,[LK]:linesText});warnStorage(projected);localStorage.setItem(KEY,peopleText);localStorage.setItem(LK,linesText)}}catch(e){toast('Không lưu được (bộ nhớ có thể đã đầy). Hãy xuất JSON sao lưu hoặc giảm kích thước ảnh.','err')}updateStorageUsage();scheduleNotifBadgeRefresh()}
+function save(){if(cur){P.forEach(p=>{p.lin=cur});ALL=ALL.filter(p=>p.lin!==cur).concat(P)}try{const peopleText=JSON.stringify(ALL,(k,v)=>['_srch','_srt'].includes(k)?undefined:v),linesText=JSON.stringify(LN);if(ttdOn())ttdCommit(peopleText,linesText);else{const projected=projectedStorageBytes({[KEY]:peopleText,[LK]:linesText});warnStorage(projected);localStorage.setItem(KEY,peopleText);localStorage.setItem(LK,linesText)}}catch(e){toast('Không lưu được (bộ nhớ có thể đã đầy). Hãy xuất JSON sao lưu hoặc giảm kích thước ảnh.','err')}updateStorageUsage();scheduleNotifBadgeRefresh();if(typeof gdScheduleAutoBackup==='function')gdScheduleAutoBackup()}
 const STORAGE_BUDGET=5*1024*1024;
 /* === DURABLE: kho IndexedDB, sao lưu tự động, lưu bền === */
 const TT_REV_KEY='truyenthua-store-rev',AB_KEY='truyenthua-auto-backup',AUTO_LIMIT=10;
@@ -3594,6 +3646,724 @@ let shareSessionSuffix='';
 function shareDataSuffix(key){if(key.startsWith('truyenthua-share-active-'))return null;const typed=key.match(/^truyenthua-share-(?:lines|colors|folds|peer-folds)-(.+)$/);if(typed)return typed[1];const base=key.match(/^truyenthua-share-(.+)$/);return base?base[1]:null}
 function startShareLease(){const m=KEY.match(/^truyenthua-share-(?!active-|lines-|colors-|folds-|peer-folds-)(.+)$/);if(!m)return;shareSessionSuffix=m[1];const lease='truyenthua-share-active-'+shareSessionSuffix,touch=()=>{try{localStorage.setItem(lease,String(Date.now()))}catch(e){}};touch();const timer=setInterval(touch,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')touch()});window.addEventListener('beforeunload',()=>{clearInterval(timer);try{localStorage.removeItem(lease)}catch(e){}})}
 function cleanupOldShareData(){const now=Date.now(),maxAge=24*60*60*1000;let keys=[];try{keys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(Boolean)}catch(e){}const active=new Set(shareSessionSuffix?[shareSessionSuffix]:[]);for(const key of keys){if(!key.startsWith('truyenthua-share-active-'))continue;const suffix=key.slice('truyenthua-share-active-'.length),last=Number(localStorage.getItem(key));if(Number.isFinite(last)&&now-last<maxAge)active.add(suffix)}const remove=[];for(const key of keys){if(!key.startsWith('truyenthua-share-')||key.startsWith('truyenthua-share-active-'))continue;const suffix=shareDataSuffix(key);if(suffix&&!active.has(suffix))remove.push(key)}for(const key of keys){if(key.startsWith('truyenthua-share-active-')&&now-Number(localStorage.getItem(key))>=maxAge)remove.push(key)}const before=localStorageBytes();remove.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});const freed=Math.max(0,before-localStorageBytes());updateStorageUsage();scheduleNotifBadgeRefresh();if($('#notifm')?.classList.contains('open'))renderNotifModal();toast(remove.length?`Đã dọn ${remove.length} mục share cũ · giải phóng khoảng ${formatBytes(freed)}`:'Không có dữ liệu share cũ cần dọn')}
+
+/* === SAO LƯU LÊN GOOGLE DRIVE (OAUTH / FIREBASE AUTH + DRIVE FILE API) === */
+const GDRIVE_PREFS_KEY='truyenthua-gdrive-prefs';
+const GDRIVE_FOLDER_NAME='Truyền thừa tông môn - Sao lưu';
+const gdriveState={
+  auth:{ready:false,needsAuth:true,user:null,hasToken:false},
+  folderId:'',
+  files:[],
+  loadingFiles:false,
+  uploading:false,
+  signingIn:false,
+  busyFileId:'',
+  statusText:'',
+  statusKind:'info',
+  autoTimer:0,
+  tickTimer:0,
+  uploadAfterSignIn:false,
+  pendingConfirm:null,
+  initialized:false
+};
+function loadGDrivePrefs(){
+  const raw=readStoredJSON(GDRIVE_PREFS_KEY,null);
+  const freqs=['on-change','15','30','60','daily'];
+  if(!raw||typeof raw!=='object')return {autoUpload:false,freq:'30',lastBackupAt:0,lastBackupName:'',lastBackupSig:'',lastBackupPeopleCount:0,lastBackupLineCount:0};
+  return {
+    autoUpload:!!raw.autoUpload,
+    freq:freqs.includes(String(raw.freq))?String(raw.freq):'30',
+    lastBackupAt:Number(raw.lastBackupAt)||0,
+    lastBackupName:String(raw.lastBackupName||''),
+    lastBackupSig:String(raw.lastBackupSig||''),
+    lastBackupPeopleCount:Number(raw.lastBackupPeopleCount)||0,
+    lastBackupLineCount:Number(raw.lastBackupLineCount)||0
+  };
+}
+function saveGDrivePrefs(next){
+  const prefs={...loadGDrivePrefs(),...next};
+  try{localStorage.setItem(GDRIVE_PREFS_KEY,JSON.stringify(prefs))}catch(e){}
+  if(ttdOn())ttdFlush(true);
+  gdSyncHeaderBadge();
+  return prefs;
+}
+function gdAuthBridge(){
+  return (typeof window!=='undefined'&&window.TTGDriveAuth)?window.TTGDriveAuth:null;
+}
+function gdCurrentSig(){
+  try{
+    const d=captureRecoveryData();
+    const s=JSON.stringify({lineages:d.lineages,people:d.people,viewState:d.viewState});
+    let h=2166136261;
+    for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+    return s.length+':'+(h>>>0).toString(36);
+  }catch(e){return ''}
+}
+function gdBackupFileName(kind='manual'){
+  const now=new Date(),p=n=>String(n).padStart(2,'0');
+  const stamp=`${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}${p(now.getSeconds())}`;
+  return `truyenthua-${kind==='auto'?'tudong':'sao-luu'}-${stamp}.json`;
+}
+function gdBuildBackupPayload(kind='manual'){
+  const data=captureRecoveryData();
+  return {
+    version:2,
+    exportNotes:JSON_EXPORT_NOTES,
+    lineages:data.lineages,
+    people:data.people,
+    viewState:data.viewState,
+    backupMeta:{
+      source:'google-drive',
+      kind:kind==='auto'?'auto':'manual',
+      createdAt:new Date().toISOString(),
+      appVersion:APP_VERSION
+    }
+  };
+}
+function gdSetStatus(msg='',kind='info'){
+  gdriveState.statusText=String(msg||'');
+  gdriveState.statusKind=kind||'info';
+  const el=$('#gdriveStatus');
+  if(el){
+    el.textContent=gdriveState.statusText;
+    el.className='gdrive-status-banner'+(gdriveState.statusKind==='err'?' is-err':'');
+  }
+}
+function gdSyncHeaderBadge(){
+  const dot=$('#headerGDriveDot'),btn=$('#headerGDriveBtn');
+  if(!dot||!btn)return;
+  const prefs=loadGDrivePrefs(),hasToken=!!gdriveState.auth?.hasToken;
+  const sig=gdCurrentSig(),dirty=!!sig&&sig!==prefs.lastBackupSig&&ALL.length>0;
+  if(hasToken){
+    dot.hidden=false;
+    dot.classList.toggle('is-warn',!!(prefs.autoUpload&&dirty));
+    btn.title=prefs.lastBackupAt?`Google Drive đã kết nối · sao lưu gần nhất ${recoveryDate(prefs.lastBackupAt)}`:'Google Drive đã kết nối';
+  }else if(prefs.autoUpload){
+    dot.hidden=false;
+    dot.classList.add('is-warn');
+    btn.title='Tự động sao lưu Google Drive đang bật · bấm để kết nối phiên này';
+  }else{
+    dot.hidden=true;
+    dot.classList.remove('is-warn');
+    btn.title='Sao lưu lên Google Drive';
+  }
+}
+function gdGsiButtonMarkup(label='Sign in with Google'){
+  return `<button type="button" class="gsi-material-button" data-a="gdriveSignIn" ${gdriveState.signingIn?'disabled':''}>
+    <div class="gsi-material-button-state"></div>
+    <div class="gsi-material-button-content-wrapper">
+      <div class="gsi-material-button-icon" aria-hidden="true">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display:block">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+          <path fill="none" d="M0 0h48v48H0z"></path>
+        </svg>
+      </div>
+      <span class="gsi-material-button-contents">${esc(gdriveState.signingIn?'Đang kết nối Google…':label)}</span>
+      <span style="display:none">${esc(label)}</span>
+    </div>
+  </button>`;
+}
+async function gdGetToken(){
+  const bridge=gdAuthBridge();
+  if(!bridge)return null;
+  return await bridge.getAccessToken();
+}
+async function gdApiFetch(url,options={}){
+  const token=await gdGetToken();
+  if(!token){
+    gdriveState.auth={...gdriveState.auth,needsAuth:true,hasToken:false};
+    renderGDriveModal();
+    throw new Error('Phiên Google Drive chưa kết nối hoặc đã hết hạn. Vui lòng đăng nhập lại bằng Google.');
+  }
+  const headers=new Headers(options.headers||{});
+  headers.set('Authorization','Bearer '+token);
+  const res=await fetch(url,{...options,headers});
+  if(res.status===401){
+    gdAuthBridge()?.invalidateAccessToken();
+    gdriveState.folderId='';
+    gdriveState.auth={...gdriveState.auth,needsAuth:true,hasToken:false};
+    renderGDriveModal();
+    throw new Error('Phiên truy cập Google Drive đã hết hạn. Vui lòng bấm Đăng nhập bằng Google để tiếp tục.');
+  }
+  if(!res.ok){
+    let detail='';
+    try{const errJson=await res.json();detail=errJson?.error?.message||''}catch(e){}
+    throw new Error(detail||`Lỗi kết nối Google Drive (HTTP ${res.status}).`);
+  }
+  return res;
+}
+async function gdEnsureFolder(){
+  if(gdriveState.folderId){
+    try{
+      const chk=await gdApiFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(gdriveState.folderId)}?fields=id,trashed`);
+      const meta=await chk.json();
+      if(meta&&meta.id&&!meta.trashed)return gdriveState.folderId;
+    }catch(e){
+      if(String(e?.message||'').includes('hết hạn'))throw e;
+      gdriveState.folderId='';
+    }
+  }
+  const q="mimeType='application/vnd.google-apps.folder' and trashed=false and appProperties has { key='truyenThuaBackupFolder' and value='1' }";
+  const listRes=await gdApiFetch('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+'&spaces=drive&pageSize=5&fields=files(id,name)');
+  const listData=await listRes.json();
+  if(Array.isArray(listData.files)&&listData.files[0]?.id){
+    gdriveState.folderId=listData.files[0].id;
+    return gdriveState.folderId;
+  }
+  const createRes=await gdApiFetch('https://www.googleapis.com/drive/v3/files?fields=id,name',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      name:GDRIVE_FOLDER_NAME,
+      mimeType:'application/vnd.google-apps.folder',
+      appProperties:{truyenThuaBackupFolder:'1'}
+    })
+  });
+  const created=await createRes.json();
+  if(!created?.id)throw new Error('Không tạo được thư mục sao lưu trên Google Drive.');
+  gdriveState.folderId=created.id;
+  return gdriveState.folderId;
+}
+async function gdListBackupFiles(silent=false){
+  const token=await gdGetToken();
+  if(!token){
+    gdriveState.files=[];
+    renderGDriveModal();
+    return [];
+  }
+  gdriveState.loadingFiles=true;
+  if(!silent)renderGDriveModal();
+  try{
+    const q="trashed=false and mimeType='application/json' and appProperties has { key='truyenThuaBackup' and value='1' }";
+    const url='https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+'&spaces=drive&orderBy=modifiedTime+desc&pageSize=25&fields=files(id,name,size,modifiedTime,webViewLink,appProperties)';
+    const res=await gdApiFetch(url);
+    const data=await res.json();
+    gdriveState.files=Array.isArray(data.files)?data.files:[];
+    return gdriveState.files;
+  }catch(err){
+    if(!silent)gdSetStatus(err.message||'Không tải được danh sách bản sao lưu từ Google Drive.','err');
+    return [];
+  }finally{
+    gdriveState.loadingFiles=false;
+    renderGDriveModal();
+  }
+}
+async function gdUploadBackup({kind='manual',silent=false}={}){
+  if(gdriveState.uploading)return null;
+  if(kind==='manual'&&cur&&isLineLocked()){
+    toast('Dòng đang khóa. Hãy mở khóa trước khi sao lưu thủ công lên Google Drive.','err');
+    return null;
+  }
+  const token=await gdGetToken();
+  if(!token){
+    if(!silent){
+      gdriveState.uploadAfterSignIn=true;
+      gdSetStatus('Vui lòng bấm “Sign in with Google” để kết nối và gửi bản sao lưu JSON lên Google Drive.');
+      renderGDriveModal();
+    }
+    return null;
+  }
+  if(cur&&!isLineLocked()&&!ed)save();
+  const payload=gdBuildBackupPayload(kind);
+  const sig=gdCurrentSig();
+  const jsonText=JSON.stringify(payload,null,1);
+  const fileName=gdBackupFileName(kind);
+  const metadata={
+    name:fileName,
+    mimeType:'application/json',
+    parents:[await gdEnsureFolder()],
+    appProperties:{
+      truyenThuaBackup:'1',
+      kind:kind==='auto'?'auto':'manual',
+      lineageCount:String((payload.lineages||[]).length),
+      peopleCount:String((payload.people||[]).length),
+      appVersion:String(APP_VERSION||'')
+    }
+  };
+  const boundary='-------ttBackup'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const body=[
+    `--${boundary}`,
+    'Content-Type: application/json; charset=UTF-8',
+    '',
+    JSON.stringify(metadata),
+    `--${boundary}`,
+    'Content-Type: application/json; charset=UTF-8',
+    '',
+    jsonText,
+    `--${boundary}--`,
+    ''
+  ].join('\r\n');
+  gdriveState.uploading=true;
+  if(!silent){
+    gdSetStatus(`Đang tải ${fileName} lên Google Drive…`);
+    renderGDriveModal();
+  }
+  try{
+    const res=await gdApiFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,size,modifiedTime,webViewLink,appProperties',{
+      method:'POST',
+      headers:{'Content-Type':`multipart/related; boundary="${boundary}"`},
+      body
+    });
+    const uploaded=await res.json();
+    saveGDrivePrefs({
+      lastBackupAt:Date.now(),
+      lastBackupName:uploaded.name||fileName,
+      lastBackupSig:sig,
+      lastBackupPeopleCount:(payload.people||[]).length,
+      lastBackupLineCount:(payload.lineages||[]).length
+    });
+    if(!silent){
+      gdSetStatus(`Đã sao lưu thành công lên Google Drive: ${uploaded.name||fileName} (${formatBytes(Number(uploaded.size)||jsonText.length)}).`,'ok');
+      toast('Đã sao lưu JSON lên Google Drive');
+    }
+    await gdListBackupFiles(true);
+    if($('#settingm')?.classList.contains('open'))renderSettingsModal();
+    if($('#notifm')?.classList.contains('open'))renderNotifModal();
+    return uploaded;
+  }catch(err){
+    if(!silent){
+      gdSetStatus(err.message||'Không thể tải bản sao lưu lên Google Drive.','err');
+      toast(err.message||'Sao lưu Google Drive thất bại','err');
+    }
+    return null;
+  }finally{
+    gdriveState.uploading=false;
+    gdSyncHeaderBadge();
+    renderGDriveModal();
+  }
+}
+async function gdDownloadFileJson(fileId){
+  const res=await gdApiFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`);
+  const text=await res.text();
+  const data=JSON.parse(text);
+  const people=Array.isArray(data)?data:data?.people;
+  if(!Array.isArray(people)||(people.length&&people.every(person=>!person||typeof person!=='object'||Array.isArray(person)||(!person.name&&!person.id)))){
+    throw new Error('Tệp JSON trên Google Drive không đúng cấu trúc dữ liệu truyền thừa.');
+  }
+  return {text,data:Array.isArray(data)?people:{...data,people}};
+}
+function gdOpenConfirmDialog({title,html,confirmLabel='Xác nhận',danger=false,onConfirm}){
+  gdriveState.pendingConfirm={onConfirm};
+  const titleEl=$('#gdriveConfirmTitle'),bodyEl=$('#gdriveConfirmBody'),btn=$('#gdriveConfirmProceedBtn');
+  if(titleEl)titleEl.textContent=title||'Xác nhận thao tác Google Drive';
+  if(bodyEl){
+    bodyEl.innerHTML=html||'';
+    bodyEl.className='gdrive-confirm-warn'+(danger?' is-danger':'');
+  }
+  if(btn){
+    btn.textContent=confirmLabel||'Xác nhận';
+    btn.className=danger?'dng':'pri';
+  }
+  $('#gdriveConfirmModal')?.classList.add('open');
+}
+function gdCloseConfirmDialog(){
+  gdriveState.pendingConfirm=null;
+  $('#gdriveConfirmModal')?.classList.remove('open');
+}
+async function gdProceedConfirmDialog(){
+  const pending=gdriveState.pendingConfirm;
+  gdCloseConfirmDialog();
+  if(pending&&typeof pending.onConfirm==='function'){
+    await pending.onConfirm();
+  }
+}
+function gdRequestRestoreFile(fileId){
+  const file=gdriveState.files.find(f=>String(f.id)===String(fileId));
+  if(!file)return;
+  const locked=LN.filter(line=>line.passwordHash&&!unlockedLineIds.has(String(line.id)));
+  if(locked.length){
+    toast('Mở khóa các dòng đang khóa trước khi khôi phục toàn bộ dữ liệu.','err');
+    return;
+  }
+  const when=file.modifiedTime?recoveryDate(Date.parse(file.modifiedTime)):'';
+  gdOpenConfirmDialog({
+    title:'Khôi phục dữ liệu từ Google Drive?',
+    confirmLabel:'Xác nhận khôi phục',
+    danger:false,
+    html:`Tệp <b>${esc(file.name||'')}</b>${when?` (${esc(when)})`:''} sẽ được tải về và thay thế toàn bộ dữ liệu hiện tại trong trình duyệt.<br><br>Ứng dụng sẽ tự tạo một điểm khôi phục cục bộ trước khi áp dụng để bạn luôn có thể quay lại.`,
+    onConfirm:async ()=>{
+      gdriveState.busyFileId=file.id;
+      gdSetStatus(`Đang tải tệp ${file.name} từ Google Drive…`);
+      renderGDriveModal();
+      try{
+        const {data}=await gdDownloadFileJson(file.id);
+        await createRecoveryPoint('Trước khi khôi phục từ Google Drive');
+        applyImportedData(data);
+        closeGDriveModal();
+        $('#md')?.classList.remove('open');
+        toast(`Đã khôi phục ${ALL.length} vị từ Google Drive`);
+      }catch(err){
+        gdSetStatus(err.message||'Chưa khôi phục được dữ liệu từ Google Drive.','err');
+        toast(err.message||'Không khôi phục được từ Google Drive','err');
+      }finally{
+        gdriveState.busyFileId='';
+        renderGDriveModal();
+      }
+    }
+  });
+}
+function gdRequestOverwriteFile(fileId){
+  const file=gdriveState.files.find(f=>String(f.id)===String(fileId));
+  if(!file)return;
+  if(cur&&isLineLocked()){
+    toast('Dòng đang khóa. Hãy mở khóa trước khi cập nhật tệp trên Google Drive.','err');
+    return;
+  }
+  const when=file.modifiedTime?recoveryDate(Date.parse(file.modifiedTime)):'';
+  gdOpenConfirmDialog({
+    title:'Ghi đè bản sao lưu trên Google Drive?',
+    confirmLabel:'Xác nhận ghi đè',
+    danger:true,
+    html:`Nội dung tệp <b>${esc(file.name||'')}</b>${when?` (lưu lúc ${esc(when)})`:''} trên Google Drive sẽ bị <b>ghi đè hoàn toàn</b> bằng dữ liệu truyền thừa hiện tại (${ALL.length} vị · ${LN.length} dòng).`,
+    onConfirm:async ()=>{
+      if(cur&&!isLineLocked()&&!ed)save();
+      gdriveState.busyFileId=file.id;
+      gdSetStatus(`Đang cập nhật tệp ${file.name} trên Google Drive…`);
+      renderGDriveModal();
+      try{
+        const payload=gdBuildBackupPayload('manual');
+        const sig=gdCurrentSig();
+        const jsonText=JSON.stringify(payload,null,1);
+        const res=await gdApiFetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(file.id)}?uploadType=media&fields=id,name,size,modifiedTime,webViewLink,appProperties`,{
+          method:'PATCH',
+          headers:{'Content-Type':'application/json; charset=UTF-8'},
+          body:jsonText
+        });
+        const updated=await res.json();
+        await gdApiFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(file.id)}?fields=id`,{
+          method:'PATCH',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            appProperties:{
+              truyenThuaBackup:'1',
+              kind:'manual',
+              lineageCount:String((payload.lineages||[]).length),
+              peopleCount:String((payload.people||[]).length),
+              appVersion:String(APP_VERSION||'')
+            }
+          })
+        });
+        saveGDrivePrefs({
+          lastBackupAt:Date.now(),
+          lastBackupName:updated.name||file.name,
+          lastBackupSig:sig,
+          lastBackupPeopleCount:(payload.people||[]).length,
+          lastBackupLineCount:(payload.lineages||[]).length
+        });
+        gdSetStatus(`Đã cập nhật tệp ${updated.name||file.name} trên Google Drive.`,'ok');
+        toast('Đã cập nhật bản sao lưu trên Google Drive');
+        await gdListBackupFiles(true);
+      }catch(err){
+        gdSetStatus(err.message||'Không cập nhật được tệp trên Google Drive.','err');
+        toast(err.message||'Ghi đè tệp Drive thất bại','err');
+      }finally{
+        gdriveState.busyFileId='';
+        gdSyncHeaderBadge();
+        renderGDriveModal();
+      }
+    }
+  });
+}
+function gdRequestDeleteFile(fileId){
+  const file=gdriveState.files.find(f=>String(f.id)===String(fileId));
+  if(!file)return;
+  const when=file.modifiedTime?recoveryDate(Date.parse(file.modifiedTime)):'';
+  gdOpenConfirmDialog({
+    title:'Xóa bản sao lưu khỏi Google Drive?',
+    confirmLabel:'Xác nhận xóa',
+    danger:true,
+    html:`Tệp <b>${esc(file.name||'')}</b>${when?` (${esc(when)})`:''} sẽ bị <b>xóa vĩnh viễn khỏi Google Drive</b> của bạn. Dữ liệu đang mở trong ứng dụng không bị ảnh hưởng.`,
+    onConfirm:async ()=>{
+      gdriveState.busyFileId=file.id;
+      gdSetStatus(`Đang xóa ${file.name} khỏi Google Drive…`);
+      renderGDriveModal();
+      try{
+        await gdApiFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(file.id)}`,{method:'DELETE'});
+        gdSetStatus(`Đã xóa tệp ${file.name} khỏi Google Drive.`,'ok');
+        toast('Đã xóa tệp sao lưu trên Google Drive');
+        await gdListBackupFiles(true);
+      }catch(err){
+        gdSetStatus(err.message||'Không xóa được tệp trên Google Drive.','err');
+        toast(err.message||'Xóa tệp Drive thất bại','err');
+      }finally{
+        gdriveState.busyFileId='';
+        renderGDriveModal();
+      }
+    }
+  });
+}
+async function gdDownloadBackupToDisk(fileId){
+  const file=gdriveState.files.find(f=>String(f.id)===String(fileId));
+  if(!file)return;
+  gdriveState.busyFileId=file.id;
+  renderGDriveModal();
+  try{
+    const {text}=await gdDownloadFileJson(file.id);
+    const blob=new Blob([text],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=file.name||'truyenthua-gdrive-backup.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    toast('Đã tải bản sao lưu từ Google Drive về máy');
+  }catch(err){
+    gdSetStatus(err.message||'Không tải được tệp từ Google Drive.','err');
+    toast(err.message||'Tải tệp thất bại','err');
+  }finally{
+    gdriveState.busyFileId='';
+    renderGDriveModal();
+  }
+}
+async function gdSignIn(){
+  const bridge=gdAuthBridge();
+  if(!bridge){
+    gdSetStatus('Không tải được mô-đun kết nối Google. Vui lòng mở ứng dụng qua máy chủ web để sử dụng Google Drive.','err');
+    return;
+  }
+  gdriveState.signingIn=true;
+  gdSetStatus('Đang mở cửa sổ đăng nhập Google…');
+  renderGDriveModal();
+  try{
+    const res=await bridge.googleSignIn();
+    gdriveState.auth={ready:true,needsAuth:false,user:res.user,hasToken:true};
+    gdSetStatus(`Đã kết nối tài khoản Google: ${res.user?.email||res.user?.displayName||''}.`,'ok');
+    await gdListBackupFiles(true);
+    if(gdriveState.uploadAfterSignIn){
+      gdriveState.uploadAfterSignIn=false;
+      await gdUploadBackup({kind:'manual',silent:false});
+    }else if(loadGDrivePrefs().autoUpload){
+      gdScheduleAutoBackup();
+    }
+  }catch(err){
+    const code=String(err?.code||'');
+    if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request'){
+      gdSetStatus('Đã hủy đăng nhập Google.');
+    }else if(code==='auth/popup-blocked'){
+      gdSetStatus('Trình duyệt đang chặn cửa sổ đăng nhập bật lên. Vui lòng cho phép popup rồi thử lại.','err');
+    }else{
+      gdSetStatus(err?.message||'Đăng nhập Google chưa thành công.','err');
+    }
+  }finally{
+    gdriveState.signingIn=false;
+    gdSyncHeaderBadge();
+    renderGDriveModal();
+    if($('#settingm')?.classList.contains('open'))renderSettingsModal();
+    if($('#notifm')?.classList.contains('open'))renderNotifModal();
+  }
+}
+async function gdSignOut(){
+  const bridge=gdAuthBridge();
+  if(!bridge)return;
+  try{
+    await bridge.logout();
+    gdriveState.folderId='';
+    gdriveState.files=[];
+    gdriveState.auth={ready:true,needsAuth:true,user:null,hasToken:false};
+    gdSetStatus('Đã ngắt kết nối tài khoản Google khỏi trình duyệt này.');
+    toast('Đã đăng xuất Google Drive');
+  }catch(err){
+    toast('Không đăng xuất được: '+(err?.message||''),'err');
+  }finally{
+    gdSyncHeaderBadge();
+    renderGDriveModal();
+    if($('#settingm')?.classList.contains('open'))renderSettingsModal();
+    if($('#notifm')?.classList.contains('open'))renderNotifModal();
+  }
+}
+function gdAutoFreqMs(freq){
+  if(freq==='15')return 15*60*1000;
+  if(freq==='30')return 30*60*1000;
+  if(freq==='60')return 60*60*1000;
+  if(freq==='daily')return 24*60*60*1000;
+  return 0;
+}
+function gdFreqLabel(freq){
+  if(freq==='on-change')return 'Ngay khi có thay đổi';
+  if(freq==='15')return 'Mỗi 15 phút';
+  if(freq==='30')return 'Mỗi 30 phút';
+  if(freq==='60')return 'Mỗi 1 giờ';
+  if(freq==='daily')return 'Hằng ngày';
+  return 'Thủ công';
+}
+function gdScheduleAutoBackup(){
+  const prefs=loadGDrivePrefs();
+  gdSyncHeaderBadge();
+  clearTimeout(gdriveState.autoTimer);
+  if(!prefs.autoUpload||fresh||!ALL.length||!gdriveState.auth?.hasToken)return;
+  const sig=gdCurrentSig();
+  if(!sig||sig===prefs.lastBackupSig)return;
+  if(prefs.freq==='on-change'){
+    gdriveState.autoTimer=setTimeout(()=>{gdTickAutoBackup(true)},45000);
+  }
+}
+async function gdTickAutoBackup(forceOnChange=false){
+  const prefs=loadGDrivePrefs();
+  if(!prefs.autoUpload||fresh||!ALL.length||gdriveState.uploading)return;
+  if(!gdriveState.auth?.hasToken)return;
+  const sig=gdCurrentSig();
+  if(!sig||sig===prefs.lastBackupSig)return;
+  if(prefs.freq==='on-change'){
+    if(!forceOnChange&&Date.now()-prefs.lastBackupAt<45000)return;
+  }else{
+    const minGap=gdAutoFreqMs(prefs.freq);
+    if(prefs.lastBackupAt&&Date.now()-prefs.lastBackupAt<minGap)return;
+  }
+  await gdUploadBackup({kind:'auto',silent:true});
+}
+function renderGDriveModal(){
+  const authBox=$('#gdriveAuthBox'),autoBox=$('#gdriveAutoBox'),actionsBox=$('#gdrivePrimaryActions'),list=$('#gdriveFileList'),refreshBtn=$('#gdriveRefreshBtn'),statusEl=$('#gdriveStatus');
+  if(!authBox||!autoBox||!actionsBox||!list)return;
+  const prefs=loadGDrivePrefs(),auth=gdriveState.auth||{ready:false,needsAuth:true,user:null,hasToken:false};
+  const bridgeAvailable=!!gdAuthBridge();
+  if(statusEl){
+    statusEl.textContent=gdriveState.statusText||'';
+    statusEl.className='gdrive-status-banner'+(gdriveState.statusKind==='err'?' is-err':'');
+  }
+  if(!bridgeAvailable){
+    authBox.innerHTML='<div class="note">Mô-đun đăng nhập Google Drive chưa sẵn sàng (chỉ khả dụng khi chạy trên ứng dụng web). Bạn vẫn có thể dùng sao lưu .json cục bộ.</div>';
+  }else if(auth.hasToken&&auth.user){
+    authBox.innerHTML=`<div class="gdrive-account-row">
+      <div class="gdrive-user-info">
+        ${auth.user.photoURL?`<img class="gdrive-avatar" src="${esc(auth.user.photoURL)}" alt="">`:'<div class="gdrive-avatar" aria-hidden="true"></div>'}
+        <div class="gdrive-user-copy">
+          <span class="gdrive-user-name">${esc(auth.user.displayName||'Tài khoản Google')}</span>
+          <span class="gdrive-user-email">${esc(auth.user.email||'')}</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="gdrive-badge is-ok">Đã kết nối Drive</span>
+        <button type="button" data-a="gdriveSignOut">Đăng xuất</button>
+      </div>
+    </div>`;
+  }else if(auth.user){
+    authBox.innerHTML=`<div class="gdrive-account-row">
+      <div class="gdrive-user-info">
+        ${auth.user.photoURL?`<img class="gdrive-avatar" src="${esc(auth.user.photoURL)}" alt="">`:'<div class="gdrive-avatar" aria-hidden="true"></div>'}
+        <div class="gdrive-user-copy">
+          <span class="gdrive-user-name">${esc(auth.user.displayName||'Tài khoản Google')}</span>
+          <span class="gdrive-user-email">${esc(auth.user.email||'')} · Phiên làm việc mới cần xác nhận lại quyền truy cập Drive</span>
+        </div>
+      </div>
+      ${gdGsiButtonMarkup('Sign in with Google')}
+    </div>`;
+  }else{
+    authBox.innerHTML=`<div class="gdrive-account-row">
+      <div style="flex:1 1 220px;min-width:0">
+        <strong style="display:block;font-size:13.5px">Chưa kết nối tài khoản Google</strong>
+        <span class="note">Đăng nhập Google để gửi tệp JSON dự phòng lên Google Drive cá nhân.</span>
+      </div>
+      ${gdGsiButtonMarkup('Sign in with Google')}
+    </div>`;
+  }
+  const lastDriveText=prefs.lastBackupAt?`${recoveryDate(prefs.lastBackupAt)}${prefs.lastBackupName?` (${prefs.lastBackupName})`:''}`:'Chưa sao lưu lên Google Drive';
+  autoBox.innerHTML=`<div class="gdrive-auto-row">
+      <label class="gdrive-auto-check" for="gdriveAutoCheck">
+        <input type="checkbox" id="gdriveAutoCheck" ${prefs.autoUpload?'checked':''}>
+        <span>Tự động sao lưu JSON lên Google Drive khi có thay đổi</span>
+      </label>
+      <span class="gdrive-badge ${prefs.autoUpload?(auth.hasToken?'is-ok':'is-warn'):''}">${prefs.autoUpload?(auth.hasToken?'Đang bật':'Chờ đăng nhập phiên này'):'Đang tắt'}</span>
+    </div>
+    <div class="gdrive-auto-grid">
+      <div><label for="gdriveAutoFreq">Chu kỳ tự động gửi bản sao lưu</label><select id="gdriveAutoFreq" ${prefs.autoUpload?'':'disabled'}>
+        <option value="on-change" ${prefs.freq==='on-change'?'selected':''}>Sau khi thay đổi dữ liệu (45 giây)</option>
+        <option value="15" ${prefs.freq==='15'?'selected':''}>Mỗi 15 phút khi có thay đổi</option>
+        <option value="30" ${prefs.freq==='30'?'selected':''}>Mỗi 30 phút khi có thay đổi</option>
+        <option value="60" ${prefs.freq==='60'?'selected':''}>Mỗi 1 giờ khi có thay đổi</option>
+        <option value="daily" ${prefs.freq==='daily'?'selected':''}>Hằng ngày khi có thay đổi</option>
+      </select></div>
+      <div class="note" style="text-align:left">Lần gửi Drive gần nhất:<br><b>${esc(lastDriveText)}</b></div>
+    </div>`;
+  actionsBox.innerHTML=`<button type="button" class="pri" data-a="gdriveUploadNow" ${!bridgeAvailable||gdriveState.uploading?'disabled':''}>${gdriveState.uploading?'Đang tải lên Google Drive…':'☁ Sao lưu ngay lên Google Drive'}</button>
+    <button type="button" data-a="dl">Tải .json về máy</button>`;
+  if(refreshBtn)refreshBtn.disabled=!auth.hasToken||gdriveState.loadingFiles;
+  if(!auth.hasToken){
+    list.innerHTML='<li class="recovery-empty">Đăng nhập bằng Google ở phía trên để xem và khôi phục các bản sao lưu JSON trên Google Drive của bạn.</li>';
+  }else if(gdriveState.loadingFiles&&!gdriveState.files.length){
+    list.innerHTML='<li class="recovery-empty">Đang tải danh sách bản sao lưu từ Google Drive…</li>';
+  }else if(!gdriveState.files.length){
+    list.innerHTML='<li class="recovery-empty">Chưa có tệp sao lưu nào trong thư mục <b>'+esc(GDRIVE_FOLDER_NAME)+'</b>. Bấm “☁ Sao lưu ngay lên Google Drive” để tạo bản đầu tiên.</li>';
+  }else{
+    list.innerHTML=gdriveState.files.map(file=>{
+      const props=file.appProperties||{};
+      const kindTag=props.kind==='auto'?'⟳ Tự động':'Thủ công';
+      const when=file.modifiedTime?recoveryDate(Date.parse(file.modifiedTime)):'';
+      const meta=[kindTag,file.size?formatBytes(Number(file.size)):'',props.peopleCount?`${props.peopleCount} vị`:'',props.lineageCount?`${props.lineageCount} dòng`:''].filter(Boolean).join(' · ');
+      const busy=gdriveState.busyFileId===file.id;
+      const safeHref=safeSourceHref(file.webViewLink||'');
+      return `<li class="recovery-item">
+        <div class="recovery-item-head"><b>${esc(file.name||'ban-sao-luu.json')}</b><span class="note">${esc(when)}</span></div>
+        <div class="recovery-item-meta">${esc(meta)}</div>
+        <div class="recovery-item-actions">
+          <button type="button" class="pri" data-a="gdriveRestoreFile" data-id="${esc(file.id)}" ${busy?'disabled':''}>Khôi phục</button>
+          <button type="button" data-a="gdriveDownloadFile" data-id="${esc(file.id)}" ${busy?'disabled':''}>Tải về máy</button>
+          ${safeHref?`<a class="gdrive-link-btn" href="${esc(safeHref)}" target="_blank" rel="noopener noreferrer">Mở trên Drive</a>`:''}
+          <button type="button" data-a="gdriveOverwriteFile" data-id="${esc(file.id)}" ${busy?'disabled':''}>Ghi đè bản mới</button>
+          <button type="button" class="dng" data-a="gdriveDeleteFile" data-id="${esc(file.id)}" ${busy?'disabled':''}>Xóa</button>
+        </div>
+      </li>`;
+    }).join('');
+  }
+}
+function openGDriveBackupModal(){
+  closeProfileSheetOnMobile(false);
+  if(window.innerWidth<=760)setTreeSidebarOpen(false);
+  gdSetStatus('');
+  renderGDriveModal();
+  $('#gdrivem')?.classList.add('open');
+  if(gdriveState.auth?.hasToken)gdListBackupFiles(false);
+}
+function closeGDriveModal(){
+  gdCloseConfirmDialog();
+  $('#gdrivem')?.classList.remove('open');
+}
+function gdInit(){
+  if(gdriveState.initialized)return;
+  gdriveState.initialized=true;
+  const bridge=gdAuthBridge();
+  if(bridge){
+    bridge.initAuth(
+      (user)=>{
+        gdriveState.auth={ready:true,needsAuth:false,user,hasToken:true};
+        gdSyncHeaderBadge();
+        if($('#gdrivem')?.classList.contains('open'))gdListBackupFiles(true);
+        if($('#settingm')?.classList.contains('open'))renderSettingsModal();
+        if($('#notifm')?.classList.contains('open'))renderNotifModal();
+      },
+      (user)=>{
+        gdriveState.auth={ready:true,needsAuth:true,user,hasToken:false};
+        gdriveState.folderId='';
+        if(!user)gdriveState.files=[];
+        gdSyncHeaderBadge();
+        if($('#gdrivem')?.classList.contains('open'))renderGDriveModal();
+        if($('#settingm')?.classList.contains('open'))renderSettingsModal();
+        if($('#notifm')?.classList.contains('open'))renderNotifModal();
+      }
+    );
+  }
+  const modal=$('#gdrivem');
+  if(modal){
+    modal.addEventListener('change',e=>{
+      const prefs=loadGDrivePrefs();
+      if(e.target.id==='gdriveAutoCheck'){
+        saveGDrivePrefs({autoUpload:e.target.checked});
+        if(e.target.checked&&gdriveState.auth?.hasToken)gdScheduleAutoBackup();
+        renderGDriveModal();
+        if($('#settingm')?.classList.contains('open'))renderSettingsModal();
+      }else if(e.target.id==='gdriveAutoFreq'){
+        saveGDrivePrefs({freq:e.target.value});
+        if(prefs.autoUpload&&gdriveState.auth?.hasToken)gdScheduleAutoBackup();
+        renderGDriveModal();
+      }
+    });
+  }
+  gdriveState.tickTimer=setInterval(()=>gdTickAutoBackup(false),60000);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden')gdTickAutoBackup(false);
+  });
+  gdSyncHeaderBadge();
+}
 
 /* === KẾ HOẠCH SAO LƯU ĐỊNH KỲ · THÔNG BÁO LƯU TRỮ · CÀI ĐẶT · HƯỚNG DẪN === */
 const BACKUP_PLAN_KEY='truyenthua-backup-plan';
@@ -3833,7 +4603,7 @@ async function collectStorageDiagnostics(){
       level:'ok',
       title:'Lưu trữ ổn định & lịch sao lưu đúng hạn',
       body:`${idbActive?'IndexedDB đang hoạt động':'Dùng localStorage ('+formatBytes(lsBytes)+' / 5 MB)'}. Kế hoạch hiện tại: ${planScheduleSummary(plan)}${plan.lastDownloadAt?` · tải .json gần nhất ${recoveryDate(plan.lastDownloadAt)}`:''}${nextDt?` · kỳ tới ${nextDt.toLocaleDateString('vi-VN')}`:''}.`,
-      actions:[{label:'Tải file .json ngay',a:'notifDownloadBackup'},{label:'Điểm khôi phục ('+snapshots.length+')',a:'notifOpenBackupMgr'},{label:'Cài đặt lịch sao lưu',a:'notifOpenSettings'}]
+      actions:[{label:'Tải file .json ngay',a:'notifDownloadBackup'},{label:'☁ Sao lưu Google Drive',a:'openGDriveBackup'},{label:'Điểm khôi phục ('+snapshots.length+')',a:'notifOpenBackupMgr'},{label:'Cài đặt lịch sao lưu',a:'notifOpenSettings'}]
     });
   }
   return {lsBytes,lsRatio,idbActive,persisted,estimate,plan,due,stale,fp,snapshots,snapshotBytes,auxBytes,alerts};
@@ -4060,8 +4830,10 @@ function renderSettingsModal(){
         <label class="settings-check"><input type="checkbox" id="settingAbOn" ${ab.on?'checked':''}> Tự sao lưu ngầm khi có thay đổi</label>
       </div>
       <div class="settings-inline-note">Tải .json gần nhất: <b>${esc(lastDlText)}</b> · Điểm khôi phục gần nhất: <b>${esc(lastSnapText)}</b>${nextDt?` · Kỳ tới: <b>${esc(nextDt.toLocaleDateString('vi-VN'))}</b>`:''}</div>
+      <div class="settings-inline-note" style="margin-top:4px">Google Drive: <b>${gdriveState.auth?.hasToken?esc('Đã kết nối ('+(gdriveState.auth.user?.email||'')+')'):(loadGDrivePrefs().autoUpload?'Chờ kết nối phiên này':'Chưa kết nối')}</b>${loadGDrivePrefs().lastBackupAt?` · Gửi Drive gần nhất: <b>${esc(recoveryDate(loadGDrivePrefs().lastBackupAt))}</b>`:''}</div>
       <div class="btns" style="margin-top:10px">
         <button type="button" class="pri" data-a="notifDownloadBackup">Tải file .json ngay</button>
+        <button type="button" class="pri" data-a="openGDriveBackup">☁ Sao lưu Google Drive…</button>
         <button type="button" data-a="notifCreateSnapshot">Tạo điểm khôi phục</button>
         <button type="button" data-a="notifOpenBackupMgr">Điểm khôi phục…</button>
         ${navigator.storage?.persist?`<button type="button" data-a="notifPersist">${ttdS.persisted?'Đã lưu bền':'Yêu cầu lưu bền'}</button>`:''}
@@ -4538,7 +5310,7 @@ function azTourViewportBox(){
 function syncAZTourPosition(){
   const layer=$('#azTourLayer');
   if(!azTourState.active||!layer){clearAZTourViewportAvoidance();return}
-  if(document.querySelector('#guidem.open,#settingm.open,#notifm.open,#changelogm.open,#md.open,#em.open,#backupm.open,#exportPreview.open,#personCardModal.open')){
+  if(document.querySelector('#guidem.open,#settingm.open,#notifm.open,#changelogm.open,#md.open,#em.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#exportPreview.open,#personCardModal.open')){
     clearAZTourViewportAvoidance();
     layer.hidden=true;
     return;
@@ -4982,7 +5754,7 @@ function recentEntityBtn(type,id,name){return `<button type="button" class="side
 function renderRecentEditsSummary(){const body=$('#recentEditsBody'),countEl=$('#recentEditsCount'),clearEl=$('#recentEditsClear');if(!body)return;const items=cur?(loadRecentEditsMap()[cur]||[]):[];if(countEl){countEl.textContent=String(items.length);countEl.hidden=!items.length}if(clearEl)clearEl.hidden=!items.length;if(!items.length){body.innerHTML='<div class="sidebar-recent-empty">Chưa có chỉnh sửa gần đây. Mọi thao tác thêm hoặc sửa sẽ được tóm tắt tại đây.</div>';return}const top=items.slice(0,6);body.innerHTML=`<ul class="sidebar-recent-list">${top.map(item=>{const deleted=item.action==='delete',entityHtml=(deleted||!item.entityType)?`<span class="sidebar-recent-plain">${esc(item.entityName)}</span>`:recentEntityBtn(item.entityType,item.entityId,item.entityName),metaParts=[];if(item.detail)metaParts.push(`<span>${esc(item.detail)}</span>`);if(item.placeName)metaParts.push(recentEntityBtn(item.placeType||'temple',item.placeId,item.placeName));return `<li class="sidebar-recent-item"><div class="sidebar-recent-row"><span class="sidebar-recent-verb" data-kind="${esc(item.action)}">${esc(item.verb)}</span><span class="sidebar-recent-entity-wrap">${entityHtml}</span><span class="sidebar-recent-time">${esc(formatRecentAge(item.ts))}</span></div>${metaParts.length?`<div class="sidebar-recent-meta">${metaParts.join('<span>·</span>')}</div>`:''}</li>`}).join('')}</ul>`}
 function syncRecentEditsUI(forceOpen){if(typeof forceOpen==='boolean')recentEditsOpen=forceOpen;const toggle=$('#recentEditsToggle'),panel=$('#recentEditsPanel');renderRecentEditsSummary();if(toggle)toggle.setAttribute('aria-expanded',String(!!recentEditsOpen));if(panel)panel.hidden=!recentEditsOpen}
 function toggleRecentEdits(){recentEditsOpen=!recentEditsOpen;syncRecentEditsUI()}
-function openRecentEditTarget(btn){const type=btn.dataset.entityType||'',id=btn.dataset.entityId||'',name=btn.dataset.entityName||'';if(!cur)return;document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#changelogm,#guidem,#notifm,#settingm,#integritym,#sgm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));const sr=$('#searchResults');if(sr)sr.hidden=true;if(window.innerWidth<=760)setTreeSidebarOpen(false);if(type==='member'){const person=(id&&by(id))||(name&&P.find(x=>String(x.name||'').trim()===name));if(!person){toast('Không tìm thấy thành viên này trong dữ liệu hiện tại','err');return}if(['temple','hermitage','hometown','temple-history','temple-abbots'].includes(visualizationMode))setVisualizationMode('tree');if(['tree','horizontal','fan','graph3d'].includes(visualizationMode))showSearchPerson(person.id);else open(person.id);const pn=$('#pn');if(pn)pn.classList.add('open');return}if(type==='temple'||type==='hermitage'||type==='place'){const place=(id&&findTempleByIdOrName(id))||(name&&findTempleByIdOrName(name));if(place){selectedTempleId=place.id;setVisualizationMode('temple-history');return}if(type==='place'){openRecentHometownTarget(name);return}toast('Không tìm thấy địa điểm này trong danh mục','err');return}if(type==='hometown'){openRecentHometownTarget(name);return}if(type==='note'){openNotes();if(id&&lineNotes().some(n=>String(n.id)===String(id)))selectNote(id);return}if(type==='info'){openInfo()}}
+function openRecentEditTarget(btn){const type=btn.dataset.entityType||'',id=btn.dataset.entityId||'',name=btn.dataset.entityName||'';if(!cur)return;document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#guidem,#notifm,#settingm,#integritym,#sgm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));const sr=$('#searchResults');if(sr)sr.hidden=true;if(window.innerWidth<=760)setTreeSidebarOpen(false);if(type==='member'){const person=(id&&by(id))||(name&&P.find(x=>String(x.name||'').trim()===name));if(!person){toast('Không tìm thấy thành viên này trong dữ liệu hiện tại','err');return}if(['temple','hermitage','hometown','temple-history','temple-abbots'].includes(visualizationMode))setVisualizationMode('tree');if(['tree','horizontal','fan','graph3d'].includes(visualizationMode))showSearchPerson(person.id);else open(person.id);const pn=$('#pn');if(pn)pn.classList.add('open');return}if(type==='temple'||type==='hermitage'||type==='place'){const place=(id&&findTempleByIdOrName(id))||(name&&findTempleByIdOrName(name));if(place){selectedTempleId=place.id;setVisualizationMode('temple-history');return}if(type==='place'){openRecentHometownTarget(name);return}toast('Không tìm thấy địa điểm này trong danh mục','err');return}if(type==='hometown'){openRecentHometownTarget(name);return}if(type==='note'){openNotes();if(id&&lineNotes().some(n=>String(n.id)===String(id)))selectNote(id);return}if(type==='info'){openInfo()}}
 function openRecentHometownTarget(name){setVisualizationMode('hometown');requestAnimationFrame(()=>{const cards=[...document.querySelectorAll('#visualizationPanel .hometown-card')],target=cards.find(card=>{const label=card.dataset.hometownName||card.querySelector('h3')?.textContent||'';return label===name||(typeof hometownAddressEquivalent==='function'&&hometownAddressEquivalent(label,name))});if(!target){const input=$('#hometownSearch');if(input&&name){input.value=name;input.dispatchEvent(new Event('input',{bubbles:true}))}return}const box=target.closest('.province-directory-cards');if(box&&box.hidden){box.hidden=false;const btn=box.closest('.province-directory-group')?.querySelector('[data-a="toggleProvinceCards"]');if(btn){btn.setAttribute('aria-expanded','true');btn.textContent='Ẩn '+box.querySelectorAll('.temple-entity-card').length+' mục'}}target.classList.add('is-recent-target');target.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>target.classList.remove('is-recent-target'),2400)})}
 const FK='truyenthua-folds';let FC=readStoredJSON(FK,{});
 let foldRanges=[];
@@ -6097,7 +6869,7 @@ async function makeShareFile(lineId=cur){
   const seedData={[peopleKey]:people,[linesKey]:[line],[colorsKey]:GC,[foldsKey]:{[line.id]:sharedFolds},[peerFoldsKey]:{[line.id]:sharedPeerFolds},[lastKey]:line.id};
   const seedPayload=encodeURIComponent(JSON.stringify(seedData)),seedOpen='<scr'+'ipt>',seedClose='</scr'+'ipt>';
   const seed=seedOpen+'(function(){var d=JSON.parse(decodeURIComponent("'+seedPayload+'"));window.__TRUYENTHUA_SHARE_DATA__=d;window.__TRUYENTHUA_SHARE_LINE_ID__=d["'+lastKey+'"]||null;try{Object.keys(d).forEach(function(k){if(localStorage.getItem(k)===null)localStorage.setItem(k,k==="'+lastKey+'"?String(d[k]):JSON.stringify(d[k]))})}catch(e){}})();'+seedClose;
-  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#backupm,#integritym,#memberImportModal,#memberImportConfirmModal').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody'].forEach(s=>{const el=page.querySelector(s);if(el)el.replaceChildren()});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
+  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList'].forEach(s=>{const el=page.querySelector(s);if(el)el.replaceChildren()});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
   let html='<!DOCTYPE html>\n'+page.outerHTML;
   html=html.replace("const KEY='truyenthua-v1'",`const KEY='${peopleKey}'`);
   html=html.replace("const LK='truyenthua-lines'",`const LK='${linesKey}'`);
@@ -7851,6 +8623,18 @@ else if(a==='clearMemberImport')clearMemberImportModal()
 else if(a==='applyMemberImport')runMemberImportAutoFill()
 else if(a==='closeMemberImportConfirm')closeMemberImportConfirmModal()
 else if(a==='bk'){if(cur)save();$('#bt').value=JSON.stringify({version:2,exportNotes:JSON_EXPORT_NOTES,lineages:LN,people:ALL},null,1);$('#bm').textContent='';$('#md').classList.add('open')}
+else if(a==='openGDriveBackup'){openGDriveBackupModal()}
+else if(a==='closeGDriveBackup'){closeGDriveModal()}
+else if(a==='gdriveSignIn'){gdSignIn()}
+else if(a==='gdriveSignOut'){gdSignOut()}
+else if(a==='gdriveUploadNow'){gdUploadBackup({kind:'manual',silent:false})}
+else if(a==='gdriveRefresh'){gdListBackupFiles(false)}
+else if(a==='gdriveRestoreFile'){gdRequestRestoreFile(b.dataset.id)}
+else if(a==='gdriveDownloadFile'){gdDownloadBackupToDisk(b.dataset.id)}
+else if(a==='gdriveOverwriteFile'){gdRequestOverwriteFile(b.dataset.id)}
+else if(a==='gdriveDeleteFile'){gdRequestDeleteFile(b.dataset.id)}
+else if(a==='gdriveProceedConfirm'){gdProceedConfirmDialog()}
+else if(a==='gdriveCancelConfirm'){gdCloseConfirmDialog()}
 else if(a==='backupHistory'){openRecoveryManager()}
 else if(a==='createRecovery'){createRecoveryPoint('Bản sao lưu thủ công').then(()=>{toast('Đã tạo điểm khôi phục');renderRecoveryPoints()}).catch(error=>toast('Không tạo được bản sao lưu: '+error.message,'err'))}
 else if(a==='closeRecovery'){$('#backupm').classList.remove('open')}
@@ -7869,8 +8653,8 @@ document.addEventListener('click',e=>{
   const guideJump=e.target.closest&&e.target.closest('[data-guide-go]');if(guideJump){e.preventDefault();executeGuideJump(guideJump.dataset.guideGo);return}
   const info=$('#pn');
   if(!sel||ed||!info.classList.contains('open')||info.contains(e.target))return;
-  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#treeLeftSidebar,#treeSidebarToggle,#treeBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#changelogm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#azTourLayer,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
-  if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#fm.open,#rm.open,#tm.open,#audm.open,#jm.open,#remindm.open,#backupm.open,#changelogm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#lockm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open'))return;
+  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#treeLeftSidebar,#treeSidebarToggle,#treeBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#azTourLayer,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
+  if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#fm.open,#rm.open,#tm.open,#audm.open,#jm.open,#remindm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#lockm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open'))return;
   sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));panel();updatePathButton();applyRelationHighlight();updateNavMap();if(visualizationMode==='graph3d')syncGraph3DHighlight();
 });
 $('#bf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{applyImport(r.result).then(success=>{if(success)$('#md').classList.remove('open')})};r.onerror=()=>toast('Không đọc được file','err');r.readAsText(f);e.target.value=''});
@@ -8088,7 +8872,7 @@ function openChangelogModal(){syncAppVersionUI();const list=$('#changelogList');
 function homeDraw(){const prevTrack=$('#hmCarousel'),prevLeft=prevTrack?prevTrack.scrollLeft:0;$('#hm').innerHTML=`<div class="hm-stage"><div class="hm-head"><div class="hm-head-copy"><span class="serif hm-title"><span class="hm-title-emblem" aria-hidden="true">${personCardMotif('lotus-bud-crest').replace('<svg ','<svg width="22" height="15" ')}</span><span>Các dòng truyền thừa</span></span></div><div class="hm-carousel-nav" aria-label="Điều hướng băng chuyền dòng truyền thừa"><button type="button" class="hm-nav-btn" data-hm-nav="-1" aria-label="Cuộn sang trái" title="Sang trái">‹</button><button type="button" class="hm-nav-btn" data-hm-nav="1" aria-label="Cuộn sang phải" title="Sang phải">›</button></div></div><div class="hm-carousel-wrap"><div class="grid hm-carousel" id="hmCarousel" role="region" aria-label="Danh sách các dòng truyền thừa"><div class="card card-new" data-a="newl" tabindex="0" role="button" aria-label="Tạo dòng truyền thừa mới"><span class="card-new-motif" aria-hidden="true">${personCardMotif('lotus-watermark')}</span><button type="button" class="card-new-btn" data-a="newl">+ Dòng truyền thừa mới</button></div>${LN.map(card).join('')}</div></div></div>`;const nextTrack=$('#hmCarousel');if(nextTrack&&prevLeft>0)nextTrack.scrollLeft=prevLeft;bindHomeCarousel();syncAppVersionUI()}
 window.addEventListener('resize',syncHomeCarouselNav,{passive:true});
 function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;setQuickCreateOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter={generation:'',site:'',liveness:'',reliability:'',rank:'',degree:'',country:'',admin:'',branch:''};pathMode=false;q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
-function goHome(){setQuickCreateOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#lockm,#changelogm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));$('#ttl').textContent='Công cụ biên tập Truyền thừa Tông môn';homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
+function goHome(){setQuickCreateOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#changelogm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));$('#ttl').textContent='Công cụ biên tập Truyền thừa Tông môn';homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
 let ldArm=null,le=null;
 function duplicateLine(id,openCopy){
   const source=LN.find(l=>l.id===id);if(!source){toast('Không tìm thấy dòng cần nhân đôi','err');return}if(!requireLineUnlocked(id))return
@@ -8183,6 +8967,8 @@ const MODAL_CLOSE_SPECS=[
   ['sgm',()=>closeSiblingGroup()],
   ['templem',()=>closeTempleModal()],
   ['hometownm',()=>closeHometownModal()],
+  ['gdriveConfirmModal',()=>gdCloseConfirmDialog()],
+  ['gdrivem',()=>closeGDriveModal()],
   ['backupm',()=>$('#backupm')?.classList.remove('open')],
   ['jm',()=>$('#jm')?.classList.remove('open')],
   ['infom',()=>closeInfo()],
@@ -8404,7 +9190,7 @@ window.visualViewport?.addEventListener('scroll',()=>{if(azTourState.active)sche
 $('#pn')?.addEventListener('scroll',()=>{if(azTourState.active)scheduleAZTourSync()},{passive:true});
 $('#cv')?.addEventListener('scroll',()=>{if(azTourState.active)scheduleAZTourSync()},{passive:true});
 $('#hm')?.addEventListener('scroll',()=>{if(azTourState.active)scheduleAZTourSync()},{passive:true});
-ttdInit();startShareLease();syncAppVersionUI();
+ttdInit();gdInit();startShareLease();syncAppVersionUI();
 (function restore(){try{const z=parseFloat(localStorage.getItem('tt-zoom'));if(z>=.3&&z<=2)zoom=z}catch(x){}syncMiniMapToggle();updateZoom();
   try{const last=readStoredValue('tt-last',null)||window.__TRUYENTHUA_SHARE_LINE_ID__;if(last&&LN.some(l=>l.id===last))openLine(last);else{homeDraw();azTourHandleAppChange('go_home')}}catch(x){homeDraw()}
   if(dataIntegrityReport.issues.length)setTimeout(()=>notifyDataIntegrityIssues({openModal:true}),120)})();
