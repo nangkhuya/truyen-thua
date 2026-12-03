@@ -1417,7 +1417,7 @@ const KEY='truyenthua-v1',$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LT=['Giáo thọ sư','Thầy truyền giới','Y Chỉ Sư','Pháp huynh đệ','Đồng môn','Truyền pháp','Ấn khả','Khai sơn nhánh','Quan hệ khác'];
 const SAMPLE=[
-{id:'a1',name:'Thích Tịnh Quang',secular:'Nguyễn Văn A',hao:'Sơ tổ khai sơn',sect:'Dòng mẫu (hư cấu)',born:'1840',died:'1912',place:'Chùa Linh Sơn',role:'Tổ khai sơn',contrib:'Lập đạo tràng, truyền kệ phái.',notes:'Dữ liệu mẫu hư cấu, hãy sửa hoặc xóa.',source:'',status:'ok',teacher:'',links:[],templeStays:[{id:'ts-1',temple:'Chùa Linh Sơn',role:'Khai sơn & Trụ trì',from:'1840',to:'1912',notes:'Khai sơn và trụ trì đời thứ nhất'}]},
+{id:'a1',name:'Thích Tịnh Quang',secular:'Nguyễn Văn A',sect:'Dòng mẫu (hư cấu)',born:'1840',died:'1912',place:'Chùa Linh Sơn',role:'Tổ khai sơn',contrib:'Lập đạo tràng, truyền kệ phái.',notes:'Dữ liệu mẫu hư cấu, hãy sửa hoặc xóa.',source:'',status:'ok',teacher:'',links:[],templeStays:[{id:'ts-1',temple:'Chùa Linh Sơn',role:'Khai sơn & Trụ trì',from:'1840',to:'1912',notes:'Khai sơn và trụ trì đời thứ nhất'}]},
 {id:'a2',name:'Thích Diệu Minh',born:'1868',died:'1940',place:'Chùa Linh Sơn',role:'Trụ trì đời 2',contrib:'Mở rộng chùa, đào tạo tăng chúng.',status:'ok',teacher:'a1',links:[],templeStays:[{id:'ts-2',temple:'Chùa Linh Sơn',role:'Trụ trì đời 2',from:'1912',to:'1940',notes:'Kế thế trụ trì đời 2'}]},
 {id:'a3',name:'Thích Diệu Pháp',born:'1872',died:'1951',place:'Chùa Bảo Quang',role:'Khai sơn chùa nhánh',contrib:'Lập nhánh phía Nam.',status:'ok',teacher:'a1',links:[],templeStays:[{id:'ts-3',temple:'Chùa Linh Sơn',role:'Tu học',from:'1888',to:'1905',notes:'Thời gian tu học cùng bổn sư'},{id:'ts-4',temple:'Chùa Bảo Quang',role:'Khai sơn & Trụ trì',from:'1905',to:'1951',notes:'Khai sơn tự viện Bảo Quang'}]},
 {id:'a4',name:'Thích Huệ Đăng',born:'1899',died:'1975',place:'Chùa Linh Sơn',role:'Trụ trì đời 3',status:'ok',teacher:'a2',links:[],templeStays:[{id:'ts-5',temple:'Chùa Linh Sơn',role:'Trụ trì đời 3',from:'1940',to:'1975',notes:'Kế thừa trụ trì đời thứ 3'}]},
@@ -1480,6 +1480,7 @@ function validate(people){
   const ids=new Set(people.map(p=>p&&p.id).filter(Boolean));
   return people.filter(p=>p&&p.id).map(p=>{
     delete p._srch;delete p._srt;
+    if(p.id==='a1'&&String(p.name||'').trim()==='Thích Tịnh Quang'&&String(p.hao||'').trim()==='Sơ tổ khai sơn')delete p.hao;
     if(p.teacher&&!ids.has(p.teacher))p.teacher='';
     if(p.links)p.links=p.links.filter(l=>l&&ids.has(l.to));
     return p;
