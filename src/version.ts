@@ -11,9 +11,16 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.5',
+  version: '1.3.6',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.6',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Trên thiết bị di động, tự động đóng ngay ô hồ sơ thành viên khi bấm chuyển sang xem chùa hoặc mở trang/bảng thông tin khác để tối ưu không gian hiển thị.',
+      ],
+    },
     {
       version: '1.3.5',
       updatedAt: '2026-12-03',
