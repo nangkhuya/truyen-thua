@@ -238,19 +238,18 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
 .tree-bottom-bar[hidden],body.home #treeBottomBar,body.presentation-mode #treeBottomBar{display:none!important}
 .tree-bottom-bar .tools-row-filters{padding-top:0;border-top:0}
 body:not(.home) .hm,body:not(.home) #hm{display:none}
-#hm{flex:1;overflow:auto;padding:20px}
+#hm{flex:1;display:flex;flex-direction:column;overflow:auto;padding:clamp(16px,3vh,28px) clamp(14px,3vw,24px)}
+.hm-stage{width:fit-content;min-width:min(100%,340px);max-width:min(1240px,100%);margin:auto}
 .hm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .hm-head-copy{min-width:0;flex:1 1 200px}
 .hm-title{font-size:22px;font-weight:700}
-.home-bottom-bar{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 14px;padding:9px clamp(12px,2vw,22px);border-top:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--mute)}
-.home-bottom-left{justify-self:start;display:flex;align-items:center}
-.home-version-badge{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 55%,var(--card));color:var(--ink);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
-.home-feedback{justify-self:center;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;text-align:center}
-.home-feedback-icon{color:var(--moss);flex:none}
-.home-feedback-link{color:var(--moss);font-weight:600;text-decoration:none;border-bottom:1px dashed color-mix(in srgb,var(--moss) 55%,transparent)}
+.home-bottom-bar{flex:none;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:9px clamp(10px,2vw,22px);border-top:1px solid var(--line);background:var(--card);font-size:clamp(10.5px,2.75vw,12.5px);color:var(--mute)}
+.home-feedback{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:clamp(4px,1vw,6px);min-width:0;white-space:nowrap}
+.home-feedback-icon{color:var(--moss);flex:none;width:clamp(12px,3.2vw,15px);height:clamp(12px,3.2vw,15px)}
+.home-feedback-label,.home-feedback-link{white-space:nowrap}
+.home-feedback-link{color:var(--moss);font-weight:600;text-decoration:none;border-bottom:1px dashed color-mix(in srgb,var(--moss) 55%,transparent);overflow:hidden;text-overflow:ellipsis}
 .home-feedback-link:hover{color:var(--gold);border-bottom-color:var(--gold)}
-.home-bottom-right{justify-self:end;display:flex;align-items:center}
-.home-changelog-btn{padding:4px 10px;font-size:12px;font-weight:500;border-radius:7px;white-space:nowrap}
+.home-changelog-btn{flex:none;padding:clamp(3px,.8vw,4px) clamp(7px,1.8vw,11px);font-size:clamp(10px,2.65vw,12px);font-weight:500;border-radius:7px;white-space:nowrap}
 .changelog-list{display:grid;gap:10px;margin-top:12px}
 .changelog-entry{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--bg) 50%,var(--card))}
 .changelog-entry.is-latest{border-color:var(--moss)}
@@ -258,18 +257,16 @@ body:not(.home) .hm,body:not(.home) #hm{display:none}
 .changelog-ver{font-weight:700;color:var(--moss);font-size:13.5px}
 .changelog-entry ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5}
 .changelog-entry li+li{margin-top:3px}
-@media(max-width:719px){
-  .home-bottom-bar{grid-template-columns:auto 1fr;gap:7px 10px;padding:8px 12px;font-size:12px}
-  .home-feedback{grid-column:1/-1;grid-row:1;justify-self:center}
-  .home-bottom-left{grid-column:1;grid-row:2}
-  .home-bottom-right{grid-column:2;grid-row:2}
+@media(max-width:480px){
+  .home-bottom-bar{gap:6px;padding:8px;font-size:clamp(9.5px,2.65vw,11.5px)}
+  .home-changelog-btn{padding:3px 6px;font-size:clamp(9.5px,2.55vw,11.5px)}
 }
 .hm-carousel-nav{display:inline-flex;align-items:center;gap:6px;flex:none}
 .hm-nav-btn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:19px;line-height:1;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .hm-nav-btn:hover:not(:disabled){border-color:var(--moss);background:var(--soft)}
 .hm-carousel-wrap{position:relative;margin-top:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}
-.hm-carousel{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:14px;margin-top:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px 2px 12px;cursor:grab;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--moss) 38%,var(--line)) transparent}
+.hm-carousel{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:14px;width:fit-content;max-width:100%;margin:0 auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px 2px 10px;cursor:grab;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--moss) 38%,var(--line)) transparent}
 .hm-carousel.is-dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none;user-select:none;-webkit-user-select:none}
 .hm-carousel::-webkit-scrollbar{height:6px}
 .hm-carousel::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--moss) 36%,var(--line));border-radius:999px}
@@ -490,18 +487,13 @@ body.home .header-primary,body.home .header-canvas-tools,body.home .header-main-
   </nav>
   <div class="header-context ln" aria-label="Thao tác với vị đang chọn"><button data-a="routeToggle" aria-pressed="false" title="Chọn một vị trên cây để làm nổi mạch truyền">Mạch truyền</button><button data-a="foldPeers" title="Chọn một vị để thu gọn các thành viên cùng đời">Thu gọn cùng đời</button></div>
 </div></aside><div id="hm"></div><section id="visualizationPanel" class="visualization-panel" hidden aria-live="polite"></section><div id="cv" title="Kéo nền để di chuyển · Ctrl/⌘ + cuộn để thu phóng · cảm ứng: kéo hoặc chụm"></div><aside id="pn"></aside><div id="navMap" hidden><div class="nav-head"><div class="nav-title">Toàn cảnh · kéo để di chuyển</div><div class="nav-actions"><button type="button" data-a="miniMapCollapse" aria-expanded="true" aria-controls="navMapContents" title="Thu gọn mini map">−</button><button type="button" data-a="miniMapHide" aria-label="Ẩn mini map" title="Ẩn mini map">×</button></div></div><div id="navMapContents"><svg id="navSvg" preserveAspectRatio="none" aria-label="Bản đồ thu nhỏ của cây"></svg></div></div><button type="button" id="miniMapRestore" class="mini-map-restore" data-a="toggleMiniMap" hidden>▦ Mini map</button><section id="treeLegend" class="tree-legend" aria-label="Chú giải ký hiệu sơ đồ" hidden><div class="tree-legend-head"><strong>Chú giải sơ đồ</strong><div><button type="button" data-a="legendCollapse" aria-expanded="true" aria-controls="treeLegendItems" title="Thu gọn chú giải">−</button><button type="button" data-a="legendHide" aria-label="Ẩn chú giải" title="Ẩn chú giải">×</button></div></div><div id="treeLegendItems" class="tree-legend-items"><div class="tree-legend-row"><span class="legend-gender tang" aria-hidden="true"></span><span><b>Tăng</b> · nền đậm, viền liền</span></div><div class="tree-legend-row"><span class="legend-gender ni" aria-hidden="true"></span><span><b>Ni</b> · nền nhạt, viền đứt</span></div><div class="tree-legend-row"><span class="legend-badge lead" aria-hidden="true">1</span><span>Đại đệ tử</span></div><div class="tree-legend-row"><span class="legend-badge successor" aria-hidden="true">🏆</span><span>Đệ tử kế thế</span></div><div class="tree-legend-row"><span id="legendExpansionIcon" class="legend-badge expansion" aria-hidden="true"></span><span>Mở rộng Pháp mạch</span></div><div class="tree-legend-row"><span class="legend-line yishi" aria-hidden="true"></span><span>Nét đứt · quan hệ Y Chỉ Sư</span></div><div class="tree-legend-row"><span class="legend-line gap" aria-hidden="true"></span><span>Đứt quãng · đời hoặc nhánh bị ẩn</span></div><div class="tree-legend-row"><span class="legend-badge" aria-hidden="true">DL</span><span><b>DL</b> · Dương Lịch &nbsp; <b>ÂL</b> · Âm Lịch</span></div></div></section><button type="button" id="legendRestore" class="legend-restore" data-a="toggleLegend" hidden>▤ Chú giải</button></main>
-<footer id="homeBottomBar" class="home-bottom-bar hm" aria-label="Thông tin phiên bản và góp ý">
-  <div class="home-bottom-left">
-    <span id="appVersionBadge" class="home-version-badge" title="Phiên bản hiện tại">v1.1.1</span>
-  </div>
+<footer id="homeBottomBar" class="home-bottom-bar hm" aria-label="Góp ý và lịch sử thay đổi">
   <div class="home-feedback">
     <svg class="home-feedback-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    <span>Góp ý công cụ tại:</span>
+    <span class="home-feedback-label">Góp ý công cụ tại:</span>
     <a class="home-feedback-link" href="mailto:thichtean@gmail.com">thichtean@gmail.com</a>
   </div>
-  <div class="home-bottom-right">
-    <button type="button" class="home-changelog-btn" data-a="openChangelog">Lịch sử thay đổi</button>
-  </div>
+  <button type="button" class="home-changelog-btn" data-a="openChangelog">Lịch sử thay đổi</button>
 </footer>
 <footer id="treeBottomBar" class="tree-bottom-bar ln" hidden aria-label="Thanh lọc và thống kê nhanh">
   <div class="tools-row-filters ln">
@@ -2109,7 +2101,7 @@ window.addEventListener('blur',endHomeCarouselDrag);
 function bindHomeCarousel(){const track=$('#hmCarousel');if(!track)return;track.addEventListener('scroll',syncHomeCarouselNav,{passive:true});track.addEventListener('mousedown',e=>{if(e.button!==0||e.target.closest('button,a,input,select,textarea'))return;homeCarouselDrag={track,x:e.clientX,scroll:track.scrollLeft,moved:false}});requestAnimationFrame(syncHomeCarouselNav)}
 function syncAppVersionUI(){const label='v'+APP_VERSION,badge=$('#appVersionBadge'),curEl=$('#changelogCurrentVersion');if(badge)badge.textContent=label;if(curEl)curEl.textContent=label}
 function openChangelogModal(){syncAppVersionUI();const list=$('#changelogList');if(list){list.innerHTML=APP_CHANGELOG.map((entry,idx)=>`<section class="changelog-entry${idx===0?' is-latest':''}"><div class="changelog-entry-head"><span class="changelog-ver">v${esc(entry.version)}</span><span class="note">${esc(entry.date||'')}</span></div><ul>${(entry.items||[]).map(item=>`<li>${esc(item)}</li>`).join('')}</ul></section>`).join('')}$('#changelogm')?.classList.add('open')}
-function homeDraw(){const prevTrack=$('#hmCarousel'),prevLeft=prevTrack?prevTrack.scrollLeft:0;$('#hm').innerHTML=`<div class="hm-head"><div class="hm-head-copy"><div class="serif hm-title">Các dòng truyền thừa</div></div><div class="hm-carousel-nav" aria-label="Điều hướng băng chuyền dòng truyền thừa"><button type="button" class="hm-nav-btn" data-hm-nav="-1" aria-label="Cuộn sang trái" title="Sang trái">‹</button><button type="button" class="hm-nav-btn" data-hm-nav="1" aria-label="Cuộn sang phải" title="Sang phải">›</button></div></div><div class="hm-carousel-wrap"><div class="grid hm-carousel" id="hmCarousel" role="region" aria-label="Danh sách các dòng truyền thừa"><div class="card card-new" data-a="newl" tabindex="0" role="button" aria-label="Tạo dòng truyền thừa mới"><button type="button" class="card-new-btn" data-a="newl">+ Dòng truyền thừa mới</button></div>${LN.map(card).join('')}</div></div>`;const nextTrack=$('#hmCarousel');if(nextTrack&&prevLeft>0)nextTrack.scrollLeft=prevLeft;bindHomeCarousel();syncAppVersionUI()}
+function homeDraw(){const prevTrack=$('#hmCarousel'),prevLeft=prevTrack?prevTrack.scrollLeft:0;$('#hm').innerHTML=`<div class="hm-stage"><div class="hm-head"><div class="hm-head-copy"><div class="serif hm-title">Các dòng truyền thừa</div></div><div class="hm-carousel-nav" aria-label="Điều hướng băng chuyền dòng truyền thừa"><button type="button" class="hm-nav-btn" data-hm-nav="-1" aria-label="Cuộn sang trái" title="Sang trái">‹</button><button type="button" class="hm-nav-btn" data-hm-nav="1" aria-label="Cuộn sang phải" title="Sang phải">›</button></div></div><div class="hm-carousel-wrap"><div class="grid hm-carousel" id="hmCarousel" role="region" aria-label="Danh sách các dòng truyền thừa"><div class="card card-new" data-a="newl" tabindex="0" role="button" aria-label="Tạo dòng truyền thừa mới"><button type="button" class="card-new-btn" data-a="newl">+ Dòng truyền thừa mới</button></div>${LN.map(card).join('')}</div></div></div>`;const nextTrack=$('#hmCarousel');if(nextTrack&&prevLeft>0)nextTrack.scrollLeft=prevLeft;bindHomeCarousel();syncAppVersionUI()}
 window.addEventListener('resize',syncHomeCarouselNav,{passive:true});
 function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;closeNotes();closeSiblingGroup();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter={generation:'',site:'',liveness:'',reliability:'',rank:'',degree:'',country:'',admin:'',branch:''};pathMode=false;q='';_queryCache=null;$('#q').value='';undoStack=[];redoStack=[];invalidateIndex();document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();try{localStorage.setItem('tt-last',id)}catch(x){}}
 function goHome(){closeNotes();closeSiblingGroup();expandedGroupedChild={};branchWindowId='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#jm,#remindm,#backupm,#lockm,#changelogm,#yishiPlacementModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));$('#ttl').textContent='Công cụ biên tập Truyền thừa Tông môn';homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}}
