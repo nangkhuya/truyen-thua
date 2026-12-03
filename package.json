@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "node --input-type=module -e \"import fs from 'node:fs';import {APP_VERSION_META} from './src/version.ts';fs.mkdirSync('dist',{recursive:true});const html=fs.readFileSync('index.html','utf8').replace('<!--APP_META-->','<script id=\\\"tt-app-meta\\\">window.__APP_META__='+JSON.stringify(APP_VERSION_META).replace(/<\\//g,'<\\\\/')+';</script>');fs.writeFileSync('dist/index.html',html);\"",
+    "build": "node --input-type=module -e \"import fs from 'node:fs';import {APP_VERSION_META} from './src/version.ts';fs.mkdirSync('dist',{recursive:true});if(fs.existsSync('public'))fs.cpSync('public','dist',{recursive:true,force:true});const html=fs.readFileSync('index.html','utf8').replace('<!--APP_META-->','<script id=\\\"tt-app-meta\\\">window.__APP_META__='+JSON.stringify(APP_VERSION_META).replace(/<\\//g,'<\\\\/')+';</script>');fs.writeFileSync('dist/index.html',html);\"",
     "start": "node server.ts",
     "preview": "node server.ts",
     "clean": "rm -rf dist server.js",
