@@ -838,17 +838,77 @@ body.az-tour-mobile-avoid #lm.open>div{max-height:calc(100dvh - var(--az-tour-re
 .person-card-stage{flex:1;min-height:0;overflow:auto;padding:20px 58px 22px 22px;display:flex;justify-content:center;align-items:flex-start;background:color-mix(in srgb,var(--bg) 82%,var(--soft))}
 .person-card-frame-wrap{position:relative;width:min(900px,100%);max-width:100%;margin:auto 0}
 .person-card-preview{width:100%;border-radius:18px;box-shadow:0 18px 42px rgba(34,30,24,.15)}
-.person-card-export-menu{position:absolute;left:calc(100% + 4px);bottom:0;z-index:6}
-.person-card-export-menu>summary{list-style:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px #00000022;padding:0;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.person-card-side-rail{position:absolute;left:calc(100% + 4px);bottom:0;z-index:16;display:flex;flex-direction:column;align-items:center;gap:6px}
+.person-card-rail-btn,.person-card-export-menu>summary{list-style:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px #00000022;padding:0;transition:border-color .15s ease,background .15s ease,color .15s ease,transform .15s ease}
+.person-card-rail-btn:hover,.person-card-export-menu>summary:hover{border-color:var(--moss);background:var(--soft)}
+.person-card-rail-btn.is-active,.person-card-export-menu[open]>summary{border-color:var(--moss);background:var(--moss);color:#fbfbf8}
+.person-card-export-menu{position:relative}
 .person-card-export-menu>summary::-webkit-details-marker{display:none}
-.person-card-export-menu>summary:hover{border-color:var(--moss);background:var(--soft)}
-.person-card-export-menu[open]>summary{border-color:var(--moss);background:var(--moss);color:#fbfbf8}
-.person-card-export-options{position:absolute;right:0;bottom:calc(100% + 6px);min-width:118px;display:grid;gap:3px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px #00000033;z-index:8}
+.person-card-export-options{position:absolute;right:0;bottom:calc(100% + 6px);min-width:118px;display:grid;gap:3px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px #00000033;z-index:18}
 .person-card-export-options button{width:100%;text-align:left;padding:6px 10px;font-size:12.5px;font-weight:500;border:0;border-radius:6px;background:transparent;color:var(--ink)}
 .person-card-export-options button:hover{background:var(--soft);color:var(--moss)}
+.person-card-edit-bar{padding:8px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 74%,var(--card));display:flex;flex-direction:column;gap:7px;position:relative;z-index:15}
+.person-card-edit-bar[hidden]{display:none}
+.pce-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pce-row-right{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pce-btn{height:28px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.pce-btn:hover:not(:disabled){border-color:var(--moss);background:var(--soft)}
+.pce-btn:disabled{opacity:.48;cursor:not-allowed}
+.pce-btn.pri{background:var(--moss);color:#fbfbf8;border-color:var(--moss)}
+.pce-btn.pri:hover:not(:disabled){filter:brightness(1.06);background:var(--moss)}
+.pce-btn.dng{color:#A93529;border-color:color-mix(in srgb,#A93529 45%,var(--line))}
+.pce-btn.dng:hover:not(:disabled){background:#FAE8E6;border-color:#A93529}
+.pce-btn.is-icon-only{width:28px;padding:0;justify-content:center}
+.pce-picker-wrap{position:relative;display:inline-flex}
+.pce-popover{position:absolute;top:calc(100% + 5px);left:0;z-index:25;min-width:236px;max-width:min(310px,85vw);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;box-shadow:0 14px 32px #00000038;display:grid;gap:8px}
+.pce-popover[hidden]{display:none}
+.pce-pop-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.pce-pop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.pce-pop-grid.is-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pce-pop-item{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:6px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;cursor:pointer;text-align:center}
+.pce-pop-item:hover{border-color:var(--moss);background:var(--soft);color:var(--moss)}
+.pce-pop-item svg{width:18px;height:18px;display:block}
+.pce-pop-input{width:100%;height:30px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font-size:12px}
+.pce-inspector{padding-top:6px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pce-sel-badge{font-size:11.5px;font-weight:600;color:var(--ink);background:var(--soft);border:1px solid var(--line);padding:3px 8px;border-radius:6px;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pce-sel-hint{font-size:12px;color:var(--mute)}
+.pce-group{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:7px;border:1px solid var(--line);background:var(--card);font-size:11.5px;color:var(--mute)}
+.pce-group[hidden]{display:none}
+.pce-color-input{width:20px;height:20px;padding:0;border:1px solid var(--line);border-radius:4px;background:transparent;cursor:pointer}
+.pce-mini-btn{height:21px;padding:0 6px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.pce-mini-btn:hover{border-color:var(--moss);background:var(--soft)}
+.pce-size-val{min-width:34px;text-align:center;font-size:11px;font-weight:600;color:var(--ink)}
+.pce-sign-input{height:22px;width:130px;padding:0 6px;border:1px solid var(--line);border-radius:5px;font-size:11.5px;background:var(--bg);color:var(--ink)}
+.pce-opacity-range{width:64px;accent-color:var(--moss);cursor:pointer}
+#personCardModal.is-editing .person-card-stage{padding-top:26px}
+#personCardModal.is-editing .pcard-doc [data-pe]{cursor:pointer;transition:outline-color .12s ease}
+#personCardModal.is-editing .pcard-doc [data-pe]:hover{outline:1.5px dashed rgba(158,99,39,.58);outline-offset:2px}
+#personCardModal.is-editing .pcard-doc [data-pe][contenteditable="true"]{cursor:text}
+#personCardModal.is-editing .pcard-doc [data-pe][contenteditable="true"]:focus{outline:1.5px solid #9E6327;outline-offset:2px}
+#personCardModal.is-editing .pcard-doc .pcard-motif,#personCardModal.is-editing .pcard-doc .pcard-corner{pointer-events:auto}
+.pcard-gizmo{position:absolute;z-index:14;pointer-events:none;border:1.5px solid #9E6327;border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.82),0 4px 12px rgba(0,0,0,.12)}
+.pcard-gizmo[hidden]{display:none}
+.pcard-gizmo-move{position:absolute;left:0;top:-24px;height:21px;padding:0 7px;border-radius:5px;background:#9E6327;color:#fbfbf8;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;cursor:grab;pointer-events:auto;white-space:nowrap;user-select:none;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.pcard-gizmo-move:active{cursor:grabbing}
+.pcard-gizmo-handle{position:absolute;pointer-events:auto;background:#fbfbf8;border:1.5px solid #9E6327;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.pcard-gizmo-handle.is-se{right:-5px;bottom:-5px;width:10px;height:10px;cursor:nwse-resize}
+.pcard-gizmo-handle.is-e{right:-4px;top:50%;transform:translateY(-50%);width:7px;height:16px;cursor:ew-resize}
+.pcard-gizmo-handle.is-s{bottom:-4px;left:50%;transform:translateX(-50%);width:16px;height:7px;cursor:ns-resize}
+.pcard-custom-obj{position:absolute;z-index:4;box-sizing:border-box}
+.pcard-obj-text{min-width:48px;min-height:24px;padding:4px 8px;border-radius:6px;line-height:1.4;overflow-wrap:anywhere;color:#26231F;font-size:14px}
+.pcard-obj-sign{width:94px;height:94px;color:#9E2A22;display:flex;align-items:center;justify-content:center}
+.pcard-obj-sign.is-sign-ink{width:176px;height:56px;color:#2A241E}
+.pcard-obj-sign svg{width:100%;height:100%;display:block;overflow:visible}
+.pcard-obj-icon{width:34px;height:34px;color:#8C5E2A;display:flex;align-items:center;justify-content:center}
+.pcard-obj-icon svg{width:100%;height:100%;display:block}
+.pcard-obj-motif{width:136px;height:136px;color:#9B773E;opacity:.45;display:flex;align-items:center;justify-content:center}
+.pcard-obj-motif svg{width:100%;height:100%;display:block}
+.pcard-obj-image{width:128px;height:128px;border-radius:10px;overflow:hidden;border:1px solid #C8AE82;background:#ECE4D5}
+.pcard-obj-image img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:760px){
   .person-card-stage{padding:12px 12px 54px}
-  .person-card-export-menu{left:auto;right:0;top:calc(100% + 4px);bottom:auto}
+  .person-card-side-rail{left:auto;right:0;top:calc(100% + 4px);bottom:auto;flex-direction:row}
+  .person-card-edit-bar{padding:8px 10px}
 }
 @media(max-width:600px){
   .person-card-topbar{padding:10px 12px}
@@ -1649,21 +1709,115 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
         <button type="button" class="modal-close-x is-inline" data-a="closePersonCard" aria-label="Đóng" title="Đóng (Esc)">×</button>
       </div>
     </div>
+    <div id="personCardEditBar" class="person-card-edit-bar" hidden>
+      <div class="pce-row">
+        <button type="button" class="pce-btn" data-a="pceAddText">+ Văn bản</button>
+        <div class="pce-picker-wrap">
+          <button type="button" class="pce-btn" data-a="pceMenu" data-menu="sign">+ Triện / Ký</button>
+          <div id="pcePopSign" class="pce-popover" hidden>
+            <div class="pce-pop-title">Triện ấn &amp; Chữ ký</div>
+            <input id="pceNewSignText" class="pce-pop-input" type="text" placeholder="Nội dung triện / chữ ký…">
+            <div class="pce-pop-grid is-2">
+              <button type="button" class="pce-pop-item" data-a="pceInsertSign" data-sign-style="seal-square"><span>Triện vuông</span></button>
+              <button type="button" class="pce-pop-item" data-a="pceInsertSign" data-sign-style="seal-round"><span>Triện tròn</span></button>
+              <button type="button" class="pce-pop-item" data-a="pceInsertSign" data-sign-style="sign-ink"><span>Chữ ký bút mực</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="pce-picker-wrap">
+          <button type="button" class="pce-btn" data-a="pceMenu" data-menu="icon">+ Biểu tượng</button>
+          <div id="pcePopIcon" class="pce-popover" hidden>
+            <div class="pce-pop-title" id="pcePopIconTitle">Chọn biểu tượng Phật giáo</div>
+            <div id="pcePopIconGrid" class="pce-pop-grid"></div>
+          </div>
+        </div>
+        <div class="pce-picker-wrap">
+          <button type="button" class="pce-btn" data-a="pceMenu" data-menu="motif">+ Họa tiết</button>
+          <div id="pcePopMotif" class="pce-popover" hidden>
+            <div class="pce-pop-title">Họa tiết truyền thống</div>
+            <div id="pcePopMotifGrid" class="pce-pop-grid is-2"></div>
+          </div>
+        </div>
+        <button type="button" class="pce-btn" data-a="pceAddImage">+ Ảnh</button>
+        <input id="personCardImageInput" type="file" accept="image/*" hidden>
+        <div class="pce-row-right">
+          <button type="button" class="pce-btn" id="pceUndoBtn" data-a="pceUndo" disabled>Hoàn tác</button>
+          <button type="button" class="pce-btn" id="pceResetCardBtn" data-a="pceResetCard">Khôi phục gốc</button>
+          <button type="button" class="pce-btn pri" data-a="personCardToggleEdit">Xong</button>
+        </div>
+      </div>
+      <div id="pceInspector" class="pce-inspector">
+        <span id="pceSelBadge" class="pce-sel-badge" hidden></span>
+        <span id="pceSelHint" class="pce-sel-hint">Bấm vào bất kỳ chữ, ảnh, biểu tượng, họa tiết hoặc khung nào trên thẻ để sửa, kéo thả, đổi màu hoặc đổi cỡ.</span>
+        <div id="pceColorTextWrap" class="pce-group" hidden>
+          <span>Màu</span>
+          <input id="pceColorText" class="pce-color-input" type="color" value="#26231F" aria-label="Đổi màu chữ hoặc nét">
+          <button type="button" class="pce-mini-btn" data-a="pceClearStyle" data-prop="color" title="Về màu mặc định">↺</button>
+        </div>
+        <div id="pceColorBgWrap" class="pce-group" hidden>
+          <span>Nền</span>
+          <input id="pceColorBg" class="pce-color-input" type="color" value="#FCFBF8" aria-label="Đổi màu nền">
+          <button type="button" class="pce-mini-btn" data-a="pceClearStyle" data-prop="background" title="Nền mặc định / trong suốt">↺</button>
+        </div>
+        <div id="pceColorBorderWrap" class="pce-group" hidden>
+          <span>Viền</span>
+          <input id="pceColorBorder" class="pce-color-input" type="color" value="#DCD2C1" aria-label="Đổi màu viền">
+          <button type="button" class="pce-mini-btn" data-a="pceClearStyle" data-prop="borderColor" title="Bỏ hoặc đặt lại viền">↺</button>
+        </div>
+        <div id="pceSizeWrap" class="pce-group" hidden>
+          <span>Cỡ</span>
+          <button type="button" class="pce-mini-btn" data-a="pceSizeStep" data-delta="-1" aria-label="Thu nhỏ">−</button>
+          <span id="pceSizeVal" class="pce-size-val"></span>
+          <button type="button" class="pce-mini-btn" data-a="pceSizeStep" data-delta="1" aria-label="Phóng to">+</button>
+        </div>
+        <div id="pceOpacityWrap" class="pce-group" hidden>
+          <span>Độ mờ</span>
+          <input id="pceOpacity" class="pce-opacity-range" type="range" min="0.08" max="1" step="0.04" value="1" aria-label="Độ rõ đối tượng">
+        </div>
+        <div id="pceSignWrap" class="pce-group" hidden>
+          <input id="pceSignTextInput" class="pce-sign-input" type="text" placeholder="Chữ trên triện / ký" aria-label="Sửa chữ trên triện hoặc chữ ký">
+          <button type="button" class="pce-mini-btn" data-a="pceCycleSignStyle" title="Đổi kiểu triện / chữ ký">Đổi kiểu</button>
+        </div>
+        <button type="button" id="pceSwapIconBtn" class="pce-btn" data-a="pceSwapIcon" hidden>Đổi biểu tượng</button>
+        <button type="button" id="pceSwapImgBtn" class="pce-btn" data-a="pceSwapImg" hidden>Đổi ảnh</button>
+        <div id="pceLayerWrap" class="pce-group" hidden>
+          <button type="button" class="pce-mini-btn" data-a="pceLayer" data-dir="1" title="Đưa lên trên">Lên</button>
+          <button type="button" class="pce-mini-btn" data-a="pceLayer" data-dir="-1" title="Đưa xuống dưới">Xuống</button>
+        </div>
+        <button type="button" id="pceSelectParentBtn" class="pce-btn" data-a="pceSelectParent" hidden>Chọn khung cha</button>
+        <button type="button" id="pceResetPosBtn" class="pce-btn" data-a="pceResetPos" hidden>Về vị trí gốc</button>
+        <button type="button" id="pceDeleteBtn" class="pce-btn dng" data-a="pceDelete" hidden>Xóa mục</button>
+      </div>
+    </div>
     <div class="person-card-stage">
       <div class="person-card-frame-wrap">
         <div id="personCardPreview" class="person-card-preview"></div>
-        <details id="personCardExportMenu" class="person-card-export-menu">
-          <summary aria-label="Xuất thẻ hồ sơ" title="Xuất thẻ (In / PNG / SVG / PDF / DOC)">
-            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M5.2 7.4L8 10.2l2.8-2.8"/><path d="M3 11.2v1.3a1.2 1.2 0 0 0 1.2 1.2h7.6a1.2 1.2 0 0 0 1.2-1.2v-1.3"/></svg>
-          </summary>
-          <div class="person-card-export-options" role="menu" aria-label="Định dạng xuất thẻ">
-            <button type="button" role="menuitem" data-a="personCardExport" data-format="print">In</button>
-            <button type="button" role="menuitem" data-a="personCardExport" data-format="png">PNG</button>
-            <button type="button" role="menuitem" data-a="personCardExport" data-format="svg">SVG</button>
-            <button type="button" role="menuitem" data-a="personCardExport" data-format="pdf">PDF</button>
-            <button type="button" role="menuitem" data-a="personCardExport" data-format="doc">DOC</button>
+        <div id="personCardGizmo" class="pcard-gizmo" hidden>
+          <div class="pcard-gizmo-move" data-gizmo-move title="Kéo để di chuyển">
+            <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8v12.4M1.8 8h12.4M6 3.8 8 1.8l2 2M6 12.2 8 14.2l2-2M3.8 6 1.8 8l2 2M12.2 6l2 2-2 2"/></svg>
+            <span>Di chuyển</span>
           </div>
-        </details>
+          <span class="pcard-gizmo-handle is-se" data-resize="se" title="Kéo để đổi kích thước"></span>
+          <span class="pcard-gizmo-handle is-e" data-resize="e" title="Kéo ngang"></span>
+          <span class="pcard-gizmo-handle is-s" data-resize="s" title="Kéo dọc"></span>
+        </div>
+        <div class="person-card-side-rail">
+          <button type="button" id="personCardEditToggle" class="person-card-rail-btn" data-a="personCardToggleEdit" aria-pressed="false" aria-label="Chỉnh sửa thẻ" title="Chỉnh sửa thẻ">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 2.4a1.6 1.6 0 0 1 2.2 2.2L5.6 12.8l-3 .7.7-3 8.3-8.1Z"/><path d="M9.9 4.1l2 2"/></svg>
+          </button>
+          <details id="personCardExportMenu" class="person-card-export-menu">
+            <summary aria-label="Xuất thẻ hồ sơ" title="Xuất thẻ (In / PNG / SVG / PDF / DOC)">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M5.2 7.4L8 10.2l2.8-2.8"/><path d="M3 11.2v1.3a1.2 1.2 0 0 0 1.2 1.2h7.6a1.2 1.2 0 0 0 1.2-1.2v-1.3"/></svg>
+            </summary>
+            <div class="person-card-export-options" role="menu" aria-label="Định dạng xuất thẻ">
+              <button type="button" role="menuitem" data-a="personCardExport" data-format="print">In</button>
+              <button type="button" role="menuitem" data-a="personCardExport" data-format="png">PNG</button>
+              <button type="button" role="menuitem" data-a="personCardExport" data-format="svg">SVG</button>
+              <button type="button" role="menuitem" data-a="personCardExport" data-format="pdf">PDF</button>
+              <button type="button" role="menuitem" data-a="personCardExport" data-format="doc">DOC</button>
+            </div>
+          </details>
+        </div>
       </div>
     </div>
   </div>
@@ -4052,7 +4206,8 @@ ${dsc?`<p class="desc">${esc(dsc)}</p>`:''}
 
 /* ============ THẺ HỒ SƠ CÁ NHÂN (PHONG CÁCH PHẬT GIÁO) ============ */
 const PERSON_CARD_STYLE_KEY='truyenthua-person-card-style';
-const personCardState={personId:'',style:'split'};
+const PERSON_CARD_EDITS_KEY='truyenthua-person-card-edits-v1';
+const personCardState={personId:'',style:'split',editing:false,selectedEl:null,undoStack:[],resetArmed:false,imageMode:'add'};
 try{const savedStyle=localStorage.getItem(PERSON_CARD_STYLE_KEY);if(savedStyle==='split'||savedStyle==='editorial')personCardState.style=savedStyle}catch(e){}
 function personCardPlainText(v){
   const raw=String(v||'').trim();
@@ -4129,18 +4284,27 @@ function personCardData(person){
     bio,edBadges,photo:person.photo||''
   };
 }
+const PERSON_CARD_ICONS=[
+  {id:'lotus',label:'Hoa sen',svg:'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.4c1.6 2.1 2.2 4.1 1.7 6-.5 1.3-1.2 2.1-1.7 2.6-.5-.5-1.2-1.3-1.7-2.6-.5-1.9.1-3.9 1.7-6Z"/><path d="M4.2 5.2c-.8 1.9-.3 4.1 1.3 5.4.8.7 1.7 1 2.5 1.1M11.8 5.2c.8 1.9.3 4.1-1.3 5.4-.8.7-1.7 1-2.5 1.1"/><path d="M2.5 12.6c1.8.8 3.6.9 5.5.3 1.9.6 3.7.5 5.5-.3"/></svg>'},
+  {id:'dharma-wheel',label:'Pháp luân',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.1"/><circle cx="8" cy="8" r="1.4"/><path d="M8 1.5v5.1M8 9.4v5.1M1.5 8h5.1M9.4 8h5.1M3.4 3.4l3.6 3.6M9 9l3.6 3.6M12.6 3.4 9 7M7 9l-3.6 3.6"/></svg>'},
+  {id:'swastika',label:'Chữ Vạn',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v10.4M2.8 8h10.4"/><path d="M8 2.8h4.2M13.2 8v4.2M8 13.2H3.8M2.8 8V3.8"/></svg>'},
+  {id:'temple',label:'Tự viện',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 6.4 8 2.4l5.8 4"/><path d="M3.5 6.4v6.6M6.5 6.4v6.6M9.5 6.4v6.6M12.5 6.4v6.6M2 13h12"/></svg>'},
+  {id:'calendar',label:'Niên đại',svg:'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.4" rx="1.8"/><path d="M5 1.9v2.4M11 1.9v2.4M2.2 6.6h11.6"/></svg>'},
+  {id:'teacher',label:'Bổn sư',svg:'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="4.4" r="2.1"/><path d="M4 13.4c.4-2.2 2-3.4 4-3.4s3.6 1.2 4 3.4"/><path d="M2.4 7.6c.7-.6 1.6-.9 2.5-.9M13.6 7.6c-.7-.6-1.6-.9-2.5-.9"/></svg>'},
+  {id:'pin',label:'Địa danh',svg:'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14s4.3-3.9 4.3-7.4a4.3 4.3 0 1 0-8.6 0C3.7 10.1 8 14 8 14Z"/><circle cx="8" cy="6.6" r="1.5"/></svg>'},
+  {id:'scroll',label:'Kinh quyển',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.5h7.6a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H4.2A1.5 1.5 0 0 1 2.7 12V4a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M5.4 5.6h5.2M5.4 8.2h5.2M5.4 10.7h3.4"/></svg>'},
+  {id:'lineage',label:'Pháp mạch',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3.4" r="1.7"/><circle cx="3.8" cy="12.2" r="1.7"/><circle cx="12.2" cy="12.2" r="1.7"/><path d="M8 5.1v2.6M8 7.7H3.8v2.8M8 7.7h4.2v2.8"/></svg>'},
+  {id:'merit',label:'Công hạnh',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M8 4.4v3.6l2.4 1.4"/></svg>'},
+  {id:'bodhi',label:'Lá Bồ đề',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2c2.8 2 4.6 4.4 4.6 7a4.6 4.6 0 0 1-9.2 0c0-2.6 1.8-5 4.6-7Z"/><path d="M8 4.6v9.6M8 8.2l2.2-1.5M8 10.6 5.8 9.1"/></svg>'},
+  {id:'beads',label:'Tràng hạt',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="2.6" r="1.1"/><circle cx="11.6" cy="4" r="1.1"/><circle cx="13.2" cy="7.5" r="1.1"/><circle cx="11.6" cy="11" r="1.1"/><circle cx="8" cy="12.6" r="1.3"/><circle cx="4.4" cy="11" r="1.1"/><circle cx="2.8" cy="7.5" r="1.1"/><circle cx="4.4" cy="4" r="1.1"/><path d="M8 13.9v1.2"/></svg>'},
+  {id:'bell',label:'Hồng chung',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.6c0-1 .9-1.6 3-1.6s3 .6 3 1.6"/><path d="M4.2 12.2c.6-2 .9-4.5 1.2-6.8C5.6 4 6.6 3.5 8 3.5s2.4.5 2.6 1.9c.3 2.3.6 4.8 1.2 6.8H4.2Z"/><path d="M3 12.2h10M7.2 13.8h1.6"/></svg>'},
+  {id:'incense',label:'Lư hương',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 8.2h7.6a3.8 3.8 0 0 1-7.6 0Z"/><path d="M3.2 8.2c-.8 0-1.2-.5-1.2-1.1M12.8 8.2c.8 0 1.2-.5 1.2-1.1M5.8 12l-.6 1.8M10.2 12l.6 1.8"/><path d="M6.4 5.8c0-1 .8-1.4.4-2.5M9.6 5.8c0-1-.8-1.4-.4-2.5"/></svg>'},
+  {id:'seal',label:'Ấn triện',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="2.6" width="10.8" height="10.8" rx="1.6"/><path d="M5.4 5.6h5.2M8 5.6v4.8M5.4 10.4h5.2"/></svg>'},
+  {id:'book',label:'Tàng thư',svg:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 3.6h4.2c.8 0 1.2.4 1.2 1.1v8.1c-.4-.6-1-.9-1.8-.9H2.6V3.6ZM13.4 3.6H9.2c-.8 0-1.2.4-1.2 1.1v8.1c.4-.6 1-.9 1.8-.9h3.6V3.6Z"/></svg>'}
+];
 function personCardIcon(name){
-  const icons={
-    lotus:'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.4c1.6 2.1 2.2 4.1 1.7 6-.5 1.3-1.2 2.1-1.7 2.6-.5-.5-1.2-1.3-1.7-2.6-.5-1.9.1-3.9 1.7-6Z"/><path d="M4.2 5.2c-.8 1.9-.3 4.1 1.3 5.4.8.7 1.7 1 2.5 1.1M11.8 5.2c.8 1.9.3 4.1-1.3 5.4-.8.7-1.7 1-2.5 1.1"/><path d="M2.5 12.6c1.8.8 3.6.9 5.5.3 1.9.6 3.7.5 5.5-.3"/></svg>',
-    calendar:'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.4" rx="1.8"/><path d="M5 1.9v2.4M11 1.9v2.4M2.2 6.6h11.6"/></svg>',
-    teacher:'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="4.4" r="2.1"/><path d="M4 13.4c.4-2.2 2-3.4 4-3.4s3.6 1.2 4 3.4"/><path d="M2.4 7.6c.7-.6 1.6-.9 2.5-.9M13.6 7.6c-.7-.6-1.6-.9-2.5-.9"/></svg>',
-    pin:'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14s4.3-3.9 4.3-7.4a4.3 4.3 0 1 0-8.6 0C3.7 10.1 8 14 8 14Z"/><circle cx="8" cy="6.6" r="1.5"/></svg>',
-    temple:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 6.4 8 2.4l5.8 4"/><path d="M3.5 6.4v6.6M6.5 6.4v6.6M9.5 6.4v6.6M12.5 6.4v6.6M2 13h12"/></svg>',
-    scroll:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.5h7.6a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H4.2A1.5 1.5 0 0 1 2.7 12V4a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M5.4 5.6h5.2M5.4 8.2h5.2M5.4 10.7h3.4"/></svg>',
-    lineage:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3.4" r="1.7"/><circle cx="3.8" cy="12.2" r="1.7"/><circle cx="12.2" cy="12.2" r="1.7"/><path d="M8 5.1v2.6M8 7.7H3.8v2.8M8 7.7h4.2v2.8"/></svg>',
-    merit:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M8 4.4v3.6l2.4 1.4"/></svg>'
-  };
-  return icons[name]||icons.scroll;
+  const found=PERSON_CARD_ICONS.find(x=>x.id===name);
+  return (found||PERSON_CARD_ICONS.find(x=>x.id==='scroll')).svg;
 }
 function personCardMotif(kind,arg=''){
   if(kind==='lotus-watermark'){
@@ -4167,6 +4331,34 @@ function personCardMotif(kind,arg=''){
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g${tf}><path d="M12 2.2H8.4C5.5 2.2 3.2 4.6 3.2 8s2.3 5.8 5.2 5.8H12"/><path d="M9.6 5.2c-1.8 0-3.2 1.2-3.2 2.8s1.4 2.8 3.2 2.8"/><circle cx="9.8" cy="8" r="1" fill="currentColor" stroke="none"/></g></svg>`;
   }
   return '';
+}
+function personCardSignLines(text){
+  const clean=String(text||'Pháp Ấn').trim()||'Pháp Ấn';
+  const words=clean.split(/\s+/).filter(Boolean);
+  if(words.length<=1)return [clean.slice(0,14)];
+  const lines=[];let curLine='';
+  words.forEach(w=>{
+    const cand=curLine?(curLine+' '+w):w;
+    if(cand.length<=10||!curLine)curLine=cand;
+    else{lines.push(curLine);curLine=w}
+  });
+  if(curLine)lines.push(curLine);
+  if(lines.length>3){lines[2]=lines.slice(2).join(' ');lines.length=3}
+  return lines;
+}
+function personCardSignMarkup(style,text){
+  const lines=personCardSignLines(text);
+  const fSize=lines.length>=3?13:(lines.length===2?15:17);
+  const startY=50-((lines.length-1)*fSize*0.6);
+  const textEls=lines.map((ln,i)=>`<text x="50" y="${(startY+i*fSize*1.2).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif, Georgia, serif" font-weight="700" font-size="${fSize}" fill="currentColor">${esc(ln)}</text>`).join('');
+  if(style==='seal-round'){
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 2"/><path d="M50 11.5c1.8 2.4 2.3 4.5 1.6 6.6-.4 1-.9 1.6-1.6 2.1-.7-.5-1.2-1.1-1.6-2.1-.7-2.1-.2-4.2 1.6-6.6Z" fill="none" stroke="currentColor" stroke-width="1.2"/>${textEls}</svg>`;
+  }
+  if(style==='sign-ink'){
+    const label=String(text||'Ký danh').trim()||'Ký danh';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70" aria-hidden="true"><text x="110" y="30" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif, Georgia, serif" font-style="italic" font-weight="700" font-size="22" fill="currentColor">${esc(label.slice(0,26))}</text><path d="M24 52c36-9 84-10 132-5 16 1.6 31 2.2 42-2.5-10 7.5-30 9.5-58 7-35-3.2-74-3.5-116 .5Z" fill="currentColor" opacity=".82"/></svg>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="9" fill="none" stroke="currentColor" stroke-width="3.2"/><rect x="12" y="12" width="76" height="76" rx="5.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 22h76M12 78h76" stroke="currentColor" stroke-width=".85" opacity=".45"/>${textEls}</svg>`;
 }
 function personCardCardCSS(){
   return [
@@ -4265,7 +4457,18 @@ function personCardCardCSS(){
     '.pcard-ed-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;padding-top:11px;border-top:1px solid #DED5C4;font-size:11px;color:#463E35}',
     '.pcard-ed-foot-item{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}',
     '.pcard-ed-foot-ico{width:20px;height:20px;border-radius:999px;background:#26322B;color:#F5EFE3;display:flex;align-items:center;justify-content:center;flex:none}',
-    '.pcard-ed-foot-item span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    '.pcard-ed-foot-item span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.pcard-custom-obj{position:absolute;z-index:4;box-sizing:border-box}',
+    '.pcard-obj-text{min-width:48px;min-height:24px;padding:4px 8px;border-radius:6px;line-height:1.4;overflow-wrap:anywhere;color:#26231F;font-size:14px}',
+    '.pcard-obj-sign{width:94px;height:94px;color:#9E2A22;display:flex;align-items:center;justify-content:center}',
+    '.pcard-obj-sign.is-sign-ink{width:176px;height:56px;color:#2A241E}',
+    '.pcard-obj-sign svg{width:100%;height:100%;display:block;overflow:visible}',
+    '.pcard-obj-icon{width:34px;height:34px;color:#8C5E2A;display:flex;align-items:center;justify-content:center}',
+    '.pcard-obj-icon svg{width:100%;height:100%;display:block}',
+    '.pcard-obj-motif{width:136px;height:136px;color:#9B773E;opacity:.45;display:flex;align-items:center;justify-content:center}',
+    '.pcard-obj-motif svg{width:100%;height:100%;display:block}',
+    '.pcard-obj-image{width:128px;height:128px;border-radius:10px;overflow:hidden;border:1px solid #C8AE82;background:#ECE4D5}',
+    '.pcard-obj-image img{width:100%;height:100%;object-fit:cover;display:block}'
   ].join('\n');
 }
 function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=null){
@@ -4447,6 +4650,339 @@ function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=
     </div>
   </article>`;
 }
+const PERSON_CARD_MOTIFS=[
+  {id:'lotus-watermark',label:'Hoa sen nét mảnh'},
+  {id:'cloud-mist',label:'Tường vân'},
+  {id:'dharma-halo',label:'Vòng hào quang'},
+  {id:'corner-knot',label:'Hoa văn góc'},
+  {id:'ruyi-crest',label:'Đầu như ý'},
+  {id:'lotus-bud-crest',label:'Búp sen'}
+];
+function readPersonCardEditsMap(){
+  try{const raw=localStorage.getItem(PERSON_CARD_EDITS_KEY);const parsed=raw?JSON.parse(raw):{};return parsed&&typeof parsed==='object'?parsed:{}}catch(e){return {}}
+}
+function personCardEditKey(personId=personCardState.personId,styleKey=personCardState.style){
+  return `${String(personId||sel||'')}::${styleKey==='editorial'?'editorial':'split'}`;
+}
+function loadPersonCardCustomHTML(personId=personCardState.personId,styleKey=personCardState.style){
+  const map=readPersonCardEditsMap();
+  return String(map[personCardEditKey(personId,styleKey)]||'');
+}
+function cleanPersonCardMarkup(docEl,forExport=true){
+  if(!docEl)return '';
+  const clone=docEl.cloneNode(true);
+  clone.classList.toggle('is-export',!!forExport);
+  const strip=el=>{
+    if(!el||el.nodeType!==1)return;
+    el.removeAttribute('contenteditable');
+    el.removeAttribute('spellcheck');
+    el.removeAttribute('data-pe');
+    el.removeAttribute('data-pe-label');
+    el.removeAttribute('data-pe-text');
+    el.classList.remove('is-pe-selected');
+    for(const child of el.children)strip(child);
+  };
+  strip(clone);
+  return clone.outerHTML;
+}
+function savePersonCardEditsNow(){
+  const docEl=$('#personCardPreview .pcard-doc');
+  if(!docEl||!personCardState.personId)return;
+  const html=cleanPersonCardMarkup(docEl,false);
+  const map=readPersonCardEditsMap();
+  map[personCardEditKey()]=html;
+  try{localStorage.setItem(PERSON_CARD_EDITS_KEY,JSON.stringify(map))}catch(e){toast('Dung lượng trình duyệt đầy, chưa lưu được chỉnh sửa thẻ','err')}
+}
+let pceSaveTimer=null;
+function schedulePersonCardSave(){
+  clearTimeout(pceSaveTimer);
+  pceSaveTimer=setTimeout(savePersonCardEditsNow,180);
+}
+function clearPersonCardCustomHTML(personId=personCardState.personId,styleKey=personCardState.style){
+  const map=readPersonCardEditsMap();
+  delete map[personCardEditKey(personId,styleKey)];
+  try{localStorage.setItem(PERSON_CARD_EDITS_KEY,JSON.stringify(map))}catch(e){}
+}
+function pushPersonCardUndo(){
+  const docEl=$('#personCardPreview .pcard-doc');
+  if(!docEl)return;
+  const snap=cleanPersonCardMarkup(docEl,false);
+  const stack=personCardState.undoStack;
+  if(stack.length&&stack[stack.length-1]===snap)return;
+  stack.push(snap);
+  if(stack.length>25)stack.shift();
+  const btn=$('#pceUndoBtn');
+  if(btn)btn.disabled=!stack.length;
+}
+function undoPersonCardEdit(){
+  if(!personCardState.undoStack.length)return;
+  const snap=personCardState.undoStack.pop();
+  const preview=$('#personCardPreview');
+  if(preview){
+    preview.innerHTML=snap;
+    annotateEditableCardNodes();
+    personCardSelectElement(null);
+    savePersonCardEditsNow();
+  }
+  const btn=$('#pceUndoBtn');
+  if(btn)btn.disabled=!personCardState.undoStack.length;
+  toast('Đã hoàn tác thao tác trên thẻ');
+}
+function pceElementKindAndLabel(el){
+  if(!el)return {kind:'box',label:'Khung'};
+  if(el.classList.contains('pcard-doc'))return {kind:'card',label:'Nền & viền thẻ'};
+  const objKind=el.dataset?.objKind||'';
+  if(objKind==='text')return {kind:'text',label:'Văn bản thêm'};
+  if(objKind==='sign')return {kind:'sign',label:el.dataset.signStyle==='sign-ink'?'Chữ ký':'Triện ấn'};
+  if(objKind==='icon')return {kind:'icon',label:'Biểu tượng'};
+  if(objKind==='motif')return {kind:'motif',label:'Họa tiết'};
+  if(objKind==='image')return {kind:'image',label:'Ảnh chèn'};
+  if(el.classList.contains('pcard-split-avatar')||el.classList.contains('pcard-ed-photo-frame'))return {kind:'image',label:'Ảnh chân dung'};
+  if(el.classList.contains('pcard-motif')||el.classList.contains('pcard-corner')||el.classList.contains('pcard-ruyi-crest')||el.classList.contains('pcard-eyebrow-crest')||el.classList.contains('pcard-plaque-ear'))return {kind:'motif',label:'Họa tiết'};
+  if(el.classList.contains('pcard-meta-ico')||el.classList.contains('pcard-ed-foot-ico')||el.tagName==='svg')return {kind:'icon',label:'Biểu tượng'};
+  if(el.dataset.peText==='1')return {kind:'text',label:el.dataset.peLabel||'Văn bản'};
+  return {kind:'box',label:el.dataset.peLabel||'Khung nội dung'};
+}
+function markPE(el,label,editableText=false){
+  if(!el||el.nodeType!==1)return;
+  el.setAttribute('data-pe','1');
+  if(label)el.setAttribute('data-pe-label',label);
+  if(editableText){
+    el.setAttribute('data-pe-text','1');
+    if(personCardState.editing){
+      el.setAttribute('contenteditable','true');
+      el.setAttribute('spellcheck','false');
+    }else{
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+    }
+  }
+}
+function annotateEditableCardNodes(){
+  const docEl=$('#personCardPreview .pcard-doc');
+  if(!docEl)return;
+  markPE(docEl,'Nền thẻ',false);
+  const boxRules=[
+    ['.pcard-split-side','Cột trái'],
+    ['.pcard-split-main','Khung chính'],
+    ['.pcard-split-meta','Bảng thông tin'],
+    ['.pcard-meta-row','Dòng thông tin'],
+    ['.pcard-tile','Ô thông tin'],
+    ['.pcard-split-monogram','Khung chữ pháp danh'],
+    ['.pcard-ed-photo-frame','Khung ảnh'],
+    ['.pcard-ed-photo-cap','Thẻ đời'],
+    ['.pcard-ed-badge','Huy hiệu'],
+    ['.pcard-ed-timeline-item','Mục liệt kê'],
+    ['.pcard-ed-foot-item','Mục chân thẻ'],
+    ['.pcard-split-avatar','Ảnh chân dung'],
+    ['.pcard-accent-rule','Đường kẻ trang trí'],
+    ['.pcard-motif','Họa tiết nền'],
+    ['.pcard-corner','Hoa văn góc'],
+    ['.pcard-ruyi-crest','Họa tiết như ý'],
+    ['.pcard-eyebrow-crest','Họa tiết sen'],
+    ['.pcard-plaque-ear','Tai khung'],
+    ['.pcard-meta-ico','Biểu tượng'],
+    ['.pcard-ed-foot-ico','Biểu tượng'],
+    ['.pcard-tile-head svg','Biểu tượng']
+  ];
+  boxRules.forEach(([selCss,lbl])=>{
+    docEl.querySelectorAll(selCss).forEach(el=>markPE(el,lbl,false));
+  });
+  const textRules=[
+    ['.pcard-split-name','Pháp danh'],
+    ['.pcard-split-sub','Tiêu đề phụ'],
+    ['.pcard-tag','Nhãn trạng thái'],
+    ['.pcard-meta-lbl','Nhãn mục'],
+    ['.pcard-meta-val','Giá trị mục'],
+    ['.pcard-split-head h2','Tiêu đề chính'],
+    ['.pcard-lineage-pill','Tên dòng'],
+    ['.pcard-split-bio','Tiểu sử'],
+    ['.pcard-split-subhead','Tiêu đề mục'],
+    ['.pcard-tile-head span','Tiêu đề ô'],
+    ['.pcard-tile-list li','Dòng danh sách'],
+    ['.pcard-split-foot span','Chân thẻ'],
+    ['.pcard-split-monogram strong','Chữ viết tắt'],
+    ['.pcard-split-monogram span','Nhãn ảnh'],
+    ['.pcard-ed-photo-cap > span:not(.pcard-plaque-ear)','Nhãn đời'],
+    ['.pcard-ed-photo-monogram strong','Chữ viết tắt'],
+    ['.pcard-ed-photo-monogram span','Nhãn ảnh'],
+    ['.pcard-ed-eyebrow-left > span:not(.pcard-eyebrow-crest)','Dòng truyền thừa'],
+    ['.pcard-ed-eyebrow > span:last-child','Trạng thái tư liệu'],
+    ['.pcard-ed-hero h2','Pháp danh'],
+    ['.pcard-ed-hero-sub','Danh hiệu / Thế danh'],
+    ['.pcard-ed-bio','Tiểu sử'],
+    ['.pcard-ed-sec-title','Tiêu đề cột'],
+    ['.pcard-ed-kv > div','Dòng thông tin'],
+    ['.pcard-ed-badge strong','Số / Ký hiệu'],
+    ['.pcard-ed-badge span','Nhãn huy hiệu'],
+    ['.pcard-ed-timeline-item b','Tiêu đề mục'],
+    ['.pcard-ed-timeline-item span','Chi tiết mục'],
+    ['.pcard-ed-foot-item > span:last-child','Chân thẻ']
+  ];
+  textRules.forEach(([selCss,lbl])=>{
+    docEl.querySelectorAll(selCss).forEach(el=>markPE(el,lbl,true));
+  });
+  docEl.querySelectorAll('.pcard-tile-body').forEach(el=>{
+    if(!el.querySelector('ul'))markPE(el,'Nội dung ô',true);
+  });
+  docEl.querySelectorAll('.pcard-custom-obj').forEach(el=>{
+    const k=el.dataset.objKind;
+    if(k==='text'){
+      markPE(el,'Văn bản thêm',true);
+    }else if(k==='sign'){
+      markPE(el,el.dataset.signStyle==='sign-ink'?'Chữ ký':'Triện ấn',false);
+    }else if(k==='icon'){
+      markPE(el,'Biểu tượng',false);
+    }else if(k==='motif'){
+      markPE(el,'Họa tiết',false);
+    }else if(k==='image'){
+      markPE(el,'Ảnh chèn',false);
+    }
+  });
+}
+function pceRgbToHex(rgb,fallback='#26231F'){
+  const m=String(rgb||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+  if(!m)return /^#[0-9a-f]{6}$/i.test(String(rgb||''))?rgb:fallback;
+  return '#'+[m[1],m[2],m[3]].map(n=>Number(n).toString(16).padStart(2,'0')).join('');
+}
+function pceApplyTransform(el,tx,ty){
+  if(!el)return;
+  const x=Math.round(Number(tx)||0),y=Math.round(Number(ty)||0);
+  el.dataset.tx=String(x);
+  el.dataset.ty=String(y);
+  el.style.transform=(x||y)?`translate(${x}px, ${y}px)`:'';
+}
+function pceGetOffset(el){
+  return {tx:Number(el?.dataset?.tx||0)||0,ty:Number(el?.dataset?.ty||0)||0};
+}
+function closePcePopovers(){
+  document.querySelectorAll('#personCardEditBar .pce-popover').forEach(p=>{p.hidden=true});
+}
+function syncPersonCardGizmo(){
+  const gizmo=$('#personCardGizmo'),wrap=$('#personCardModal .person-card-frame-wrap'),el=personCardState.selectedEl;
+  if(!gizmo||!wrap||!personCardState.editing||!el||!el.isConnected||el.classList.contains('pcard-doc')){
+    if(gizmo)gizmo.hidden=true;
+    return;
+  }
+  const wr=wrap.getBoundingClientRect(),er=el.getBoundingClientRect();
+  if(!wr.width||!er.width&&!er.height){gizmo.hidden=true;return}
+  gizmo.hidden=false;
+  gizmo.style.left=(er.left-wr.left-2)+'px';
+  gizmo.style.top=(er.top-wr.top-2)+'px';
+  gizmo.style.width=Math.max(14,er.width+4)+'px';
+  gizmo.style.height=Math.max(14,er.height+4)+'px';
+  const moveLabel=gizmo.querySelector('.pcard-gizmo-move');
+  if(moveLabel)moveLabel.style.top=(er.top-wr.top<26)?'calc(100% + 4px)':'-24px';
+}
+function syncPersonCardInspector(){
+  const el=personCardState.selectedEl;
+  const badge=$('#pceSelBadge'),hint=$('#pceSelHint');
+  const colText=$('#pceColorTextWrap'),colBg=$('#pceColorBgWrap'),colBorder=$('#pceColorBorderWrap');
+  const sizeWrap=$('#pceSizeWrap'),opWrap=$('#pceOpacityWrap'),signWrap=$('#pceSignWrap');
+  const swapIcon=$('#pceSwapIconBtn'),swapImg=$('#pceSwapImgBtn'),layerWrap=$('#pceLayerWrap');
+  const parentBtn=$('#pceSelectParentBtn'),resetPosBtn=$('#pceResetPosBtn'),delBtn=$('#pceDeleteBtn');
+  if(!el||!el.isConnected){
+    if(badge)badge.hidden=true;
+    if(hint)hint.hidden=false;
+    [colText,colBg,colBorder,sizeWrap,opWrap,signWrap,layerWrap].forEach(x=>{if(x)x.hidden=true});
+    [swapIcon,swapImg,parentBtn,resetPosBtn,delBtn].forEach(x=>{if(x)x.hidden=true});
+    return;
+  }
+  const info=pceElementKindAndLabel(el),cs=getComputedStyle(el);
+  if(badge){badge.textContent=`Đang chọn: ${info.label}`;badge.hidden=false}
+  if(hint)hint.hidden=true;
+  const isCard=info.kind==='card',isImg=info.kind==='image';
+  if(colText){colText.hidden=isImg||isCard;$('#pceColorText').value=pceRgbToHex(cs.color,'#26231F')}
+  if(colBg){colBg.hidden=info.kind==='motif'||info.kind==='sign'||info.kind==='icon';$('#pceColorBg').value=pceRgbToHex(cs.backgroundColor,'#FCFBF8')}
+  if(colBorder){colBorder.hidden=info.kind==='motif'||info.kind==='sign'||info.kind==='icon';$('#pceColorBorder').value=pceRgbToHex(cs.borderColor,'#DCD2C1')}
+  if(sizeWrap){
+    sizeWrap.hidden=isCard;
+    const sv=$('#pceSizeVal');
+    if(sv){
+      if(info.kind==='text')sv.textContent=Math.round(parseFloat(cs.fontSize)||14)+'px';
+      else sv.textContent=Math.round(el.getBoundingClientRect().width)+'px';
+    }
+  }
+  if(opWrap){
+    opWrap.hidden=isCard;
+    const opIn=$('#pceOpacity');
+    if(opIn)opIn.value=String(Math.min(1,Math.max(0.08,parseFloat(cs.opacity)||1)));
+  }
+  if(signWrap){
+    const isSign=info.kind==='sign';
+    signWrap.hidden=!isSign;
+    if(isSign)$('#pceSignTextInput').value=el.dataset.signText||'';
+  }
+  if(swapIcon)swapIcon.hidden=info.kind!=='icon';
+  if(swapImg){
+    const canImg=isImg||el.classList.contains('pcard-split-monogram')||!!el.closest?.('.pcard-ed-photo-frame');
+    swapImg.hidden=!canImg;
+  }
+  if(layerWrap)layerWrap.hidden=!el.classList.contains('pcard-custom-obj');
+  if(parentBtn)parentBtn.hidden=isCard||!el.parentElement?.closest('[data-pe]');
+  if(resetPosBtn){const off=pceGetOffset(el);resetPosBtn.hidden=isCard||(!off.tx&&!off.ty)}
+  if(delBtn)delBtn.hidden=isCard;
+}
+function personCardSelectElement(el){
+  if(personCardState.selectedEl&&personCardState.selectedEl!==el){
+    personCardState.selectedEl.classList.remove('is-pe-selected');
+  }
+  personCardState.selectedEl=(el&&el.isConnected)?el:null;
+  if(personCardState.selectedEl)personCardState.selectedEl.classList.add('is-pe-selected');
+  syncPersonCardInspector();
+  syncPersonCardGizmo();
+}
+function syncPersonCardEditUI(){
+  const modal=$('#personCardModal'),bar=$('#personCardEditBar'),btn=$('#personCardEditToggle');
+  const editing=!!personCardState.editing;
+  if(modal)modal.classList.toggle('is-editing',editing);
+  if(bar)bar.hidden=!editing;
+  if(btn){
+    btn.classList.toggle('is-active',editing);
+    btn.setAttribute('aria-pressed',String(editing));
+    btn.title=editing?'Thoát chế độ chỉnh sửa':'Chỉnh sửa thẻ';
+  }
+  const undoBtn=$('#pceUndoBtn');
+  if(undoBtn)undoBtn.disabled=!personCardState.undoStack.length;
+  closePcePopovers();
+  annotateEditableCardNodes();
+  if(!editing)personCardSelectElement(null);
+  else{syncPersonCardInspector();syncPersonCardGizmo()}
+}
+function populatePcePickers(){
+  const iconGrid=$('#pcePopIconGrid');
+  if(iconGrid&&!iconGrid.children.length){
+    iconGrid.innerHTML=PERSON_CARD_ICONS.map(ic=>`<button type="button" class="pce-pop-item" data-a="pceInsertIcon" data-icon-id="${ic.id}">${ic.svg}<span>${ic.label}</span></button>`).join('');
+  }
+  const motifGrid=$('#pcePopMotifGrid');
+  if(motifGrid&&!motifGrid.children.length){
+    motifGrid.innerHTML=PERSON_CARD_MOTIFS.map(mt=>`<button type="button" class="pce-pop-item" data-a="pceInsertMotif" data-motif-id="${mt.id}">${personCardMotif(mt.id,'tl')}<span>${mt.label}</span></button>`).join('');
+  }
+}
+function createPersonCardCustomObject(kind,html,opts={}){
+  const docEl=$('#personCardPreview .pcard-doc');
+  if(!docEl)return null;
+  pushPersonCardUndo();
+  const dr=docEl.getBoundingClientRect();
+  const left=opts.left??Math.max(24,Math.round((dr.width||640)/2-60));
+  const top=opts.top??Math.max(24,Math.round((dr.height||380)/2-36));
+  const obj=document.createElement('div');
+  obj.className='pcard-custom-obj';
+  obj.dataset.objKind=kind;
+  obj.style.left=left+'px';
+  obj.style.top=top+'px';
+  obj.style.zIndex=String(opts.zIndex||4);
+  if(opts.width)obj.style.width=opts.width+'px';
+  if(opts.height)obj.style.height=opts.height+'px';
+  if(opts.extraClass)obj.classList.add(opts.extraClass);
+  if(opts.dataset)Object.entries(opts.dataset).forEach(([k,v])=>{obj.dataset[k]=v});
+  obj.innerHTML=html;
+  docEl.appendChild(obj);
+  annotateEditableCardNodes();
+  personCardSelectElement(obj);
+  schedulePersonCardSave();
+  return obj;
+}
 function renderPersonCardModal(){
   const p=by(personCardState.personId||sel);
   if(!p)return;
@@ -4460,22 +4996,37 @@ function renderPersonCardModal(){
     btn.setAttribute('aria-pressed',String(active));
   });
   const preview=$('#personCardPreview');
-  if(preview)preview.innerHTML=buildPersonCardMarkup(d,personCardState.style,false);
+  if(preview){
+    const custom=loadPersonCardCustomHTML(p.id,personCardState.style);
+    preview.innerHTML=custom||buildPersonCardMarkup(d,personCardState.style,false);
+  }
+  personCardState.selectedEl=null;
+  personCardState.undoStack=[];
+  personCardState.resetArmed=false;
+  const rb=$('#pceResetCardBtn');
+  if(rb)rb.textContent='Khôi phục gốc';
+  syncPersonCardEditUI();
 }
 function openPersonCardModal(personId=sel){
   const p=by(personId||sel);
   if(!p){toast('Hãy chọn một thành viên trước','err');return}
   personCardState.personId=p.id;
+  personCardState.editing=false;
   const menu=$('#personCardExportMenu');
   if(menu)menu.open=false;
+  populatePcePickers();
   renderPersonCardModal();
   $('#personCardModal')?.classList.add('open');
   scheduleAZTourSync();
 }
 function closePersonCardModal(){
+  if(personCardState.editing){savePersonCardEditsNow();personCardState.editing=false}
   const menu=$('#personCardExportMenu');
   if(menu)menu.open=false;
-  $('#personCardModal')?.classList.remove('open');
+  closePcePopovers();
+  $('#personCardModal')?.classList.remove('open','is-editing');
+  const gizmo=$('#personCardGizmo');
+  if(gizmo)gizmo.hidden=true;
   scheduleAZTourSync();
 }
 function resolveCardPhotoDataUrl(photo){
@@ -4498,9 +5049,32 @@ function resolveCardPhotoDataUrl(photo){
     img.src=src;
   });
 }
+async function resolvePersonCardExportMarkup(d,styleKey,forRaster=true){
+  const isShowingTarget=personCardState.personId===d.person.id&&personCardState.style===styleKey&&$('#personCardModal')?.classList.contains('open');
+  const liveDoc=isShowingTarget?$('#personCardPreview .pcard-doc'):null;
+  const custom=liveDoc?cleanPersonCardMarkup(liveDoc,true):loadPersonCardCustomHTML(d.person.id,styleKey);
+  if(!custom){
+    const safePhoto=forRaster?await resolveCardPhotoDataUrl(d.photo):d.photo;
+    return buildPersonCardMarkup(d,styleKey,true,safePhoto);
+  }
+  const tmp=document.createElement('div');
+  tmp.innerHTML=custom;
+  const docEl=tmp.querySelector('.pcard-doc')||tmp.firstElementChild;
+  if(!docEl)return buildPersonCardMarkup(d,styleKey,true);
+  if(forRaster){
+    const imgs=[...docEl.querySelectorAll('img')];
+    for(const img of imgs){
+      const src=img.getAttribute('src')||'';
+      if(src&&!src.startsWith('data:image/')){
+        const dataUrl=await resolveCardPhotoDataUrl(src);
+        if(dataUrl)img.setAttribute('src',dataUrl);
+      }
+    }
+  }
+  return cleanPersonCardMarkup(docEl,true);
+}
 async function renderPersonCardSVGData(d,styleKey){
-  const safePhoto=await resolveCardPhotoDataUrl(d.photo);
-  const markup=buildPersonCardMarkup(d,styleKey,true,safePhoto);
+  const markup=await resolvePersonCardExportMarkup(d,styleKey,true);
   const width=900;
   const host=document.createElement('div');
   host.style.cssText=`position:fixed;left:-100000px;top:0;width:${width}px;padding:0;margin:0;background:transparent;z-index:-1`;
@@ -4540,11 +5114,12 @@ function rasterizePersonCardSVG(svg,width,height,scale=2){
     img.src=url;
   });
 }
-function personCardStandaloneHTML(d,styleKey){
-  const markup=buildPersonCardMarkup(d,styleKey,true);
+async function personCardStandaloneHTML(d,styleKey){
+  const markup=await resolvePersonCardExportMarkup(d,styleKey,false);
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Thẻ hồ sơ · ${esc(d.fullName)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif:wght@500;700&display=swap"><style>@page{size:A4 landscape;margin:14mm}body{margin:0;padding:24px;background:#fff;display:flex;justify-content:center;align-items:flex-start;font-family:"Be Vietnam Pro",system-ui,sans-serif}.pcard-print-frame{width:900px;max-width:100%}${personCardCardCSS()}@media print{body{padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="pcard-print-frame">${markup}</div></body></html>`;
 }
 async function exportPersonCard(format){
+  if(personCardState.editing)savePersonCardEditsNow();
   const menu=$('#personCardExportMenu');
   if(menu)menu.open=false;
   const p=by(personCardState.personId||sel);
@@ -4553,7 +5128,7 @@ async function exportPersonCard(format){
   const baseName=(safeName(d.fullName||'the-ho-so')+'-the-ho-so').toLocaleLowerCase('vi');
 
   if(format==='print'){
-    openExportPreview(personCardStandaloneHTML(d,styleKey),baseName+'.html',`In thẻ hồ sơ · ${d.fullName}`);
+    openExportPreview(await personCardStandaloneHTML(d,styleKey),baseName+'.html',`In thẻ hồ sơ · ${d.fullName}`);
     toast('Đã mở bản xem trước thẻ để in');
     return;
   }
@@ -4579,7 +5154,7 @@ async function exportPersonCard(format){
   }
   if(format==='pdf'){
     if(!window.jspdf){
-      openExportPreview(personCardStandaloneHTML(d,styleKey),baseName+'.pdf',`Thẻ hồ sơ · ${d.fullName} · PDF`);
+      openExportPreview(await personCardStandaloneHTML(d,styleKey),baseName+'.pdf',`Thẻ hồ sơ · ${d.fullName} · PDF`);
       toast('Mở bản xem trước; chọn “In / Lưu PDF” để lưu PDF');
       return;
     }
@@ -4868,8 +5443,169 @@ else if(a==='add'){ed={id:null,lt:sel,d:{status:'ok',teacher:sel,place:p.place||
 else if(a==='ed'){ed={id:sel,d:JSON.parse(JSON.stringify(p))};photo=null;panel()}
 else if(a==='openPersonCard'){openPersonCardModal(sel)}
 else if(a==='closePersonCard'){closePersonCardModal()}
-else if(a==='personCardStyle'){const st=b.dataset.style==='editorial'?'editorial':'split';personCardState.style=st;try{localStorage.setItem(PERSON_CARD_STYLE_KEY,st)}catch(x){}renderPersonCardModal()}
+else if(a==='personCardStyle'){if(personCardState.editing)savePersonCardEditsNow();const st=b.dataset.style==='editorial'?'editorial':'split';personCardState.style=st;try{localStorage.setItem(PERSON_CARD_STYLE_KEY,st)}catch(x){}renderPersonCardModal()}
 else if(a==='personCardExport'){exportPersonCard(b.dataset.format)}
+else if(a==='personCardToggleEdit'){if(personCardState.editing)savePersonCardEditsNow();personCardState.editing=!personCardState.editing;syncPersonCardEditUI()}
+else if(a==='pceMenu'){
+  const kind=b.dataset.menu,targetId=kind==='sign'?'pcePopSign':kind==='icon'?'pcePopIcon':'pcePopMotif',pop=$('#'+targetId),wasHidden=pop?.hidden;
+  closePcePopovers();
+  if(pop){
+    if(kind==='icon')$('#pcePopIconTitle').textContent=pceElementKindAndLabel(personCardState.selectedEl).kind==='icon'?'Đổi biểu tượng':'Chọn biểu tượng Phật giáo';
+    if(kind==='sign'){const curP=by(personCardState.personId||sel);$('#pceNewSignText').value=(curP?.name||'Pháp Ấn').trim()}
+    pop.hidden=!wasHidden;
+  }
+}
+else if(a==='pceAddText'){
+  closePcePopovers();
+  const obj=createPersonCardCustomObject('text','Ghi chú mới',{extraClass:'pcard-obj-text pcard-serif'});
+  obj?.focus();
+}
+else if(a==='pceInsertSign'){
+  const st=b.dataset.signStyle||'seal-square';
+  const curP=by(personCardState.personId||sel);
+  const txt=($('#pceNewSignText')?.value||'').trim()||(curP?.name||'Pháp Ấn').trim()||'Pháp Ấn';
+  closePcePopovers();
+  createPersonCardCustomObject('sign',personCardSignMarkup(st,txt),{
+    extraClass:`pcard-obj-sign is-${st}`,
+    dataset:{signStyle:st,signText:txt},
+    width:st==='sign-ink'?176:94,
+    height:st==='sign-ink'?56:94
+  });
+}
+else if(a==='pceInsertIcon'){
+  const iconId=b.dataset.iconId||'lotus',svg=personCardIcon(iconId);
+  closePcePopovers();
+  const selEl=personCardState.selectedEl,info=pceElementKindAndLabel(selEl);
+  if(selEl&&info.kind==='icon'){
+    pushPersonCardUndo();
+    if(selEl.tagName.toLowerCase()==='svg'){
+      const tmp=document.createElement('div');tmp.innerHTML=svg;
+      const newSvg=tmp.firstElementChild;
+      if(newSvg){
+        [...selEl.attributes].forEach(at=>{if(at.name!=='viewBox'&&at.name!=='d'&&at.name!=='width'&&at.name!=='height'&&at.name!=='fill'&&at.name!=='stroke'&&at.name!=='stroke-width'&&at.name!=='stroke-linecap'&&at.name!=='stroke-linejoin')newSvg.setAttribute(at.name,at.value)});
+        selEl.replaceWith(newSvg);
+        annotateEditableCardNodes();
+        personCardSelectElement(newSvg);
+      }
+    }else{
+      selEl.innerHTML=svg;
+    }
+    schedulePersonCardSave();
+    return;
+  }
+  createPersonCardCustomObject('icon',svg,{extraClass:'pcard-obj-icon',width:34,height:34});
+}
+else if(a==='pceInsertMotif'){
+  const motifId=b.dataset.motifId||'lotus-watermark',svg=personCardMotif(motifId,'tl');
+  closePcePopovers();
+  createPersonCardCustomObject('motif',svg,{extraClass:'pcard-obj-motif',width:132,height:132,zIndex:2});
+}
+else if(a==='pceAddImage'||a==='pceSwapImg'){
+  closePcePopovers();
+  personCardState.imageMode=(a==='pceSwapImg')?'swap':'add';
+  const fi=$('#personCardImageInput');
+  if(fi){fi.value='';fi.click()}
+}
+else if(a==='pceSwapIcon'){
+  const pop=$('#pcePopIcon');
+  closePcePopovers();
+  if(pop){$('#pcePopIconTitle').textContent='Đổi biểu tượng đang chọn';pop.hidden=false}
+}
+else if(a==='pceClearStyle'){
+  const el=personCardState.selectedEl,prop=b.dataset.prop;
+  if(!el||!prop)return;
+  pushPersonCardUndo();
+  el.style[prop]='';
+  syncPersonCardInspector();
+  schedulePersonCardSave();
+}
+else if(a==='pceSizeStep'){
+  const el=personCardState.selectedEl,delta=Number(b.dataset.delta)||0;
+  if(!el||!delta)return;
+  pushPersonCardUndo();
+  const info=pceElementKindAndLabel(el),cs=getComputedStyle(el);
+  if(info.kind==='text'){
+    const curPx=parseFloat(cs.fontSize)||14;
+    const next=Math.max(8,Math.min(72,Math.round(curPx+delta*1.5)));
+    el.style.fontSize=next+'px';
+  }else{
+    const r=el.getBoundingClientRect(),w=r.width||36,h=r.height||36,ratio=h/Math.max(1,w);
+    const step=w<60?4:12;
+    const nw=Math.max(14,Math.min(620,Math.round(w+delta*step)));
+    el.style.width=nw+'px';
+    el.style.height=Math.max(14,Math.round(nw*ratio))+'px';
+    if(el.classList.contains('pcard-meta-ico')||el.classList.contains('pcard-ed-foot-ico')){
+      const svg=el.querySelector('svg');
+      if(svg){svg.style.width=Math.max(10,Math.round(nw*0.58))+'px';svg.style.height=Math.max(10,Math.round(nw*0.58))+'px'}
+    }
+  }
+  syncPersonCardInspector();
+  syncPersonCardGizmo();
+  schedulePersonCardSave();
+}
+else if(a==='pceCycleSignStyle'){
+  const el=personCardState.selectedEl;
+  if(!el||el.dataset.objKind!=='sign')return;
+  pushPersonCardUndo();
+  const order=['seal-square','seal-round','sign-ink'];
+  const curSt=el.dataset.signStyle||'seal-square';
+  const nextSt=order[(order.indexOf(curSt)+1)%order.length];
+  const txt=el.dataset.signText||'Pháp Ấn';
+  el.classList.remove('is-seal-square','is-seal-round','is-sign-ink');
+  el.classList.add('is-'+nextSt);
+  el.dataset.signStyle=nextSt;
+  el.style.width=nextSt==='sign-ink'?'176px':'94px';
+  el.style.height=nextSt==='sign-ink'?'56px':'94px';
+  if(nextSt==='sign-ink'&&(!el.style.color||el.style.color==='#9E2A22'))el.style.color='#2A241E';
+  if(nextSt!=='sign-ink'&&(!el.style.color||el.style.color==='#2A241E'))el.style.color='#9E2A22';
+  el.innerHTML=personCardSignMarkup(nextSt,txt);
+  syncPersonCardInspector();
+  syncPersonCardGizmo();
+  schedulePersonCardSave();
+}
+else if(a==='pceLayer'){
+  const el=personCardState.selectedEl,dir=Number(b.dataset.dir)||0;
+  if(!el||!dir)return;
+  pushPersonCardUndo();
+  const curZ=parseInt(getComputedStyle(el).zIndex,10)||4;
+  el.style.zIndex=String(Math.max(0,Math.min(30,curZ+dir)));
+  schedulePersonCardSave();
+}
+else if(a==='pceSelectParent'){
+  const el=personCardState.selectedEl,par=el?.parentElement?.closest('[data-pe]');
+  if(par)personCardSelectElement(par);
+}
+else if(a==='pceResetPos'){
+  const el=personCardState.selectedEl;
+  if(!el)return;
+  pushPersonCardUndo();
+  pceApplyTransform(el,0,0);
+  syncPersonCardInspector();
+  syncPersonCardGizmo();
+  schedulePersonCardSave();
+}
+else if(a==='pceDelete'){
+  const el=personCardState.selectedEl;
+  if(!el||el.classList.contains('pcard-doc'))return;
+  pushPersonCardUndo();
+  el.remove();
+  personCardSelectElement(null);
+  schedulePersonCardSave();
+  toast('Đã xóa mục khỏi thẻ');
+}
+else if(a==='pceUndo'){undoPersonCardEdit()}
+else if(a==='pceResetCard'){
+  if(!personCardState.resetArmed){
+    personCardState.resetArmed=true;
+    b.textContent='Bấm lần nữa để khôi phục';
+    setTimeout(()=>{personCardState.resetArmed=false;const rb=$('#pceResetCardBtn');if(rb)rb.textContent='Khôi phục gốc'},3000);
+    return;
+  }
+  personCardState.resetArmed=false;
+  clearPersonCardCustomHTML();
+  renderPersonCardModal();
+  toast('Đã khôi phục thẻ gốc từ hồ sơ');
+}
 else if(a==='x'){if(ed)ed=null;else sel=null;photo=null;draw();panel();updateNavMap();scheduleAZTourSync()}
 else if(a==='undo'){undo()}
 else if(a==='redo'){redo()}
@@ -5270,12 +6006,20 @@ document.addEventListener('click',e=>{
   if(templeMenu&&templeList&&!templeList.hidden&&!e.target.closest('#vizTempleMenu')){templeList.hidden=true;templeMenu.classList.remove('is-open');templeMenu.querySelector('[data-a="toggleTempleMenu"]')?.setAttribute('aria-expanded','false')}
   const pCardMenu=$('#personCardExportMenu');
   if(pCardMenu&&pCardMenu.open&&!pCardMenu.contains(e.target))pCardMenu.open=false;
+  if(!e.target.closest?.('.pce-picker-wrap')&&!e.target.closest?.('[data-a="pceSwapIcon"]'))closePcePopovers();
 });
 document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-fold-open],[data-peer-open],[data-group-parent]')){e.preventDefault();e.target.closest('[data-fold-open],[data-peer-open],[data-group-parent]').click()}
+  if(personCardState.editing&&$('#personCardModal')?.classList.contains('open')){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('input,textarea,[contenteditable="true"]')){e.preventDefault();undoPersonCardEdit();return}
+    if((e.key==='Delete'||e.key==='Backspace')&&personCardState.selectedEl&&!personCardState.selectedEl.classList.contains('pcard-doc')&&!e.target.closest('input,textarea,[contenteditable="true"]')){
+      e.preventDefault();pushPersonCardUndo();personCardState.selectedEl.remove();personCardSelectElement(null);schedulePersonCardSave();toast('Đã xóa mục khỏi thẻ');return;
+    }
+  }
   if(e.key!=='Escape')return;
   const pCardMenu=$('#personCardExportMenu');
   if(pCardMenu&&pCardMenu.open){e.preventDefault();pCardMenu.open=false;return}
+  if([...document.querySelectorAll('#personCardEditBar .pce-popover')].some(p=>!p.hidden)){e.preventDefault();closePcePopovers();return}
   const topModal=MODAL_CLOSE_SPECS.find(([id])=>$('#'+id)?.classList.contains('open'));
   if(topModal){e.preventDefault();topModal[1]();if(topModal[0]==='lm')azTourHandleAppChange('lmodal_closed');else scheduleAZTourSync();return}
   if(azTourState.active){e.preventDefault();stopAZTour(true);return}
@@ -5289,6 +6033,159 @@ document.addEventListener('keydown',e=>{
   if($('#pn')?.classList.contains('open')){e.preventDefault();if(ed)ed=null;else sel=null;photo=null;draw();panel();updateNavMap();scheduleAZTourSync()}
 });
 /* ============ /EXPORT HANDLERS ============ */
+
+/* ============ TRÌNH CHỈNH SỬA THẺ CÁ NHÂN (WYSIWYG) ============ */
+(()=>{
+  let dragMode=null,dragEl=null,startX=0,startY=0,baseTx=0,baseTy=0,baseW=0,baseH=0,baseFont=14,resizeDir='se',moved=false;
+  const preview=$('#personCardPreview'),gizmo=$('#personCardGizmo'),stage=$('#personCardModal .person-card-stage');
+  preview?.addEventListener('pointerdown',e=>{
+    if(!personCardState.editing)return;
+    const hit=e.target.closest?.('[data-pe]');
+    if(!hit){personCardSelectElement(null);return}
+    personCardSelectElement(hit);
+    const info=pceElementKindAndLabel(hit);
+    if(info.kind!=='card'&&hit.getAttribute('contenteditable')!=='true'){
+      dragMode='move';dragEl=hit;moved=false;
+      startX=e.clientX;startY=e.clientY;
+      const off=pceGetOffset(hit);baseTx=off.tx;baseTy=off.ty;
+    }
+  });
+  gizmo?.addEventListener('pointerdown',e=>{
+    const el=personCardState.selectedEl;
+    if(!personCardState.editing||!el)return;
+    const moveHandle=e.target.closest?.('[data-gizmo-move]');
+    const resHandle=e.target.closest?.('[data-resize]');
+    if(!moveHandle&&!resHandle)return;
+    e.preventDefault();e.stopPropagation();
+    startX=e.clientX;startY=e.clientY;moved=false;dragEl=el;
+    if(moveHandle){
+      dragMode='move';
+      const off=pceGetOffset(el);baseTx=off.tx;baseTy=off.ty;
+    }else{
+      dragMode='resize';resizeDir=resHandle.dataset.resize||'se';
+      const r=el.getBoundingClientRect();baseW=r.width||40;baseH=r.height||40;
+      baseFont=parseFloat(getComputedStyle(el).fontSize)||14;
+    }
+  });
+  window.addEventListener('pointermove',e=>{
+    if(!dragMode||!dragEl)return;
+    const dx=e.clientX-startX,dy=e.clientY-startY;
+    if(!moved&&(Math.abs(dx)>2||Math.abs(dy)>2)){
+      moved=true;
+      pushPersonCardUndo();
+    }
+    if(!moved)return;
+    if(dragMode==='move'){
+      pceApplyTransform(dragEl,baseTx+dx,baseTy+dy);
+      syncPersonCardGizmo();
+    }else if(dragMode==='resize'){
+      const info=pceElementKindAndLabel(dragEl);
+      if(info.kind==='text'&&!dragEl.classList.contains('pcard-custom-obj')){
+        const delta=(resizeDir==='s'?dy:(resizeDir==='e'?dx:(dx+dy)/2));
+        dragEl.style.fontSize=Math.max(8,Math.min(72,Math.round(baseFont+delta*0.25)))+'px';
+      }else{
+        if(resizeDir==='se'||resizeDir==='e')dragEl.style.width=Math.max(18,Math.min(820,Math.round(baseW+dx)))+'px';
+        if(resizeDir==='se'||resizeDir==='s')dragEl.style.height=Math.max(16,Math.min(640,Math.round(baseH+dy)))+'px';
+        if(dragEl.classList.contains('pcard-meta-ico')||dragEl.classList.contains('pcard-ed-foot-ico')){
+          const svg=dragEl.querySelector('svg');
+          const sz=Math.max(10,Math.round((parseFloat(dragEl.style.width)||baseW)*0.58));
+          if(svg){svg.style.width=sz+'px';svg.style.height=sz+'px'}
+        }
+      }
+      syncPersonCardGizmo();
+      syncPersonCardInspector();
+    }
+  });
+  window.addEventListener('pointerup',()=>{
+    if(dragMode&&moved){syncPersonCardInspector();schedulePersonCardSave()}
+    dragMode=null;dragEl=null;moved=false;
+  });
+  preview?.addEventListener('focusin',e=>{
+    if(!personCardState.editing)return;
+    const hit=e.target.closest?.('[data-pe]');
+    if(hit){personCardSelectElement(hit);pushPersonCardUndo()}
+  });
+  preview?.addEventListener('input',()=>{
+    if(!personCardState.editing)return;
+    syncPersonCardGizmo();
+    schedulePersonCardSave();
+  });
+  preview?.addEventListener('blur',()=>{
+    if(!personCardState.editing)return;
+    schedulePersonCardSave();
+  },true);
+  const onColorOrStyle=(id,prop)=>{
+    const inp=$('#'+id);
+    inp?.addEventListener('pointerdown',()=>{if(personCardState.selectedEl)pushPersonCardUndo()});
+    inp?.addEventListener('input',()=>{
+      const el=personCardState.selectedEl;
+      if(!el)return;
+      if(prop==='borderColor'&&getComputedStyle(el).borderStyle==='none')el.style.border='1px solid '+inp.value;
+      else el.style[prop]=inp.value;
+      schedulePersonCardSave();
+    });
+  };
+  onColorOrStyle('pceColorText','color');
+  onColorOrStyle('pceColorBg','background');
+  onColorOrStyle('pceColorBorder','borderColor');
+  $('#pceOpacity')?.addEventListener('pointerdown',()=>{if(personCardState.selectedEl)pushPersonCardUndo()});
+  $('#pceOpacity')?.addEventListener('input',e=>{
+    const el=personCardState.selectedEl;
+    if(!el)return;
+    el.style.opacity=e.target.value;
+    schedulePersonCardSave();
+  });
+  $('#pceSignTextInput')?.addEventListener('focus',()=>{if(personCardState.selectedEl)pushPersonCardUndo()});
+  $('#pceSignTextInput')?.addEventListener('input',e=>{
+    const el=personCardState.selectedEl;
+    if(!el||el.dataset.objKind!=='sign')return;
+    const txt=e.target.value;
+    el.dataset.signText=txt;
+    el.innerHTML=personCardSignMarkup(el.dataset.signStyle||'seal-square',txt||'Pháp Ấn');
+    schedulePersonCardSave();
+  });
+  $('#personCardImageInput')?.addEventListener('change',e=>{
+    const file=e.target.files?.[0];
+    if(!file)return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const maxSide=720,scale=Math.min(1,maxSide/Math.max(img.naturalWidth||1,img.naturalHeight||1));
+        const c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round((img.naturalWidth||240)*scale));
+        c.height=Math.max(1,Math.round((img.naturalHeight||240)*scale));
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        const dataUrl=c.toDataURL('image/png');
+        const selEl=personCardState.selectedEl;
+        if(personCardState.imageMode==='swap'&&selEl){
+          pushPersonCardUndo();
+          if(selEl.tagName==='IMG'){selEl.src=dataUrl}
+          else if(selEl.classList.contains('pcard-obj-image')){
+            let im=selEl.querySelector('img');
+            if(!im){im=document.createElement('img');selEl.appendChild(im)}
+            im.src=dataUrl;
+          }else if(selEl.classList.contains('pcard-ed-photo-frame')||selEl.closest?.('.pcard-ed-photo-frame')){
+            const frame=selEl.classList.contains('pcard-ed-photo-frame')?selEl:selEl.closest('.pcard-ed-photo-frame');
+            frame.innerHTML=`<img src="${dataUrl}" alt="">`;
+            personCardSelectElement(frame);
+          }else if(selEl.classList.contains('pcard-split-monogram')){
+            const av=document.createElement('img');av.className='pcard-split-avatar';av.src=dataUrl;av.alt='';
+            selEl.replaceWith(av);annotateEditableCardNodes();personCardSelectElement(av);
+          }
+          schedulePersonCardSave();
+          toast('Đã cập nhật ảnh trên thẻ');
+          return;
+        }
+        createPersonCardCustomObject('image',`<img src="${dataUrl}" alt="">`,{extraClass:'pcard-obj-image',width:128,height:128});
+      };
+      img.src=String(reader.result||'');
+    };
+    reader.readAsDataURL(file);
+  });
+  stage?.addEventListener('scroll',()=>{if(personCardState.editing)syncPersonCardGizmo()},{passive:true});
+  window.addEventListener('resize',()=>{if(personCardState.editing)syncPersonCardGizmo()},{passive:true});
+})();
 
 window.addEventListener('resize',()=>{if(azTourState.active)scheduleAZTourSync()},{passive:true});
 window.visualViewport?.addEventListener('resize',()=>{if(azTourState.active)scheduleAZTourSync()},{passive:true});
