@@ -388,13 +388,13 @@ body:not(.home) .hm,body:not(.home) #hm{display:none}
 .nt mark{background:#f6c94a77;color:inherit;border-radius:2px}.nt code{background:var(--soft);padding:0 4px;border-radius:3px;font-size:.92em}
 .nt ul.td{list-style:none;padding-left:0}.nt ul.td li::before{content:'☐';margin-right:6px;color:var(--moss);cursor:pointer}.nt ul.td li.done::before{content:'☑'}.nt ul.td li.done{color:var(--mute);text-decoration:line-through}
 #sm{position:fixed;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px #0005;padding:4px;display:none;min-width:190px}#sm div{padding:5px 10px;border-radius:5px;cursor:pointer}#sm div.on{background:var(--soft)}
-#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px));left:50%;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--moss);border-radius:8px;padding:10px 16px;box-shadow:0 6px 20px #0006;z-index:100;font-size:13px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px));left:50%;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--moss);border-radius:8px;padding:10px 16px;box-shadow:0 6px 20px #0006;z-index:140;font-size:13px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{border-color:#b3392b;color:#b3392b}
 @media (max-width:760px){aside.open{position:fixed;left:0;right:0;bottom:0;height:min(76dvh,calc(100dvh - 54px));width:auto;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -10px 34px #0004;z-index:28;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#q{width:130px}.info-title{font-size:29px;margin-top:26px}}
 @media print{
   @page{margin:10mm}
-  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomBar,aside,#hm,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#fm,#rm,#tm,#audm,#relm,#jm,#remindm,#sgm,#lockm,#yishiPlacementModal,#backupm,#hometownm,#toast,#sm,.tg{display:none!important}
+  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomBar,aside,#hm,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#fm,#rm,#tm,#audm,#relm,#jm,#remindm,#sgm,#lockm,#yishiPlacementModal,#backupm,#hometownm,#toast,#azTourLayer,#sm,.tg{display:none!important}
   body{background:#fff!important}
   #cv{overflow:visible!important}
   #cv svg{width:100%!important;height:auto!important}
@@ -752,12 +752,52 @@ body.home button.theme-picker-btn{font-size:12.5px}
 .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
 .settings-grid label{margin:0;font-size:12px;color:var(--mute);display:grid;gap:4px}
 .settings-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;margin-top:10px}
-.settings-check{display:flex;align-items:center;gap:7px;margin:0;font-size:12.5px;color:var(--ink);cursor:pointer}
-.settings-check input[type="checkbox"]{width:auto;margin:0;flex:none;accent-color:var(--moss)}
+.settings-checks-single{grid-template-columns:1fr;margin-top:2px}
+.settings-check{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:12.5px;color:var(--ink);cursor:pointer;line-height:1.4}
+.settings-check input[type="checkbox"]{width:auto;margin:2px 0 0;flex:none;accent-color:var(--moss)}
+.settings-check-copy{display:grid;gap:2px;min-width:0}
+.settings-check-title{font-weight:600;color:var(--ink)}
+.settings-check-sub{font-size:11.5px;color:var(--mute);line-height:1.4}
 .settings-inline-note{font-size:11.5px;color:var(--mute);margin-top:8px;line-height:1.45;padding:7px 9px;border-radius:7px;border:1px dashed var(--line);background:color-mix(in srgb,var(--card) 80%,transparent)}
+.guide-az-hero{border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:11px;padding:13px;background:color-mix(in srgb,var(--gold) 7%,var(--card));display:grid;gap:10px}
+.guide-az-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.guide-az-head h3{margin:0;font:700 15.5px/1.35 "Noto Serif",Georgia,serif;color:var(--ink)}
+.guide-az-sub{margin:3px 0 0;font-size:12px;color:var(--mute);line-height:1.45}
+.guide-az-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;font-weight:600;font-size:12.5px;white-space:nowrap}
+.guide-az-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.guide-az-step-btn{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);transition:border-color .15s ease,background-color .15s ease,transform .12s ease}
+.guide-az-step-btn:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card));transform:translateY(-1px)}
+.guide-az-step-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.guide-az-num{display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--gold) 16%,var(--card));color:var(--gold);font-size:11px;font-weight:700;white-space:nowrap}
+.guide-az-arrow-tag{font-size:11px;font-weight:600;color:var(--moss);white-space:nowrap}
+.az-tour-layer{position:fixed;inset:0;z-index:120;pointer-events:none}
+.az-tour-layer[hidden]{display:none!important}
+.az-arrow-svg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;overflow:visible}
+.az-arrow-halo{fill:none;stroke:color-mix(in srgb,var(--card) 85%,#fff);stroke-width:6.5;stroke-linecap:round;opacity:.82}
+.az-arrow-path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:8 5;animation:azArrowFlow 1.05s linear infinite}
+.az-arrow-dot{fill:var(--gold);stroke:var(--card);stroke-width:2}
+@keyframes azArrowFlow{to{stroke-dashoffset:-26}}
+.az-spotlight-ring{position:fixed;pointer-events:none;border-radius:11px;border:2.5px solid var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 22%,transparent),0 0 22px color-mix(in srgb,var(--gold) 36%,transparent);transition:top .2s ease,left .2s ease,width .2s ease,height .2s ease;animation:azSpotPulse 1.8s ease-in-out infinite}
+.az-spotlight-ring[hidden]{display:none!important}
+@keyframes azSpotPulse{0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 20%,transparent),0 0 18px color-mix(in srgb,var(--gold) 30%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--gold) 32%,transparent),0 0 26px color-mix(in srgb,var(--gold) 48%,transparent)}}
+.az-coach-card{position:fixed;pointer-events:auto;width:min(336px,calc(100vw - 20px));background:var(--card);border:1.5px solid color-mix(in srgb,var(--gold) 70%,var(--line));border-radius:12px;padding:12px 13px;box-shadow:0 14px 36px rgba(0,0,0,.22);display:grid;gap:7px;transition:top .2s ease,left .2s ease}
+.az-coach-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.az-coach-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 15%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.01em}
+.az-coach-close{width:26px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:16px;line-height:1}
+.az-coach-close:hover{color:var(--ink);border-color:var(--moss);background:var(--soft)}
+.az-coach-title{margin:0;font:700 15px/1.3 "Noto Serif",Georgia,serif;color:var(--ink)}
+.az-coach-desc{margin:0;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.az-coach-tip{font-size:11.5px;color:var(--moss);background:color-mix(in srgb,var(--soft) 52%,var(--card));border-radius:7px;padding:5px 8px;line-height:1.4}
+.az-coach-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px dashed var(--line)}
+.az-coach-actions{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.az-coach-actions button{font-size:12px;padding:4px 10px;border-radius:7px}
+.az-coach-opt{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:11px;color:var(--mute);cursor:pointer}
+.az-coach-opt input{width:auto;margin:0;accent-color:var(--moss)}
+@media(prefers-reduced-motion:reduce){.az-arrow-path,.az-spotlight-ring{animation:none}}
 @media(max-width:640px){
-  .guide-grid,.settings-grid,.settings-checks{grid-template-columns:1fr}
+  .guide-grid,.guide-az-steps,.settings-grid,.settings-checks{grid-template-columns:1fr}
   .notif-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .az-coach-card{width:min(340px,calc(100vw - 16px));padding:10px 12px}
 }
 
 /* === GIAO DIỆN MỚI: old (Umber / Caramel / Oat / Cream) === */
@@ -1100,9 +1140,26 @@ body.old-mode .notif-stat-card{
   border-radius:12px;
   background:color-mix(in srgb,var(--old-cream) 45%,var(--card));
 }
+body.old-mode .guide-az-hero{
+  border-radius:14px;
+  border-color:color-mix(in srgb,var(--gold) 55%,var(--old-latte));
+  background:color-mix(in srgb,var(--old-cream) 78%,var(--card));
+}
 body.old-mode .guide-item-btn,
+body.old-mode .guide-az-step-btn,
 body.old-mode .notif-card{
   border-radius:10px;
+}
+body.old-mode .az-coach-card{
+  border-radius:14px;
+  border-color:var(--gold);
+  background:var(--card);
+  box-shadow:0 16px 38px rgba(74,53,40,.24);
+}
+body.old-mode .az-coach-badge{
+  background:var(--old-cream);
+  border-color:var(--gold);
+  color:var(--gold);
 }
 body.old-mode .anniv-tabs{
   display:inline-flex;
@@ -1405,6 +1462,38 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
 <div id="infom"><section class="info-doc"><div class="info-top"><span id="infoLine"></span><span id="infoSaveState">Tự lưu trên thiết bị này</span><button type="button" class="modal-close-x is-inline" data-a="infoClose" aria-label="Đóng" title="Đóng (Esc)">×</button></div><div class="info-title serif">Thông tin</div><p class="note info-hint">Ghi thông tin, nguồn tư liệu hoặc ghi chú riêng cho dòng truyền thừa này. Nội dung tự lưu khi bạn nhập.</p><div class="milestone-panel"><div class="milestone-head"><b>Mốc kỷ niệm của dòng</b><button data-a="milestoneAdd">Thêm mốc</button></div><p class="note">Ghi ngày thành lập, khai sơn, khánh thành, truyền kệ hoặc kỷ niệm khác. Ngày có thể nhập tự do, kể cả 15/03/ÂL hoặc chỉ năm.</p><div class="advgrid"><div><label>Lọc loại mốc</label><select id="milestoneFilterType"><option value="">Tất cả loại</option><option>Thành lập</option><option>Khai sơn</option><option>Khánh thành</option><option>Truyền kệ</option><option>Kỷ niệm khác</option></select></div><div><label>Sắp xếp thời gian</label><select id="milestoneOrder"><option value="asc">Cũ đến mới</option><option value="desc">Mới đến cũ</option></select></div></div><ul id="milestoneList" class="milestone-items"></ul><div id="milestoneForm" class="milestone-form" hidden><input id="milestoneEditId" type="hidden"><label>Tên mốc *</label><input id="milestoneTitle" placeholder="Ví dụ: Thành lập đạo tràng Linh Phong"><div class="advgrid"><div><label>Loại mốc</label><select id="milestoneType"><option>Thành lập</option><option>Khai sơn</option><option>Khánh thành</option><option>Truyền kệ</option><option>Kỷ niệm khác</option></select></div><div><label>Ngày / năm</label><input id="milestoneDate" placeholder="15/03/ÂL hoặc 1924"></div></div><label>Chùa / địa điểm</label><input id="milestonePlace" placeholder="Có thể nhập tự do"><label>Vị liên quan (không bắt buộc)</label><select id="milestonePerson"></select><label>Nguồn tư liệu / bối cảnh</label><textarea id="milestoneNote" rows="2"></textarea><div class="milestone-actions"><button class="pri" data-a="milestoneSave">Lưu mốc</button><button data-a="milestoneCancel">Hủy</button></div></div></div><section class="source-library-panel" aria-labelledby="sourceLibraryTitle"><div class="source-library-head"><div><b id="sourceLibraryTitle">Thư viện tư liệu của dòng</b><p class="note">Thêm mỗi tư liệu một lần rồi gắn vào các dữ kiện trong hồ sơ thành viên.</p></div><button class="pri" data-a="sourceAdd">Thêm tư liệu</button></div><ul id="sourceList" class="source-list"></ul><form id="sourceForm" class="source-form" hidden><input id="sourceEditId" type="hidden"><div class="source-form-grid"><div><label for="sourceType">Loại tư liệu</label><select id="sourceType"><option value="book">Sách / kỷ yếu</option><option value="document">Văn bản / hồ sơ</option><option value="inscription">Bia / minh văn</option><option value="archive">Lưu trữ</option><option value="web">Trang web</option><option value="oral">Lời kể / truyền khẩu</option><option value="other">Khác</option></select></div><div><label for="sourceReliability">Đánh giá nguồn</label><select id="sourceReliability"><option value="unknown">Chưa đánh giá</option><option value="high">Độ tin cậy cao</option><option value="medium">Độ tin cậy vừa</option><option value="low">Độ tin cậy thấp</option></select></div><div class="wide"><label for="sourceTitle">Tên tài liệu / nhan đề *</label><input id="sourceTitle" required></div><div><label for="sourceCreator">Tác giả / cơ quan / người cung cấp</label><input id="sourceCreator"></div><div><label for="sourcePublisher">Nhà xuất bản / bộ sưu tập</label><input id="sourcePublisher"></div><div><label for="sourceIssued">Năm xuất bản / lập tư liệu</label><input id="sourceIssued" placeholder="Ví dụ: 1987"></div><div><label for="sourceIdentifier">Mã hồ sơ / nơi lưu / số hiệu</label><input id="sourceIdentifier"></div><div class="wide"><label for="sourceUrl">Đường dẫn</label><input id="sourceUrl" type="url" placeholder="https://…"></div><div><label for="sourceLanguage">Ngôn ngữ</label><input id="sourceLanguage" placeholder="Ví dụ: tiếng Việt, chữ Hán"></div><div class="wide"><label for="sourceNote">Ghi chú về tư liệu</label><textarea id="sourceNote" rows="2"></textarea></div></div><div class="btns"><button type="button" class="pri" data-a="sourceSave">Lưu tư liệu</button><button type="button" data-a="sourceCancel">Hủy</button></div></form></section><div class="ed info-editor"><div class="tb" id="infoToolbar"></div><div id="infoBody" class="nt rich-editor-content" contenteditable="true" data-ph="Gõ / để tạo tiêu đề, danh sách, trích dẫn…"></div></div></section></div>
 <div id="notesm" role="dialog" aria-modal="true" aria-label="Ghi chú"><div class="notes-app"><header class="notes-head"><div><b id="notesLine" class="serif">Ghi chú</b><div id="notesSaveState" class="note">Tự lưu trên thiết bị này</div></div><button type="button" class="modal-close-x is-inline" data-a="notesClose" aria-label="Đóng" title="Đóng (Esc)">×</button></header><div class="notes-layout"><aside class="notes-sidebar"><div class="notes-side-actions"><button class="pri" data-a="noteNew">＋ Ghi chú</button><input id="notesSearch" type="search" placeholder="Tìm ghi chú" aria-label="Tìm ghi chú"></div><div id="notesList" class="notes-list"></div></aside><section class="notes-editor"><div class="notes-editor-head"><input id="noteTitle" aria-label="Tiêu đề ghi chú" placeholder="Tiêu đề"><div class="note-export-tools" aria-label="Xuất ghi chú"><button data-a="exportNotePNG" disabled>PNG</button><button data-a="exportNotePDF" disabled>PDF</button><button data-a="exportNoteDOC" disabled>DOC</button></div><div class="notes-reminder"><label for="noteReminder">Nhắc tôi</label><input id="noteReminder" type="datetime-local" aria-label="Thời điểm nhắc ghi chú"><button data-a="noteReminderClear" title="Xóa thời điểm nhắc">×</button><button class="dng" data-a="noteDelete" title="Xóa ghi chú hiện tại">Xóa</button></div></div><div id="noteReminderStatus" class="note notes-reminder-status" aria-live="polite"></div><div class="ed notes-rich-editor"><div class="tb" id="notesToolbar"></div><div id="noteBody" class="nt rich-editor-content" contenteditable="true" data-ph="Bắt đầu viết ghi chú…"></div></div><div class="notes-foot note">Tự lưu trên thiết bị này. Nhắc sẽ báo khi ứng dụng đang mở.</div></section></div></div></div>
 <div id="im"><div><button type="button" class="modal-close-x" data-a="inviteClose" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Mời tham gia chỉnh sửa</b><p class="note">Trình duyệt sẽ tải bản HTML của dòng hiện tại để bạn đính kèm vào thư Gmail. Người nhận có thể chỉnh sửa bản riêng rồi gửi lại; các thay đổi không tự đồng bộ giữa nhiều máy.</p><label>Địa chỉ Gmail</label><input id="inviteEmail" type="email" placeholder="ten@gmail.com"><div class="btns"><button class="pri" data-a="inviteSend">Tải file và soạn thư Gmail</button></div></div></div>
+<div id="azTourLayer" class="az-tour-layer" hidden aria-live="polite">
+  <svg id="azTourArrowSvg" class="az-arrow-svg" aria-hidden="true">
+    <defs>
+      <marker id="azTourArrowHead" viewBox="0 0 14 14" refX="10.5" refY="7" markerWidth="9" markerHeight="9" orient="auto">
+        <path d="M1.5 1.5 L12.5 7 L1.5 12.5 L4.2 7 Z" fill="var(--gold)"/>
+      </marker>
+    </defs>
+    <path id="azTourArrowHalo" class="az-arrow-halo" d="" hidden/>
+    <path id="azTourArrowPath" class="az-arrow-path" d="" marker-end="url(#azTourArrowHead)" hidden/>
+    <circle id="azTourArrowOrigin" class="az-arrow-dot" cx="0" cy="0" r="4.5" hidden/>
+  </svg>
+  <div id="azTourHighlight" class="az-spotlight-ring" hidden aria-hidden="true"></div>
+  <section id="azTourCard" class="az-coach-card" role="dialog" aria-label="Hướng dẫn tạo dòng truyền thừa mới">
+    <div class="az-coach-head">
+      <span id="azTourBadge" class="az-coach-badge">Bước 1 / 7</span>
+      <button type="button" class="az-coach-close" data-a="azTourClose" aria-label="Đóng hướng dẫn" title="Đóng hướng dẫn (Esc)">×</button>
+    </div>
+    <h3 id="azTourTitle" class="az-coach-title"></h3>
+    <p id="azTourDesc" class="az-coach-desc"></p>
+    <div id="azTourTip" class="az-coach-tip" hidden></div>
+    <div class="az-coach-foot">
+      <label class="az-coach-opt" title="Bật/tắt tự động hiện hướng dẫn khi tạo dòng truyền thừa mới">
+        <input type="checkbox" id="azTourAutoCheck" checked>
+        <span>Hướng dẫn tạo mới</span>
+      </label>
+      <div class="az-coach-actions">
+        <button type="button" id="azTourPrevBtn" data-a="azTourPrev">← Trước</button>
+        <button type="button" id="azTourNextBtn" class="pri" data-a="azTourNext">Tiếp →</button>
+      </div>
+    </div>
+  </section>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="text/plain" id="tt-main">/* === STORE: dữ liệu, lưu trữ localStorage và chỉ mục/cache === */
 /* === VERSION & CHANGELOG: đọc từ src/version.ts thông qua window.__APP_META__ === */
@@ -1448,7 +1537,7 @@ function toggleSearch(){if(!searchOpen){setSearchOpen(true,true);return}if(isMob
 function closeSearchAndReset(){const input=$('#q');if(input&&input.value){input.value='';q='';_queryCache=null;si=0;syncSearchToggleState();updateSearchHighlights()}else{const results=$('#searchResults');if(results)results.hidden=true}setSearchOpen(false)}
 syncSearchPlacement();
 window.addEventListener('resize',syncSearchPlacement,{passive:true});
-function setQuickCreateOpen(open,immediate=false){const active=!!cur&&!document.body.classList.contains('home')&&!presentationMode,next=!!(open&&active);quickCreateOpen=next;if(quickCreateCloseTimer){clearTimeout(quickCreateCloseTimer);quickCreateCloseTimer=null}const btn=$('#quickCreateBtn'),menu=$('#quickCreateMenu');if(btn){btn.setAttribute('aria-expanded',String(next));const label=next?'Đóng menu tạo mới':'Tạo mới nhanh';btn.title=label;btn.setAttribute('aria-label',label)}if(!menu)return;if(next){if(searchOpen)setSearchOpen(false);menu.hidden=false;if(immediate){menu.classList.add('is-open')}else{void menu.offsetWidth;requestAnimationFrame(()=>{if(quickCreateOpen)menu.classList.add('is-open')})}}else{menu.classList.remove('is-open');if(immediate){menu.hidden=true}else{quickCreateCloseTimer=setTimeout(()=>{if(!quickCreateOpen)menu.hidden=true;quickCreateCloseTimer=null},220)}}}
+function setQuickCreateOpen(open,immediate=false){const active=!!cur&&!document.body.classList.contains('home')&&!presentationMode,next=!!(open&&active);quickCreateOpen=next;if(quickCreateCloseTimer){clearTimeout(quickCreateCloseTimer);quickCreateCloseTimer=null}const btn=$('#quickCreateBtn'),menu=$('#quickCreateMenu');if(btn){btn.setAttribute('aria-expanded',String(next));const label=next?'Đóng menu tạo mới':'Tạo mới nhanh';btn.title=label;btn.setAttribute('aria-label',label)}if(!menu){if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync();return}if(next){if(searchOpen)setSearchOpen(false);menu.hidden=false;if(immediate){menu.classList.add('is-open');if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync()}else{void menu.offsetWidth;requestAnimationFrame(()=>{if(quickCreateOpen)menu.classList.add('is-open');if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync()});if(typeof azTourState!=='undefined'&&azTourState.active)setTimeout(scheduleAZTourSync,230)}}else{menu.classList.remove('is-open');if(immediate){menu.hidden=true;if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync()}else{quickCreateCloseTimer=setTimeout(()=>{if(!quickCreateOpen)menu.hidden=true;quickCreateCloseTimer=null;if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync()},220)}}}
 function toggleQuickCreate(){setQuickCreateOpen(!quickCreateOpen)}
 function closeAllToolMenus(){document.querySelectorAll('.tool-menu[open],.tool-submenu[open]').forEach(el=>el.open=false)}
 let generationWindow={from:'',to:''},branchWindowId='';
@@ -1760,13 +1849,62 @@ function openNotifModal(){
   renderNotifModal();
 }
 
+const NEW_LINE_GUIDE_KEY='truyenthua-new-line-guide';
+function isNewLineGuideEnabled(){
+  try{
+    const hyd=window.__TT_HYDRATED;
+    if(hyd&&Object.prototype.hasOwnProperty.call(hyd,NEW_LINE_GUIDE_KEY)){
+      const v=String(hyd[NEW_LINE_GUIDE_KEY]??'1').trim();
+      if(v==='0'||v==='false')return false;
+      return true;
+    }
+    const raw=localStorage.getItem(NEW_LINE_GUIDE_KEY);
+    if(raw!==null){
+      const v=String(raw).trim();
+      if(v==='0'||v==='false')return false;
+      return true;
+    }
+  }catch(e){}
+  const embedded=window.__TRUYENTHUA_SHARE_DATA__;
+  if(embedded&&Object.prototype.hasOwnProperty.call(embedded,NEW_LINE_GUIDE_KEY)){
+    const v=String(embedded[NEW_LINE_GUIDE_KEY]);
+    if(v==='0'||v==='false')return false;
+  }
+  return true;
+}
+function setNewLineGuideEnabled(enabled){
+  const on=!!enabled;
+  try{localStorage.setItem(NEW_LINE_GUIDE_KEY,on?'1':'0')}catch(e){}
+  if(ttdOn())ttdFlush(true);
+  const sChk=$('#settingNewLineGuide');if(sChk)sChk.checked=on;
+  const cChk=$('#azTourAutoCheck');if(cChk)cChk.checked=on;
+  if(!on&&typeof azTourState!=='undefined'&&azTourState.active&&azTourState.auto){
+    stopAZTour(true);
+  }
+}
+
 function renderSettingsModal(){
   const body=$('#settingBody');if(!body)return;
-  const plan=loadBackupPlan(),ab=abCfg(),nextDt=nextScheduledDate(plan),locked=cur&&isLineLocked(cur),protectedLine=cur&&lineHasPassword(cur);
+  const plan=loadBackupPlan(),ab=abCfg(),nextDt=nextScheduledDate(plan),locked=cur&&isLineLocked(cur),protectedLine=cur&&lineHasPassword(cur),newLineGuideOn=isNewLineGuideEnabled();
   const lastDlText=plan.lastDownloadAt?recoveryDate(plan.lastDownloadAt):'Chưa từng tải .json';
   const lastSnapTs=Math.max(plan.lastSnapshotAt||0,ttdS.abLast||0);
   const lastSnapText=lastSnapTs?recoveryDate(lastSnapTs):'Chưa có';
   body.innerHTML=`
+    <section class="settings-group">
+      <h3 class="settings-group-title">Hướng dẫn thao tác</h3>
+      <div class="settings-checks settings-checks-single">
+        <label class="settings-check" for="settingNewLineGuide">
+          <input type="checkbox" id="settingNewLineGuide" ${newLineGuideOn?'checked':''}>
+          <span class="settings-check-copy">
+            <span class="settings-check-title">Hướng dẫn tạo mới</span>
+            <span class="settings-check-sub">Tự động hiện mũi tên &amp; chỉ dẫn từng bước khi tạo dòng truyền thừa mới (chế độ mặc định: Bật).</span>
+          </span>
+        </label>
+      </div>
+      <div class="btns" style="margin-top:9px">
+        <button type="button" data-a="startAZTourFromSettings">▶ Bắt đầu hướng dẫn A–Z</button>
+      </div>
+    </section>
     <section class="settings-group">
       <h3 class="settings-group-title">Kế hoạch sao lưu định kỳ</h3>
       <div class="settings-grid">
@@ -1940,16 +2078,477 @@ const GUIDE_SECTIONS=[
     ]
   }
 ];
+const GUIDE_AZ_STEPS=[
+  {step:0,badge:'Bước 1',title:'Từ Trang chủ nhấn “+ Dòng truyền thừa mới”',desc:'Về màn hình Trang chủ để bấm nút + Dòng truyền thừa mới.',keys:'a-z trang chu tao dong moi bat dau'},
+  {step:1,badge:'Bước 2',title:'Đặt Tên dòng & Mô tả rồi Lưu',desc:'Điền tên dòng truyền thừa, tông phái hoặc nguồn gốc rồi nhấn Lưu.',keys:'ten dong mo ta luu khoi tao'},
+  {step:2,badge:'Bước 3',title:'Nhấn nút “+” góc phải → Thêm thành viên',desc:'Mở thực đơn tạo nhanh (+) ở góc trên bên phải để thêm Tổ đầu dòng.',keys:'nut cong quick create them thanh vien to dau dong'},
+  {step:3,badge:'Bước 4',title:'Nhập Pháp danh, sinh/tịch, chùa & Lưu',desc:'Điền hồ sơ vị Tổ Đời 1 bên bảng phải rồi bấm nút Lưu ở cuối bảng.',keys:'phap danh sinh vien tich chua tru xu ho so luu'},
+  {step:4,badge:'Bước 5',title:'Chọn vị Tổ → nhấn “Thêm đệ tử”',desc:'Từ hồ sơ vừa lưu, bấm Thêm đệ tử để tự gắn Bổn sư và nối Đời 2.',keys:'them de tu bon su noi doi thu 2'},
+  {step:6,badge:'Bước 6',title:'Viết Thông tin dòng & Xuất file .json',desc:'Bổ sung sử liệu ở mục Thông tin và xuất .json để sao lưu an toàn.',keys:'thong tin xuat json sao luu hoan tat'}
+];
 function renderGuideModal(query=''){
   const box=$('#guideSections');if(!box)return;
   const nq=nz(query).trim();
+  const azHeroMatches=!nq||nz('Huong dan tu dau cho nguoi moi tao dong truyen thua moi tu A-Z mui ten truc tiep').includes(nq);
+  const azMatchedSteps=GUIDE_AZ_STEPS.filter(st=>azHeroMatches||nz(st.badge+' '+st.title+' '+st.desc+' '+st.keys).includes(nq));
+  const azBlock=azMatchedSteps.length?`<section class="guide-az-hero">
+    <div class="guide-az-head">
+      <div>
+        <h3>Hướng dẫn tạo dòng truyền thừa mới từ A–Z</h3>
+        <p class="guide-az-sub">Lộ trình dành cho người mới: bật chỉ dẫn tương tác kèm mũi tên trực tiếp ngay trên giao diện để thao tác từng bước.</p>
+      </div>
+      <button type="button" class="pri guide-az-cta" data-a="startAZTour">▶ Bắt đầu từ đầu (A–Z)</button>
+    </div>
+    <div class="guide-az-steps">${azMatchedSteps.map(st=>`<button type="button" class="guide-az-step-btn" data-az-step="${st.step}"><span class="guide-az-step-top"><span class="guide-az-num">${esc(st.badge)}</span><span class="guide-az-arrow-tag">Chỉ dẫn trực tiếp ↗</span></span><span class="guide-item-top"><span>${esc(st.title)}</span></span><span class="guide-item-desc">${esc(st.desc)}</span></button>`).join('')}</div>
+  </section>`:'';
   const blocks=GUIDE_SECTIONS.map(sec=>{
     const secHit=!nq||nz(sec.title+' '+sec.sub).includes(nq);
     const items=sec.items.filter(it=>secHit||nz(it.title+' '+it.desc+' '+it.keys).includes(nq));
     if(!items.length)return '';
     return `<section class="guide-section"><div class="guide-section-head"><h3>${esc(sec.title)}</h3><span class="guide-section-sub">${esc(sec.sub)}</span></div><div class="guide-grid">${items.map(it=>`<button type="button" class="guide-item-btn" data-guide-go="${esc(it.go)}"><span class="guide-item-top"><span>${esc(it.title)}</span><span class="guide-item-go">Đi tới →</span></span><span class="guide-item-desc">${esc(it.desc)}</span></button>`).join('')}</div></section>`;
   }).filter(Boolean);
-  box.innerHTML=blocks.length?blocks.join(''):'<div class="note" style="padding:16px 4px;text-align:center">Không tìm thấy mục hướng dẫn phù hợp. Thử từ khóa khác (vd: thêm vị, Y Chỉ Sư, 3D, sao lưu).</div>';
+  const allHtml=[azBlock,...blocks].filter(Boolean).join('');
+  box.innerHTML=allHtml||'<div class="note" style="padding:16px 4px;text-align:center">Không tìm thấy mục hướng dẫn phù hợp. Thử từ khóa khác (vd: tạo dòng mới, thêm vị, Y Chỉ Sư, 3D, sao lưu).</div>';
+}
+function openGuideModal(){
+  closeProfileSheetOnMobile(false);
+  if(window.innerWidth<=760)setTreeSidebarOpen(false);
+  const inp=$('#guideSearchInput');if(inp)inp.value='';
+  renderGuideModal('');
+  $('#guidem')?.classList.add('open');
+  requestAnimationFrame(()=>inp?.focus());
+}
+
+/* === HƯỚNG DẪN TƯƠNG TÁC TRỰC TIẾP TẠO DÒNG MỚI (A–Z + MŨI TÊN CHỈ DẪN) === */
+const azTourState={active:false,step:0,auto:false,dismissedLines:new Set(),raf:0};
+const AZ_TOUR_STEPS=[
+  {
+    id:'home_new',
+    badge:'Bước 1 / 7 · Trang chủ',
+    title:'Tạo dòng truyền thừa mới',
+    desc:'Nhấn nút “+ Dòng truyền thừa mới” trên màn hình chính để khởi tạo cây truyền thừa của bạn.',
+    tip:'Mũi tên đang trỏ vào thẻ tạo mới ở Trang chủ.',
+    prepare(){
+      if(cur||!document.body.classList.contains('home'))goHome();
+      requestAnimationFrame(()=>{
+        const card=$('#hm .card-new[data-a="newl"]');
+        card?.scrollIntoView({inline:'nearest',block:'nearest'});
+      });
+    },
+    resolve(){
+      const btn=$('#hm .card-new-btn[data-a="newl"]')||$('#hm .card-new[data-a="newl"]');
+      return {target:btn};
+    }
+  },
+  {
+    id:'line_modal',
+    badge:'Bước 2 / 7 · Đặt tên dòng',
+    title:'Nhập Tên dòng & Mô tả rồi Lưu',
+    desc:'Điền tên dòng truyền thừa (bắt buộc) và mô tả tông phái nếu có, sau đó nhấn nút “Lưu”.',
+    tip:'Ô Tên dòng không được để trống.',
+    prepare(){
+      if(!$('#lm')?.classList.contains('open'))lopen(null);
+    },
+    resolve(){
+      const modal=$('#lm');
+      if(!modal?.classList.contains('open'))return {target:$('#hm .card-new-btn[data-a="newl"]')||$('#hm .card-new[data-a="newl"]')};
+      const nameInput=$('#ln1');
+      if(nameInput&&!nameInput.value.trim()){
+        return {
+          target:nameInput,
+          title:'Nhập Tên dòng truyền thừa',
+          desc:'Gõ tên dòng vào ô này (ví dụ: Dòng Thiền Lâm Tế – Chùa A), có thể bổ sung mô tả ở ô bên dưới.',
+          tip:'Nhập xong tên dòng, mũi tên sẽ tự chuyển xuống nút Lưu.'
+        };
+      }
+      return {
+        target:$('#lm [data-a="lsv"]'),
+        title:'Nhấn “Lưu” để mở dòng mới',
+        desc:'Tên dòng đã sẵn sàng. Nhấn nút “Lưu” để vào giao diện dựng sơ đồ cây.',
+        tip:'Sau khi lưu, hệ thống sẽ chuyển thẳng sang Bước 3.'
+      };
+    }
+  },
+  {
+    id:'quick_create',
+    badge:'Bước 3 / 7 · Thêm Tổ đầu dòng',
+    title:'Nhấn nút “+” ở góc trên bên phải',
+    desc:'Nhấn biểu tượng dấu cộng (+) để mở menu tạo nhanh và chọn “Thêm thành viên” cho vị Tổ đầu tiên.',
+    tip:'Trong dòng mới chưa có thành viên nào, hãy tạo Tổ Đời 1 trước.',
+    prepare(){
+      if(!cur)return false;
+      document.querySelectorAll('#guidem,#settingm,#notifm,#changelogm,#lm,#md').forEach(el=>el.classList.remove('open'));
+    },
+    resolve(){
+      const menu=$('#quickCreateMenu');
+      if(menu&&!menu.hidden){
+        return {
+          target:$('#quickCreateMenu [data-a="addroot"]'),
+          title:'Chọn “Thêm thành viên”',
+          desc:'Nhấn vào mục “Thêm thành viên” để mở biểu mẫu nhập hồ sơ Tổ đầu dòng (Đời 1).',
+          tip:'Các mục Thêm thông tin / Thêm ghi chú có thể bổ sung sau.'
+        };
+      }
+      return {target:$('#quickCreateBtn')};
+    }
+  },
+  {
+    id:'first_member_form',
+    badge:'Bước 4 / 7 · Hồ sơ Tổ Đời 1',
+    title:'Điền Pháp danh & thông tin vị Tổ',
+    desc:'Nhập Pháp danh (bắt buộc), ngày sinh/viên tịch, chùa trú xứ… bên bảng phải rồi cuộn xuống cuối bảng nhấn “Lưu”.',
+    tip:'Mục Đời tự động là Đời thứ 1 cho vị Tổ đầu tiên.',
+    prepare(){
+      if(!cur)return false;
+      if(!ed){setQuickCreateOpen(false,true);ed={id:null,d:{status:'ok',links:[]}};photo=null;panel()}
+    },
+    resolve(){
+      const nameInput=$('#pn [data-f="name"]'),saveBtn=$('#pn [data-a="sv"]'),pn=$('#pn');
+      if(!ed||!pn?.classList.contains('open'))return {target:$('#quickCreateBtn')};
+      const hasName=!!(nameInput&&nameInput.value.trim());
+      if(!hasName){
+        return {
+          target:nameInput||pn,
+          title:'Nhập Pháp danh Tổ đầu dòng',
+          desc:'Gõ Pháp danh vào ô này, sau đó bổ sung Pháp tự, năm sinh/viên tịch hoặc nơi gắn bó nếu có.',
+          tip:'Nhập xong Pháp danh, kéo xuống cuối bảng để bấm Lưu.'
+        };
+      }
+      if(saveBtn&&document.activeElement!==nameInput){
+        const pr=pn.getBoundingClientRect(),sr=saveBtn.getBoundingClientRect();
+        if(sr.top>=pr.top-8&&sr.bottom<=pr.bottom+8){
+          return {
+            target:saveBtn,
+            title:'Nhấn “Lưu” để đưa vị Tổ lên cây',
+            desc:'Khi đã điền đủ thông tin cần thiết, nhấn “Lưu” để hoàn tất vị Tổ Đời 1.',
+            tip:'Có thể bấm Sửa lại bất kỳ lúc nào.'
+          };
+        }
+      }
+      return {
+        target:pn,
+        clampSide:'bottom',
+        title:'Hoàn tất hồ sơ & nhấn “Lưu”',
+        desc:'Điền thêm chi tiết nếu cần rồi cuộn xuống cuối bảng bên phải và nhấn nút “Lưu”.',
+        tip:'Pháp danh đã có — cuộn xuống đáy bảng để nhấn Lưu.'
+      };
+    }
+  },
+  {
+    id:'add_disciple',
+    badge:'Bước 5 / 7 · Nối Đời thứ 2',
+    title:'Nhấn “Thêm đệ tử” từ hồ sơ vị Tổ',
+    desc:'Chọn vị vừa tạo rồi nhấn nút “Thêm đệ tử” để tạo người kế thừa (Đời 2). Bổn sư sẽ được tự động gắn sẵn.',
+    tip:'Bạn có thể nhấn “Thêm đệ tử” nhiều lần để thêm đồng môn.',
+    prepare(){
+      if(!cur)return false;
+      if(!P.length){return 'redirect:2'}
+      if(ed){ed=null}
+      if(!sel||!by(sel))open(P[0].id);
+      else panel();
+    },
+    resolve(){
+      const addBtn=$('#pn [data-a="add"]');
+      if(addBtn)return {target:addBtn};
+      const firstNode=$('#cv .node');
+      return {
+        target:firstNode||$('#cv'),
+        title:'Chọn vị Tổ trên cây để mở hồ sơ',
+        desc:'Nhấn trực tiếp vào thẻ vị Tổ trên sơ đồ, sau đó bấm nút “Thêm đệ tử”.',
+        tip:'Nhấn thẻ thành viên để mở lại bảng chi tiết bên phải.'
+      };
+    }
+  },
+  {
+    id:'second_member_form',
+    badge:'Bước 6 / 7 · Hồ sơ Đệ tử',
+    title:'Nhập Pháp danh Đệ tử & Lưu',
+    desc:'Bổn sư đã được chọn sẵn trong biểu mẫu. Hãy nhập Pháp danh vị đệ tử rồi nhấn “Lưu” ở cuối bảng.',
+    tip:'Sau khi lưu, đường nối Đời 1 → Đời 2 sẽ hiện trên cây.',
+    prepare(){
+      if(!cur)return false;
+      if(!P.length)return 'redirect:2';
+      if(!ed){
+        const parent=by(sel)||P[0];
+        if(parent){sel=parent.id;ed={id:null,lt:parent.id,d:{status:'ok',teacher:parent.id,place:parent.place||'',sect:parent.sect||'',links:[]}};photo=null;panel()}
+      }
+    },
+    resolve(){
+      const nameInput=$('#pn [data-f="name"]'),saveBtn=$('#pn [data-a="sv"]'),pn=$('#pn');
+      if(!ed||!pn?.classList.contains('open'))return {target:$('#pn [data-a="add"]')||$('#cv .node')};
+      const hasName=!!(nameInput&&nameInput.value.trim());
+      if(!hasName){
+        return {
+          target:nameInput||pn,
+          title:'Nhập Pháp danh Đệ tử (Đời 2)',
+          desc:'Điền Pháp danh vị đệ tử kế tiếp rồi bổ sung năm sinh, chùa hoặc sự kiện đời tu.',
+          tip:'Trường “Bổn sư” đã tự động liên kết với vị trước.'
+        };
+      }
+      if(saveBtn&&document.activeElement!==nameInput){
+        const pr=pn.getBoundingClientRect(),sr=saveBtn.getBoundingClientRect();
+        if(sr.top>=pr.top-8&&sr.bottom<=pr.bottom+8){
+          return {
+            target:saveBtn,
+            title:'Nhấn “Lưu” để nối lên sơ đồ',
+            desc:'Nhấn “Lưu” để hiển thị nhánh truyền thừa đầu tiên trên sơ đồ cây.',
+            tip:'Nhấn Tiếp → nếu muốn xem bước sao lưu cuối cùng.'
+          };
+        }
+      }
+      return {
+        target:pn,
+        clampSide:'bottom',
+        title:'Cuộn xuống cuối bảng nhấn “Lưu”',
+        desc:'Hoàn tất thông tin đệ tử rồi cuộn xuống cuối bảng bên phải và nhấn “Lưu”.',
+        tip:'Xong bước này cây đã có tối thiểu 2 đời.'
+      };
+    }
+  },
+  {
+    id:'info_and_backup',
+    badge:'Bước 7 / 7 · Hoàn thiện & An toàn',
+    title:'Ghi Thông tin dòng & Xuất file sao lưu',
+    desc:'Cây đã khởi tạo xong! Nhấn nút “Xuất cây” (góc trên phải) để tải file .json sao lưu định kỳ, hoặc mở mục Thông tin trong nút “+”.',
+    tip:'Dữ liệu được lưu trên trình duyệt — nên tải .json giữ một bản dự phòng ngoài máy.',
+    prepare(){
+      if(!cur)return false;
+      if(ed){ed=null;panel()}
+    },
+    resolve(){
+      return {target:$('#headerExportBtn')||$('#quickCreateBtn')};
+    }
+  }
+];
+function clearAZTourGraphics(){
+  const ring=$('#azTourHighlight'),halo=$('#azTourArrowHalo'),path=$('#azTourArrowPath'),dot=$('#azTourArrowOrigin');
+  if(ring)ring.hidden=true;
+  if(halo){halo.hidden=true;halo.setAttribute('d','')}
+  if(path){path.hidden=true;path.setAttribute('d','')}
+  if(dot)dot.hidden=true;
+}
+function stopAZTour(dismissCurrent=false){
+  if(dismissCurrent&&cur)azTourState.dismissedLines.add(String(cur));
+  azTourState.active=false;
+  azTourState.auto=false;
+  if(azTourState.raf){cancelAnimationFrame(azTourState.raf);azTourState.raf=0}
+  const layer=$('#azTourLayer');
+  if(layer)layer.hidden=true;
+  clearAZTourGraphics();
+}
+function startAZTour(stepIndex=0,{auto=false}={}){
+  let idx=Math.max(0,Math.min(AZ_TOUR_STEPS.length-1,Number(stepIndex)||0));
+  $('#guidem')?.classList.remove('open');
+  $('#settingm')?.classList.remove('open');
+  azTourState.active=true;
+  azTourState.auto=!!auto;
+  azTourState.step=idx;
+  const step=AZ_TOUR_STEPS[idx];
+  if(step.prepare){
+    const res=step.prepare();
+    if(res===false){
+      if(!cur){azTourState.active=false;toast('Bước này cần một dòng truyền thừa đang mở — bắt đầu từ Bước 1');return startAZTour(0,{auto})}
+      stopAZTour(false);
+      return;
+    }
+    if(typeof res==='string'&&res.startsWith('redirect:')){
+      idx=Number(res.split(':')[1])||0;
+      azTourState.step=idx;
+      AZ_TOUR_STEPS[idx]?.prepare?.();
+    }
+  }
+  if(cur)azTourState.dismissedLines.delete(String(cur));
+  const chk=$('#azTourAutoCheck');if(chk)chk.checked=isNewLineGuideEnabled();
+  const layer=$('#azTourLayer');if(layer)layer.hidden=false;
+  scheduleAZTourSync();
+}
+function scheduleAZTourSync(){
+  if(!azTourState.active)return;
+  if(azTourState.raf)cancelAnimationFrame(azTourState.raf);
+  azTourState.raf=requestAnimationFrame(()=>{azTourState.raf=0;syncAZTourPosition()});
+}
+function rectOverlapArea(a,b){
+  const x=Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left));
+  const y=Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
+  return x*y;
+}
+function syncAZTourPosition(){
+  const layer=$('#azTourLayer');
+  if(!azTourState.active||!layer){return}
+  if(document.querySelector('#guidem.open,#settingm.open,#notifm.open,#changelogm.open,#md.open,#em.open,#backupm.open,#exportPreview.open')){
+    layer.hidden=true;
+    return;
+  }
+  layer.hidden=false;
+  const step=AZ_TOUR_STEPS[azTourState.step];if(!step)return;
+  const resolved=step.resolve?step.resolve():{target:null};
+  const badgeEl=$('#azTourBadge'),titleEl=$('#azTourTitle'),descEl=$('#azTourDesc'),tipEl=$('#azTourTip');
+  const prevBtn=$('#azTourPrevBtn'),nextBtn=$('#azTourNextBtn'),card=$('#azTourCard'),ring=$('#azTourHighlight');
+  const halo=$('#azTourArrowHalo'),path=$('#azTourArrowPath'),dot=$('#azTourArrowOrigin');
+  if(badgeEl)badgeEl.textContent=resolved.badge||step.badge;
+  if(titleEl)titleEl.textContent=resolved.title||step.title;
+  if(descEl)descEl.textContent=resolved.desc||step.desc;
+  const tipText=resolved.tip!==undefined?resolved.tip:step.tip;
+  if(tipEl){tipEl.textContent=tipText||'';tipEl.hidden=!tipText}
+  if(prevBtn)prevBtn.disabled=azTourState.step<=0;
+  if(nextBtn){
+    const isLast=azTourState.step>=AZ_TOUR_STEPS.length-1;
+    nextBtn.textContent=isLast?'Hoàn tất':'Tiếp →';
+    nextBtn.dataset.a=isLast?'azTourClose':'azTourNext';
+  }
+  const vw=window.innerWidth,vh=window.innerHeight,pad=12,gap=16;
+  const target=resolved.target;
+  let tRect=null;
+  if(target&&target.isConnected){
+    const raw=target.getBoundingClientRect();
+    if(raw.width>0&&raw.height>0){
+      const left=Math.max(4,Math.min(vw-8,raw.left)),right=Math.max(left+4,Math.min(vw-4,raw.right));
+      const top=Math.max(4,Math.min(vh-8,raw.top)),bottom=Math.max(top+4,Math.min(vh-4,raw.bottom));
+      tRect={left,top,right,bottom,width:right-left,height:bottom-top,cx:(left+right)/2,cy:(top+bottom)/2};
+    }
+  }
+  if(ring){
+    if(tRect){
+      const rp=4;
+      ring.hidden=false;
+      ring.style.left=Math.max(2,tRect.left-rp)+'px';
+      ring.style.top=Math.max(2,tRect.top-rp)+'px';
+      ring.style.width=Math.min(vw-4,tRect.width+rp*2)+'px';
+      ring.style.height=Math.min(vh-4,tRect.height+rp*2)+'px';
+    }else ring.hidden=true;
+  }
+  if(!card)return;
+  card.style.left='-9999px';card.style.top='-9999px';
+  const cw=Math.min(card.offsetWidth||320,vw-pad*2),ch=card.offsetHeight||170;
+  let bestPos={left:Math.max(pad,Math.round((vw-cw)/2)),top:Math.max(pad,vh-ch-pad)};
+  if(tRect){
+    const candidates=[
+      {left:Math.max(pad,Math.min(vw-cw-pad,tRect.cx-cw/2)),top:tRect.bottom+gap+18},
+      {left:Math.max(pad,Math.min(vw-cw-pad,tRect.cx-cw/2)),top:tRect.top-ch-gap-18},
+      {left:tRect.left-cw-gap-18,top:Math.max(pad,Math.min(vh-ch-pad,tRect.cy-ch/2))},
+      {left:tRect.right+gap+18,top:Math.max(pad,Math.min(vh-ch-pad,tRect.cy-ch/2))},
+      {left:pad,top:vh-ch-pad},
+      {left:vw-cw-pad,top:vh-ch-pad},
+      {left:pad,top:pad}
+    ];
+    let bestScore=Infinity;
+    candidates.forEach((cand,idx)=>{
+      const cl=Math.max(pad,Math.min(vw-cw-pad,cand.left));
+      const ct=Math.max(pad,Math.min(vh-ch-pad,cand.top));
+      const cBox={left:cl,top:ct,right:cl+cw,bottom:ct+ch,cx:cl+cw/2,cy:ct+ch/2};
+      const overlap=rectOverlapArea(cBox,tRect);
+      const lmBox=$('#lm.open>div')?.getBoundingClientRect();
+      const lmOverlap=lmBox?rectOverlapArea(cBox,lmBox):0;
+      const dist=Math.hypot(cBox.cx-tRect.cx,cBox.cy-tRect.cy);
+      const score=overlap*1000+lmOverlap*80+dist+idx*10;
+      if(score<bestScore){bestScore=score;bestPos={left:Math.round(cl),top:Math.round(ct)}}
+    });
+  }
+  card.style.left=bestPos.left+'px';
+  card.style.top=bestPos.top+'px';
+  if(tRect&&halo&&path&&dot){
+    const cBox={left:bestPos.left,top:bestPos.top,right:bestPos.left+cw,bottom:bestPos.top+ch,cx:bestPos.left+cw/2,cy:bestPos.top+ch/2};
+    let tx=tRect.cx,ty=tRect.cy;
+    if(resolved.clampSide==='bottom'){tx=tRect.left+Math.min(tRect.width*0.4,120);ty=Math.min(vh-14,tRect.bottom-18)}
+    else{
+      const dx=tRect.cx-cBox.cx,dy=tRect.cy-cBox.cy;
+      if(Math.abs(dx)>Math.abs(dy)){
+        tx=dx>0?tRect.left-7:tRect.right+7;
+        ty=tRect.cy;
+      }else{
+        tx=tRect.cx;
+        ty=dy>0?tRect.top-7:tRect.bottom+7;
+      }
+    }
+    const edges=[
+      {x:cBox.cx,y:cBox.top,nx:0,ny:-1},
+      {x:cBox.cx,y:cBox.bottom,nx:0,ny:1},
+      {x:cBox.left,y:cBox.cy,nx:-1,ny:0},
+      {x:cBox.right,y:cBox.cy,nx:1,ny:0}
+    ];
+    let sx=cBox.cx,sy=cBox.top,nx=0,ny=-1,minD=Infinity;
+    edges.forEach(e=>{const d=Math.hypot(e.x-tx,e.y-ty);if(d<minD){minD=d;sx=e.x;sy=e.y;nx=e.nx;ny=e.ny}});
+    const dist=Math.hypot(tx-sx,ty-sy);
+    if(dist>=16){
+      const pull=Math.min(72,Math.max(22,dist*0.4));
+      const c1x=sx+nx*pull,c1y=sy+ny*pull;
+      const mx=(sx+tx)/2,my=(sy+ty)/2;
+      const c2x=(tx+mx)/2,c2y=(ty+my)/2;
+      const dAttr=`M${sx.toFixed(1)} ${sy.toFixed(1)} C${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+      halo.setAttribute('d',dAttr);halo.hidden=false;
+      path.setAttribute('d',dAttr);path.hidden=false;
+      dot.setAttribute('cx',sx.toFixed(1));dot.setAttribute('cy',sy.toFixed(1));dot.hidden=false;
+    }else{
+      halo.hidden=true;path.hidden=true;dot.hidden=true;
+    }
+  }else{
+    if(halo)halo.hidden=true;
+    if(path)path.hidden=true;
+    if(dot)dot.hidden=true;
+  }
+}
+function azTourHandleAppChange(eventKind){
+  if(eventKind==='lopen_new'){
+    if(azTourState.active||(isNewLineGuideEnabled()&&!azTourState.dismissedLines.has('home'))){
+      startAZTour(1,{auto:azTourState.active?azTourState.auto:true});
+    }
+    return;
+  }
+  if(eventKind==='line_created'){
+    azTourState.dismissedLines.delete(String(cur||''));
+    if(azTourState.active||isNewLineGuideEnabled()){
+      startAZTour(2,{auto:azTourState.active?azTourState.auto:true});
+    }
+    return;
+  }
+  if(eventKind==='open_empty_line'){
+    if(cur&&P.length===0&&!ed&&!azTourState.dismissedLines.has(String(cur))){
+      if(azTourState.active||isNewLineGuideEnabled()){
+        startAZTour(2,{auto:azTourState.active?azTourState.auto:true});
+      }
+    }else if(azTourState.active&&azTourState.step<=2&&cur&&P.length>0){
+      startAZTour(4,{auto:azTourState.auto});
+    }else if(azTourState.active){
+      scheduleAZTourSync();
+    }
+    return;
+  }
+  if(eventKind==='go_home'){
+    if(azTourState.active&&azTourState.step>1){
+      azTourState.step=0;
+      scheduleAZTourSync();
+    }else if(!azTourState.active&&LN.length===0&&isNewLineGuideEnabled()&&!azTourState.dismissedLines.has('home')){
+      startAZTour(0,{auto:true});
+    }else if(azTourState.active){
+      scheduleAZTourSync();
+    }
+    return;
+  }
+  if(!azTourState.active)return;
+  if(eventKind==='ed_open'){
+    if(azTourState.step<=3&&!ed?.id){
+      azTourState.step=(P.length===0||!ed?.lt)?3:5;
+    }
+    scheduleAZTourSync();
+    return;
+  }
+  if(eventKind==='member_saved'){
+    if(azTourState.step<=3&&P.length===1){
+      azTourState.step=4;
+    }else if(azTourState.step<=5&&P.length>=2){
+      azTourState.step=6;
+    }
+    scheduleAZTourSync();
+    return;
+  }
+  if(eventKind==='lmodal_closed'){
+    if(azTourState.step===1&&!cur){
+      if(azTourState.auto)stopAZTour(false);
+      else{azTourState.step=0;scheduleAZTourSync()}
+    }
+    return;
+  }
+  scheduleAZTourSync();
 }
 function openGuideModal(){
   closeProfileSheetOnMobile(false);
@@ -2607,8 +3206,8 @@ function hometownAddressRow(address=''){return `<div class="hometown-address-ite
 function hometownStayRow(stay={},index=0){const addresses=Array.isArray(stay.oldAddresses)?stay.oldAddresses:[],path=Array.isArray(stay.adminPath)?stay.adminPath:[],hasStructured=!!(stay.country||path.length);return `<div class="temple-stay-entry hometown-stay-entry" data-hometown-stay-row data-hometown-stay-id="${esc(stay.id||'')}" data-hometown-country="${esc(stay.country||'')}" data-hometown-path="${esc(JSON.stringify(path))}"><div class="temple-stay-title hometown-stay-title"><b>Quê quán ${index+1}</b><button type="button" class="dng" data-a="hometownStayRemove">Xóa</button></div><div class="wide"><label>Quê quán / địa danh *</label><div class="hometown-place-picker" data-hometown-picker><input type="search" data-hometown-country-search role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hometownCountryOptions-${index}" placeholder="Gõ tên quốc gia, tiếng Anh hoặc tên bản địa…" autocomplete="off" aria-label="Tìm quốc gia của quê quán"><div id="hometownCountryOptions-${index}" class="country-picker-options" data-hometown-country-options role="listbox" hidden></div><select data-hometown-country aria-label="Chọn quốc gia quê quán" hidden><option value="">— Chọn quốc gia —</option></select><div data-hometown-admin class="hometown-admin-picker"><div class="note">Chọn quốc gia để tải tỉnh/thành phố và xã/phường.</div></div><input type="hidden" data-hometown-stay-field="location" value="${esc(stay.location||'')}">${!hasStructured&&stay.location?`<div class="note" data-hometown-legacy>Địa danh đã ghi: ${esc(stay.location)} · Chọn địa giới phía trên để chuẩn hóa; địa chỉ cũ được giữ nguyên đến khi bạn chọn địa chỉ mới.</div>`:''}</div></div><div><label>Từ ngày</label><input type="date" data-hometown-stay-field="from" value="${esc(stay.from||'')}"></div><div><label>Đến ngày</label><input type="date" data-hometown-stay-field="to" value="${esc(stay.to||'')}"></div><div class="wide"><label>Địa chỉ cũ</label><div class="hometown-address-list">${(addresses.length?addresses:['']).map(address=>hometownAddressRow(address)).join('')}</div><div class="hometown-address-actions"><button type="button" data-a="hometownAddressAdd">＋ Thêm địa chỉ cũ</button></div></div><div class="wide"><label>Ghi chú</label><textarea data-hometown-stay-field="notes" rows="2" placeholder="Ghi chú về quê quán hoặc thời gian cư trú">${esc(stay.notes||'')}</textarea></div></div>`}
 function hometownStayEditor(person){const stays=Array.isArray(person.hometownStays)?person.hometownStays.slice():[],hasStructured=stays.some(stay=>stay.country||Array.isArray(stay.adminPath)&&stay.adminPath.length);if(person.country&&!hasStructured){const currentLocation=[adminPathLabel(person.adminPath),person.countryName||person.country].filter(Boolean).join(' · '),matching=stays.findIndex(stay=>stay.location&&hometownAddressEquivalent(stay.location,currentLocation));if(matching>=0){const old=stays[matching],aliases=Array.isArray(old.oldAddresses)?old.oldAddresses.slice():[];if(old.location&&!hometownAddressEquivalent(old.location,currentLocation)&&!aliases.some(address=>hometownAddressEquivalent(address,old.location)))aliases.push(old.location);stays[matching]={...old,country:person.country,countryName:person.countryName||person.country,adminPath:Array.isArray(person.adminPath)?person.adminPath:[],oldAddresses:aliases}}else stays.unshift({id:'legacy-current-hometown',country:person.country,countryName:person.countryName||person.country,adminPath:Array.isArray(person.adminPath)?person.adminPath:[],location:currentLocation,from:'',to:'',oldAddresses:[]})}return `<section class="temple-stay-panel hometown-stay-panel"><div class="temple-stay-head"><b>📍 Quê quán theo thời gian</b><button type="button" data-a="hometownStayAdd">＋ Thêm Quê quán</button></div><p class="note" style="margin-top:2px">Địa chỉ quê quán được nhập tại đây theo Quốc gia → Tỉnh/Thành phố → Xã/Phường; các tên hành chính cũ có thể ghi trong Địa chỉ cũ.</p><div id="hometownStayList" class="temple-stay-list">${stays.map((stay,index)=>hometownStayRow(stay,index)).join('')||'<div class="temple-stay-empty">Chưa có quê quán theo thời gian.</div>'}</div></section>`}
 function readHometownStayForm(){return [...document.querySelectorAll('[data-hometown-stay-row]')].map(row=>({id:row.dataset.hometownStayId||('hs-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)),location:row.querySelector('[data-hometown-stay-field="location"]')?.value?.trim()||'',country:row.dataset.hometownCountry||'',countryName:row.dataset.hometownCountryName||'',adminPath:(()=>{try{return JSON.parse(row.dataset.hometownPath||'[]')}catch(e){return []}})(),from:row.querySelector('[data-hometown-stay-field="from"]')?.value||'',to:row.querySelector('[data-hometown-stay-field="to"]')?.value||'',oldAddresses:[...row.querySelectorAll('[data-hometown-address]')].map(input=>input.value.trim()).filter(Boolean),notes:row.querySelector('[data-hometown-stay-field="notes"]')?.value?.trim()||''})).filter(stay=>stay.location)}
-function panel(){const a=$('#pn');if(ed){a.className='open';a.innerHTML=form();renderEvidenceEditor(ed.d);initAdminForm();syncTreeBottomBarMetrics();return}
-const p=by(sel);if(!p){a.className='';a.innerHTML='';syncTreeBottomBarMetrics();return}
+function panel(){const a=$('#pn');if(ed){a.className='open';a.innerHTML=form();renderEvidenceEditor(ed.d);initAdminForm();syncTreeBottomBarMetrics();if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync();return}
+const p=by(sel);if(!p){a.className='';a.innerHTML='';syncTreeBottomBarMetrics();if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync();return}
 const t=by(p.teacher),teacherStatusLabel=p.teacherStatus==='unknown'?'Chưa Rõ':p.teacherStatus==='other-line'?'Thuộc dòng khác':'',children=kids(p.id),lead=children.find(x=>x.id===p.leadDisciple),successor=children.find(x=>x.id===p.successorDisciple),expansion=children.filter(x=>(Array.isArray(p.dharmaExpansionDisciples)?p.dharmaExpansionDisciples:[]).includes(x.id)),siblings=p.teacher?kids(p.teacher).filter(x=>x.id!==p.id):[],yishiStudents=P.filter(source=>source.id!==p.id&&(source.links||[]).some(link=>link.t==='Y Chỉ Sư'&&String(link.to)===String(p.id))),relations=[...(p.links||[]).map(l=>({type:l.t,other:by(l.to)})),...P.flatMap(source=>source.id===p.id?[]:(source.links||[]).filter(l=>l.to===p.id&&l.t!=='Y Chỉ Sư').map(l=>({type:l.t,other:source})))].filter(x=>x.other),r=(l,v,field='')=>v?`<div class="row"><b>${l}</b><p>${esc(v)}</p>${field?evidenceInlineMarkup(p,field):''}</div>`:'';
 a.className='open';a.innerHTML=`<button type="button" class="modal-close-x" data-a="x" aria-label="Đóng" title="Đóng (Esc)">×</button><div style="display:flex;gap:12px;align-items:center">${p.photo?`<img class="ph" src="${p.photo}" alt="">`:`<div class="ph">${esc((p.name||'?').trim().split(' ').pop()[0])}</div>`}<div><div class="serif" style="font-size:19px;font-weight:700">${esc(p.name)}</div>${evidenceInlineMarkup(p,'name')}<div class="note">Đời ${gen(p)+1}${p.status==='legend'?' · theo truyền thuyết':' · đã có tư liệu'}${p.died?' · đã viên tịch':''}</div></div></div>
 <div class="btns"><button class="pri" data-a="ed">Sửa</button><button data-a="add">Thêm đệ tử</button><button data-a="del" class="dng">Xóa</button></div>
@@ -2620,7 +3219,7 @@ ${siblings.length?`<div class="row"><b>Đồng môn (${siblings.length})</b>${si
 ${yishiStudents.length?`<div class="row"><b>Đệ tử y chỉ</b>${yishiStudents.map(k=>`<span class="chip" data-id="${k.id}">${esc(k.name)}</span>`).join('')}</div>`:''}
 ${r('Cống hiến',p.contrib,'contrib')}
 ${rn(p.notes)}
-<details class="row extra-info"><summary>Thông tin bổ sung</summary><div>${r('Chuyên môn / Sở trường',p.skill)}${r('Năm khai sơn / lập chùa',structuredDateText(p.founding,p.dateDetails?.founding),'founding')}${r('Nguồn cũ / chưa phân loại',p.source)}${evidenceSummaryMarkup(p)}</div></details>`;const editButton=a.querySelector('[data-a="ed"]');if(editButton)editButton.disabled=isLineLocked(cur||p.lin);syncTreeBottomBarMetrics()}
+<details class="row extra-info"><summary>Thông tin bổ sung</summary><div>${r('Chuyên môn / Sở trường',p.skill)}${r('Năm khai sơn / lập chùa',structuredDateText(p.founding,p.dateDetails?.founding),'founding')}${r('Nguồn cũ / chưa phân loại',p.source)}${evidenceSummaryMarkup(p)}</div></details>`;const editButton=a.querySelector('[data-a="ed"]');if(editButton)editButton.disabled=isLineLocked(cur||p.lin);syncTreeBottomBarMetrics();if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync()}
 const MONASTIC_EVENT_TYPES=['Xuất gia','Thọ Sa di','Thọ cụ túc','Tấn phong','An cư','Trụ trì'];
 const DATE_CALENDARS=[['unknown','Chưa phân loại'],['solar','Dương lịch'],['lunar','Âm lịch']];
 const DATE_CERTAINTIES=[['unknown','Chưa phân loại'],['exact','Chính xác'],['range','Khoảng'],['before','Trước năm…']];
@@ -2849,7 +3448,7 @@ async function makeShareFile(lineId=cur){
   const seedData={[peopleKey]:people,[linesKey]:[line],[colorsKey]:GC,[foldsKey]:{[line.id]:sharedFolds},[peerFoldsKey]:{[line.id]:sharedPeerFolds},[lastKey]:line.id};
   const seedPayload=encodeURIComponent(JSON.stringify(seedData)),seedOpen='<scr'+'ipt>',seedClose='</scr'+'ipt>';
   const seed=seedOpen+'(function(){var d=JSON.parse(decodeURIComponent("'+seedPayload+'"));window.__TRUYENTHUA_SHARE_DATA__=d;window.__TRUYENTHUA_SHARE_LINE_ID__=d["'+lastKey+'"]||null;try{Object.keys(d).forEach(function(k){if(localStorage.getItem(k)===null)localStorage.setItem(k,k==="'+lastKey+'"?String(d[k]):JSON.stringify(d[k]))})}catch(e){}})();'+seedClose;
-  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#backupm').forEach(el=>el.classList.remove('open'));['#cv','#pn','#hm','#guideSections','#notifStats','#notifBody','#settingBody'].forEach(s=>{const el=page.querySelector(s);if(el)el.replaceChildren()});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
+  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#backupm').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStats','#notifBody','#settingBody'].forEach(s=>{const el=page.querySelector(s);if(el)el.replaceChildren()});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
   let html='<!DOCTYPE html>\n'+page.outerHTML;
   html=html.replace("const KEY='truyenthua-v1'",`const KEY='${peopleKey}'`);
   html=html.replace("const LK='truyenthua-lines'",`const LK='${linesKey}'`);
@@ -3258,7 +3857,7 @@ async function applyImport(text){
   try{await createRecoveryPoint('Trước khi thay thế toàn bộ dữ liệu')}catch(error){toast('Đã hủy nạp; dữ liệu chưa thay đổi vì chưa tạo được điểm khôi phục. '+(error.message||''),'err');return false}
   try{applyImportedData(data);toast('Đã nạp '+ALL.length+' vị · đã lưu điểm khôi phục trước khi thay thế');return true}catch(error){toast('Không thể áp dụng file dữ liệu: '+(error.message||''),'err');return false}
 }
-function commitEditedMemberSave(d,f){Object.assign(d,f);delete d.xg;delete d.tg;delete d.tp;delete d.abbotFrom;delete d.abbotTo;if(!d.teacherStatus)delete d.teacherStatus;if(!(d.links||[]).some(link=>link.t==='Y Chỉ Sư'&&by(link.to))){delete d.yishiPlacement;delete d.yishiPlacementTargetId}else if(d.yishiPlacement!=='yishi')delete d.yishiPlacementTargetId;delete d._srch;delete d._srt;d.photo=photo||d.photo;photo=null;const isNewMember=!ed.id;pushUndo();if(!ed.id){d.id='p'+Date.now().toString(36);P.push(d);ed.id=d.id}else{const i=P.findIndex(o=>o.id===ed.id);P[i]=d}sel=ed.id;ed=null;invalidateIndex();save();const placeRef=resolvePlaceRef(d.place||(Array.isArray(d.templeStays)&&d.templeStays[0]?.temple)||'');recordRecentEdit({action:isNewMember?'create':'edit',kind:'member',verb:isNewMember?'Thêm':'Sửa',entityType:'member',entityId:d.id,entityName:d.name||'Thành viên',placeType:placeRef?.placeType||'',placeId:placeRef?.placeId||'',placeName:placeRef?.placeName||'',detail:'Đời '+(gen(d)+1)});draw();panel();open(sel);toast('Đã lưu')}
+function commitEditedMemberSave(d,f){Object.assign(d,f);delete d.xg;delete d.tg;delete d.tp;delete d.abbotFrom;delete d.abbotTo;if(!d.teacherStatus)delete d.teacherStatus;if(!(d.links||[]).some(link=>link.t==='Y Chỉ Sư'&&by(link.to))){delete d.yishiPlacement;delete d.yishiPlacementTargetId}else if(d.yishiPlacement!=='yishi')delete d.yishiPlacementTargetId;delete d._srch;delete d._srt;d.photo=photo||d.photo;photo=null;const isNewMember=!ed.id;pushUndo();if(!ed.id){d.id='p'+Date.now().toString(36);P.push(d);ed.id=d.id}else{const i=P.findIndex(o=>o.id===ed.id);P[i]=d}sel=ed.id;ed=null;invalidateIndex();save();const placeRef=resolvePlaceRef(d.place||(Array.isArray(d.templeStays)&&d.templeStays[0]?.temple)||'');recordRecentEdit({action:isNewMember?'create':'edit',kind:'member',verb:isNewMember?'Thêm':'Sửa',entityType:'member',entityId:d.id,entityName:d.name||'Thành viên',placeType:placeRef?.placeType||'',placeId:placeRef?.placeId||'',placeName:placeRef?.placeName||'',detail:'Đời '+(gen(d)+1)});draw();panel();open(sel);toast('Đã lưu');if(isNewMember)azTourHandleAppChange('member_saved')}
 document.addEventListener('click',e=>{const choice=e.target.closest&&e.target.closest('[data-yishi-choice]');if(!choice)return;const value=choice.dataset.yishiChoice;if(value==='cancel'){pendingYishiSave=null;$('#yishiPlacementModal').classList.remove('open');return}const pending=pendingYishiSave;if(!pending)return;if(value==='yishi'){pending.f.yishiPlacement='yishi';pending.f.yishiPlacementTargetId=choice.dataset.yishiTarget||''}else{pending.f.yishiPlacement='teacher';delete pending.f.yishiPlacementTargetId}pendingYishiSave=null;$('#yishiPlacementModal').classList.remove('open');commitEditedMemberSave(pending.d,pending.f)});
 document.addEventListener('click',e=>{
 const peerLabel=e.target.closest('[data-peer-open]');if(peerLabel){delete peerFolds[peerLabel.dataset.peerOpen];savePeerFoldState();draw();toast('Đã hiện lại thành viên cùng đời');return}
@@ -3274,11 +3873,15 @@ else if(a==='collapseGroupedChild'){delete expandedGroupedChild[b.dataset.parent
 else if(a==='info'){setQuickCreateOpen(false);openInfo()}
 else if(a==='toggleAppTheme'){setAppTheme(appTheme==='old'?'default':'old');b.blur()}
 else if(a==='openGuide'){openGuideModal()}
-else if(a==='closeGuide'){$('#guidem')?.classList.remove('open')}
+else if(a==='closeGuide'){$('#guidem')?.classList.remove('open');scheduleAZTourSync()}
+else if(a==='startAZTour'||a==='startAZTourFromSettings'){startAZTour(0,{auto:false})}
+else if(a==='azTourPrev'){if(azTourState.step>0)startAZTour(azTourState.step-1,{auto:azTourState.auto})}
+else if(a==='azTourNext'){if(azTourState.step<AZ_TOUR_STEPS.length-1)startAZTour(azTourState.step+1,{auto:azTourState.auto});else stopAZTour(true)}
+else if(a==='azTourClose'){stopAZTour(true)}
 else if(a==='openNotifs'){openNotifModal()}
-else if(a==='closeNotifs'){$('#notifm')?.classList.remove('open')}
+else if(a==='closeNotifs'){$('#notifm')?.classList.remove('open');scheduleAZTourSync()}
 else if(a==='openSettings'){openSettingsModal()}
-else if(a==='closeSettings'){$('#settingm')?.classList.remove('open')}
+else if(a==='closeSettings'){$('#settingm')?.classList.remove('open');scheduleAZTourSync()}
 else if(a==='notifDownloadBackup'){if(cur)save();downloadJSON()}
 else if(a==='notifCreateSnapshot'){createRecoveryPoint('Bản sao lưu thủ công').then(()=>{toast('Đã tạo điểm khôi phục');if($('#notifm')?.classList.contains('open'))renderNotifModal();if($('#settingm')?.classList.contains('open'))renderSettingsModal()}).catch(err=>toast('Không tạo được điểm khôi phục: '+err.message,'err'))}
 else if(a==='notifCompressPhotos'){$('#notifm')?.classList.remove('open');$('#settingm')?.classList.remove('open');compressLinePhotos()}
@@ -3366,10 +3969,10 @@ else if(a==='share'){shareCurrentLine()}
 else if(a==='invite'){if(!cur){toast('Mở một dòng truyền thừa trước khi mời','err');return}$('#im').classList.add('open');$('#inviteEmail').focus()}
 else if(a==='inviteSend'){inviteByGmail()}
 else if(a==='inviteClose'){$('#im').classList.remove('open')}
-else if(a==='addroot'){setQuickCreateOpen(false);ed={id:null,d:{status:'ok',links:[]}};photo=null;panel()}
-else if(a==='add'){ed={id:null,lt:sel,d:{status:'ok',teacher:sel,place:p.place||'',sect:p.sect||'',links:[]}};photo=null;panel()}
+else if(a==='addroot'){setQuickCreateOpen(false);ed={id:null,d:{status:'ok',links:[]}};photo=null;panel();azTourHandleAppChange('ed_open')}
+else if(a==='add'){ed={id:null,lt:sel,d:{status:'ok',teacher:sel,place:p.place||'',sect:p.sect||'',links:[]}};photo=null;panel();azTourHandleAppChange('ed_open')}
 else if(a==='ed'){ed={id:sel,d:JSON.parse(JSON.stringify(p))};photo=null;panel()}
-else if(a==='x'){if(ed)ed=null;else sel=null;photo=null;draw();panel();updateNavMap()}
+else if(a==='x'){if(ed)ed=null;else sel=null;photo=null;draw();panel();updateNavMap();scheduleAZTourSync()}
 else if(a==='undo'){undo()}
 else if(a==='redo'){redo()}
 else if(a==='zf'){fitZoom()}
@@ -3425,10 +4028,11 @@ else if(a==='ld'){applyImport($('#bt').value)}
 else if(a==='sm'){$('#bt').value=JSON.stringify({version:2,lineages:[{id:'l1',name:'Dòng Linh Sơn',desc:'Dữ liệu mẫu hư cấu.'}],people:SAMPLE},null,1);$('#bm').textContent='Bấm “Nạp dữ liệu” để thay dữ liệu hiện tại bằng dữ liệu mẫu.'}
 });
 document.addEventListener('click',e=>{
+  const azStepBtn=e.target.closest&&e.target.closest('[data-az-step]');if(azStepBtn){e.preventDefault();startAZTour(Number(azStepBtn.dataset.azStep)||0,{auto:false});return}
   const guideJump=e.target.closest&&e.target.closest('[data-guide-go]');if(guideJump){e.preventDefault();executeGuideJump(guideJump.dataset.guideGo);return}
   const info=$('#pn');
   if(!sel||ed||!info.classList.contains('open')||info.contains(e.target))return;
-  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#treeLeftSidebar,#treeSidebarToggle,#treeBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#jm,#remindm,#backupm,#changelogm,#guidem,#notifm,#settingm,#sgm,#lockm,#yishiPlacementModal,#exportPreview,#notesm,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
+  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#treeLeftSidebar,#treeSidebarToggle,#treeBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#jm,#remindm,#backupm,#changelogm,#guidem,#notifm,#settingm,#sgm,#lockm,#yishiPlacementModal,#exportPreview,#notesm,#azTourLayer,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
   if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#fm.open,#rm.open,#tm.open,#audm.open,#jm.open,#remindm.open,#backupm.open,#changelogm.open,#guidem.open,#notifm.open,#settingm.open,#sgm.open,#relm.open,#lockm.open,#yishiPlacementModal.open,#exportPreview.open,#notesm.open'))return;
   sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));panel();updatePathButton();applyRelationHighlight();updateNavMap();if(visualizationMode==='graph3d')syncGraph3DHighlight();
 });
@@ -3436,6 +4040,12 @@ $('#bf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;co
 $('#lineFile').addEventListener('change',e=>{const files=[...e.target.files],f=files.find(x=>/\.json$/i.test(x.name));if(f)importLineJSONFile(f,files);else if(files.length)toast('Hãy chọn file JSON cùng các ảnh nếu JSON tham chiếu ảnh rời','err');e.target.value=''});
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.id==='settingNewLineGuide'||t.id==='azTourAutoCheck'){
+    const on=t.checked;
+    setNewLineGuideEnabled(on);
+    toast(on?'Đã bật Hướng dẫn tạo mới':'Đã tắt Hướng dẫn tạo mới');
+    return;
+  }
   if(t.id==='settingPlanFreq'||t.id==='settingPlanWeekday'||t.id==='settingPlanMonthDay'||t.id==='settingPlanAutoSnap'||t.id==='settingPlanRemindDl'){
     const plan=loadBackupPlan();
     if(t.id==='settingPlanFreq')plan.freq=t.value;
@@ -3463,7 +4073,8 @@ document.addEventListener('change',e=>{
   if(t.id==='settingPhotoEdge'){photoMaxEdge=[128,160,240].includes(Number(t.value))?Number(t.value):160;try{localStorage.setItem(PHOTO_KEY,String(photoMaxEdge))}catch(x){}if($('#photoMaxEdge'))$('#photoMaxEdge').value=String(photoMaxEdge);updateStorageUsage();return}
   if(e.target.id==='templeSelectDropdown'||e.target.dataset.a==='changeTemple'){selectedTempleId=e.target.value;renderVisualizationPanel();return}if(e.target.id==='siblingGroupSort'){siblingGroupSort=e.target.value;if(siblingGroupModalParent)openSiblingGroup(siblingGroupModalParent,siblingGroupModalGender);return}if(e.target.id==='siblingGroupThreshold'){const value=Number(e.target.value);if([2,3,4,5,6,8,10,15].includes(value)){siblingGroupThreshold=value;try{localStorage.setItem(SIBLING_GROUP_THRESHOLD_KEY,String(value))}catch(x){}draw()}return}if(e.target.id==='treeColorMode'){treeColorMode=e.target.value;try{localStorage.setItem(TREE_COLOR_KEY,treeColorMode)}catch(x){}draw();return}if(e.target.id==='cardSizeMode'){cardSizeMode=e.target.value;try{localStorage.setItem(CARD_SIZE_KEY,cardSizeMode)}catch(x){}activeCardDensity='';draw();return}if(e.target.id==='generationFrom'||e.target.id==='generationTo'){setGenerationWindowFromControls(e.target.id);return}if(['deathMonth','deathYear','deathCalendar','deathOrder'].includes(e.target.id))updateDeathList();if(e.target.id==='reminderEventType')renderAnnualReminders();if(e.target.id==='milestoneFilterType'||e.target.id==='milestoneOrder')renderMilestones();if(['timelineType','timelineOrder','auditFilter'].includes(e.target.id)){if(e.target.id.startsWith('timeline'))renderTimeline();else renderAudit()}});
 document.addEventListener('change',e=>{if(e.target.id==='branchWindowSelect')setBranchWindowFromControls()});
-document.addEventListener('input',e=>{if(e.target.id==='guideSearchInput')renderGuideModal(e.target.value);if(e.target.id==='deathYear')updateDeathList();if(e.target.id==='timelineFrom'||e.target.id==='timelineTo'||e.target.id==='timelineSearch')renderTimeline();if(e.target.id==='auditSearch')renderAudit()});
+document.addEventListener('input',e=>{if(e.target.id==='guideSearchInput')renderGuideModal(e.target.value);if(e.target.id==='deathYear')updateDeathList();if(e.target.id==='timelineFrom'||e.target.id==='timelineTo'||e.target.id==='timelineSearch')renderTimeline();if(e.target.id==='auditSearch')renderAudit();if(azTourState.active&&(e.target.id==='ln1'||e.target.matches?.('#pn [data-f="name"]')))scheduleAZTourSync()});
+document.addEventListener('focusout',e=>{if(azTourState.active&&e.target&&e.target.matches?.('#pn [data-f="name"]'))scheduleAZTourSync()});
 function compressImageSource(src,maxEdge=photoMaxEdge){
   return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,maxEdge/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);try{let out=c.toDataURL('image/webp',.78);if(!out.startsWith('data:image/webp'))out=c.toDataURL('image/jpeg',.78);res(out)}catch(x){rej(x)}};im.onerror=rej;im.src=src})
 }
@@ -3637,8 +4248,8 @@ function formatChangelogItem(item){const text=String(item||'').trim(),idx=text.i
 function openChangelogModal(){syncAppVersionUI();const list=$('#changelogList');if(list){list.innerHTML=APP_CHANGELOG.map((entry,idx)=>{const items=Array.isArray(entry.changes)?entry.changes:(Array.isArray(entry.items)?entry.items:[]),dt=formatVersionDate(entry.updatedAt||entry.date||'');return `<section class="changelog-entry${idx===0?' is-latest':''}"><div class="changelog-entry-head"><span class="changelog-ver">v${esc(entry.version)}</span><span class="note">${esc(dt)}</span></div><ul>${items.map(item=>`<li>${formatChangelogItem(item)}</li>`).join('')}</ul></section>`}).join('')}$('#changelogm')?.classList.add('open')}
 function homeDraw(){const prevTrack=$('#hmCarousel'),prevLeft=prevTrack?prevTrack.scrollLeft:0;$('#hm').innerHTML=`<div class="hm-stage"><div class="hm-head"><div class="hm-head-copy"><span class="serif hm-title">Các dòng truyền thừa</span></div><div class="hm-carousel-nav" aria-label="Điều hướng băng chuyền dòng truyền thừa"><button type="button" class="hm-nav-btn" data-hm-nav="-1" aria-label="Cuộn sang trái" title="Sang trái">‹</button><button type="button" class="hm-nav-btn" data-hm-nav="1" aria-label="Cuộn sang phải" title="Sang phải">›</button></div></div><div class="hm-carousel-wrap"><div class="grid hm-carousel" id="hmCarousel" role="region" aria-label="Danh sách các dòng truyền thừa"><div class="card card-new" data-a="newl" tabindex="0" role="button" aria-label="Tạo dòng truyền thừa mới"><button type="button" class="card-new-btn" data-a="newl">+ Dòng truyền thừa mới</button></div>${LN.map(card).join('')}</div></div></div>`;const nextTrack=$('#hmCarousel');if(nextTrack&&prevLeft>0)nextTrack.scrollLeft=prevLeft;bindHomeCarousel();syncAppVersionUI()}
 window.addEventListener('resize',syncHomeCarouselNav,{passive:true});
-function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;setQuickCreateOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter={generation:'',site:'',liveness:'',reliability:'',rank:'',degree:'',country:'',admin:'',branch:''};pathMode=false;q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}}
-function goHome(){setQuickCreateOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#jm,#remindm,#backupm,#lockm,#changelogm,#guidem,#notifm,#settingm,#yishiPlacementModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));$('#ttl').textContent='Công cụ biên tập Truyền thừa Tông môn';homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}}
+function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;setQuickCreateOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter={generation:'',site:'',liveness:'',reliability:'',rank:'',degree:'',country:'',admin:'',branch:''};pathMode=false;q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
+function goHome(){setQuickCreateOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#jm,#remindm,#backupm,#lockm,#changelogm,#guidem,#notifm,#settingm,#yishiPlacementModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));$('#ttl').textContent='Công cụ biên tập Truyền thừa Tông môn';homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
 let ldArm=null,le=null;
 function duplicateLine(id,openCopy){
   const source=LN.find(l=>l.id===id);if(!source){toast('Không tìm thấy dòng cần nhân đôi','err');return}if(!requireLineUnlocked(id))return
@@ -3653,7 +4264,7 @@ function duplicateLine(id,openCopy){
   if(openCopy)openLine(copyId);else homeDraw();
   toast('Đã tạo bản sao “'+copyName+'”');
 }
-function lopen(id){le=id;const l=LN.find(x=>x.id===id);$('#lt').textContent=l?'Sửa dòng truyền thừa':'Tạo dòng truyền thừa';$('#ln1').value=l?l.name:'';$('#ld').value=l&&l.desc?l.desc:'';$('#lm').classList.add('open');$('#ln1').focus()}
+function lopen(id){le=id;const l=LN.find(x=>x.id===id);$('#lt').textContent=l?'Sửa dòng truyền thừa':'Tạo dòng truyền thừa';$('#ln1').value=l?l.name:'';$('#ld').value=l&&l.desc?l.desc:'';$('#lm').classList.add('open');$('#ln1').focus();if(!id)azTourHandleAppChange('lopen_new')}
 document.addEventListener('click',e=>{const recentJump=e.target.closest&&e.target.closest('[data-recent-jump]');if(recentJump){e.preventDefault();openRecentEditTarget(recentJump);return}const nav=e.target.closest&&e.target.closest('[data-hm-nav]');if(nav){scrollHomeCarousel(Number(nav.dataset.hmNav)||1);return}
 if(Date.now()<carouselSuppressClickUntil&&e.target.closest&&e.target.closest('#hmCarousel'))return;
 const b=e.target.closest&&e.target.closest('[data-a]');
@@ -3663,22 +4274,22 @@ else if(a==='toggleRecentEdits')toggleRecentEdits();
 else if(a==='clearRecentEdits')clearRecentEdits();
 else if(a==='toggleSearch')toggleSearch();
 else if(a==='closeSearch')closeSearchAndReset();
-else if(a==='toggleQuickCreate')toggleQuickCreate();
+else if(a==='toggleQuickCreate'){toggleQuickCreate();scheduleAZTourSync()}
 else if(a==='toggleTreeBottomBar')toggleTreeBottomBar();
 else if(a==='closeTreeSidebar')setTreeSidebarOpen(false);
 else if(a==='openChangelog')openChangelogModal();
-else if(a==='closeChangelog')$('#changelogm')?.classList.remove('open');
+else if(a==='closeChangelog'){$('#changelogm')?.classList.remove('open');scheduleAZTourSync()}
 else if(a==='home')goHome();
 else if(a==='duplicateLine')duplicateLine(cur,true);
 else if(a==='duplicateCard')duplicateLine(b.dataset.l,false);
 else if(a==='shareCard')shareCurrentLine(b.dataset.l);
 else if(a==='newl')lopen(null);
 else if(a==='ledit')lopen(b.dataset.l);
-else if(a==='ldel'){const id=b.dataset.l;if(ldArm!==id){ldArm=id;b.textContent='Xóa cả dòng? Bấm lần nữa';setTimeout(()=>{ldArm=null},3500);return}ldArm=null;ALL=ALL.filter(p=>p.lin!==id);LN=LN.filter(l=>l.id!==id);save();homeDraw();toast('Đã xóa dòng')}
+else if(a==='ldel'){const id=b.dataset.l;if(ldArm!==id){ldArm=id;b.textContent='Xóa cả dòng? Bấm lần nữa';setTimeout(()=>{ldArm=null},3500);return}ldArm=null;ALL=ALL.filter(p=>p.lin!==id);LN=LN.filter(l=>l.id!==id);save();homeDraw();toast('Đã xóa dòng');azTourHandleAppChange('go_home')}
 else if(a==='lsv'){const nm=$('#ln1').value.trim();if(!nm){$('#ln1').focus();return}const ds=$('#ld').value.trim();let nid=null;
 if(le){const l=LN.find(x=>x.id===le);l.name=nm;l.desc=ds}else{const now=Date.now();nid='l'+now.toString(36);LN.push({id:nid,name:nm,desc:ds,createdAt:now,milestones:[]})}
-save();$('#lm').classList.remove('open');if(nid)openLine(nid);else if(cur)$('#ttl').textContent=nm;else homeDraw()}
-else if(a==='lcl')$('#lm').classList.remove('open');
+save();$('#lm').classList.remove('open');if(nid){openLine(nid);azTourHandleAppChange('line_created')}else if(cur)$('#ttl').textContent=nm;else homeDraw()}
+else if(a==='lcl'){$('#lm').classList.remove('open');azTourHandleAppChange('lmodal_closed')}
 return}
 const cd=e.target.closest&&e.target.closest('.card');if(cd&&cd.dataset.l)openLine(cd.dataset.l)});
 document.addEventListener('keydown',e=>{
@@ -3750,7 +4361,7 @@ document.addEventListener('pointerdown',e=>{modalPressTarget=e.target},true);
 document.addEventListener('click',e=>{
   const down=modalPressTarget;modalPressTarget=null;
   const spec=MODAL_CLOSE_SPECS.find(([id])=>e.target&&e.target.id===id);
-  if(spec){if(down===null||down===e.target)spec[1]();return}
+  if(spec){if(down===null||down===e.target){spec[1]();if(spec[0]==='lm')azTourHandleAppChange('lmodal_closed');else scheduleAZTourSync()}return}
   const searchBox=$('#searchResults');
   if(searchBox&&!searchBox.hidden&&!e.target.closest('#searchResults,#searchWrap,#headerSearchRow,#pn')&&!MODAL_CLOSE_SPECS.some(([id])=>$('#'+id)?.classList.contains('open'))){searchBox.hidden=true}
   if(searchOpen&&!e.target.closest('#searchWrap,#headerSearchRow,#searchResults'))setSearchOpen(false);
@@ -3762,21 +4373,26 @@ document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-fold-open],[data-peer-open],[data-group-parent]')){e.preventDefault();e.target.closest('[data-fold-open],[data-peer-open],[data-group-parent]').click()}
   if(e.key!=='Escape')return;
   const topModal=MODAL_CLOSE_SPECS.find(([id])=>$('#'+id)?.classList.contains('open'));
-  if(topModal){e.preventDefault();topModal[1]();return}
+  if(topModal){e.preventDefault();topModal[1]();if(topModal[0]==='lm')azTourHandleAppChange('lmodal_closed');else scheduleAZTourSync();return}
+  if(azTourState.active){e.preventDefault();stopAZTour(true);return}
   const templeList=$('#vizTempleMenuList');
   if(templeList&&!templeList.hidden){e.preventDefault();templeList.hidden=true;$('#vizTempleMenu')?.classList.remove('is-open');const btn=$('#vizTempleMenu [data-a="toggleTempleMenu"]');if(btn){btn.setAttribute('aria-expanded','false');btn.focus()}return}
-  if(quickCreateOpen){e.preventDefault();setQuickCreateOpen(false);$('#quickCreateBtn')?.focus();return}
+  if(quickCreateOpen){e.preventDefault();setQuickCreateOpen(false);$('#quickCreateBtn')?.focus();scheduleAZTourSync();return}
   const searchBox=$('#searchResults');
   if(searchBox&&!searchBox.hidden){searchBox.hidden=true;return}
   if(searchOpen){e.preventDefault();setSearchOpen(false);$('#searchToggleBtn')?.focus();return}
   if(treeSidebarOpen&&window.innerWidth<=760){e.preventDefault();setTreeSidebarOpen(false);return}
-  if($('#pn')?.classList.contains('open')){e.preventDefault();if(ed)ed=null;else sel=null;photo=null;draw();panel();updateNavMap()}
+  if($('#pn')?.classList.contains('open')){e.preventDefault();if(ed)ed=null;else sel=null;photo=null;draw();panel();updateNavMap();scheduleAZTourSync()}
 });
 /* ============ /EXPORT HANDLERS ============ */
 
+window.addEventListener('resize',()=>{if(azTourState.active)scheduleAZTourSync()},{passive:true});
+$('#pn')?.addEventListener('scroll',()=>{if(azTourState.active)scheduleAZTourSync()},{passive:true});
+$('#cv')?.addEventListener('scroll',()=>{if(azTourState.active)scheduleAZTourSync()},{passive:true});
+$('#hm')?.addEventListener('scroll',()=>{if(azTourState.active)scheduleAZTourSync()},{passive:true});
 ttdInit();startShareLease();syncAppVersionUI();
 (function restore(){try{const z=parseFloat(localStorage.getItem('tt-zoom'));if(z>=.3&&z<=2)zoom=z}catch(x){}syncMiniMapToggle();updateZoom();
-  try{const last=readStoredValue('tt-last',null)||window.__TRUYENTHUA_SHARE_LINE_ID__;if(last&&LN.some(l=>l.id===last))openLine(last);else homeDraw()}catch(x){homeDraw()}})();
+  try{const last=readStoredValue('tt-last',null)||window.__TRUYENTHUA_SHARE_LINE_ID__;if(last&&LN.some(l=>l.id===last))openLine(last);else{homeDraw();azTourHandleAppChange('go_home')}}catch(x){homeDraw()}})();
 window.addEventListener('beforeunload',()=>{if(infoSaveTimer){clearTimeout(infoSaveTimer);infoSaveTimer=null;saveInfo()}try{localStorage.setItem('tt-zoom',zoom)}catch(x){}});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{invalidateIndex();cur?draw():homeDraw()});updateStorageUsage();scheduleNotifBadgeRefresh();setInterval(refreshNotifBadge,300000);if(!ttdOn()){warnStorage(localStorageBytes());setTimeout(maybeRunScheduledBackup,3500)}
 // Fallback trực tiếp cho các thao tác cây trọng yếu: không phụ thuộc vào các bộ xử lý click/change dạng bubble.
