@@ -11,9 +11,19 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.7',
+  version: '1.3.8',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.8',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Không gian 3D: Thu gọn nút cài đặt 3D sát mép phải chỉ với biểu tượng bánh răng, bỏ nền thừa và tránh chồng lấn nút khác.',
+        'Sơ đồ cây: Bỏ hiệu ứng chuyển động trên đường nét đứt (các mối quan hệ khác), đặt mặc định bảng màu các đời gợi ý và kích thước thẻ Chi tiết.',
+        'Sắp xếp menu: Sắp xếp lại thứ tự các mục trong menu Sơ đồ cây kèm các đường phân cách nét đứt.',
+        'Chỉnh sửa lần trước: Thêm mục tóm tắt thao tác thêm/sửa gần nhất ở cuối thanh bên trái, bấm trực tiếp tên thành viên hoặc địa điểm để truy cập nhanh.',
+      ],
+    },
     {
       version: '1.3.7',
       updatedAt: '2026-12-03',
