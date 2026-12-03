@@ -11,9 +11,16 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.4',
+  version: '1.3.5',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.5',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Tô nền và viền nhấn rõ ràng cho vùng menu con và submenu khi mở rộng trong thanh công cụ bên trái, giúp dễ quan sát và phân biệt nhanh các nhóm công cụ.',
+      ],
+    },
     {
       version: '1.3.4',
       updatedAt: '2026-12-03',
