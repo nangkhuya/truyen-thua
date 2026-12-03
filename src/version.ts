@@ -11,9 +11,17 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.2',
+  version: '1.3.3',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.3',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Sắp xếp toàn bộ cụm nút menu, quay lại, tên dòng và các icon tìm kiếm, tạo nhanh, xuất cây nằm gọn trên cùng một dòng trên mọi thiết bị.',
+        'Trên thiết bị di động, bấm icon tìm kiếm sẽ mở rộng thanh nhập tìm kiếm xuống dòng thứ 2 để giữ nguyên cấu trúc thanh tiêu đề.',
+      ],
+    },
     {
       version: '1.3.2',
       updatedAt: '2026-12-03',
