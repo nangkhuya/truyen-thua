@@ -1,0 +1,6 @@
+{
+  "name": "Truyền thừa tông môn",
+  "description": "Ứng dụng quản lý, nghiên cứu và trực quan hóa cây truyền thừa tông môn ngoại tuyến.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
