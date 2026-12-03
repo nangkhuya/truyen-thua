@@ -11,9 +11,16 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.3',
+  version: '1.3.4',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.4',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Di chuyển hai mục "Tô màu theo" và "Kích thước thẻ" từ menu Trực quan hóa sang menu Sơ đồ cây, đặt phía trên mục "Gom nhóm khi vượt".',
+      ],
+    },
     {
       version: '1.3.3',
       updatedAt: '2026-12-03',
