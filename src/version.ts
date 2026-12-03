@@ -11,9 +11,20 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.8',
+  version: '1.3.9',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.9',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Giao diện mint: Bổ sung giao diện mới "mint" với bảng màu thảo mộc thanh dịu, thẻ bo mềm mại và điểm nhấn xanh khuynh diệp hài hòa.',
+        'Thẻ hồ sơ cá nhân: Tối ưu bố cục phân cột, thẻ ngang và thanh thao tác trên điện thoại, máy tính bảng và máy tính; hoàn thiện chỉnh sửa trực quan và xuất tệp.',
+        'Quan hệ truyền thừa: Chuẩn hóa hiển thị đúng chiều quan hệ trên toàn ứng dụng (ví dụ hồ sơ sư phụ hiện Học trò, hồ sơ đệ tử hiện Giáo thọ sư).',
+        'Tối ưu đa thiết bị: Tinh chỉnh vùng an toàn màn hình, thao tác chạm, cuộn độc lập trong hộp thoại và khả năng hiển thị trên mọi kích thước thiết bị.',
+        'Nhận diện chia sẻ: Cấu hình biểu tượng ứng dụng và ảnh xem trước khi chia sẻ liên kết.',
+      ],
+    },
     {
       version: '1.3.8',
       updatedAt: '2026-12-03',
