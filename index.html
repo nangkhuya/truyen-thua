@@ -816,6 +816,44 @@ body.home button.theme-picker-btn{font-size:12.5px}
 .guide-item-desc{font-size:11.5px;line-height:1.45;color:var(--mute);font-weight:400}
 .guide-item-details{display:grid;gap:5px;margin-top:3px;font-size:12px;line-height:1.5;color:var(--ink);font-weight:400}
 .guide-item-detail strong{color:var(--ink)}
+.notif-storage-viz{border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin:10px 0 11px;background:color-mix(in srgb,var(--bg) 40%,var(--card));display:grid;gap:10px}
+.notif-sv-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.notif-sv-head-left{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.notif-sv-title{font:700 14.5px/1.3 "Noto Serif",Georgia,serif;color:var(--ink)}
+.notif-sv-meta{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.notif-sv-head-right{display:flex;align-items:baseline;gap:5px;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.notif-sv-total{font:700 15.5px/1.2 "Be Vietnam Pro",sans-serif;color:var(--ink)}
+.notif-sv-cap{font-size:12px;color:var(--mute)}
+.notif-sv-bar{height:10px;border-radius:999px;overflow:hidden;display:flex;background:color-mix(in srgb,var(--line) 45%,transparent);border:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.notif-sv-seg{height:100%;min-width:5px;transition:opacity .15s ease,filter .15s ease;box-shadow:inset -1px 0 0 color-mix(in srgb,var(--card) 82%,transparent)}
+.notif-sv-seg:last-child{box-shadow:none}
+.notif-sv-bar[data-hover] .notif-sv-seg{opacity:.38}
+.notif-sv-bar[data-hover] .notif-sv-seg.is-active{opacity:1;filter:saturate(1.12)}
+.notif-sv-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 14px}
+.notif-sv-item{display:flex;align-items:flex-start;gap:7px;min-width:0;cursor:default;transition:opacity .15s ease}
+.notif-sv-item.is-empty{opacity:.58}
+.notif-sv-tag{width:11px;height:11px;margin-top:2px;flex:none;border-radius:2px 0 2px 2px;clip-path:polygon(0 0,68% 0,100% 32%,100% 100%,0 100%)}
+.notif-sv-copy{display:grid;gap:1px;min-width:0}
+.notif-sv-name{font-size:12px;font-weight:600;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notif-sv-val{font-size:11.5px;color:var(--mute);line-height:1.3;font-variant-numeric:tabular-nums}
+.notif-sv-foot{padding-top:9px;border-top:1px solid color-mix(in srgb,var(--line) 78%,transparent);display:grid;gap:7px}
+.notif-sv-quota{display:grid;gap:5px}
+.notif-sv-quota-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-variant-numeric:tabular-nums}
+.notif-sv-quota-label{font-weight:600;color:var(--ink)}
+.notif-sv-quota-num{color:var(--mute)}
+.notif-sv-quota-num.is-warn,.notif-sv-fact strong.is-warn{color:var(--gold)}
+.notif-sv-quota-num.is-danger,.notif-sv-fact strong.is-danger{color:var(--import-mark)}
+.notif-sv-quota-num.is-ok,.notif-sv-fact strong.is-ok{color:var(--moss)}
+.notif-sv-meter{height:5px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--line) 48%,transparent)}
+.notif-sv-meter-fill{height:100%;border-radius:999px;background:var(--moss);transition:width .2s ease}
+.notif-sv-meter-fill.is-warn{background:var(--gold)}
+.notif-sv-meter-fill.is-danger{background:var(--import-mark)}
+.notif-sv-facts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;line-height:1.45;color:var(--mute);font-variant-numeric:tabular-nums}
+.notif-sv-fact{display:inline-flex;align-items:baseline;gap:4px}
+.notif-sv-fact strong{font-weight:600;color:var(--ink)}
+.notif-sv-tip{font-size:11.5px;line-height:1.45;color:var(--mute)}
+.notif-sv-tip.is-warn{color:var(--gold)}
+.notif-sv-tip.is-danger{color:var(--import-mark)}
 .notif-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 12px}
 .notif-stat-card{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:color-mix(in srgb,var(--bg) 48%,var(--card))}
 .notif-stat-label{font-size:11px;color:var(--mute)}
@@ -901,7 +939,7 @@ body.az-tour-mobile-avoid #lm.open>div{max-height:calc(100dvh - var(--az-tour-re
 @media(prefers-reduced-motion:reduce){.az-arrow-path,.az-spotlight-ring{animation:none}}
 @media(max-width:640px){
   .guide-grid,.guide-az-steps,.settings-grid,.settings-checks{grid-template-columns:1fr}
-  .notif-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .notif-stats-grid,.notif-sv-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
   .az-coach-card{width:min(400px,calc(100vw - 16px));padding:9px 11px}
 }
 
@@ -2280,7 +2318,7 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
 <div id="lockm" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div><button type="button" class="modal-close-x" data-a="lineLockCancel" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lockTitle">Mật khẩu dòng truyền thừa</b><p id="lockDescription" class="note"></p><div id="lockCurrentWrap"><label for="lockCurrentPassword">Mật khẩu hiện tại</label><input id="lockCurrentPassword" type="password" autocomplete="current-password"></div><div id="lockNewWrap"><label for="lockNewPassword">Mật khẩu mới</label><input id="lockNewPassword" type="password" autocomplete="new-password"></div><div id="lockConfirmWrap"><label for="lockConfirmPassword">Nhập lại mật khẩu mới</label><input id="lockConfirmPassword" type="password" autocomplete="new-password"></div><p class="note">Mật khẩu khóa thao tác trong ứng dụng này; dữ liệu vẫn được lưu trên thiết bị dưới dạng JSON.</p><div class="btns"><button class="pri" data-a="lineLockSubmit">Xác nhận</button><button class="dng" data-a="lineLockRemove" hidden>Gỡ mật khẩu</button><button data-a="lineLockCancel">Hủy</button></div></div></div>
 <div id="changelogm" role="dialog" aria-modal="true" aria-labelledby="changelogTitle"><div><button type="button" class="modal-close-x" data-a="closeChangelog" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="changelogTitle" class="serif" style="font-size:18px">Lịch sử thay đổi</b><p class="note">Phiên bản hiện tại: <strong id="changelogCurrentVersion"></strong> <span id="changelogUpdatedAt"></span></p><div id="changelogList" class="changelog-list"></div></div></div>
 <div id="guidem" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div><button type="button" class="modal-close-x" data-a="closeGuide" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="guideTitle" class="serif" style="font-size:18px">Hướng dẫn sử dụng hiệu quả</b><p class="note">Tổng hợp quy trình làm việc dành cho người mới. Nhấn vào bất kỳ mục nào dưới đây để đi thẳng tới tính năng tương ứng trên ứng dụng.</p><div class="guide-search-row"><input id="guideSearchInput" type="search" placeholder="Tìm nhanh hướng dẫn (vd: thêm vị, Y Chỉ Sư, 3D, ngày giỗ, sao lưu…)" aria-label="Tìm nhanh hướng dẫn"></div><div id="guideSections" class="guide-sections"></div></div></div>
-<div id="notifm" role="dialog" aria-modal="true" aria-labelledby="notifTitle"><div><button type="button" class="modal-close-x" data-a="closeNotifs" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="notifTitle" class="serif" style="font-size:18px">Thông báo lưu trữ &amp; sao lưu</b><p class="note">Theo dõi dung lượng trình duyệt, độ lớn ảnh nhúng và lịch sao lưu định kỳ để bảo toàn dữ liệu.</p><div id="notifStats" class="notif-stats-grid"></div><div id="notifBody" class="notif-list"></div></div></div>
+<div id="notifm" role="dialog" aria-modal="true" aria-labelledby="notifTitle"><div><button type="button" class="modal-close-x" data-a="closeNotifs" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="notifTitle" class="serif" style="font-size:18px">Thông báo lưu trữ &amp; sao lưu</b><p class="note">Theo dõi dung lượng trình duyệt, độ lớn ảnh nhúng và lịch sao lưu định kỳ để bảo toàn dữ liệu.</p><div id="notifStorageViz" class="notif-storage-viz" aria-live="polite"></div><div id="notifStats" class="notif-stats-grid"></div><div id="notifBody" class="notif-list"></div></div></div>
 <div id="settingm" role="dialog" aria-modal="true" aria-labelledby="settingTitle"><div><button type="button" class="modal-close-x" data-a="closeSettings" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="settingTitle" class="serif" style="font-size:18px">Cài đặt &amp; Kế hoạch sao lưu</b><p class="note">Thiết lập lịch sao lưu định kỳ theo ngày/tuần/tháng và tùy chỉnh hiển thị toàn ứng dụng.</p><div id="settingBody" class="settings-groups"></div></div></div>
 <div id="em"><div><button type="button" class="modal-close-x" data-a="ec" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Xuất bản &amp; in ấn</b>
 <p class="note">Chọn toàn cây, một nhánh từ vị đang chọn hoặc danh sách thành viên. Phạm vi này áp dụng cho sơ đồ, JSON và bản kê in.</p>
@@ -3231,7 +3269,7 @@ function staleShareKeysInfo(){
   return {count,bytes};
 }
 function inspectDataFootprint(){
-  let allPhotoCount=0,allPhotoBytes=0,linePhotoCount=0,linePhotoBytes=0,richMediaCount=0,richMediaBytes=0;
+  let allPhotoCount=0,allPhotoBytes=0,linePhotoCount=0,linePhotoBytes=0,richMediaCount=0,richMediaBytes=0,personRichMediaBytes=0,lineRichMediaBytes=0;
   const activePeople=cur?ALL.filter(p=>p.lin!==cur).concat(P):ALL;
   activePeople.forEach(p=>{
     if(p.photo&&String(p.photo).startsWith('data:image/')){
@@ -3242,7 +3280,7 @@ function inspectDataFootprint(){
     if(noteStr.includes('data:')){
       const matches=noteStr.match(/data:(?:image|audio|video)\/[^"'\s>]+/gi)||[];
       richMediaCount+=matches.length;
-      matches.forEach(m=>richMediaBytes+=m.length*2);
+      matches.forEach(m=>{const b=m.length*2;richMediaBytes+=b;personRichMediaBytes+=b});
     }
   });
   LN.forEach(line=>{
@@ -3252,19 +3290,61 @@ function inspectDataFootprint(){
       if(s.includes('data:')){
         const matches=s.match(/data:(?:image|audio|video)\/[^"'\s>]+/gi)||[];
         richMediaCount+=matches.length;
-        matches.forEach(m=>richMediaBytes+=m.length*2);
+        matches.forEach(m=>{const b=m.length*2;richMediaBytes+=b;lineRichMediaBytes+=b});
       }
     });
   });
-  let dataBytes=0;try{dataBytes=(JSON.stringify(activePeople).length+JSON.stringify(LN).length)*2}catch(e){}
-  return {allPhotoCount,allPhotoBytes,linePhotoCount,linePhotoBytes,richMediaCount,richMediaBytes,dataBytes,peopleCount:activePeople.length,lineCount:LN.length};
+  let peopleJsonBytes=0,lineJsonBytes=0;
+  try{peopleJsonBytes=JSON.stringify(activePeople).length*2}catch(e){}
+  try{lineJsonBytes=JSON.stringify(LN).length*2}catch(e){}
+  const dataBytes=peopleJsonBytes+lineJsonBytes;
+  const textDataBytes=Math.max(0,peopleJsonBytes-allPhotoBytes-personRichMediaBytes);
+  const lineDataBytes=Math.max(0,lineJsonBytes-lineRichMediaBytes);
+  return {allPhotoCount,allPhotoBytes,linePhotoCount,linePhotoBytes,richMediaCount,richMediaBytes,personRichMediaBytes,lineRichMediaBytes,peopleJsonBytes,lineJsonBytes,textDataBytes,lineDataBytes,dataBytes,peopleCount:activePeople.length,lineCount:LN.length};
+}
+function auxStorageBytes(){
+  let n=0;
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(!k||k===KEY||k===LK||k===TT_REV_KEY||k.startsWith('truyenthua-share-'))continue;
+      const v=localStorage.getItem(k)||'';
+      n+=(k.length+v.length)*2;
+    }
+  }catch(e){}
+  return n;
+}
+function formatStorageCap(n){
+  const v=Number(n)||0;
+  if(v>=1024*1024*1024)return `${(v/(1024*1024*1024)).toFixed(2)} GB`;
+  return formatBytes(v);
+}
+function buildStorageBreakdown(d){
+  const fp=d.fp||{};
+  const categories=[
+    {key:'text',label:'Hồ sơ thành viên',bytes:Math.max(0,Number(fp.textDataBytes)||0),color:'#e05245',sub:`${fp.peopleCount||0} hồ sơ`},
+    {key:'photos',label:'Ảnh chân dung',bytes:Math.max(0,Number(fp.allPhotoBytes)||0),color:'#e58f24',sub:`${fp.allPhotoCount||0} ảnh`},
+    {key:'media',label:'Media ghi chú',bytes:Math.max(0,Number(fp.richMediaBytes)||0),color:'#dfb928',sub:`${fp.richMediaCount||0} tệp`},
+    {key:'snapshots',label:'Điểm khôi phục',bytes:Math.max(0,Number(d.snapshotBytes)||0),color:'#4ea157',sub:`${(d.snapshots||[]).length} bản`},
+    {key:'config',label:'Dòng & Cấu hình',bytes:Math.max(0,(Number(fp.lineDataBytes)||0)+(Number(d.auxBytes)||0)),color:'#4d9cd6',sub:`${fp.lineCount||0} dòng`},
+    {key:'share',label:'Dữ liệu share cũ',bytes:Math.max(0,Number(d.stale?.bytes)||0),color:'#8c98a4',sub:d.stale?.count?`${d.stale.count} mục`:''}
+  ];
+  const totalBytes=categories.reduce((sum,item)=>sum+item.bytes,0);
+  categories.forEach(item=>{
+    if(!totalBytes||!item.bytes){item.pct=0;item.pctText='0%';return}
+    const raw=item.bytes*100/totalBytes;
+    item.pct=raw;
+    item.pctText=raw<1?'<1%':`${Math.round(raw)}%`;
+  });
+  return {categories,totalBytes};
 }
 async function collectStorageDiagnostics(){
-  const lsBytes=localStorageBytes(),lsRatio=lsBytes/STORAGE_BUDGET,idbActive=ttdOn(),plan=loadBackupPlan(),due=getBackupDueInfo(plan),stale=staleShareKeysInfo(),fp=inspectDataFootprint();
-  let estimate=null,persisted=ttdS.persisted,snapshots=[];
+  const lsBytes=localStorageBytes(),lsRatio=lsBytes/STORAGE_BUDGET,idbActive=ttdOn(),plan=loadBackupPlan(),due=getBackupDueInfo(plan),stale=staleShareKeysInfo(),fp=inspectDataFootprint(),auxBytes=auxStorageBytes();
+  let estimate=null,persisted=ttdS.persisted,snapshots=[],snapshotBytes=0;
   try{if(navigator.storage?.persisted){persisted=await navigator.storage.persisted();ttdS.persisted=persisted}}catch(e){}
   try{if(navigator.storage?.estimate)estimate=await navigator.storage.estimate()}catch(e){}
   try{if(window.indexedDB)snapshots=await listRecoveryPoints()}catch(e){}
+  try{if(snapshots.length)snapshotBytes=JSON.stringify(snapshots).length*2}catch(e){}
   const quotaRatio=estimate&&estimate.quota?(estimate.usage||0)/estimate.quota:0;
   const alerts=[];
   if(dataIntegrityReport.issues.length){
@@ -3335,7 +3415,7 @@ async function collectStorageDiagnostics(){
       actions:[{label:'Tải file .json ngay',a:'notifDownloadBackup'},{label:'Điểm khôi phục ('+snapshots.length+')',a:'notifOpenBackupMgr'},{label:'Cài đặt lịch sao lưu',a:'notifOpenSettings'}]
     });
   }
-  return {lsBytes,lsRatio,idbActive,persisted,estimate,plan,due,stale,fp,snapshots,alerts};
+  return {lsBytes,lsRatio,idbActive,persisted,estimate,plan,due,stale,fp,snapshots,snapshotBytes,auxBytes,alerts};
 }
 let notifRefreshTimer=0;
 function scheduleNotifBadgeRefresh(){clearTimeout(notifRefreshTimer);notifRefreshTimer=setTimeout(refreshNotifBadge,250)}
@@ -3351,11 +3431,102 @@ async function refreshNotifBadge(){
     btn.title=actionable.length?`Thông báo lưu trữ & sao lưu (${actionable.length} mục cần chú ý)`:'Thông báo lưu trữ & sao lưu (ổn định)';
   }catch(e){}
 }
+function bindNotifStorageHover(root){
+  if(!root||root.dataset.hoverBound==='1')return;
+  root.dataset.hoverBound='1';
+  const highlight=key=>{
+    const bar=root.querySelector('.notif-sv-bar');
+    if(!bar)return;
+    if(!key){delete bar.dataset.hover;bar.querySelectorAll('.notif-sv-seg.is-active').forEach(el=>el.classList.remove('is-active'));return}
+    const seg=bar.querySelector(`.notif-sv-seg[data-seg="${key}"]`);
+    if(!seg){delete bar.dataset.hover;return}
+    bar.dataset.hover='1';
+    bar.querySelectorAll('.notif-sv-seg').forEach(el=>el.classList.toggle('is-active',el===seg));
+  };
+  root.addEventListener('pointerover',e=>{
+    const target=e.target.closest('[data-seg]');
+    highlight(target?target.getAttribute('data-seg'):'');
+  });
+  root.addEventListener('pointerleave',()=>highlight(''));
+}
+function renderNotifStorageViz(d){
+  const host=$('#notifStorageViz');
+  if(!host)return;
+  bindNotifStorageHover(host);
+  const {categories,totalBytes}=buildStorageBreakdown(d);
+  const activeSegs=categories.filter(item=>item.bytes>0);
+  const metaParts=[];
+  if(d.fp.peopleCount)metaParts.push(`${d.fp.peopleCount} hồ sơ`);
+  if(d.fp.allPhotoCount)metaParts.push(`${d.fp.allPhotoCount} ảnh`);
+  if(d.snapshots.length)metaParts.push(`${d.snapshots.length} bản khôi phục`);
+  const barHtml=activeSegs.length
+    ?activeSegs.map(item=>`<span class="notif-sv-seg" data-seg="${esc(item.key)}" style="flex:${Math.max(1,item.bytes)} 1 0%;background:${item.color}" title="${esc(item.label)}: ${esc(formatBytes(item.bytes))} (${esc(item.pctText)})"></span>`).join('')
+    :'';
+  const legendHtml=categories.map(item=>{
+    const detail=item.sub&&item.bytes>0?`${formatBytes(item.bytes)} · ${item.pctText} · ${item.sub}`:`${formatBytes(item.bytes)} · ${item.pctText}`;
+    return `<div class="notif-sv-item${item.bytes>0?'':' is-empty'}" data-seg="${esc(item.key)}" title="${esc(item.label)}: ${esc(detail)}"><span class="notif-sv-tag" style="background:${item.color}" aria-hidden="true"></span><div class="notif-sv-copy"><span class="notif-sv-name">${esc(item.label)}</span><span class="notif-sv-val">${esc(detail)}</span></div></div>`;
+  }).join('');
+  const lsPct=Math.min(100,Math.round(d.lsRatio*100));
+  const lsFree=Math.max(0,STORAGE_BUDGET-d.lsBytes);
+  const meterCls=(ttdS.err||lsPct>=90||(d.idbActive&&ttdS.lsOverflow))?'is-danger':lsPct>=72?'is-warn':'is-ok';
+  const meterFillWidth=d.idbActive&&ttdS.lsOverflow?100:lsPct;
+  const quotaLabel=d.idbActive?'Bản sao dự phòng localStorage (5 MB)':'Giới hạn localStorage trình duyệt (5 MB)';
+  const quotaNum=d.idbActive&&ttdS.lsOverflow
+    ?'Vượt ngưỡng 5 MB · đang lưu trực tiếp trên IndexedDB'
+    :`${formatBytes(d.lsBytes)} / 5,00 MB (${lsPct}%) · còn trống ${formatBytes(lsFree)}`;
+  const idbFreeText=d.estimate&&d.estimate.quota
+    ?` (còn trống ~${formatStorageCap(Math.max(0,d.estimate.quota-(d.estimate.usage||0)))})`
+    :'';
+  const persistCls=d.idbActive?(d.persisted?'is-ok':'is-warn'):'';
+  const persistText=d.idbActive?(d.persisted?'Đã cấp':'Chưa cấp (có thể bị dọn khi đầy đĩa)'):'Không áp dụng';
+  const backupCls=d.due.downloadDue?'is-warn':'is-ok';
+  const backupText=d.plan.lastDownloadAt?recoveryDate(d.plan.lastDownloadAt):'Chưa tải bản nào về máy';
+  const photoShare=categories.find(c=>c.key==='photos')?.pct||0;
+  let tipHtml='';
+  if(!d.idbActive&&lsPct>=85){
+    tipHtml=`<div class="notif-sv-tip is-danger">Dung lượng localStorage đã đạt ${lsPct}% giới hạn 5 MB; hãy tải file .json sao lưu và nén bớt ảnh chân dung.</div>`;
+  }else if(photoShare>=45&&d.fp.allPhotoBytes>250*1024){
+    tipHtml=`<div class="notif-sv-tip is-warn">Ảnh chân dung đang chiếm ${Math.round(photoShare)}% tổng dữ liệu; bạn có thể tối ưu kích thước ảnh ở Cài đặt để cây nhẹ và tải nhanh hơn.</div>`;
+  }else if(d.stale.count>0){
+    tipHtml=`<div class="notif-sv-tip is-warn">Đang có ${d.stale.count} mục dữ liệu share cũ (${formatBytes(d.stale.bytes)}) quá 24 giờ; có thể dọn ở thông báo bên dưới.</div>`;
+  }else if(!totalBytes){
+    tipHtml='<div class="notif-sv-tip">Chưa có dữ liệu đáng kể; biểu đồ sẽ tự cập nhật khi bạn thêm thành viên hoặc ảnh.</div>';
+  }
+  host.innerHTML=`
+    <div class="notif-sv-head">
+      <div class="notif-sv-head-left">
+        <span class="notif-sv-title">Phân bổ dung lượng</span>
+        <span class="notif-sv-meta">${esc(metaParts.length?metaParts.join(' · '):'Chưa có hồ sơ')}</span>
+      </div>
+      <div class="notif-sv-head-right">
+        <strong class="notif-sv-total">${esc(formatBytes(totalBytes))}</strong>
+        <span class="notif-sv-cap">${d.idbActive?'đã ghi':'/ 5,00 MB'}</span>
+      </div>
+    </div>
+    <div class="notif-sv-bar" role="img" aria-label="Biểu đồ phân bổ dung lượng: tổng ${esc(formatBytes(totalBytes))}">${barHtml}</div>
+    <div class="notif-sv-legend">${legendHtml}</div>
+    <div class="notif-sv-foot">
+      <div class="notif-sv-quota">
+        <div class="notif-sv-quota-row">
+          <span class="notif-sv-quota-label">${esc(quotaLabel)}</span>
+          <span class="notif-sv-quota-num ${meterCls}">${esc(quotaNum)}</span>
+        </div>
+        <div class="notif-sv-meter" aria-hidden="true"><div class="notif-sv-meter-fill ${meterCls}" style="width:${meterFillWidth}%"></div></div>
+      </div>
+      <div class="notif-sv-facts">
+        <span class="notif-sv-fact">Kho chính: <strong>${d.idbActive?'IndexedDB':'localStorage'}</strong>${esc(idbFreeText)}</span>
+        <span class="notif-sv-fact">· Lưu bền: <strong class="${persistCls}">${esc(persistText)}</strong></span>
+        <span class="notif-sv-fact">· Tải .json gần nhất: <strong class="${backupCls}">${esc(backupText)}</strong></span>
+      </div>
+      ${tipHtml}
+    </div>`;
+}
 async function renderNotifModal(){
   const stats=$('#notifStats'),body=$('#notifBody');
   if(!stats||!body)return;
   body.innerHTML='<div class="note">Đang kiểm tra dung lượng và lịch sao lưu…</div>';
   const d=await collectStorageDiagnostics();
+  renderNotifStorageViz(d);
   const mainUsed=d.idbActive?(d.estimate?.usage||d.fp.dataBytes):d.lsBytes;
   const mainPct=d.idbActive&&d.estimate?.quota?Math.round((d.estimate.usage||0)*100/d.estimate.quota):Math.round(d.lsRatio*100);
   const storeCls=(ttdS.err||mainPct>=90)?'is-danger':mainPct>=72?'is-warn':'is-ok';
@@ -5138,7 +5309,7 @@ async function makeShareFile(lineId=cur){
   const seedData={[peopleKey]:people,[linesKey]:[line],[colorsKey]:GC,[foldsKey]:{[line.id]:sharedFolds},[peerFoldsKey]:{[line.id]:sharedPeerFolds},[lastKey]:line.id};
   const seedPayload=encodeURIComponent(JSON.stringify(seedData)),seedOpen='<scr'+'ipt>',seedClose='</scr'+'ipt>';
   const seed=seedOpen+'(function(){var d=JSON.parse(decodeURIComponent("'+seedPayload+'"));window.__TRUYENTHUA_SHARE_DATA__=d;window.__TRUYENTHUA_SHARE_LINE_ID__=d["'+lastKey+'"]||null;try{Object.keys(d).forEach(function(k){if(localStorage.getItem(k)===null)localStorage.setItem(k,k==="'+lastKey+'"?String(d[k]):JSON.stringify(d[k]))})}catch(e){}})();'+seedClose;
-  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#backupm,#integritym,#memberImportModal,#memberImportConfirmModal').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStats','#notifBody','#settingBody'].forEach(s=>{const el=page.querySelector(s);if(el)el.replaceChildren()});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
+  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#backupm,#integritym,#memberImportModal,#memberImportConfirmModal').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody'].forEach(s=>{const el=page.querySelector(s);if(el)el.replaceChildren()});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
   let html='<!DOCTYPE html>\n'+page.outerHTML;
   html=html.replace("const KEY='truyenthua-v1'",`const KEY='${peopleKey}'`);
   html=html.replace("const LK='truyenthua-lines'",`const LK='${linesKey}'`);
