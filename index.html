@@ -188,12 +188,105 @@ body.tree-tools-hidden:not(.home):not(.presentation-mode) .app-header{display:no
   main{display:block!important}
 }
 
-.app-header{position:relative;z-index:20;display:block;padding:10px clamp(10px,2vw,22px) 9px;gap:0;overflow:visible}.header-main{display:flex;align-items:center;gap:8px 16px;min-width:0}.header-identity{display:flex;align-items:center;gap:10px;min-width:0}.header-identity h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}.header-identity .stat{white-space:nowrap}.header-primary{display:flex;align-items:center;gap:7px;margin-left:auto;min-width:230px}.header-primary #q{width:min(23vw,310px);min-width:170px}.header-primary button{white-space:nowrap;padding:7px 13px}.header-canvas-tools{display:flex;align-items:center;gap:7px}.history-controls,.zoom-controls{display:flex;align-items:center;gap:4px;padding:2px 5px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:8px;background:color-mix(in srgb,var(--bg) 58%,var(--card))}.history-controls button,.zoom-controls button{min-width:34px}.zoom-controls .zoom-ind{min-width:40px}.header-tools{position:relative;isolation:isolate;display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px;padding:5px 7px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 58%,var(--card))}.tool-groups{display:flex;align-items:center;gap:2px}.tool-menu{position:relative}.tool-menu[open]{z-index:31}.tool-menu>summary{list-style:none;cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid transparent;border-radius:6px;background:transparent;font-weight:600;white-space:nowrap}.tool-menu>summary::-webkit-details-marker{display:none}.tool-menu>summary:after{content:"⌄";font-size:11px;color:var(--mute);transition:transform .15s}.tool-menu>summary:hover,.tool-menu[open]>summary{border-color:var(--line);background:var(--card)}.tool-menu>summary:focus-visible{outline:2px solid var(--gold);outline-offset:1px}.tool-menu[open]>summary:after{transform:rotate(180deg)}.tool-menu-panel{position:absolute;z-index:32;top:calc(100% + 6px);left:0;display:grid;gap:2px;min-width:228px;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--card);box-shadow:0 9px 28px #0003;pointer-events:auto}.tool-menu:last-child .tool-menu-panel{left:auto;right:0}.tool-menu-panel button{width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer}.tool-menu-panel button:hover:not(:disabled){background:var(--soft)}.header-context,.header-quick{display:flex;align-items:center;gap:4px;padding-left:7px;border-left:1px solid var(--line)}.header-context button,.header-quick button{padding:6px 9px;white-space:nowrap}.header-context button{font-size:12px}.header-context button[aria-pressed="true"]{background:var(--moss);color:#fff;border-color:var(--moss)}.header-generation-range{display:flex;align-items:center;gap:6px;padding-left:7px;border-left:1px solid var(--line);white-space:nowrap}.header-generation-range label{display:flex;align-items:center;gap:4px;margin:0;color:var(--mute);font-size:11px}.header-generation-range select{width:auto;min-width:84px;padding:5px 22px 5px 7px;font-size:12px}.generation-range-stats{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--mute);font-size:11px;padding:4px 8px;border:1px solid var(--line);border-radius:7px}.generation-range-stats b{color:var(--ink);font-weight:600}.generation-range-stats[hidden]{display:none}.header-tail{display:flex;align-items:center;gap:8px;margin-left:auto}.header-tail .hm{white-space:nowrap}.storage-pill{font-size:11px}.header-tools button:hover:not(:disabled){border-color:var(--moss)}
-@media(max-width:1180px){.header-main{flex-wrap:wrap}.header-primary{margin-left:auto}.header-identity h1{max-width:35vw}.header-tools{align-items:center}.header-tail{margin-left:auto}}
-@media(max-width:760px){.app-header{padding:9px 10px}.header-main{gap:8px}.header-identity{width:100%}.header-identity h1{max-width:none;flex:1}.header-primary{flex:1 1 260px;min-width:0;margin-left:0}.header-primary #q{flex:1;width:auto;min-width:100px}.header-canvas-tools{margin-left:auto}.header-tools{gap:3px;padding:4px}.tool-groups{flex-wrap:wrap}.header-context,.header-quick{padding-left:5px}.header-tail{margin-left:auto}.header-quick{gap:3px}}
-@media(max-width:760px){.header-generation-range{padding-left:5px}.generation-range-stats{flex-basis:100%}}
-@media(max-width:520px){.header-generation-range{width:100%;padding:5px 0 0;border-left:0;border-top:1px solid var(--line)}.header-generation-range label{flex:1}.header-generation-range select{flex:1}.generation-range-stats{width:100%}.header-identity{gap:7px}.header-identity h1{font-size:16px}.header-identity>[data-a=home]{padding:6px 8px;white-space:nowrap}.header-primary{flex-basis:100%}.header-primary button{padding:6px 9px}.header-canvas-tools{width:100%;justify-content:space-between}.header-tools{align-items:flex-start}.tool-groups{flex:1}.header-context{width:100%;padding:5px 0 0;border-left:0;border-top:1px solid var(--line)}.header-context button{flex:1}.header-quick{padding:5px 0 0;border-left:0;border-top:1px solid var(--line)}.header-tail{width:100%;justify-content:space-between;margin-left:0}.header-quick button{padding:6px 9px}.tool-menu>summary{padding:6px 8px;font-size:12px}.tool-menu-panel{min-width:min(228px,88vw)}.tool-menu:last-child .tool-menu-panel{left:0;right:auto}}
-body.home .header-primary,body.home .header-canvas-tools{display:none!important}
+.app-header{position:relative;z-index:20;display:block;padding:10px clamp(12px,2vw,22px) 10px;gap:0;overflow:visible}
+.header-main{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;min-width:0}
+.header-identity{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+.header-identity>[data-a="home"]{flex:none;white-space:nowrap;height:34px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;font-size:13px}
+.header-title-wrap{display:flex;align-items:center;gap:6px 10px;min-width:0;flex:1 1 auto}
+.header-identity h1{margin:0;font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:min(32vw,380px)}
+.header-meta-group{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:0}
+.header-identity .stat{white-space:nowrap;font-size:12px}
+.view-only-status{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.header-main-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0}
+.header-primary{display:flex;align-items:center;gap:7px;min-width:0}
+.header-primary #q{width:clamp(165px,18vw,270px);height:34px;padding:0 10px;border-radius:7px}
+.header-primary button{white-space:nowrap;height:34px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;font-weight:500}
+.header-canvas-tools{display:flex;align-items:center;flex:none}
+.history-controls,.zoom-controls{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px 4px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:8px;background:color-mix(in srgb,var(--bg) 58%,var(--card))}
+.history-controls button,.zoom-controls button{min-width:30px;height:28px;padding:0 7px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;font-size:12px}
+.zoom-controls .zoom-ind{min-width:42px;font-size:12px;font-variant-numeric:tabular-nums;text-align:center}
+.header-tools{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:7px;margin-top:9px;padding:7px 9px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--bg) 56%,var(--card))}
+.tools-row-primary{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;min-width:0}
+.tool-groups{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:8px;background:color-mix(in srgb,var(--card) 78%,transparent)}
+.tool-menu{position:relative}.tool-menu[open]{z-index:31}
+.tool-menu>summary{list-style:none;cursor:pointer;user-select:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 10px;border:1px solid transparent;border-radius:6px;background:transparent;font-size:13px;font-weight:600;white-space:nowrap}
+.tool-menu>summary::-webkit-details-marker{display:none}
+.tool-menu>summary:after{content:"⌄";font-size:11px;color:var(--mute);transition:transform .15s}
+.tool-menu>summary:hover,.tool-menu[open]>summary{border-color:var(--line);background:var(--card)}
+.tool-menu>summary:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.tool-menu[open]>summary:after{transform:rotate(180deg)}
+.tool-menu-panel{position:absolute;z-index:32;top:calc(100% + 6px);left:0;display:grid;gap:2px;min-width:228px;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--card);box-shadow:0 9px 28px #0003;pointer-events:auto}
+.tool-menu:last-child .tool-menu-panel{left:auto;right:0}
+.tool-menu-panel button{width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer}
+.tool-menu-panel button:hover:not(:disabled){background:var(--soft)}
+.header-context{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.header-context button{height:32px;padding:0 10px;font-size:12px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;border-radius:7px}
+.header-context button[aria-pressed="true"]{background:var(--moss);color:#fff;border-color:var(--moss)}
+.tools-utilities{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
+.header-quick,.header-tail{display:inline-flex;align-items:center;gap:6px}
+.header-quick button,.header-tail button{height:32px;padding:0 10px;font-size:12px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;border-radius:7px}
+.header-tail .hm{white-space:nowrap}.storage-pill{font-size:11px}
+.tools-row-filters{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding-top:7px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.filter-controls{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;min-width:0}
+.header-generation-range{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.header-generation-range label{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--mute);font-size:12px;white-space:nowrap}
+.header-generation-range select{width:auto;min-width:96px;max-width:240px;height:30px;padding:0 24px 0 8px;font-size:12px;border-radius:7px}
+.header-branch-filter select{min-width:148px}
+.generation-range-stats{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto;color:var(--mute);font-size:11.5px;font-variant-numeric:tabular-nums;padding:4px 10px;min-height:30px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:7px;background:color-mix(in srgb,var(--card) 72%,transparent)}
+.generation-range-stats b{color:var(--ink);font-weight:600}.generation-range-stats[hidden]{display:none}
+.header-tools button:hover:not(:disabled){border-color:var(--moss)}
+@media(max-width:1080px){
+  .header-main{flex-wrap:wrap;gap:8px 12px}
+  .header-identity{flex:1 1 100%}
+  .header-identity h1{max-width:none}
+  .header-main-actions{flex:1 1 100%;justify-content:space-between}
+  .header-primary{flex:1 1 auto}
+  .header-primary #q{flex:1 1 180px;width:auto;max-width:440px}
+  .generation-range-stats{margin-left:0}
+}
+@media(max-width:860px){
+  .tools-utilities{order:2}
+  .header-context{order:3;flex-basis:100%}
+  .tools-row-filters{flex-direction:column;align-items:stretch;gap:7px}
+  .generation-range-stats{width:100%;justify-content:flex-start}
+}
+@media(max-width:639px){
+  .app-header{padding:8px 10px}
+  .header-main{gap:7px}
+  .header-identity{align-items:flex-start;gap:8px}
+  .header-identity>[data-a="home"]{height:32px;padding:0 9px;font-size:12px}
+  .header-title-wrap{flex-wrap:wrap;gap:3px 8px}
+  .header-identity h1{font-size:16px;flex:1 1 160px}
+  .header-main-actions{flex-direction:column;align-items:stretch;gap:6px}
+  .header-primary{width:100%;gap:6px}
+  .header-primary #q{flex:1 1 0;min-width:0;max-width:none;width:auto;height:34px}
+  .header-primary button{height:34px;padding:0 10px;font-size:12px}
+  .header-canvas-tools{width:100%}
+  .zoom-controls{width:100%;justify-content:space-between;height:32px}
+  .zoom-controls button{flex:1;height:26px}
+  .zoom-controls .zoom-ind{flex:0 0 48px}
+  .header-tools{margin-top:7px;padding:7px;gap:7px}
+  .tools-row-primary{flex-direction:column;align-items:stretch;gap:6px}
+  .tool-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;padding:3px}
+  .tool-menu{min-width:0}
+  .tool-menu>summary{width:100%;justify-content:space-between;height:32px;padding:0 9px;font-size:12px}
+  .tool-menu-panel{min-width:min(230px,84vw)}
+  .tool-menu:nth-child(odd) .tool-menu-panel{left:0;right:auto}
+  .tool-menu:nth-child(even) .tool-menu-panel{left:auto;right:0}
+  .header-context{order:0;flex-basis:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+  .header-context button{width:100%;height:32px}
+  .tools-utilities{order:0;display:flex;width:100%;margin-left:0;gap:6px}
+  .header-quick,.header-tail{flex:1;display:flex;gap:6px}
+  .header-quick button,.header-tail button{flex:1;height:32px}
+  .tools-row-filters{padding-top:7px;gap:6px}
+  .filter-controls{display:grid;grid-template-columns:1fr;gap:6px}
+  .header-generation-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+  .header-generation-range label{flex-direction:column;align-items:stretch;gap:3px;font-size:11px}
+  .header-generation-range select{width:100%;min-width:0;max-width:none;height:32px}
+  .header-branch-filter{grid-template-columns:1fr}
+  .generation-range-stats{font-size:11px;padding:5px 8px;line-height:1.4}
+}
+body.home .header-primary,body.home .header-canvas-tools,body.home .header-main-actions{display:none!important}
 
 .hometown-stay-title{color:var(--moss)}.hometown-address-list{display:grid;gap:6px}.hometown-address-item{display:flex;align-items:center;gap:6px}.hometown-address-item input{flex:1}.hometown-address-item button{padding:4px 8px}.hometown-address-actions{margin-top:5px}.hometown-stay-entry textarea{width:100%;min-width:0;padding:6px 8px;font:inherit;font-size:12px;resize:vertical}
 .province-directory-groups{display:grid;gap:20px}.province-directory-group{display:grid;gap:9px}.province-directory-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,1fr) max-content;align-items:center;gap:10px;padding:8px 12px;border-left:4px solid var(--moss);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 72%,var(--card));border-radius:0 8px 8px 0}.province-directory-heading h3{margin:0;color:var(--ink);font:700 16px "Noto Serif",Georgia,serif}.province-directory-heading span{justify-self:start;color:var(--mute);font-size:12px}.province-directory-heading button{justify-self:end;min-width:150px;font-size:12px;padding:4px 9px}.province-directory-cards[hidden]{display:none!important}
@@ -206,27 +299,46 @@ body.home .header-primary,body.home .header-canvas-tools{display:none!important}
 <header class="app-header">
 <div class="header-main">
   <div class="header-identity">
-    <button class="ln" data-a="home">← Các dòng</button><h1 id="ttl">Truyền thừa tông môn</h1><span class="stat ln" id="st"></span><button type="button" id="viewOnlyStatus" class="view-only-status ln" data-a="setLinePassword" hidden></button>
+    <button class="ln" data-a="home">← Các dòng</button>
+    <div class="header-title-wrap">
+      <h1 id="ttl">Truyền thừa tông môn</h1>
+      <div class="header-meta-group ln">
+        <span class="stat" id="st"></span>
+        <button type="button" id="viewOnlyStatus" class="view-only-status" data-a="setLinePassword" hidden></button>
+      </div>
+    </div>
   </div>
-  <div class="header-primary ln">
-    <input id="q" type="search" placeholder="Tìm tên, chùa, ngày sinh…" aria-label="Tìm kiếm">
-    <button class="pri" data-a="addroot">Thêm Thành Viên</button>
-  </div>
-  <div class="header-canvas-tools ln">
-    <div class="zoom-controls" aria-label="Thu phóng cây"><button data-a="zf" title="Vừa khung">Fit</button><button data-a="zi" aria-label="Phóng to">+</button><span class="zoom-ind" id="zi">100%</span><button data-a="zo" aria-label="Thu nhỏ">−</button></div>
+  <div class="header-main-actions ln">
+    <div class="header-primary">
+      <input id="q" type="search" placeholder="Tìm tên, chùa, ngày sinh…" aria-label="Tìm kiếm">
+      <button class="pri" data-a="addroot">Thêm Thành Viên</button>
+    </div>
+    <div class="header-canvas-tools">
+      <div class="zoom-controls" aria-label="Thu phóng cây"><button data-a="zf" title="Vừa khung">Fit</button><button data-a="zi" aria-label="Phóng to">+</button><span class="zoom-ind" id="zi">100%</span><button data-a="zo" aria-label="Thu nhỏ">−</button></div>
+    </div>
   </div>
 </div>
 <div class="header-tools">
-  <nav class="tool-groups ln" aria-label="Nhóm tính năng">
-    <details class="tool-menu"><summary>Tra cứu</summary><div class="tool-menu-panel"><button data-a="advanced">Lọc nâng cao</button><button data-a="anniversaries">Ngày giỗ &amp; sinh nhật</button><button data-a="timeline">Niên biểu</button><button data-a="relation">Tra quan hệ hai vị</button><button data-a="audit">Kiểm tra hồ sơ</button><button data-a="openTempleHub">🏛️ Chùa &amp; Danh sách trụ trì</button><button data-a="reminders">Nhắc</button><button data-a="toggleEvidence" aria-pressed="false" title="Hiển thị dẫn chứng đã gắn cho thông tin">Hiện nguồn</button></div></details>
-    <details class="tool-menu"><summary>Sơ đồ cây</summary><div class="tool-menu-panel"><button data-a="gc">Màu các đời</button><button data-a="toggleMiniMap" aria-pressed="true">Ẩn mini map</button><button data-a="toggleLegend" aria-pressed="true">Ẩn chú giải</button><button data-a="foldSubtree" title="Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn">Thu gọn nhánh</button><button data-a="manageFolds">Thu gọn đời</button><button data-a="togglePinnedGenerations" aria-pressed="true">Ghim mốc đời bên trái</button><label class="group-threshold-control">Gom nhóm khi vượt<select id="siblingGroupThreshold" aria-label="Ngưỡng gom nhóm đệ tử"><option value="2">2 đệ tử</option><option value="3">3 đệ tử</option><option value="4" selected>4 đệ tử</option><option value="5">5 đệ tử</option><option value="6">6 đệ tử</option><option value="8">8 đệ tử</option><option value="10">10 đệ tử</option><option value="15">15 đệ tử</option></select></label></div></details>
-    <details class="tool-menu"><summary>Trực quan hóa</summary><div class="tool-menu-panel"><button data-a="vizMode" data-mode="tree">Cây đứng</button><button data-a="vizMode" data-mode="horizontal">Cây ngang</button><button data-a="vizMode" data-mode="timeline">Dải thời gian</button><button data-a="vizMode" data-mode="map">Bản đồ lan tỏa</button><button data-a="vizMode" data-mode="table">Bảng thành viên</button><button data-a="vizMode" data-mode="temple">🏛️ Danh mục Chùa</button><button data-a="vizMode" data-mode="hermitage">🪷 Danh mục Tịnh thất / Niệm Phật Đường</button><button data-a="vizMode" data-mode="hometown">📍 Danh mục Quê Quán</button><button data-a="vizMode" data-mode="temple-history">📜 Danh sách cộng trú</button><button data-a="vizMode" data-mode="temple-abbots">👑 Danh sách trụ trì</button><button data-a="startPresentation" title="Trình chiếu sơ đồ cây">▶ Trình chiếu</button><label class="group-threshold-control">Tô màu theo<select id="treeColorMode" aria-label="Chế độ tô màu cây"><option value="generation">Đời (mặc định)</option><option value="branch">Nhánh</option><option value="temple">Chùa</option></select></label><label class="group-threshold-control">Kích thước thẻ<select id="cardSizeMode" aria-label="Kích thước thẻ thành viên"><option value="auto">Tự động theo zoom</option><option value="compact">Gọn</option><option value="photo">Có ảnh</option><option value="detail">Chi tiết</option></select></label></div></details>
-    <details class="tool-menu"><summary>Dữ liệu</summary><div class="tool-menu-panel"><button data-a="duplicateLine" title="Tạo bản sao của dòng đang mở">Nhân đôi dòng</button><button data-a="bk">Sao lưu / Nạp</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="importLine" title="Nhập JSON và thêm thành dòng mới; dữ liệu đang có được giữ nguyên">Nhập dòng JSON</button><button data-a="ex">Xuất cây <span aria-hidden="true">↓</span></button><button data-a="info">Thông tin</button><button data-a="notes">Ghi chú</button><button data-a="share">Chia sẻ dòng</button><button data-a="invite">Mời tham gia</button></div></details>
-  </nav>
-  <div class="header-context ln" aria-label="Thao tác với vị đang chọn"><button data-a="routeToggle" aria-pressed="false" title="Chọn một vị trên cây để làm nổi mạch truyền">Mạch truyền</button><button data-a="foldPeers" title="Chọn một vị để thu gọn các thành viên cùng đời">Thu gọn cùng đời</button></div>
-  <div class="header-generation-range ln" aria-label="Chọn khoảng đời hiển thị"><label for="generationFrom">Từ đời<select id="generationFrom" aria-label="Từ đời"><option value="">Đầu dòng</option></select></label><label for="generationTo">Đến đời<select id="generationTo" aria-label="Đến đời"><option value="">Cuối dòng</option></select></label></div><div class="header-generation-range ln" aria-label="Lọc từ nhánh"><label for="branchWindowSelect">Từ nhánh<select id="branchWindowSelect" aria-label="Từ nhánh"><option value="">Toàn bộ cây</option></select></label></div><div id="generationRangeStats" class="generation-range-stats ln" aria-live="polite" hidden></div>
-  <div class="header-quick ln"><button type="button" id="treeToolsToggle" data-a="toggleTreeTools" aria-expanded="true" title="Ẩn thanh công cụ">Ẩn Công cụ</button></div>
-  <div class="header-tail"><button type="button" data-a="togglePaperTheme" id="paperThemeToggle" aria-pressed="false" title="Chuyển giao diện giấy dó và mực tàu">🖋 Giấy dó</button><button class="pri hm" data-a="newl">Tạo dòng truyền thừa</button></div>
+  <div class="tools-row-primary">
+    <nav class="tool-groups ln" aria-label="Nhóm tính năng">
+      <details class="tool-menu"><summary>Tra cứu</summary><div class="tool-menu-panel"><button data-a="advanced">Lọc nâng cao</button><button data-a="anniversaries">Ngày giỗ &amp; sinh nhật</button><button data-a="timeline">Niên biểu</button><button data-a="relation">Tra quan hệ hai vị</button><button data-a="audit">Kiểm tra hồ sơ</button><button data-a="openTempleHub">🏛️ Chùa &amp; Danh sách trụ trì</button><button data-a="reminders">Nhắc</button><button data-a="toggleEvidence" aria-pressed="false" title="Hiển thị dẫn chứng đã gắn cho thông tin">Hiện nguồn</button></div></details>
+      <details class="tool-menu"><summary>Sơ đồ cây</summary><div class="tool-menu-panel"><button data-a="gc">Màu các đời</button><button data-a="toggleMiniMap" aria-pressed="true">Ẩn mini map</button><button data-a="toggleLegend" aria-pressed="true">Ẩn chú giải</button><button data-a="foldSubtree" title="Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn">Thu gọn nhánh</button><button data-a="manageFolds">Thu gọn đời</button><button data-a="togglePinnedGenerations" aria-pressed="true">Ghim mốc đời bên trái</button><label class="group-threshold-control">Gom nhóm khi vượt<select id="siblingGroupThreshold" aria-label="Ngưỡng gom nhóm đệ tử"><option value="2">2 đệ tử</option><option value="3">3 đệ tử</option><option value="4" selected>4 đệ tử</option><option value="5">5 đệ tử</option><option value="6">6 đệ tử</option><option value="8">8 đệ tử</option><option value="10">10 đệ tử</option><option value="15">15 đệ tử</option></select></label></div></details>
+      <details class="tool-menu"><summary>Trực quan hóa</summary><div class="tool-menu-panel"><button data-a="vizMode" data-mode="tree">Cây đứng</button><button data-a="vizMode" data-mode="horizontal">Cây ngang</button><button data-a="vizMode" data-mode="timeline">Dải thời gian</button><button data-a="vizMode" data-mode="map">Bản đồ lan tỏa</button><button data-a="vizMode" data-mode="table">Bảng thành viên</button><button data-a="vizMode" data-mode="temple">🏛️ Danh mục Chùa</button><button data-a="vizMode" data-mode="hermitage">🪷 Danh mục Tịnh thất / Niệm Phật Đường</button><button data-a="vizMode" data-mode="hometown">📍 Danh mục Quê Quán</button><button data-a="vizMode" data-mode="temple-history">📜 Danh sách cộng trú</button><button data-a="vizMode" data-mode="temple-abbots">👑 Danh sách trụ trì</button><button data-a="startPresentation" title="Trình chiếu sơ đồ cây">▶ Trình chiếu</button><label class="group-threshold-control">Tô màu theo<select id="treeColorMode" aria-label="Chế độ tô màu cây"><option value="generation">Đời (mặc định)</option><option value="branch">Nhánh</option><option value="temple">Chùa</option></select></label><label class="group-threshold-control">Kích thước thẻ<select id="cardSizeMode" aria-label="Kích thước thẻ thành viên"><option value="auto">Tự động theo zoom</option><option value="compact">Gọn</option><option value="photo">Có ảnh</option><option value="detail">Chi tiết</option></select></label></div></details>
+      <details class="tool-menu"><summary>Dữ liệu</summary><div class="tool-menu-panel"><button data-a="duplicateLine" title="Tạo bản sao của dòng đang mở">Nhân đôi dòng</button><button data-a="bk">Sao lưu / Nạp</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="importLine" title="Nhập JSON và thêm thành dòng mới; dữ liệu đang có được giữ nguyên">Nhập dòng JSON</button><button data-a="ex">Xuất cây <span aria-hidden="true">↓</span></button><button data-a="info">Thông tin</button><button data-a="notes">Ghi chú</button><button data-a="share">Chia sẻ dòng</button><button data-a="invite">Mời tham gia</button></div></details>
+    </nav>
+    <div class="header-context ln" aria-label="Thao tác với vị đang chọn"><button data-a="routeToggle" aria-pressed="false" title="Chọn một vị trên cây để làm nổi mạch truyền">Mạch truyền</button><button data-a="foldPeers" title="Chọn một vị để thu gọn các thành viên cùng đời">Thu gọn cùng đời</button></div>
+    <div class="tools-utilities">
+      <div class="header-quick ln"><button type="button" id="treeToolsToggle" data-a="toggleTreeTools" aria-expanded="true" title="Ẩn thanh công cụ">Ẩn Công cụ</button></div>
+      <div class="header-tail"><button type="button" data-a="togglePaperTheme" id="paperThemeToggle" aria-pressed="false" title="Chuyển giao diện giấy dó và mực tàu">🖋 Giấy dó</button><button class="pri hm" data-a="newl">Tạo dòng truyền thừa</button></div>
+    </div>
+  </div>
+  <div class="tools-row-filters ln">
+    <div class="filter-controls">
+      <div class="header-generation-range" aria-label="Chọn khoảng đời hiển thị"><label for="generationFrom"><span>Từ đời</span><select id="generationFrom" aria-label="Từ đời"><option value="">Đầu dòng</option></select></label><label for="generationTo"><span>Đến đời</span><select id="generationTo" aria-label="Đến đời"><option value="">Cuối dòng</option></select></label></div>
+      <div class="header-generation-range header-branch-filter" aria-label="Lọc từ nhánh"><label for="branchWindowSelect"><span>Từ nhánh</span><select id="branchWindowSelect" aria-label="Từ nhánh"><option value="">Toàn bộ cây</option></select></label></div>
+    </div>
+    <div id="generationRangeStats" class="generation-range-stats" aria-live="polite" hidden></div>
+  </div>
 </div>
 <input id="lineFile" type="file" accept="application/json,.json,image/*" multiple hidden>
 </header>
