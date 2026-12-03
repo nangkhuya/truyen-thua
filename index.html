@@ -230,6 +230,16 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 .ref-compare-body{margin-top:10px;display:grid;gap:8px}
 .ref-compare-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 8px;align-items:end}
 .ref-compare-grid label{margin:0 0 3px}
+.ref-death-toggle{margin:0 0 8px}
+.ref-memorial-card{margin:8px 0 4px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-left:4px solid var(--gold);border-radius:9px;background:color-mix(in srgb,var(--gold) 7%,var(--card))}
+.ref-memorial-card[hidden]{display:none!important}
+.ref-memorial-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.ref-memorial-subhead{font-size:11px;font-weight:500;color:var(--mute)}
+.ref-memorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ref-memorial-tile{padding:8px 10px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:7px;background:var(--card);min-width:0}
+.ref-memorial-kicker{display:block;font-size:11px;font-weight:700;color:var(--gold);margin-bottom:3px}
+.ref-memorial-main{display:block;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
+.ref-memorial-sub{display:block;font-size:11.5px;color:var(--mute);margin-top:2px;line-height:1.4;overflow-wrap:anywhere}
 .ref-copy-status{font-size:12px;color:var(--moss);min-height:16px}
 .kd-date-row{display:flex;align-items:center;gap:6px}
 .kd-date-row input{flex:1;min-width:0}
@@ -278,7 +288,7 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 .gsi-material-button:not(:disabled):hover{box-shadow:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);border-color:#747775}
 .gsi-material-button:not(:disabled):hover .gsi-material-button-state{background-color:#303030;opacity:8%}
 .gsi-material-button:not(:disabled):active .gsi-material-button-state,.gsi-material-button:not(:disabled):focus .gsi-material-button-state{background-color:#303030;opacity:12%}
-@media(max-width:560px){.ref-input-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ref-leap-label{grid-column:1/-1;justify-content:center}.ref-kv-grid{grid-template-columns:1fr}.ref-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gdrive-auto-grid{grid-template-columns:1fr}.gdrive-auto-grid select{width:100%}}
+@media(max-width:560px){.ref-input-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ref-leap-label{grid-column:1/-1;justify-content:center}.ref-death-toggle{justify-content:flex-start}.ref-kv-grid,.ref-memorial-grid{grid-template-columns:1fr}.ref-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gdrive-auto-grid{grid-template-columns:1fr}.gdrive-auto-grid select{width:100%}}
 .advgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.advgrid label{margin-top:4px}
 .filterCount{margin:8px 0;color:var(--mute);font-size:12px}.deaths{list-style:none;padding:0;margin:12px 0}.deaths li{border-bottom:1px solid var(--line);padding:8px 0}.deathrow{display:flex;gap:10px;align-items:center}.deathrow span{flex:1}.deathdate{font-size:12px;color:var(--mute)}
 .quick-filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.quick-filters[hidden]{display:none!important}.quick-filters button{font-size:12px}.timeline-list,.audit-list{list-style:none;padding:0;margin:12px 0}.timeline-item{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:11px 6px;border-bottom:1px solid var(--line)}.timeline-item>:nth-child(2){min-width:0}.timeline-year{font:700 clamp(15px,2vw,17px)/1.25 "Noto Serif",Georgia,serif;color:var(--moss);white-space:nowrap}.timeline-title{display:block;font-weight:600;line-height:1.4;overflow-wrap:break-word}.timeline-detail,.audit-reasons{font-size:12px;color:var(--mute);line-height:1.45;margin-top:2px}.timeline-item>button,.deathrow>button{white-space:nowrap;flex:none}.audit-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}.audit-reasons{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.audit-tag{border:1px solid var(--line);border-radius:10px;padding:1px 7px}.audit-tag.warn{border-color:#c98523;color:#91600d}.audit-tag.low{border-color:#b3392b;color:#b3392b}.audit-integrity-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 6px;padding:10px 12px;border:1px solid color-mix(in srgb,#c98523 55%,var(--line));border-left:4px solid #c98523;border-radius:9px;background:color-mix(in srgb,var(--gold) 9%,var(--card));font-size:12.5px}.audit-integrity-banner[hidden]{display:none!important}.audit-integrity-banner button{white-space:nowrap}#integritym>div{background:var(--card);border-radius:12px;padding:18px;width:min(760px,100%);max-height:90vh;overflow:auto}.integrity-lead{margin:8px 0 10px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));border-left:4px solid var(--gold);border-radius:8px;background:color-mix(in srgb,var(--gold) 8%,var(--card));font-size:12.5px;line-height:1.5;color:var(--ink)}.integrity-lock-notice{margin:8px 0;padding:8px 11px;border:1px solid color-mix(in srgb,#b3392b 45%,var(--line));border-radius:8px;background:color-mix(in srgb,#b3392b 7%,var(--card));color:#b3392b;font-size:12px;line-height:1.45}.integrity-lock-notice[hidden]{display:none!important}.integrity-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0 8px}.integrity-toolbar-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.integrity-toolbar-actions button{font-size:12px;padding:5px 10px}.integrity-selected-count{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.integrity-list{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:9px;max-height:48vh;overflow:auto}.integrity-item{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:9px;padding:10px 12px;background:color-mix(in srgb,var(--bg) 42%,var(--card));display:grid;gap:6px}.integrity-item.is-high{border-left-color:#b3392b}.integrity-item.is-locked{opacity:.86}.integrity-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}.integrity-item-check{display:flex;align-items:flex-start;gap:9px;margin:0;cursor:pointer;flex:1;min-width:0;color:var(--ink)}.integrity-item-check input[type="checkbox"]{width:auto;margin:3px 0 0;flex:none;accent-color:var(--moss)}.integrity-item-title{font-weight:600;font-size:13.5px;line-height:1.35;color:var(--ink)}.integrity-item-badges{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}.integrity-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:99px;border:1px solid var(--line);font-size:11px;color:var(--mute);background:var(--card)}.integrity-badge.is-high{border-color:color-mix(in srgb,#b3392b 55%,var(--line));color:#b3392b}.integrity-badge.is-lock{border-color:color-mix(in srgb,#c98523 55%,var(--line));color:#91600d}.integrity-item-detail{font-size:12.5px;color:var(--mute);line-height:1.45;padding-left:24px;overflow-wrap:anywhere}.integrity-fix-box{margin-left:24px;padding:7px 9px;border-radius:7px;border:1px dashed var(--line);background:color-mix(in srgb,var(--card) 82%,transparent);font-size:12px;line-height:1.45;display:grid;gap:6px}.integrity-fix-label{color:var(--moss);font-weight:600}.integrity-loop-select{width:100%;font-size:12.5px}.integrity-item-actions{display:flex;gap:6px;flex:none}.integrity-item-actions button{font-size:12px;padding:4px 9px;white-space:nowrap}.anniv-tabs{display:flex;gap:8px;margin:10px 0}.anniv-tabs button{white-space:nowrap}.anniv-tabs button.active{background:var(--moss);color:#fff;border-color:var(--moss)}.milestone-panel{border:1px solid var(--line);border-radius:10px;padding:14px;margin:18px 0;background:color-mix(in srgb,var(--card) 88%,var(--soft))}.milestone-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.milestone-items{list-style:none;padding:0;margin:8px 0}.milestone-item{padding:9px 0;border-bottom:1px solid var(--line)}.milestone-meta{font-size:12px;color:var(--mute);margin-top:3px}.milestone-form{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.milestone-form[hidden]{display:none!important}.milestone-actions{display:flex;gap:6px;margin-top:6px}
@@ -621,11 +631,9 @@ body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn,
 .qc-circle-member{background:color-mix(in srgb,#2f5d3a 12%,var(--card));border-color:color-mix(in srgb,#2f5d3a 42%,var(--line));color:#244a2d;font-size:10px;font-weight:700;letter-spacing:-.04em}
 .qc-circle-info{background:color-mix(in srgb,var(--moss) 13%,var(--card));border-color:color-mix(in srgb,var(--moss) 38%,var(--line));color:var(--moss)}
 .qc-circle-notes{background:color-mix(in srgb,var(--gold) 14%,var(--card));border-color:color-mix(in srgb,var(--gold) 42%,var(--line));color:var(--gold)}
-.qc-circle-reference{background:color-mix(in srgb,var(--ink) 8%,var(--card));border-color:color-mix(in srgb,var(--ink) 28%,var(--line));color:var(--ink);font-size:15px;line-height:1}
 .quick-create-item[data-a="addroot"]{--qc-i:0;--rx:-86px;--ry:44px}
 .quick-create-item[data-a="info"]{--qc-i:1;--rx:-56px;--ry:90px}
 .quick-create-item[data-a="notes"]{--qc-i:2;--rx:-26px;--ry:136px}
-.quick-create-item[data-a="openReference"]{--qc-i:3;--rx:4px;--ry:182px}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .header-primary button.quick-create-btn{border-color:#4b905c;color:#65ad77;box-shadow:0 2px 8px #00000040}
   :root:not([data-theme="light"]) .header-primary button.quick-create-btn[aria-expanded="true"]{background:#2f5d3a;border-color:#4b905c;color:#fff}
@@ -641,7 +649,6 @@ body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn,
   .quick-create-item[data-a="addroot"]{--rx:-74px;--ry:42px}
   .quick-create-item[data-a="info"]{--rx:-48px;--ry:84px}
   .quick-create-item[data-a="notes"]{--rx:-22px;--ry:126px}
-  .quick-create-item[data-a="openReference"]{--rx:4px;--ry:168px}
 }
 @media (prefers-reduced-motion:reduce){
   .search-wrap,.search-toggle-icon,.search-bar-group,.header-search-row,button.search-clear-btn,button.search-close-btn,.header-primary button.quick-create-btn,.quick-create-plus,.header-primary button.quick-create-item,.qc-circle,.header-primary button.header-export-btn,.header-primary button.header-reference-btn{transition:none!important}
@@ -2684,10 +2691,6 @@ body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:active:not(:disabled){
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 2.6H4.2A1.4 1.4 0 0 0 2.8 4v8a1.4 1.4 0 0 0 1.4 1.4h7.6A1.4 1.4 0 0 0 13.2 12V6.4"/><path d="M11.6 2.2a1.2 1.2 0 0 1 1.7 1.7L8.4 8.8l-2.3.6.6-2.3 4.9-4.9z"/></svg>
             </span>
           </button>
-          <button type="button" class="quick-create-item" data-a="openReference" role="menuitem" title="Tham khảo (Âm/Dương lịch, Can Chi, Tuổi âm, Nạp âm)">
-            <span class="qc-title">Tham khảo</span>
-            <span class="qc-circle qc-circle-reference" aria-hidden="true">☯</span>
-          </button>
         </div>
       </div>
       <button type="button" id="headerExportBtn" class="header-export-btn" data-a="ex" title="Xuất cây" aria-label="Xuất cây">
@@ -2796,7 +2799,7 @@ body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:active:not(:disabled){
 <div id="tm"><div><button type="button" class="modal-close-x" data-a="closeTimeline" aria-label="Đóng" title="Đóng (Esc)">×</button><b class="serif" style="font-size:18px">Niên biểu dòng truyền thừa</b><p class="note">Đối chiếu các mốc theo năm ghi trong hồ sơ. Ngày tự do hoặc Âm lịch vẫn giữ nguyên; chỉ xếp lên trục khi có năm đọc được.</p><div class="advgrid"><div><label>Loại mốc</label><select id="timelineType"><option value="">Tất cả mốc</option><option value="born">Sinh</option><option value="monastic">Tất cả sự kiện đời tu</option><option value="event:Thọ Sa di">Thọ Sa di</option><option value="event:Thọ cụ túc">Thọ cụ túc</option><option value="event:Xuất gia">Xuất gia</option><option value="event:Tấn phong">Tấn phong</option><option value="event:An cư">An cư</option><option value="event:Trụ trì">Trụ trì</option><option value="founding">Khai sơn / lập chùa</option><option value="died">Viên tịch</option></select></div><div><label>Thứ tự</label><select id="timelineOrder"><option value="asc">Cũ đến mới</option><option value="desc">Mới đến cũ</option></select></div><div><label>Từ năm</label><input id="timelineFrom" type="number" placeholder="Không giới hạn"></div><div><label>Đến năm</label><input id="timelineTo" type="number" placeholder="Không giới hạn"></div><div style="grid-column:1/-1"><label>Tìm thành viên</label><input id="timelineSearch" type="search" placeholder="Nhập pháp danh hoặc thế danh"></div></div><div id="timelineSummary" class="filterCount"></div><ol id="timelineList" class="timeline-list"></ol></div></div>
 <div id="remindm"><div class="reminder-dialog"><div class="reminder-modal-head"><b class="serif">Nhắc sự kiện &amp; kỷ niệm</b><div class="reminder-head-actions"><details class="ics-export-menu" data-ics-scope="reminder"><summary aria-label="Xuất lịch .ics" title="Xuất lịch .ics"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="1.8"/><path d="M5.2 1.8v2.4M10.8 1.8v2.4M2.2 6.6h11.6"/></svg></summary><div class="ics-export-options"><div class="ics-export-title">Xuất lịch .ics</div><div class="ics-export-sub"><span data-ics-scope-label>Sự kiện hằng năm</span> · <span data-ics-range-label></span></div><div class="ics-year-group" role="group" aria-label="Số năm xuất lịch"><button type="button" data-a="icsYears" data-years="1" aria-pressed="false">1 năm</button><button type="button" data-a="icsYears" data-years="2" aria-pressed="false">2 năm</button><button type="button" data-a="icsYears" data-years="3" aria-pressed="true" class="active">3 năm</button></div><button type="button" class="pri ics-export-go" data-a="exportIcs" data-scope="reminder">Tải lịch .ics</button><div class="ics-export-status" data-ics-status aria-live="polite"></div></div></details><details class="reminder-export-menu"><summary aria-label="Xuất" title="Xuất PDF / PNG / DOC / Excel"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M5.2 7.4L8 10.2l2.8-2.8"/><path d="M3 11.2v1.3a1.2 1.2 0 0 0 1.2 1.2h7.6a1.2 1.2 0 0 0 1.2-1.2v-1.3"/></svg></summary><div class="reminder-export-options"><button data-a="exportReminder" data-format="pdf">PDF</button><button data-a="exportReminder" data-format="png">PNG</button><button data-a="exportReminder" data-format="doc">DOC</button><button data-a="exportReminder" data-format="excel">Excel</button></div></details><button type="button" class="modal-close-x is-inline" data-a="closeReminders" aria-label="Đóng" title="Đóng (Esc)">×</button></div></div><div class="anniv-tabs"><button class="active" data-a="reminderTab" data-kind="annual">Hằng năm (<span id="annualReminderCount">0</span>)</button><button data-a="reminderTab" data-kind="milestone">Chu kỳ 5 năm (<span id="milestoneReminderCount">0</span>)</button></div><section id="annualReminderPanel"><p class="note">Tổng hợp ngày sinh, ngày viên tịch và các mốc khai sơn, thành lập, kỷ niệm đã ghi.</p><div class="quick-filters"><button data-a="reminderPeriod" data-period="upcoming">Sắp tới trong tháng</button><button data-a="reminderPeriod" data-period="current">Cả tháng</button><button data-a="reminderPeriod" data-period="lunar">Tháng Âm lịch</button><button data-a="reminderPeriod" data-period="next">Tháng tới</button><button data-a="reminderPeriod" data-period="all">Tất cả tháng</button></div><div class="reminder-filter"><label for="reminderEventType">Loại sự kiện</label><select id="reminderEventType"><option value="all">Tất cả loại</option><option value="birthday">Sinh nhật</option><option value="death">Ngày giỗ / ngày viên tịch</option><option value="founding">Khai sơn</option><option value="established">Thành lập</option><option value="anniversary">Kỷ niệm</option></select></div><div id="annualReminderSummary" class="filterCount"></div><ul id="annualReminderList" class="deaths"></ul><p id="annualReminderYearOnly" class="note"></p></section><section id="milestoneReminderPanel" hidden><ol id="reminderList" class="timeline-list"></ol></section></div></div>
 <div id="relm" role="dialog" aria-modal="true"><div><button type="button" class="modal-close-x" data-a="closeRelation" aria-label="Đóng" title="Đóng (Esc)">×</button><b class="serif" style="font-size:18px">Tra quan hệ giữa hai vị</b><p class="note">Dựa trên quan hệ bổn sư – đệ tử (trường “Bổn sư”) trong dòng đang mở. Các liên kết phụ (Y Chỉ Sư, Giáo thọ sư…) chỉ hiển thị thêm, không dùng để tính vai vế.</p><div class="advgrid"><div><label>Vị thứ nhất</label><div class="rel-combo" data-k="A"><input id="relTextA" type="text" role="combobox" aria-expanded="false" autocomplete="off" placeholder="Gõ pháp danh / thế danh hoặc chọn…"><input id="relA" type="hidden"><ul class="rel-list" role="listbox" hidden></ul></div></div><div><label>Vị thứ hai</label><div class="rel-combo" data-k="B"><input id="relTextB" type="text" role="combobox" aria-expanded="false" autocomplete="off" placeholder="Gõ pháp danh / thế danh hoặc chọn…"><input id="relB" type="hidden"><ul class="rel-list" role="listbox" hidden></ul></div></div></div><div id="relResult"></div></div></div>
-<div id="referencem" role="dialog" aria-modal="true" aria-labelledby="referenceModalTitle"><div><div class="ref-modal-head"><b id="referenceModalTitle" class="serif"><span aria-hidden="true">☯</span> Tham khảo · Đổi lịch &amp; Can Chi</b><button type="button" class="modal-close-x is-inline" data-a="closeReference" aria-label="Đóng" title="Đóng (Esc)">×</button></div><p class="note">Đổi lịch Dương – Âm hai chiều, tra Can Chi năm / tháng / ngày, tuổi âm (tuổi mụ), tuổi dương và hành Nạp Âm (60 Hoa Giáp). Có thể chỉ nhập năm.</p><div class="anniv-tabs" role="group" aria-label="Chiều chuyển đổi lịch"><button type="button" class="active" data-a="refCalMode" data-cal="solar">Dương lịch → Âm lịch</button><button type="button" data-a="refCalMode" data-cal="lunar">Âm lịch → Dương lịch</button></div><div class="ref-input-grid"><div><label for="refDay">Ngày</label><input id="refDay" type="number" min="1" max="31" inputmode="numeric" placeholder="Trống nếu chỉ nhập năm"></div><div><label for="refMonth">Tháng</label><input id="refMonth" type="number" min="1" max="12" inputmode="numeric" placeholder="1–12"></div><div><label for="refYear">Năm</label><input id="refYear" type="number" min="1" max="9999" inputmode="numeric" placeholder="Ví dụ: 1990"></div><label id="refLeapWrap" class="ref-leap-label is-disabled" for="refLeap"><input id="refLeap" type="checkbox" disabled><span>Tháng nhuận</span></label></div><div id="refResult" class="ref-result-card" aria-live="polite"></div><details id="refCompareDetails" class="ref-compare-details"><summary>Đối chiếu thêm (Ngày mất / Hưởng thọ / So sánh Ngũ hành)</summary><div class="ref-compare-body"><div><label for="refCompareKind">Mục đích đối chiếu</label><select id="refCompareKind"><option value="deceased">Ngày mất / viên tịch (tính Hưởng thọ &amp; Ngày giỗ)</option><option value="pair">Đối chiếu Mệnh hai vị (Tương sinh / Tương khắc)</option></select></div><div class="ref-compare-grid"><div><label for="refCal2">Loại lịch</label><select id="refCal2"><option value="solar">Dương lịch</option><option value="lunar">Âm lịch</option></select></div><div><label for="refDay2">Ngày</label><input id="refDay2" type="number" min="1" max="31" inputmode="numeric" placeholder="Ngày"></div><div><label for="refMonth2">Tháng</label><input id="refMonth2" type="number" min="1" max="12" inputmode="numeric" placeholder="Tháng"></div><div><label for="refYear2">Năm</label><input id="refYear2" type="number" min="1" max="9999" inputmode="numeric" placeholder="Năm"></div></div><label id="refLeap2Wrap" class="ref-leap-label is-disabled" for="refLeap2" style="justify-self:start"><input id="refLeap2" type="checkbox" disabled><span>Tháng nhuận (mốc đối chiếu)</span></label><div id="refCompareResult" class="ref-result-card" style="margin:2px 0 0" aria-live="polite"></div></div></details><div class="btns" style="align-items:center;margin-bottom:4px"><button type="button" class="pri" data-a="copyReference">Sao chép kết quả</button><button type="button" data-a="refToday">Hôm nay</button><button type="button" data-a="closeReference">Đóng</button><span id="refCopyStatus" class="ref-copy-status" aria-live="polite"></span></div></div></div>
+<div id="referencem" role="dialog" aria-modal="true" aria-labelledby="referenceModalTitle"><div><div class="ref-modal-head"><b id="referenceModalTitle" class="serif"><span aria-hidden="true">☯</span> Tham khảo · Đổi lịch &amp; Can Chi</b><button type="button" class="modal-close-x is-inline" data-a="closeReference" aria-label="Đóng" title="Đóng (Esc)">×</button></div><p class="note">Đổi lịch Dương – Âm hai chiều, tra Can Chi năm / tháng / ngày, tuổi âm (tuổi mụ), tuổi dương và hành Nạp Âm (60 Hoa Giáp). Có thể chỉ nhập năm.</p><div class="anniv-tabs" role="group" aria-label="Chiều chuyển đổi lịch"><button type="button" class="active" data-a="refCalMode" data-cal="solar">Dương lịch → Âm lịch</button><button type="button" data-a="refCalMode" data-cal="lunar">Âm lịch → Dương lịch</button></div><div class="ref-input-grid"><div><label for="refDay">Ngày</label><input id="refDay" type="number" min="1" max="31" inputmode="numeric" placeholder="Trống nếu chỉ nhập năm"></div><div><label for="refMonth">Tháng</label><input id="refMonth" type="number" min="1" max="12" inputmode="numeric" placeholder="1–12"></div><div><label for="refYear">Năm</label><input id="refYear" type="number" min="1" max="9999" inputmode="numeric" placeholder="Ví dụ: 1990"></div><label id="refLeapWrap" class="ref-leap-label is-disabled" for="refLeap"><input id="refLeap" type="checkbox" disabled><span>Tháng nhuận</span></label></div><div id="refResult" class="ref-result-card" aria-live="polite"></div><label id="refMainIsDeathWrap" class="ref-leap-label ref-death-toggle" for="refMainIsDeath"><input id="refMainIsDeath" type="checkbox"><span>Đây là ngày mất / viên tịch (tính 49 ngày &amp; 100 ngày)</span></label><div id="refMainMemorialBox" class="ref-memorial-card" hidden aria-live="polite"></div><details id="refCompareDetails" class="ref-compare-details"><summary>Đối chiếu thêm (Ngày mất / Hưởng thọ / 49–100 ngày / Ngũ hành)</summary><div class="ref-compare-body"><div><label for="refCompareKind">Mục đích đối chiếu</label><select id="refCompareKind"><option value="deceased">Ngày mất / viên tịch (tính Hưởng thọ, Ngày giỗ &amp; 49/100 ngày)</option><option value="pair">Đối chiếu Mệnh hai vị (Tương sinh / Tương khắc)</option></select></div><div class="ref-compare-grid"><div><label for="refCal2">Loại lịch</label><select id="refCal2"><option value="solar">Dương lịch</option><option value="lunar">Âm lịch</option></select></div><div><label for="refDay2">Ngày</label><input id="refDay2" type="number" min="1" max="31" inputmode="numeric" placeholder="Ngày"></div><div><label for="refMonth2">Tháng</label><input id="refMonth2" type="number" min="1" max="12" inputmode="numeric" placeholder="Tháng"></div><div><label for="refYear2">Năm</label><input id="refYear2" type="number" min="1" max="9999" inputmode="numeric" placeholder="Năm"></div></div><label id="refLeap2Wrap" class="ref-leap-label is-disabled" for="refLeap2" style="justify-self:start"><input id="refLeap2" type="checkbox" disabled><span>Tháng nhuận (mốc đối chiếu)</span></label><div id="refCompareResult" class="ref-result-card" style="margin:2px 0 0" aria-live="polite"></div><div id="refCompareMemorialBox" class="ref-memorial-card" hidden aria-live="polite"></div></div></details><div class="btns" style="align-items:center;margin-bottom:4px"><button type="button" class="pri" data-a="copyReference">Sao chép kết quả</button><button type="button" data-a="refToday">Hôm nay</button><button type="button" data-a="closeReference">Đóng</button><span id="refCopyStatus" class="ref-copy-status" aria-live="polite"></span></div></div></div>
 <div id="audm"><div><button type="button" class="modal-close-x" data-a="closeAudit" aria-label="Đóng" title="Đóng (Esc)">×</button><b class="serif" style="font-size:18px">Kiểm tra tính đầy đủ &amp; độ tin cậy</b><p class="note">Bảng này giúp biên tập viên tìm hồ sơ cần bổ sung. “Chưa ghi viên tịch” là trường chưa có dữ liệu, không khẳng định vị đó đã viên tịch.</p><div id="auditIntegrityBanner" class="audit-integrity-banner" hidden></div><div class="advgrid"><div><label>Nhóm hồ sơ</label><select id="auditFilter"><option value="incomplete" selected>Có điểm cần rà soát (thiếu hoặc bất hợp lý)</option><option value="logic">Cảnh báo logic (niên đại, thầy–trò, trụ trì)</option><option value="dup">Hồ sơ có thể trùng</option><option value="all">Tất cả hồ sơ</option><option value="birth">Thiếu năm sinh</option><option value="death">Chưa ghi năm viên tịch</option><option value="source">Thiếu nguồn tư liệu</option><option value="legend">Theo truyền thuyết / chưa kiểm chứng</option><option value="trust">Chưa đánh giá độ tin cậy</option></select></div><div><label>Tìm thành viên</label><input id="auditSearch" type="search" placeholder="Nhập pháp danh hoặc thế danh"></div></div><div id="auditSummary" class="filterCount"></div><ul id="auditList" class="audit-list"></ul></div></div>
 <div id="integritym" role="dialog" aria-modal="true" aria-labelledby="integrityTitle"><div><button type="button" class="modal-close-x" data-a="closeIntegrity" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="integrityTitle" class="serif" style="font-size:18px">Cảnh báo toàn vẹn dữ liệu</b><div class="integrity-lead">Ứng dụng chỉ <b>phát hiện và cảnh báo</b> — dữ liệu gốc của bạn (kể cả tham chiếu thiếu, mã trùng hoặc vòng lặp thầy–trò) vẫn được <b>giữ nguyên hoàn toàn</b>. Nếu muốn xử lý, hãy tích chọn từng mục bên dưới rồi xác nhận áp dụng.</div><div id="integrityLockNotice" class="integrity-lock-notice" hidden></div><div class="integrity-toolbar"><div id="integritySummary" class="filterCount" style="margin:0"></div><div class="integrity-toolbar-actions"><span id="integritySelectedCount" class="integrity-selected-count">Đã chọn 0 mục</span><button type="button" data-a="integritySelectAll">Chọn tất cả</button><button type="button" data-a="integrityClearAll">Bỏ chọn</button></div></div><ul id="integrityList" class="integrity-list"></ul><div class="btns"><button type="button" class="pri" id="integrityApplyBtn" data-a="applyIntegrityFixes" disabled>Áp dụng các mục đã chọn</button><button type="button" data-a="closeIntegrity">Giữ nguyên (Đóng)</button></div></div></div>
 <div id="lm"><div><button type="button" class="modal-close-x" data-a="lcl" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lt">Dòng truyền thừa</b><label>Tên dòng</label><input id="ln1"><label>Mô tả (tông phái, nguồn gốc…)</label><textarea id="ld" rows="3"></textarea><div class="btns"><button class="pri" data-a="lsv">Lưu</button><button data-a="lcl">Hủy</button></div></div></div>
@@ -5868,8 +5871,8 @@ function kdAnalyzeInput({mode='solar',day=null,month=null,year=null,leap=false,p
     if(!Number.isInteger(d)||!Number.isInteger(m)||m<1||m>12||d<1||d>31)return finish({kind:'invalid',valid:false,mode:cal,leap:useLeap,note:`Ngày ${kdPad2(d||0)}/${kdPad2(m||0)}/${y} không hợp lệ trong lịch; dữ liệu gốc vẫn được giữ nguyên.`});
     if(y<1900||y>2100){
       if(cal==='solar'&&!kdIsValidSolar(d,m,y))return finish({kind:'invalid',valid:false,mode:cal,leap:useLeap,note:`Ngày ${kdPad2(d)}/${kdPad2(m)}/${y} không tồn tại trong Dương lịch; dữ liệu gốc vẫn được giữ nguyên.`});
-      const nap=kdNapAm(y),ccY=kdYearCanChi(y),tuoiAm=includeTodayAge?todayLunar.year-y+1:null,tuoiDuong=includeTodayAge&&cal==='solar'?kdSolarAge({day:d,month:m,year:y},todaySolar):null;
-      return finish({kind:'out-of-range',valid:true,outOfRange:true,mode:cal,solar:cal==='solar'?{day:d,month:m,year:y}:null,lunar:cal==='lunar'?{day:d,month:m,year:y,leap:useLeap?1:0}:null,lunarYear:y,yearCanChi:ccY,monthCanChi:'',dayCanChi:cal==='solar'?kdDayCanChi(d,m,y):'',napAm:nap,tuoiAm:tuoiAm!==null&&tuoiAm>=1?tuoiAm:null,tuoiDuong,note:'Đổi ngày Âm–Dương chi tiết hỗ trợ trong giai đoạn 1900–2100; tạm tính Can Chi & mệnh theo năm ghi nhận.'});
+      const nap=kdNapAm(y),ccY=kdYearCanChi(y),solarObj=cal==='solar'?{day:d,month:m,year:y}:null,tuoiAm=includeTodayAge?todayLunar.year-y+1:null,tuoiDuong=includeTodayAge&&solarObj?kdSolarAge(solarObj,todaySolar):null,tuoiDuongInfo=includeTodayAge?kdSolarAgeInfo({valid:true,solar:solarObj,lunarYear:y,inputYear:y},todaySolar,todayLunar.year):null;
+      return finish({kind:'out-of-range',valid:true,outOfRange:true,mode:cal,solar:solarObj,lunar:cal==='lunar'?{day:d,month:m,year:y,leap:useLeap?1:0}:null,lunarYear:y,inputYear:y,yearCanChi:ccY,monthCanChi:'',dayCanChi:cal==='solar'?kdDayCanChi(d,m,y):'',napAm:nap,tuoiAm:tuoiAm!==null&&tuoiAm>=1?tuoiAm:null,tuoiDuong,tuoiDuongText:tuoiDuongInfo?.text||'',note:'Đổi ngày Âm–Dương chi tiết hỗ trợ trong giai đoạn 1900–2100; tạm tính Can Chi & mệnh theo năm ghi nhận.'});
     }
     let solar=null,lunar=null;
     if(cal==='solar'){
@@ -5888,13 +5891,106 @@ function kdAnalyzeInput({mode='solar',day=null,month=null,year=null,leap=false,p
       solar=conv;
     }
     const ccY=kdYearCanChi(lunar.year),ccM=kdMonthCanChi(lunar.month,lunar.year,!!lunar.leap),ccD=kdDayCanChi(solar.day,solar.month,solar.year),nap=kdNapAm(lunar.year);
-    const tuoiAm=includeTodayAge?todayLunar.year-lunar.year+1:null,tuoiDuong=includeTodayAge?kdSolarAge(solar,todaySolar):null;
-    return finish({kind:'full',valid:true,mode:cal,solar,lunar,lunarYear:lunar.year,yearCanChi:ccY,monthCanChi:ccM,dayCanChi:ccD,napAm:nap,tuoiAm:tuoiAm!==null&&tuoiAm>=1?tuoiAm:null,tuoiDuong,note:''});
+    const tuoiAm=includeTodayAge?todayLunar.year-lunar.year+1:null,tuoiDuong=includeTodayAge?kdSolarAge(solar,todaySolar):null,tuoiDuongInfo=includeTodayAge?kdSolarAgeInfo({valid:true,solar,lunarYear:lunar.year,inputYear:y},todaySolar,todayLunar.year):null;
+    return finish({kind:'full',valid:true,mode:cal,solar,lunar,lunarYear:lunar.year,inputYear:y,yearCanChi:ccY,monthCanChi:ccM,dayCanChi:ccD,napAm:nap,tuoiAm:tuoiAm!==null&&tuoiAm>=1?tuoiAm:null,tuoiDuong,tuoiDuongText:tuoiDuongInfo?.text||'',note:''});
   }
   if((d!==null&&m===null)||(d===null&&m!==null&&precision!=='month-year'))return finish({kind:'partial',valid:false,mode:cal,leap:useLeap,note:'Cần đủ Ngày và Tháng (hoặc để trống cả hai để tính theo Năm).'});
-  const ccY=kdYearCanChi(y),nap=kdNapAm(y),tuoiAm=includeTodayAge?todayLunar.year-y+1:null;
+  const ccY=kdYearCanChi(y),nap=kdNapAm(y),tuoiAm=includeTodayAge?todayLunar.year-y+1:null,tuoiDuongInfo=includeTodayAge?kdSolarAgeInfo({valid:true,solar:null,lunarYear:y,inputYear:y},todaySolar,todayLunar.year):null;
   const note=precision==='month-year'?`Thiếu ngày cụ thể; tạm tính theo năm ${y} âm lịch (nếu sinh trước Tết thì thuộc năm trước).`:(approx?`Theo năm âm lịch (${y}, ước lượng); nếu sinh trước Tết thì thuộc năm trước. Nhập đủ ngày để chính xác.`:'Theo năm âm lịch; nếu sinh trước Tết thì thuộc năm trước. Nhập đủ ngày để chính xác.');
-  return finish({kind:'year',valid:true,mode:cal,solar:null,lunar:null,lunarYear:y,monthOnly:precision==='month-year'?m:null,yearCanChi:ccY,monthCanChi:'',dayCanChi:'',napAm:nap,tuoiAm:tuoiAm!==null&&tuoiAm>=1?tuoiAm:null,tuoiDuong:null,note});
+  return finish({kind:'year',valid:true,mode:cal,solar:null,lunar:null,lunarYear:y,inputYear:y,monthOnly:precision==='month-year'?m:null,yearCanChi:ccY,monthCanChi:'',dayCanChi:'',napAm:nap,tuoiAm:tuoiAm!==null&&tuoiAm>=1?tuoiAm:null,tuoiDuong:null,tuoiDuongText:tuoiDuongInfo?.text||'',note});
+}
+function kdSolarAgeInfo(bornAnalysis,endSolar,endLunarYear){
+  if(!bornAnalysis?.valid)return null;
+  const endYear=endSolar?.year||endLunarYear;
+  if(!endYear)return null;
+  if(bornAnalysis.solar&&endSolar){
+    const exact=kdSolarAge(bornAnalysis.solar,endSolar),yearDiff=endSolar.year-bornAnalysis.solar.year;
+    if(exact===null||yearDiff<0)return null;
+    const shiftedSolarYear=!!(bornAnalysis.lunarYear&&bornAnalysis.solar.year!==bornAnalysis.lunarYear);
+    const bornSolarStr=kdFormatDMY(bornAnalysis.solar.day,bornAnalysis.solar.month,bornAnalysis.solar.year);
+    if(exact===yearDiff){
+      return {
+        exact,
+        yearDiff,
+        estimated:false,
+        text:shiftedSolarYear?`${exact} tuổi dương (sinh ${bornSolarStr} DL)`:`${exact} tuổi dương`
+      };
+    }
+    return {
+      exact,
+      yearDiff,
+      estimated:false,
+      text:shiftedSolarYear
+        ?`${yearDiff} tuổi theo năm DL (${exact} tuổi tròn · sinh ${bornSolarStr} DL)`
+        :`${yearDiff} tuổi theo năm DL (${exact} tuổi tròn, chưa qua sinh nhật)`
+    };
+  }
+  const bornYear=bornAnalysis.solar?.year||bornAnalysis.inputYear||bornAnalysis.lunarYear;
+  if(!bornYear||endYear<bornYear)return null;
+  const estYearDiff=endYear-bornYear;
+  return {
+    exact:null,
+    yearDiff:estYearDiff,
+    estimated:true,
+    text:`ước tính ${estYearDiff} tuổi theo năm DL`
+  };
+}
+const KD_WEEKDAYS=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+function kdMilestoneAtOffset(deathJd,offsetDays){
+  const targetJd=deathJd+offsetDays,solar=lunarDateFromJd(targetJd),weekday=KD_WEEKDAYS[kdMod(targetJd+1,7)];
+  const lunar=(solar.year>=1900&&solar.year<=2100)?solarToLunar(solar.day,solar.month,solar.year):null;
+  const solarStr=kdFormatDMY(solar.day,solar.month,solar.year);
+  const lunarStr=lunar?`${kdFormatDMY(lunar.day,lunar.month,lunar.year,!!lunar.leap)} ÂL (${kdYearCanChi(lunar.year)})`:'';
+  const dayCanChi=kdDayCanChi(solar.day,solar.month,solar.year);
+  return {solar,lunar,weekday,solarStr,lunarStr,dayCanChi};
+}
+function kdComputeMemorialMilestones(deathAnalysis){
+  if(!deathAnalysis?.valid||!deathAnalysis?.solar)return null;
+  const {day,month,year}=deathAnalysis.solar;
+  if(!Number.isInteger(day)||!Number.isInteger(month)||!Number.isInteger(year))return null;
+  const deathJd=lunarJd(day,month,year);
+  return {
+    deathSolarStr:kdFormatDMY(day,month,year),
+    deathLunarStr:deathAnalysis.lunar?kdFormatDMY(deathAnalysis.lunar.day,deathAnalysis.lunar.month,deathAnalysis.lunar.year,!!deathAnalysis.lunar.leap):'',
+    day49:{
+      inclusive:kdMilestoneAtOffset(deathJd,48),
+      exclusive:kdMilestoneAtOffset(deathJd,49)
+    },
+    day100:{
+      inclusive:kdMilestoneAtOffset(deathJd,99),
+      exclusive:kdMilestoneAtOffset(deathJd,100)
+    }
+  };
+}
+function kdRenderMemorialBox(boxEl,deathAnalysis,showWhenIncomplete=true){
+  if(!boxEl)return null;
+  const mem=kdComputeMemorialMilestones(deathAnalysis);
+  if(!mem){
+    if(showWhenIncomplete){
+      boxEl.hidden=false;
+      boxEl.innerHTML='<div class="ref-result-note" style="margin-top:0;padding-top:0;border-top:0">Nhập đủ <b>Ngày / Tháng / Năm mất</b> để xem ô kết quả 49 ngày (Chung thất) và 100 ngày (Tốt khốc).</div>';
+    }else{
+      boxEl.hidden=true;
+      boxEl.innerHTML='';
+    }
+    return null;
+  }
+  const tile=(label,data,altLabel)=>`<div class="ref-memorial-tile">
+    <span class="ref-memorial-kicker">${esc(label)}</span>
+    <span class="ref-memorial-main">${esc(data.inclusive.lunarStr||`Dương lịch: ${data.inclusive.solarStr}`)}</span>
+    <span class="ref-memorial-sub">${esc(`${data.inclusive.lunarStr?`DL: ${data.inclusive.solarStr} · `:''}${data.inclusive.weekday} · Ngày ${data.inclusive.dayCanChi}`)}</span>
+    <span class="ref-memorial-sub">${esc(`${altLabel}: ${data.exclusive.lunarStr?`${data.exclusive.lunarStr} (DL ${data.exclusive.solarStr})`:data.exclusive.solarStr}`)}</span>
+  </div>`;
+  boxEl.hidden=false;
+  boxEl.innerHTML=`<div class="ref-memorial-head">
+    <span>Lịch cúng 49 ngày &amp; 100 ngày mất</span>
+    <span class="ref-memorial-subhead">Tính cả ngày mất là ngày thứ 1</span>
+  </div>
+  <div class="ref-memorial-grid">
+    ${tile('49 ngày (Chung thất · tuần thứ 7)',mem.day49,'Nếu cộng tròn +49 ngày')}
+    ${tile('100 ngày (Tốt khốc · Bách nhật)',mem.day100,'Nếu cộng tròn +100 ngày')}
+  </div>`;
+  return mem;
 }
 function kdAnalyzeRawEntry(raw,meta={},opts={}){
   const parsed=kdParseFlexibleDate(raw,meta);
@@ -5906,15 +6002,19 @@ function kdAnalyzeRawEntry(raw,meta={},opts={}){
 function kdComputeLongevitySummary(bornEntry,diedEntry){
   const bA=bornEntry?.analysis,dA=diedEntry?.analysis,dP=diedEntry?.parsed;
   if(!dP||dP.precision==='empty')return null;
-  let huongThoAm=null,huongThoDuong=null;
+  let huongThoAm=null,huongThoDuong=null,huongThoDuongText='';
   if(bA?.lunarYear&&dA?.lunarYear){const diff=dA.lunarYear-bA.lunarYear+1;if(diff>=1)huongThoAm=diff}
-  if(bA?.solar&&dA?.solar)huongThoDuong=kdSolarAge(bA.solar,dA.solar);
+  if(bA?.valid&&dA?.valid){
+    const sInfo=kdSolarAgeInfo(bA,dA.solar,dA.lunarYear||dA.inputYear);
+    if(sInfo){huongThoDuong=sInfo.exact;huongThoDuongText=sInfo.text}
+  }
   let ngayGio='';
   if(dA?.lunar)ngayGio=`${kdPad2(dA.lunar.day)}/${kdPad2(dA.lunar.month)}${dA.lunar.leap?' (nhuận)':''} ÂL (năm ${dA.lunar.year} · ${kdYearCanChi(dA.lunar.year)})`;
   else if(dP.precision==='day-month'&&dP.calendar==='lunar'&&dA?.valid)ngayGio=`${kdPad2(dP.day)}/${kdPad2(dP.month)}${dP.leap?' (nhuận)':''} ÂL`;
   else if(dP.precision==='day-month'&&dP.calendar==='solar'&&dA?.valid)ngayGio=`${kdPad2(dP.day)}/${kdPad2(dP.month)} DL (chưa có năm để quy đổi ÂL)`;
   const relation=(bA?.napAm&&dA?.napAm)?kdCompareElements(bA.napAm.hanh,dA.napAm.hanh):'';
-  return {huongThoAm,huongThoDuong,ngayGio,relation};
+  const memorial=kdComputeMemorialMilestones(dA);
+  return {huongThoAm,huongThoDuong,huongThoDuongText,ngayGio,relation,memorial};
 }
 let refCalMode='solar',refLastCopyText='';
 function kdSyncLeapControl(selectOrMode,checkboxId,wrapId){
@@ -5923,7 +6023,15 @@ function kdSyncLeapControl(selectOrMode,checkboxId,wrapId){
   if(cb){if(!isLunar)cb.checked=false;cb.disabled=!isLunar}
   if(wrap)wrap.classList.toggle('is-disabled',!isLunar);
 }
-function kdFormatClipboardText(a,compareInfo=null){
+function kdMemorialClipboardLines(mem){
+  if(!mem)return [];
+  const fmt=data=>data.inclusive.lunarStr?`${data.inclusive.lunarStr} (DL ${data.inclusive.solarStr}, ${data.inclusive.weekday})`:`${data.inclusive.solarStr} (${data.inclusive.weekday})`;
+  return [
+    `49 ngày (Chung thất, tính cả ngày mất): ${fmt(mem.day49)}`,
+    `100 ngày (Tốt khốc, tính cả ngày mất): ${fmt(mem.day100)}`
+  ];
+}
+function kdFormatClipboardText(a,compareInfo=null,mainMemorial=null){
   if(!a||!a.valid){return a?.note||''}
   const lines=[];
   if(a.kind==='full'&&a.solar&&a.lunar){
@@ -5939,9 +6047,11 @@ function kdFormatClipboardText(a,compareInfo=null){
   if(a.dayCanChi)lines.push(`Can Chi ngày: ${a.dayCanChi}`);
   const ages=[];
   if(a.tuoiAm!==null&&a.tuoiAm!==undefined)ages.push(`${a.tuoiAm} tuổi (tuổi âm)`);
-  if(a.tuoiDuong!==null&&a.tuoiDuong!==undefined)ages.push(`${a.tuoiDuong} tuổi dương`);
+  if(a.tuoiDuongText)ages.push(a.tuoiDuongText);
+  else if(a.tuoiDuong!==null&&a.tuoiDuong!==undefined)ages.push(`${a.tuoiDuong} tuổi dương`);
   if(ages.length)lines.push(`Tuổi hiện tại: ${ages.join(' · ')}`);
   if(a.napAm)lines.push(`Hành Nạp Âm: ${a.napAm.label}`);
+  if(mainMemorial)kdMemorialClipboardLines(mainMemorial).forEach(l=>lines.push(l));
   if(a.note)lines.push(`Ghi chú: ${a.note}`);
   if(compareInfo&&compareInfo.lines?.length){
     lines.push('--- Đối chiếu ---');
@@ -5959,7 +6069,10 @@ function renderReferenceModal(){
   const compOpen=!!compDetails?.open;
   const d2=$('#refDay2')?.value?.trim()||'',m2=$('#refMonth2')?.value?.trim()||'',y2=$('#refYear2')?.value?.trim()||'',l2=!!$('#refLeap2')?.checked;
   const hasSecond=compOpen&&Boolean(d2||m2||y2);
-  const a=kdAnalyzeInput({mode:refCalMode,day:dayEl?.value?.trim(),month:monthEl?.value?.trim(),year:yearEl?.value?.trim(),leap:!!leapEl?.checked,includeTodayAge:!(hasSecond&&compKind==='deceased')});
+  const mainIsDeathEl=$('#refMainIsDeath'),mainDeathSuppressed=!!(hasSecond&&compKind==='deceased'),mainIsDeath=!!mainIsDeathEl?.checked&&!mainDeathSuppressed;
+  if(mainIsDeathEl)mainIsDeathEl.disabled=mainDeathSuppressed;
+  $('#refMainIsDeathWrap')?.classList.toggle('is-disabled',mainDeathSuppressed);
+  const a=kdAnalyzeInput({mode:refCalMode,day:dayEl?.value?.trim(),month:monthEl?.value?.trim(),year:yearEl?.value?.trim(),leap:!!leapEl?.checked,includeTodayAge:!(mainIsDeath||mainDeathSuppressed)});
   if(!a.valid){
     resEl.innerHTML=`<div class="ref-result-note" style="margin-top:0;padding-top:0;border-top:0">${esc(a.note||'Nhập ngày hoặc năm để xem kết quả.')}</div>`;
     refLastCopyText='';
@@ -5979,19 +6092,25 @@ function renderReferenceModal(){
     if(a.monthCanChi)kv.push(['Can Chi tháng (ÂL)',a.monthCanChi]);
     if(a.dayCanChi)kv.push(['Can Chi ngày',a.dayCanChi]);
     if(a.tuoiAm!==null&&a.tuoiAm!==undefined)kv.push(['Tuổi âm (tuổi mụ)',`${a.tuoiAm} tuổi`]);
-    if(a.tuoiDuong!==null&&a.tuoiDuong!==undefined)kv.push(['Tuổi dương',`${a.tuoiDuong} tuổi`]);
+    if(a.tuoiDuongText)kv.push(['Tuổi dương',a.tuoiDuongText]);
+    else if(a.tuoiDuong!==null&&a.tuoiDuong!==undefined)kv.push(['Tuổi dương',`${a.tuoiDuong} tuổi`]);
     if(a.napAm)kv.push(['Hành Nạp Âm',a.napAm.label]);
     resEl.innerHTML=`<div class="ref-result-main">${esc(mainHeadline)}</div>${kv.length?`<div class="ref-kv-grid">${kv.map(([l,v])=>`<div class="ref-kv-item"><span class="ref-kv-label">${esc(l)}</span><span class="ref-kv-val">${esc(v)}</span></div>`).join('')}</div>`:''}${a.note?`<div class="ref-result-note">${esc(a.note)}</div>`:''}`;
   }
-  const compEl=$('#refCompareResult');
+  const mainMemBox=$('#refMainMemorialBox');
+  const mainMemorial=(mainIsDeath&&a.valid)?kdRenderMemorialBox(mainMemBox,a,true):null;
+  if(mainMemBox&&!mainMemorial&&!mainIsDeath){mainMemBox.hidden=true;mainMemBox.innerHTML=''}
+  const compEl=$('#refCompareResult'),compMemBox=$('#refCompareMemorialBox');
   let compClipboard=null;
   if(compEl){
     if(!hasSecond){
       compEl.innerHTML='<div class="ref-result-note" style="margin-top:0;padding-top:0;border-top:0">Nhập năm (hoặc ngày/tháng/năm) ở mốc thứ hai để đối chiếu.</div>';
+      if(compMemBox){compMemBox.hidden=true;compMemBox.innerHTML=''}
     }else{
       const b=kdAnalyzeInput({mode:compCal,day:d2,month:m2,year:y2,leap:l2,includeTodayAge:compKind==='pair'});
       if(!b.valid){
         compEl.innerHTML=`<div class="ref-result-note" style="margin-top:0;padding-top:0;border-top:0">${esc(b.note||'Dữ liệu đối chiếu chưa hợp lệ.')}</div>`;
+        if(compMemBox){compMemBox.hidden=true;compMemBox.innerHTML=''}
       }else{
         const kv2=[],lines2=[];
         if(b.kind==='full'&&b.solar&&b.lunar){
@@ -6014,29 +6133,35 @@ function renderReferenceModal(){
             kv2.push(['Ngày giỗ (ÂL)',gio]);lines2.push(`Ngày giỗ (ÂL): ${gio}`);
           }
           if(a.valid&&a.lunarYear&&b.lunarYear){
-            const htAm=b.lunarYear-a.lunarYear+1,htDuong=a.solar&&b.solar?kdSolarAge(a.solar,b.solar):null;
+            const htAm=b.lunarYear-a.lunarYear+1,sInfo=kdSolarAgeInfo(a,b.solar,b.lunarYear||b.inputYear);
             if(htAm>=1){
-              const htText=`${htAm} tuổi (tuổi âm)${htDuong!==null?` · ${htDuong} tuổi dương`:''}`;
+              const htText=`${htAm} tuổi (tuổi âm)${sInfo?` · ${sInfo.text}`:''}`;
               kv2.push(['Hưởng thọ',htText]);lines2.push(`Hưởng thọ: ${htText}`);
             }
           }
         }else if(b.tuoiAm!==null&&b.tuoiAm!==undefined){
-          const tText=`${b.tuoiAm} tuổi (tuổi âm)${b.tuoiDuong!==null?` · ${b.tuoiDuong} tuổi dương`:''}`;
+          const tText=`${b.tuoiAm} tuổi (tuổi âm)${b.tuoiDuongText?` · ${b.tuoiDuongText}`:(b.tuoiDuong!==null&&b.tuoiDuong!==undefined?` · ${b.tuoiDuong} tuổi dương`:'')}`;
           kv2.push(['Tuổi (mốc 2)',tText]);lines2.push(`Tuổi (mốc 2): ${tText}`);
         }
         const rel=(a.valid&&a.napAm&&b.napAm)?kdCompareElements(a.napAm.hanh,b.napAm.hanh):'';
         if(rel){kv2.push(['Ngũ hành đối chiếu',rel]);lines2.push(`Ngũ hành: ${rel}`)}
         compEl.innerHTML=`<div class="ref-kv-grid">${kv2.map(([l,v])=>`<div class="ref-kv-item"><span class="ref-kv-label">${esc(l)}</span><span class="ref-kv-val">${esc(v)}</span></div>`).join('')}</div>${b.note?`<div class="ref-result-note">${esc(b.note)}</div>`:''}`;
+        if(compKind==='deceased'){
+          const compMem=kdRenderMemorialBox(compMemBox,b,true);
+          if(compMem)kdMemorialClipboardLines(compMem).forEach(l=>lines2.push(l));
+        }else if(compMemBox){
+          compMemBox.hidden=true;compMemBox.innerHTML='';
+        }
         compClipboard={lines:lines2};
       }
     }
   }
-  refLastCopyText=kdFormatClipboardText(a,compClipboard);
+  refLastCopyText=kdFormatClipboardText(a,compClipboard,mainMemorial);
 }
 function openReferenceModal(opts={}){
   closeProfileSheetOnMobile(false);
   const status=$('#refCopyStatus');if(status)status.textContent='';
-  const compDetails=$('#refCompareDetails');
+  const compDetails=$('#refCompareDetails'),mainDeathCb=$('#refMainIsDeath');
   if(opts.prefill){
     const p1=opts.prefill,p2=opts.compare||null;
     refCalMode=p1.mode==='lunar'?'lunar':'solar';
@@ -6044,6 +6169,7 @@ function openReferenceModal(opts={}){
     $('#refMonth').value=p1.month??'';
     $('#refYear').value=p1.year??'';
     $('#refLeap').checked=!!(refCalMode==='lunar'&&p1.leap);
+    if(mainDeathCb)mainDeathCb.checked=!!opts.mainIsDeath&&!p2;
     if(p2&&compDetails){
       compDetails.open=true;
       $('#refCompareKind').value=opts.compareKind||'deceased';
@@ -6060,6 +6186,7 @@ function openReferenceModal(opts={}){
     const now=new Date();
     refCalMode='solar';
     $('#refDay').value=now.getDate();$('#refMonth').value=now.getMonth()+1;$('#refYear').value=now.getFullYear();$('#refLeap').checked=false;
+    if(mainDeathCb)mainDeathCb.checked=false;
     if(compDetails)compDetails.open=false;
   }
   renderReferenceModal();
@@ -6076,7 +6203,7 @@ function openReferenceForMemberField(field){
   const bPre=toPrefill(bP),dPre=toPrefill(dP);
   if(field==='died'){
     if(bPre&&dPre)openReferenceModal({prefill:bPre,compare:dPre,compareKind:'deceased'});
-    else if(dPre)openReferenceModal({prefill:dPre});
+    else if(dPre)openReferenceModal({prefill:dPre,mainIsDeath:true});
     else openReferenceModal();
   }else{
     if(bPre&&dPre)openReferenceModal({prefill:bPre,compare:dPre,compareKind:'deceased'});
@@ -6111,7 +6238,8 @@ function kdQuickMarkupForMember(bornRaw,diedRaw,bornMeta={},diedMeta={}){
       const mainParts=[bA.yearCanChi];
       if(!hasDiedInput){
         if(bA.tuoiAm!==null&&bA.tuoiAm!==undefined)mainParts.push(`${bA.tuoiAm} tuổi (tuổi âm)`);
-        if(bA.tuoiDuong!==null&&bA.tuoiDuong!==undefined)mainParts.push(`${bA.tuoiDuong} tuổi dương`);
+        if(bA.tuoiDuongText)mainParts.push(bA.tuoiDuongText);
+        else if(bA.tuoiDuong!==null&&bA.tuoiDuong!==undefined)mainParts.push(`${bA.tuoiDuong} tuổi dương`);
       }
       if(bA.napAm)mainParts.push(bA.napAm.label);
       const subParts=[];
@@ -6136,7 +6264,7 @@ function kdQuickMarkupForMember(bornRaw,diedRaw,bornMeta={},diedMeta={}){
       if(long?.ngayGio)parts.push(`Ngày giỗ: ${long.ngayGio}`);
       else if(dA.yearCanChi)parts.push(`Viên tịch năm ${dA.lunarYear} (${dA.yearCanChi})`);
       if(long?.huongThoAm!==null&&long?.huongThoAm!==undefined){
-        parts.push(`Hưởng thọ: ${long.huongThoAm} tuổi (tuổi âm)${long.huongThoDuong!==null?` · ${long.huongThoDuong} tuổi dương`:''}`);
+        parts.push(`Hưởng thọ: ${long.huongThoAm} tuổi (tuổi âm)${long.huongThoDuongText?` · ${long.huongThoDuongText}`:(long.huongThoDuong!==null?` · ${long.huongThoDuong} tuổi dương`:'')}`);
       }
       const subParts=[];
       if(dA.kind==='full'&&dA.solar){
@@ -6144,7 +6272,8 @@ function kdQuickMarkupForMember(bornRaw,diedRaw,bornMeta={},diedMeta={}){
         if(dA.dayCanChi)subParts.push(`ngày ${dA.dayCanChi}`);
       }
       if(dA.napAm)subParts.push(dA.napAm.label);
-      diedHtml=`<div class="kd-quick-main">${esc(parts.join(' · '))}</div>${subParts.length?`<div class="kd-quick-sub">${esc(subParts.join(' · '))}</div>`:''}${dA.note&&dA.kind!=='year'?`<div class="kd-quick-note">${esc(dA.note)}</div>`:''}`;
+      const memSub=long?.memorial?`<div class="kd-quick-sub">${esc(`49 ngày: ${long.memorial.day49.inclusive.lunarStr||long.memorial.day49.inclusive.solarStr} · 100 ngày: ${long.memorial.day100.inclusive.lunarStr||long.memorial.day100.inclusive.solarStr}`)}</div>`:'';
+      diedHtml=`<div class="kd-quick-main">${esc(parts.join(' · '))}</div>${subParts.length?`<div class="kd-quick-sub">${esc(subParts.join(' · '))}</div>`:''}${memSub}${dA.note&&dA.kind!=='year'?`<div class="kd-quick-note">${esc(dA.note)}</div>`:''}`;
     }
   }
   return {bornHtml,diedHtml};
@@ -6886,7 +7015,7 @@ async function makeShareFile(lineId=cur){
   const seedData={[peopleKey]:people,[linesKey]:[line],[colorsKey]:GC,[foldsKey]:{[line.id]:sharedFolds},[peerFoldsKey]:{[line.id]:sharedPeerFolds},[lastKey]:line.id};
   const seedPayload=encodeURIComponent(JSON.stringify(seedData)),seedOpen='<scr'+'ipt>',seedClose='</scr'+'ipt>';
   const seed=seedOpen+'(function(){var d=JSON.parse(decodeURIComponent("'+seedPayload+'"));window.__TRUYENTHUA_SHARE_DATA__=d;window.__TRUYENTHUA_SHARE_LINE_ID__=d["'+lastKey+'"]||null;try{Object.keys(d).forEach(function(k){if(localStorage.getItem(k)===null)localStorage.setItem(k,k==="'+lastKey+'"?String(d[k]):JSON.stringify(d[k]))})}catch(e){}})();'+seedClose;
-  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList'].forEach(s=>{const el=page.querySelector(s);if(el)el.replaceChildren()});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
+  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList','#refMainMemorialBox','#refCompareMemorialBox'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox')el.hidden=true}});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
   let html='<!DOCTYPE html>\n'+page.outerHTML;
   html=html.replace("const KEY='truyenthua-v1'",`const KEY='${peopleKey}'`);
   html=html.replace("const LK='truyenthua-lines'",`const LK='${linesKey}'`);
@@ -8863,6 +8992,7 @@ document.addEventListener('change',e=>{if(e.target.id==='evidenceField'&&ed){con
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.evidenceIndex!==undefined){const index=Number(e.target.dataset.evidenceIndex),item=ed&&ed.d.evidence&&ed.d.evidence[index];if(item)item[e.target.dataset.evidenceProp]=e.target.value}});
 document.addEventListener('input',e=>{if(e.target.closest('#referencem')){renderReferenceModal();return}if(!ed||!['born','died'].includes(e.target.dataset&&e.target.dataset.f)&&!e.target.matches('[data-event-field=from],[data-event-field=to]'))return;const p={...ed.d};document.querySelectorAll('[data-f]').forEach(i=>p[i.dataset.f]=i.value);const hint=$('#chronologyEstimate');if(hint)hint.textContent=chronologySummary(p);refreshMemberQuickDates()});
 document.addEventListener('change',e=>{if(e.target.closest('#referencem'))renderReferenceModal()});
+document.addEventListener('toggle',e=>{if(e.target?.id==='refCompareDetails')renderReferenceModal()},true);
 function withP(ps,fn){const o=P,op=pos,oc=col,of=foldRanges,opf=peerFolds,osp=shownPeople,ovk=visualKidsMap,ovp=visualParentMap,odr=displayRows,org=rowOfGen,oi=_idx,ob=_peopleById,os=_searchIndex,ow=_widthCache,oap=aggregatePlans,oag=aggregateGroups,oabi=aggregateGroupById,oabp=aggregateGroupsByParent;_idx=null;_peopleById=null;_searchIndex=new Map();_widthCache=new Map();P=ps;col=new Set();foldRanges=[];peerFolds={};try{return fn()}finally{P=o;pos=op;col=oc;foldRanges=of;peerFolds=opf;shownPeople=osp;visualKidsMap=ovk;visualParentMap=ovp;displayRows=odr;rowOfGen=org;aggregatePlans=oap;aggregateGroups=oag;aggregateGroupById=oabi;aggregateGroupsByParent=oabp;_idx=oi;_peopleById=ob;_searchIndex=os;_widthCache=ow}}
 function mini(){if(!P.length)return '';const n=layout(),visible=shownPeople,h=displayRows.length*90+30,w=n+40;let s=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" width="100%" height="88" aria-hidden="true">`;
 visible.forEach(p=>{const c=pos[p.id],t=pos[visualParentMap.get(p.id)];if(c&&t)s+=`<line class="mel" x1="${20+t.cx}" y1="${20+rowOfGen.get(t.d)*90+36}" x2="${20+c.cx}" y2="${20+rowOfGen.get(c.d)*90}"/>`});
