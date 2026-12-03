@@ -31,9 +31,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <!--APP_META-->
 <style>
-:root{--bg:#eceee9;--card:#fbfbf8;--ink:#1f2a2e;--mute:#667276;--line:#c9cfc8;--moss:#4f6b55;--gold:#b97d10;--soft:#dfe5dc;--import-mark:#c62828;--import-mark-bg:#fff1f0;--import-mark-border:#d9483b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191b;--card:#1d2528;--ink:#e6ebe6;--mute:#93a1a4;--line:#34413f;--moss:#8fb596;--gold:#e0a93f;--soft:#26332f;--import-mark:#ff7b72;--import-mark-bg:rgba(255,107,99,.14);--import-mark-border:#ff7b72}}
-:root[data-theme="dark"]{--bg:#14191b;--card:#1d2528;--ink:#e6ebe6;--mute:#93a1a4;--line:#34413f;--moss:#8fb596;--gold:#e0a93f;--soft:#26332f;--import-mark:#ff7b72;--import-mark-bg:rgba(255,107,99,.14);--import-mark-border:#ff7b72}
+:root{--bg:#eceee9;--card:#fbfbf8;--ink:#1f2a2e;--mute:#667276;--line:#c9cfc8;--moss:#4f6b55;--gold:#b97d10;--soft:#dfe5dc;--import-mark:#c62828;--import-mark-bg:#fff1f0;--import-mark-border:#d9483b;--btn-c-bezel:rgba(255,255,255,.94);--btn-c-ring:color-mix(in srgb,var(--ink) 28%,var(--line));--btn-c-edge:rgba(255,255,255,.96);--btn-c-gloss-hi:rgba(255,255,255,.88);--btn-c-gloss-lo:rgba(31,42,46,.07);--btn-c-shadow:0 2px 6px rgba(31,42,46,.12),0 1px 2px rgba(31,42,46,.06);--btn-c-shadow-hv:0 4px 10px rgba(31,42,46,.17),0 1px 3px rgba(31,42,46,.08);--btn-sq-grad-hi:rgba(255,255,255,.78);--btn-sq-grad-lo:rgba(31,42,46,.065);--btn-sq-hi:rgba(255,255,255,.92);--btn-sq-lo:rgba(31,42,46,.08);--btn-sq-shadow:0 2px 5px rgba(31,42,46,.11),0 1px 2px rgba(31,42,46,.06);--btn-sq-shadow-hv:0 3px 8px rgba(31,42,46,.16),0 1px 2px rgba(31,42,46,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191b;--card:#1d2528;--ink:#e6ebe6;--mute:#93a1a4;--line:#34413f;--moss:#8fb596;--gold:#e0a93f;--soft:#26332f;--import-mark:#ff7b72;--import-mark-bg:rgba(255,107,99,.14);--import-mark-border:#ff7b72;--btn-c-bezel:#222c30;--btn-c-ring:color-mix(in srgb,var(--ink) 32%,var(--line));--btn-c-edge:rgba(255,255,255,.18);--btn-c-gloss-hi:rgba(255,255,255,.09);--btn-c-gloss-lo:rgba(0,0,0,.28);--btn-c-shadow:0 3px 8px rgba(0,0,0,.44),0 1px 2px rgba(0,0,0,.30);--btn-c-shadow-hv:0 5px 12px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.35);--btn-sq-grad-hi:rgba(255,255,255,.09);--btn-sq-grad-lo:rgba(0,0,0,.24);--btn-sq-hi:rgba(255,255,255,.15);--btn-sq-lo:rgba(0,0,0,.36);--btn-sq-shadow:0 2px 6px rgba(0,0,0,.42),0 1px 2px rgba(0,0,0,.28);--btn-sq-shadow-hv:0 4px 10px rgba(0,0,0,.54),0 1px 2px rgba(0,0,0,.34)}}
+:root[data-theme="dark"]{--bg:#14191b;--card:#1d2528;--ink:#e6ebe6;--mute:#93a1a4;--line:#34413f;--moss:#8fb596;--gold:#e0a93f;--soft:#26332f;--import-mark:#ff7b72;--import-mark-bg:rgba(255,107,99,.14);--import-mark-border:#ff7b72;--btn-c-bezel:#222c30;--btn-c-ring:color-mix(in srgb,var(--ink) 32%,var(--line));--btn-c-edge:rgba(255,255,255,.18);--btn-c-gloss-hi:rgba(255,255,255,.09);--btn-c-gloss-lo:rgba(0,0,0,.28);--btn-c-shadow:0 3px 8px rgba(0,0,0,.44),0 1px 2px rgba(0,0,0,.30);--btn-c-shadow-hv:0 5px 12px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.35);--btn-sq-grad-hi:rgba(255,255,255,.09);--btn-sq-grad-lo:rgba(0,0,0,.24);--btn-sq-hi:rgba(255,255,255,.15);--btn-sq-lo:rgba(0,0,0,.36);--btn-sq-shadow:0 2px 6px rgba(0,0,0,.42),0 1px 2px rgba(0,0,0,.28);--btn-sq-shadow-hv:0 4px 10px rgba(0,0,0,.54),0 1px 2px rgba(0,0,0,.34)}
 *{box-sizing:border-box}html,body{height:100%;height:100dvh;margin:0}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 "Be Vietnam Pro",system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);overflow-x:hidden}
 .serif{font-family:"Noto Serif",Georgia,serif}
@@ -1216,6 +1216,19 @@ body.old-mode{
   --old-cream:#F4EBDC;
   --old-shadow:0 8px 24px rgba(74,53,40,.08),0 1px 3px rgba(74,53,40,.05);
   --old-shadow-sm:0 2px 8px rgba(74,53,40,.06);
+  --btn-c-bezel:rgba(253,251,248,.96);
+  --btn-c-ring:color-mix(in srgb,var(--ink) 28%,var(--old-latte));
+  --btn-c-edge:rgba(255,255,255,.95);
+  --btn-c-gloss-hi:rgba(255,255,255,.82);
+  --btn-c-gloss-lo:rgba(74,53,40,.075);
+  --btn-c-shadow:0 2px 7px rgba(74,53,40,.12),0 1px 2px rgba(74,53,40,.06);
+  --btn-c-shadow-hv:0 4px 11px rgba(74,53,40,.17),0 1px 3px rgba(74,53,40,.08);
+  --btn-sq-grad-hi:rgba(255,255,255,.76);
+  --btn-sq-grad-lo:rgba(74,53,40,.07);
+  --btn-sq-hi:rgba(255,255,255,.92);
+  --btn-sq-lo:rgba(74,53,40,.085);
+  --btn-sq-shadow:0 2px 6px rgba(74,53,40,.11),0 1px 2px rgba(74,53,40,.06);
+  --btn-sq-shadow-hv:0 3px 9px rgba(74,53,40,.16),0 1px 2px rgba(74,53,40,.08);
   background-color:var(--bg);
   background-image:radial-gradient(ellipse at 14% 10%,rgba(253,251,248,.92) 0,transparent 48%),radial-gradient(ellipse at 86% 85%,rgba(197,164,126,.14) 0,transparent 52%);
   color:var(--ink);
@@ -1646,6 +1659,19 @@ body.mint-mode{
   --mint-shadow:0 10px 26px rgba(22,43,34,.075),0 2px 6px rgba(22,43,34,.04);
   --mint-shadow-sm:0 3px 10px rgba(22,43,34,.055);
   --mint-inset:inset 0 1px 0 rgba(255,255,255,.92);
+  --btn-c-bezel:rgba(250,251,246,.96);
+  --btn-c-ring:color-mix(in srgb,var(--ink) 26%,#9FBCA5);
+  --btn-c-edge:rgba(255,255,255,.96);
+  --btn-c-gloss-hi:rgba(255,255,255,.86);
+  --btn-c-gloss-lo:rgba(22,43,34,.065);
+  --btn-c-shadow:0 2px 7px rgba(22,43,34,.11),0 1px 2px rgba(22,43,34,.06);
+  --btn-c-shadow-hv:0 4px 11px rgba(22,43,34,.16),0 1px 3px rgba(22,43,34,.08);
+  --btn-sq-grad-hi:rgba(255,255,255,.82);
+  --btn-sq-grad-lo:rgba(22,43,34,.065);
+  --btn-sq-hi:rgba(255,255,255,.94);
+  --btn-sq-lo:rgba(22,43,34,.08);
+  --btn-sq-shadow:0 2px 6px rgba(22,43,34,.10),0 1px 2px rgba(22,43,34,.05);
+  --btn-sq-shadow-hv:0 3px 9px rgba(22,43,34,.15),0 1px 2px rgba(22,43,34,.07);
   background-color:var(--bg);
   background-image:radial-gradient(ellipse at 14% 8%,rgba(255,255,255,.92) 0,transparent 48%),radial-gradient(ellipse at 86% 88%,rgba(155,188,160,.22) 0,transparent 52%),radial-gradient(ellipse at 50% 0%,rgba(207,224,210,.24) 0,transparent 54%);
   color:var(--ink);
@@ -2145,6 +2171,341 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
 }
 @media(max-width:360px){
   .hm-carousel>.card{flex:0 0 calc(100vw - 28px)}
+}
+
+/* === ĐỒNG BỘ NÚT TRÒN (HÌNH 1) & NÚT VUÔNG (HÌNH 2) TOÀN ỨNG DỤNG === */
+/* 1. Nút tròn (Hình 1): viền nổi dịu + vòng tròn đồng tâm mảnh bên trong, giữ nguyên màu sắc từng chế độ */
+.header-primary .search-wrap:not(.is-open),
+body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn,
+.header-primary button.quick-create-btn,
+body:not(.home):not(.presentation-mode) .header-primary button.header-export-btn,
+.header-primary button.header-export-btn,
+.hm-nav-btn,
+.note-row-delete,
+body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+body.old-mode .tree-sidebar-toggle,
+body.mint-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+body.mint-mode .tree-sidebar-toggle{
+  border-radius:999px;
+  background-image:radial-gradient(circle at 50% 24%,var(--btn-c-gloss-hi) 0%,transparent 62%,var(--btn-c-gloss-lo) 100%);
+  box-shadow:
+    inset 0 1px 0 var(--btn-c-edge),
+    inset 0 0 0 2.5px var(--btn-c-bezel),
+    inset 0 0 0 3.7px var(--btn-c-ring),
+    var(--btn-c-shadow);
+}
+@media(max-width:767px){
+  body:not(.home):not(.presentation-mode) .header-primary .search-wrap.is-open{
+    border-radius:999px;
+    background-image:radial-gradient(circle at 50% 24%,var(--btn-c-gloss-hi) 0%,transparent 62%,var(--btn-c-gloss-lo) 100%);
+    box-shadow:
+      inset 0 1px 0 var(--btn-c-edge),
+      inset 0 0 0 2.5px var(--btn-c-bezel),
+      inset 0 0 0 3.7px color-mix(in srgb,var(--moss) 64%,var(--line)),
+      var(--btn-c-shadow);
+  }
+}
+body.old-mode .tree-sidebar-toggle,
+body.mint-mode .tree-sidebar-toggle{
+  width:34px;
+  min-width:34px;
+  height:34px;
+  padding:0;
+}
+body.old-mode .tree-sidebar-toggle[aria-expanded="true"],
+body.mint-mode .tree-sidebar-toggle[aria-expanded="true"]{
+  --btn-c-ring:color-mix(in srgb,var(--moss) 62%,var(--line));
+}
+body .header-primary .search-wrap:not(.is-open):hover,
+body:not(.home):not(.presentation-mode) .header-primary button.header-export-btn:hover:not(:disabled),
+body button.header-export-btn.header-export-btn:hover:not(:disabled),
+body button.hm-nav-btn:hover:not(:disabled),
+body button.note-row-delete:hover:not(:disabled),
+body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
+body.old-mode .tree-sidebar-toggle:hover,
+body.mint-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
+body.mint-mode .tree-sidebar-toggle:hover{
+  background-image:radial-gradient(circle at 50% 24%,var(--btn-c-gloss-hi) 0%,transparent 62%,var(--btn-c-gloss-lo) 100%);
+  box-shadow:
+    inset 0 1px 0 var(--btn-c-edge),
+    inset 0 0 0 2.5px var(--btn-c-bezel),
+    inset 0 0 0 3.7px color-mix(in srgb,var(--moss) 58%,var(--line)),
+    var(--btn-c-shadow-hv);
+}
+/* Nút + tạo mới nhanh: giữ đúng màu xanh lá đậm / gold (old) / moss (mint) & trạng thái mở */
+body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn,
+.header-primary button.quick-create-btn{
+  --btn-c-ring:color-mix(in srgb,#2f5d3a 62%,var(--line));
+}
+body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn:hover:not(:disabled),
+.header-primary button.quick-create-btn:hover:not(:disabled){
+  --btn-c-ring:#2f5d3a;
+  background-image:radial-gradient(circle at 50% 24%,var(--btn-c-gloss-hi) 0%,transparent 62%,var(--btn-c-gloss-lo) 100%);
+  box-shadow:
+    inset 0 1px 0 var(--btn-c-edge),
+    inset 0 0 0 2.5px var(--btn-c-bezel),
+    inset 0 0 0 3.7px var(--btn-c-ring),
+    0 4px 12px #2f5d3a33;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .header-primary button.quick-create-btn{
+    --btn-c-ring:color-mix(in srgb,#65ad77 68%,var(--line));
+  }
+  :root:not([data-theme="light"]) .header-primary button.quick-create-btn:hover:not(:disabled){
+    --btn-c-ring:#65ad77;
+  }
+}
+:root[data-theme="dark"] .header-primary button.quick-create-btn{
+  --btn-c-ring:color-mix(in srgb,#65ad77 68%,var(--line));
+}
+:root[data-theme="dark"] .header-primary button.quick-create-btn:hover:not(:disabled){
+  --btn-c-ring:#65ad77;
+}
+body.old-mode .header-primary button.quick-create-btn{
+  --btn-c-ring:color-mix(in srgb,var(--gold) 68%,var(--line));
+}
+body.old-mode .header-primary button.quick-create-btn:hover:not(:disabled){
+  --btn-c-ring:#7E4B18;
+}
+body.mint-mode .header-primary button.quick-create-btn{
+  --btn-c-ring:color-mix(in srgb,var(--moss) 68%,var(--line));
+}
+body.mint-mode .header-primary button.quick-create-btn:hover:not(:disabled){
+  --btn-c-ring:var(--mint-deep);
+}
+body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn[aria-expanded="true"],
+.header-primary button.quick-create-btn[aria-expanded="true"],
+body.old-mode .header-primary button.quick-create-btn[aria-expanded="true"],
+body.mint-mode .header-primary button.quick-create-btn[aria-expanded="true"]{
+  background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(0,0,0,.10));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 0 0 2.5px transparent,
+    inset 0 0 0 3.7px rgba(255,255,255,.62),
+    0 6px 16px rgba(0,0,0,.22);
+}
+/* Nút xóa ghi chú 28x28 & nút tròn <=30px trên màn nhỏ: thu mảnh vòng đồng tâm cho thoáng icon */
+.note-row-delete{
+  box-shadow:
+    inset 0 1px 0 var(--btn-c-edge),
+    inset 0 0 0 1.8px var(--btn-c-bezel),
+    inset 0 0 0 2.9px var(--btn-c-ring),
+    var(--btn-c-shadow);
+}
+body button.note-row-delete:hover:not(:disabled){
+  border-color:color-mix(in srgb,#b3392b 45%,var(--line));
+  box-shadow:
+    inset 0 1px 0 var(--btn-c-edge),
+    inset 0 0 0 1.8px transparent,
+    inset 0 0 0 2.9px color-mix(in srgb,#b3392b 58%,transparent),
+    var(--btn-c-shadow);
+}
+.hm-nav-btn:disabled{
+  box-shadow:none;
+}
+.hm-nav-btn:active:not(:disabled),
+body:not(.home):not(.presentation-mode) .header-primary button.header-export-btn:active:not(:disabled),
+.note-row-delete:active:not(:disabled),
+body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:active:not(:disabled),
+body.old-mode .tree-sidebar-toggle:active:not(:disabled),
+body.mint-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:active:not(:disabled),
+body.mint-mode .tree-sidebar-toggle:active:not(:disabled){
+  transform:translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(0,0,0,.14),
+    inset 0 0 0 2.5px var(--btn-c-bezel),
+    inset 0 0 0 3.7px var(--btn-c-ring);
+}
+body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn:active:not(:disabled){
+  transform:scale(.96);
+}
+@media(max-width:639px){
+  body:not(.home):not(.presentation-mode) .header-primary .search-wrap:not(.is-open),
+  body:not(.home):not(.presentation-mode) .header-primary .search-wrap.is-open,
+  body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn,
+  body:not(.home):not(.presentation-mode) .header-primary button.header-export-btn,
+  body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+  body.old-mode .tree-sidebar-toggle,
+  body.mint-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+  body.mint-mode .tree-sidebar-toggle{
+    box-shadow:
+      inset 0 1px 0 var(--btn-c-edge),
+      inset 0 0 0 1.8px var(--btn-c-bezel),
+      inset 0 0 0 2.9px var(--btn-c-ring),
+      var(--btn-c-shadow);
+  }
+  body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn[aria-expanded="true"],
+  body.old-mode .header-primary button.quick-create-btn[aria-expanded="true"],
+  body.mint-mode .header-primary button.quick-create-btn[aria-expanded="true"]{
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.28),
+      inset 0 0 0 1.8px transparent,
+      inset 0 0 0 2.9px rgba(255,255,255,.62),
+      0 4px 12px rgba(0,0,0,.22);
+  }
+}
+
+/* 2. Nút vuông (Hình 2): mặt vuông bo nhẹ, chuyển sắc dọc + viền sáng cạnh trên + bóng đổ đáy */
+.modal-close-x,
+.az-coach-collapse,
+.az-coach-close,
+.viz-back-btn,
+.viz-toolbar-actions button.viz-back-btn,
+.reminder-export-menu>summary,
+.person-card-rail-btn,
+.person-card-export-menu>summary,
+.pce-btn.is-icon-only,
+.pce-mini-btn[data-a="pceClearStyle"],
+.pce-mini-btn[data-a="pceSizeStep"],
+.nav-actions button,
+.tree-legend-head button,
+.notes-reminder button[data-a="noteReminderClear"],
+body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle{
+  background-image:linear-gradient(180deg,var(--btn-sq-grad-hi) 0%,transparent 56%,var(--btn-sq-grad-lo) 100%);
+  box-shadow:inset 0 1px 0 var(--btn-sq-hi),inset 0 -1px 0 var(--btn-sq-lo),var(--btn-sq-shadow);
+  transition:border-color .15s ease,background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s ease;
+}
+body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle{
+  width:34px;
+  min-width:34px;
+  height:34px;
+  padding:0;
+  border-radius:9px;
+}
+@media(max-width:639px){
+  body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+  body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle{
+    width:30px;
+    min-width:30px;
+    height:30px;
+    border-radius:8px;
+  }
+}
+@media(max-width:400px){
+  body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+  body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle{
+    width:28px;
+    min-width:28px;
+    height:28px;
+    border-radius:8px;
+  }
+}
+.viz-back-btn,
+.viz-toolbar-actions button.viz-back-btn,
+.person-card-rail-btn,
+.person-card-export-menu>summary{
+  border-radius:10px;
+}
+.modal-close-x,
+.reminder-export-menu>summary,
+.pce-btn.is-icon-only,
+.notes-reminder button[data-a="noteReminderClear"]{
+  border-radius:8px;
+}
+.notes-reminder button[data-a="noteReminderClear"]{
+  width:28px;
+  min-width:28px;
+  height:28px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.az-coach-collapse,
+.az-coach-close{
+  border-radius:7px;
+}
+.tree-legend-head button{
+  width:26px;
+  min-width:26px;
+  height:26px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:7px;
+  font-size:14px;
+  line-height:1;
+}
+.nav-actions button{
+  width:24px;
+  min-width:24px;
+  height:24px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:7px;
+  font-size:13px;
+  line-height:1;
+}
+.pce-mini-btn[data-a="pceClearStyle"],
+.pce-mini-btn[data-a="pceSizeStep"]{
+  width:22px;
+  min-width:22px;
+  height:22px;
+  padding:0;
+  border-radius:6px;
+}
+body button.modal-close-x:hover:not(:disabled),
+body button.az-coach-collapse:hover:not(:disabled),
+body button.az-coach-close:hover:not(:disabled),
+body button.viz-back-btn:hover:not(:disabled),
+.viz-toolbar-actions button.viz-back-btn:hover:not(:disabled),
+.reminder-export-menu>summary:hover,
+.reminder-export-menu[open]>summary,
+body button.person-card-rail-btn:hover:not(:disabled),
+.person-card-export-menu>summary:hover,
+body button.pce-btn.is-icon-only:hover:not(:disabled),
+body button.pce-mini-btn[data-a="pceClearStyle"]:hover:not(:disabled),
+body button.pce-mini-btn[data-a="pceSizeStep"]:hover:not(:disabled),
+body .nav-actions button:hover:not(:disabled),
+body .tree-legend-head button:hover:not(:disabled),
+body .notes-reminder button[data-a="noteReminderClear"]:hover:not(:disabled),
+body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
+body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:hover,
+body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle[aria-expanded="true"]{
+  border-color:var(--moss);
+  background-image:linear-gradient(180deg,var(--btn-sq-grad-hi) 0%,transparent 56%,var(--btn-sq-grad-lo) 100%);
+  box-shadow:inset 0 1px 0 var(--btn-sq-hi),inset 0 -1px 0 var(--btn-sq-lo),var(--btn-sq-shadow-hv);
+}
+.person-card-rail-btn.is-active,
+.person-card-export-menu[open]>summary{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.20) 0%,transparent 55%,rgba(0,0,0,.10) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(0,0,0,.18),var(--btn-sq-shadow-hv);
+}
+/* Giữ tương phản tối cho nút Home trong khung 3D nền vũ trụ */
+.graph3d-stage:not(.is-theme-bg) .viz-back-btn{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(0,0,0,.18) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(0,0,0,.38),0 3px 10px rgba(0,0,0,.45);
+}
+.graph3d-stage:not(.is-theme-bg) .viz-back-btn:hover{
+  border-color:#f6c945aa;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.42),0 4px 12px rgba(0,0,0,.55);
+}
+.modal-close-x:active:not(:disabled),
+.az-coach-collapse:active:not(:disabled),
+.az-coach-close:active:not(:disabled),
+.viz-back-btn:active:not(:disabled),
+.reminder-export-menu>summary:active,
+.person-card-rail-btn:active:not(:disabled),
+.person-card-export-menu>summary:active,
+.pce-btn.is-icon-only:active:not(:disabled),
+.pce-mini-btn[data-a="pceClearStyle"]:active:not(:disabled),
+.pce-mini-btn[data-a="pceSizeStep"]:active:not(:disabled),
+.nav-actions button:active:not(:disabled),
+.tree-legend-head button:active:not(:disabled),
+.notes-reminder button[data-a="noteReminderClear"]:active:not(:disabled),
+body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:active:not(:disabled),
+body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:active:not(:disabled){
+  transform:translateY(1px);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.14),inset 0 -1px 0 var(--btn-sq-hi);
+}
+@media(prefers-reduced-motion:reduce){
+  .modal-close-x,.az-coach-collapse,.az-coach-close,.viz-back-btn,.reminder-export-menu>summary,.person-card-rail-btn,.person-card-export-menu>summary,.pce-btn.is-icon-only,.pce-mini-btn[data-a="pceClearStyle"],.pce-mini-btn[data-a="pceSizeStep"],.nav-actions button,.tree-legend-head button,.notes-reminder button[data-a="noteReminderClear"],.hm-nav-btn,.note-row-delete{transition:none!important;transform:none!important}
 }
 </style>
 </head>
