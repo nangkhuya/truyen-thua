@@ -11,114 +11,120 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.6',
+  version: '1.3.7',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.7',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Điều hướng: Gom các mục quản lý cơ sở thành menu thả xuống và đồng bộ biểu tượng trang chủ quay về sơ đồ cây.',
+        'Đồng bộ dữ liệu: Tự động chuẩn hóa tên đơn vị hành chính, dấu câu và chữ hoa theo ngôn ngữ từng quốc gia.',
+        'Tối ưu hiển thị: Tinh chỉnh hộp thoại Nhắc, bảng 3 cột, vị trí nút Xuất trong thẻ chùa và nền thanh bộ lọc đáy.',
+        'Sắp xếp menu: Nhóm lại menu Tra cứu với vạch phân cách nét đứt và đổi nhãn nút "Ẩn/hiện nguồn".',
+      ],
+    },
     {
       version: '1.3.6',
       updatedAt: '2026-12-03',
       changes: [
-        'Trên thiết bị di động, tự động đóng ngay ô hồ sơ thành viên khi bấm chuyển sang xem chùa hoặc mở trang/bảng thông tin khác để tối ưu không gian hiển thị.',
+        'Tối ưu hiển thị: Tự động đóng bảng hồ sơ thành viên trên di động khi chuyển sang xem chùa hoặc trang khác.',
       ],
     },
     {
       version: '1.3.5',
       updatedAt: '2026-12-03',
       changes: [
-        'Tô nền và viền nhấn rõ ràng cho vùng menu con và submenu khi mở rộng trong thanh công cụ bên trái, giúp dễ quan sát và phân biệt nhanh các nhóm công cụ.',
+        'Giao diện: Nhấn nền và viền phân biệt rõ ràng cho các menu con khi mở trong thanh công cụ bên trái.',
       ],
     },
     {
       version: '1.3.4',
       updatedAt: '2026-12-03',
       changes: [
-        'Di chuyển hai mục "Tô màu theo" và "Kích thước thẻ" từ menu Trực quan hóa sang menu Sơ đồ cây, đặt phía trên mục "Gom nhóm khi vượt".',
+        'Sắp xếp menu: Chuyển mục "Tô màu theo" và "Kích thước thẻ" từ Trực quan hóa sang Sơ đồ cây.',
       ],
     },
     {
       version: '1.3.3',
       updatedAt: '2026-12-03',
       changes: [
-        'Sắp xếp toàn bộ cụm nút menu, quay lại, tên dòng và các icon tìm kiếm, tạo nhanh, xuất cây nằm gọn trên cùng một dòng trên mọi thiết bị.',
-        'Trên thiết bị di động, bấm icon tìm kiếm sẽ mở rộng thanh nhập tìm kiếm xuống dòng thứ 2 để giữ nguyên cấu trúc thanh tiêu đề.',
+        'Bố cục tiêu đề: Gom cụm nút menu, quay lại, tên dòng, tìm kiếm, tạo nhanh và xuất cây trên cùng một hàng.',
+        'Tìm kiếm di động: Mở rộng ô nhập tìm kiếm xuống hàng thứ hai khi nhấn biểu tượng kính lúp.',
       ],
     },
     {
       version: '1.3.2',
       updatedAt: '2026-12-03',
       changes: [
-        'Tinh chỉnh nút tìm kiếm bung mượt thành thanh nhập nền trắng có nút đóng (×), thêm nút Xuất cây ngay sau nút (+) và thu gọn nút quay lại các dòng thành biểu tượng mũi tên.',
-        'Loại bỏ cụm hiển thị phiên bản dưới tiêu đề Các dòng truyền thừa ở cửa sổ chính.',
+        'Thanh công cụ: Mở rộng ô tìm kiếm mượt mà có nút đóng, bổ sung nút Xuất cây và thu gọn nút quay lại.',
+        'Tối ưu hiển thị: Ẩn nhãn phiên bản dưới tiêu đề danh sách dòng ở màn hình chính.',
       ],
     },
     {
       version: '1.3.1',
       updatedAt: '2026-12-03',
       changes: [
-        'Thu gọn thanh tìm kiếm ở cửa sổ cây thành nút biểu tượng kính lúp và giữ nguyên toàn bộ thao tác tìm kiếm, lọc danh mục và phím tắt.',
+        'Tìm kiếm: Thu gọn thanh tìm kiếm thành nút kính lúp nhưng giữ nguyên toàn bộ chức năng lọc.',
       ],
     },
     {
       version: '1.3.0',
       updatedAt: '2026-12-03',
       changes: [
-        'Thay nút thêm thành viên ở góc phải cửa sổ cây bằng nút tròn viền đỏ (+) mở menu tỏa tròn 3 tác vụ nhanh: Thêm thành viên, Thêm thông tin và Thêm ghi chú.',
+        'Thao tác nhanh: Thay nút thêm bằng nút tròn (+) mở 3 tác vụ: Thêm thành viên, Thông tin và Ghi chú.',
       ],
     },
     {
       version: '1.2.1',
       updatedAt: '2026-12-03',
       changes: [
-        'Sửa lỗi khởi tạo biến bộ lọc đời/nhánh trước khi đồng bộ trạng thái thanh công cụ đáy màn hình.',
+        'Sửa lỗi: Khởi tạo biến bộ lọc đời/nhánh trước khi đồng bộ thanh công cụ đáy màn hình.',
       ],
     },
     {
       version: '1.2.0',
       updatedAt: '2026-12-03',
       changes: [
-        'Thêm nút thu gọn/mở rộng cho thanh bộ lọc (Từ đời, Đến đời, Từ nhánh) và thống kê ở đáy màn hình với hiệu ứng trượt mượt mà.',
-        'Mặc định thu gọn thanh bộ lọc sát mép dưới để mở rộng tối đa không gian xem sơ đồ và giữ nguyên trạng thái lọc khi ẩn/hiện.',
+        'Bộ lọc đáy: Thêm nút thu/mở thanh lọc đời, nhánh và thống kê với hiệu ứng trượt mượt mà.',
+        'Tối ưu hiển thị: Mặc định thu gọn thanh bộ lọc sát mép dưới để mở rộng không gian xem sơ đồ.',
       ],
     },
     {
       version: '1.1.3',
       updatedAt: '2026-12-03',
       changes: [
-        'Mặc định ẩn Chú giải và Mini map để không gian quan sát sơ đồ rộng thoáng hơn.',
-        'Khi đóng hoặc ở trạng thái mặc định, hai nút Chú giải và Mini map tự động gài sát hai mép trái, phải màn hình, dễ nhận diện và bấm mở lại.',
+        'Tối ưu hiển thị: Mặc định ẩn Chú giải và Mini map, thu gọn thành tab nhỏ sát hai mép màn hình.',
       ],
     },
     {
       version: '1.1.2',
       updatedAt: '2026-12-03',
       changes: [
-        'Thiết lập hệ thống quản lý phiên bản tập trung theo chuẩn Semantic Versioning từ nguồn duy nhất src/version.ts.',
-        'Hiển thị số phiên bản gọn nhẹ, đồng bộ tông màu và cập nhật tự động trên giao diện.',
+        'Quản lý phiên bản: Chuẩn hóa dữ liệu phiên bản tập trung và cập nhật tự động lên giao diện.',
       ],
     },
     {
       version: '1.1.1',
       updatedAt: '2026-12-03',
       changes: [
-        'Thêm băng chuyền cuộn/kéo ngang danh sách ô truyền thừa ở màn hình chính và hiển thị thời gian tạo ở góc trên phải mỗi ô.',
-        'Sắp xếp lại cụm nút thao tác trên thẻ dòng truyền thừa, tối ưu tiêu đề một dòng trên thiết bị di động.',
-        'Bổ sung chân trang hiển thị liên hệ góp ý và lịch sử thay đổi trên cùng một hàng.',
+        'Màn hình chính: Hỗ trợ cuộn ngang danh sách dòng truyền thừa và hiện thời gian tạo trên từng thẻ.',
+        'Chân trang: Bổ sung liên kết góp ý và nút mở Lịch sử thay đổi trên cùng một hàng.',
       ],
     },
     {
       version: '1.1.0',
       updatedAt: '2026-12-02',
       changes: [
-        'Chuyển sang bố cục hai cửa sổ gọn nhẹ: danh sách dòng truyền thừa và không gian sơ đồ cây.',
-        'Đưa nhóm công cụ vào thanh bên trái thu gọn mặc định và cụm lọc đời/nhánh xuống thanh dưới cùng.',
-        'Tách nhóm Dạng cây và Danh mục (Chùa, Tịnh thất, Quê quán, Cộng trú, Trụ trì) trong Trực quan hóa.',
+        'Bố cục mới: Tách gọn giao diện thành màn hình danh sách dòng và không gian sơ đồ cây.',
+        'Tổ chức công cụ: Đưa công cụ vào thanh bên trái thu gọn và tách riêng Danh mục với Dạng cây.',
       ],
     },
     {
       version: '1.0.0',
       updatedAt: '2026-12-01',
       changes: [
-        'Ra mắt công cụ biên tập, quản lý, tra cứu, trình chiếu và xuất bản cây truyền thừa tông môn.',
+        'Ra mắt: Công cụ biên tập, quản lý, tra cứu, trình chiếu và xuất bản cây truyền thừa tông môn.',
       ],
     },
   ],
