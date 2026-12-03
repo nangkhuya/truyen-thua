@@ -925,10 +925,10 @@ body.az-tour-mobile-avoid #lm.open>div{max-height:calc(100dvh - var(--az-tour-re
 .pcard-ed-timeline-item{padding-left:10px;border-left:2px solid #C5A47E}
 .pcard-ed-timeline-item b{display:block;font-size:11.6px;color:#25211C}
 .pcard-ed-timeline-item span{color:#5E554B;font-size:11px}
-.pcard-ed-footer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:11px;border-top:1px solid #DED5C4;font-size:11px;color:#463E35}
-.pcard-ed-foot-item{display:flex;align-items:center;gap:6px;min-width:0}
+.pcard-ed-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;padding-top:11px;border-top:1px solid #DED5C4;font-size:11px;color:#463E35}
+.pcard-ed-foot-item{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
 .pcard-ed-foot-ico{width:20px;height:20px;border-radius:999px;background:#26322B;color:#F5EFE3;display:flex;align-items:center;justify-content:center;flex:none}
-.pcard-ed-foot-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard-ed-foot-item span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 @media(max-width:760px){
   .pcard-doc:not(.is-export) .pcard-split{grid-template-columns:1fr;padding:14px;gap:12px}
@@ -938,7 +938,7 @@ body.az-tour-mobile-avoid #lm.open>div{max-height:calc(100dvh - var(--az-tour-re
   .pcard-doc:not(.is-export) .pcard-ed-top{grid-template-columns:1fr;gap:14px}
   .pcard-doc:not(.is-export) .pcard-ed-photo-frame{min-height:220px;max-height:280px}
   .pcard-doc:not(.is-export) .pcard-ed-cols{grid-template-columns:1fr;gap:12px}
-  .pcard-doc:not(.is-export) .pcard-ed-footer{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pcard-doc:not(.is-export) .pcard-ed-footer{flex-direction:column;align-items:flex-start;gap:7px}
   .pcard-doc:not(.is-export) .pcard-ed-hero h2{font-size:22px}
 }
 
@@ -4074,37 +4074,28 @@ function personCardData(person){
   if(notesPlain&&notesPlain!==contribPlain){
     bioParts.push(notesPlain.length>260?notesPlain.slice(0,257).trimEnd()+'…':notesPlain);
   }
-  if(!bioParts.length){
-    const autoParts=[
-      `${fullName} thuộc đời thứ ${generation}${line.name?' trong '+line.name:''}`,
-      person.sect?`nối pháp tông phong ${person.sect}`:'',
-      mainTemple?`từng hành đạo tại ${mainTemple}`:'',
-      children.length?`tiếp độ ${children.length} vị đệ tử`:''
-    ].filter(Boolean);
-    bioParts.push(autoParts.join(', ')+'.');
-  }
   const bio=bioParts.join(' ');
-  const badges=[
-    {val:'Đời '+generation,lbl:'Thế thứ'},
+  const edBadges=[
     person.rank&&person.rank!=='ts'?{val:person.rank,lbl:'Giáo phẩm'}:null,
     person.degree?{val:person.degree,lbl:'Học vị'}:null,
     hala!==null?{val:String(hala),lbl:'Hạ lạp'}:null,
     children.length?{val:String(children.length),lbl:'Đệ tử'}:null,
-    stays.length?{val:String(stays.length),lbl:'Trú xứ'}:null
-  ].filter(Boolean).slice(0,6);
+    person.gender?{val:person.gender,lbl:'Tăng tịch'}:null
+  ].filter(Boolean).slice(0,5);
   return {
     person,lineName:line.name||'Truyền thừa tông môn',generation,deceased,
     statusLabel:deceased?'Đã viên tịch':'Còn trụ thế',
     reliabilityLabel:person.status==='legend'?'Theo truyền thuyết':'Đã có tư liệu',
     fullName,initial,hao:String(person.hao||'').trim(),secular:String(person.secular||'').trim(),
     gender:String(person.gender||'').trim(),rankFull,degreeFull,
+    roleText:String(person.role||'').trim(),
     sect:String(person.sect||'').trim(),lifeDates,ageText,hala,
     teacherText,hometown,mainTemple,stays,events,children,roles,
     lead,successor,expansion,relList,contribPlain,
     skill:String(person.skill||'').trim(),
     founding:structuredDateText(person.founding,person.dateDetails?.founding),
     source:String(person.source||'').trim(),
-    bio,badges,photo:person.photo||''
+    bio,edBadges,photo:person.photo||''
   };
 }
 function personCardIcon(name){
@@ -4188,10 +4179,10 @@ function personCardCardCSS(){
     '.pcard-ed-timeline-item{padding-left:10px;border-left:2px solid #C5A47E}',
     '.pcard-ed-timeline-item b{display:block;font-size:11.6px;color:#25211C}',
     '.pcard-ed-timeline-item span{color:#5E554B;font-size:11px}',
-    '.pcard-ed-footer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:11px;border-top:1px solid #DED5C4;font-size:11px;color:#463E35}',
-    '.pcard-ed-foot-item{display:flex;align-items:center;gap:6px;min-width:0}',
+    '.pcard-ed-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;padding-top:11px;border-top:1px solid #DED5C4;font-size:11px;color:#463E35}',
+    '.pcard-ed-foot-item{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}',
     '.pcard-ed-foot-ico{width:20px;height:20px;border-radius:999px;background:#26322B;color:#F5EFE3;display:flex;align-items:center;justify-content:center;flex:none}',
-    '.pcard-ed-foot-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    '.pcard-ed-foot-item span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
   ].join('\n');
 }
 function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=null){
@@ -4207,75 +4198,100 @@ function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=
     const dt=monasticEventDate(ev);
     return `<li><b>${esc(monasticEventLabel(ev))}</b>${dt?`: ${esc(dt)}`:''}${ev.temple?` · ${esc(ev.temple)}`:''}</li>`;
   });
-  if(!eventItems.length&&d.founding)eventItems.push(`<li><b>Khai sơn / lập chùa:</b> ${esc(d.founding)}</li>`);
   const dharmaItems=[];
-  dharmaItems.push(`<li><b>Bổn sư:</b> ${esc(d.teacherText)}</li>`);
   if(d.lead)dharmaItems.push(`<li><b>Đại đệ tử:</b> ${esc(rankPrefix(d.lead)+(d.lead.name||''))}</li>`);
   if(d.successor)dharmaItems.push(`<li><b>Đệ tử kế thế:</b> ${esc(rankPrefix(d.successor)+(d.successor.name||''))}</li>`);
   if(d.expansion.length)dharmaItems.push(`<li><b>Mở rộng Pháp mạch:</b> ${esc(d.expansion.slice(0,3).map(x=>x.name).join(', '))}</li>`);
   dharmaItems.push(`<li><b>Hàng đệ tử:</b> ${d.children.length?`${d.children.length} vị`:'Chưa ghi nhận'}</li>`);
+  if(d.children.length&&!d.lead&&!d.successor){
+    dharmaItems.push(`<li><b>Kế tiếp:</b> ${esc(d.children.slice(0,3).map(x=>rankPrefix(x)+(x.name||'')).join(', '))}${d.children.length>3?` (+${d.children.length-3} vị)`:''}</li>`);
+  }
   if(d.relList.length)dharmaItems.push(`<li><b>Liên kết khác:</b> ${esc(d.relList.slice(0,2).map(x=>`${x.type}: ${x.other.name}`).join('; '))}</li>`);
   const meritItems=[];
-  if(d.contribPlain)meritItems.push(`<li><b>Cống hiến:</b> ${esc(d.contribPlain.length>150?d.contribPlain.slice(0,147).trimEnd()+'…':d.contribPlain)}</li>`);
+  if(d.roleText)meritItems.push(`<li><b>Vai trò:</b> ${esc(d.roleText)}</li>`);
   if(d.skill)meritItems.push(`<li><b>Sở trường / chuyên môn:</b> ${esc(d.skill)}</li>`);
   if(d.founding)meritItems.push(`<li><b>Dấu ấn khai sơn:</b> ${esc(d.founding)}</li>`);
   if(d.source)meritItems.push(`<li><b>Tư liệu:</b> ${esc(d.source.length>110?d.source.slice(0,107).trimEnd()+'…':d.source)}</li>`);
-  if(!meritItems.length)meritItems.push(`<li><b>Tình trạng tư liệu:</b> ${esc(d.reliabilityLabel)}</li>`);
+  if(!meritItems.length&&d.contribPlain)meritItems.push(`<li><b>Hành trạng:</b> ${esc(d.contribPlain.length>150?d.contribPlain.slice(0,147).trimEnd()+'…':d.contribPlain)}</li>`);
+  if(!meritItems.length)meritItems.push(`<li><b>Tư liệu:</b> ${esc(d.reliabilityLabel)}</li>`);
 
   if(styleKey==='editorial'){
-    const edStays=d.stays.slice(0,3).map(s=>{
+    const edStays=d.stays.slice(0,4).map(s=>{
       const dates=[s.from||'',s.to||(!d.deceased&&s.from?'nay':'')].filter(Boolean).join(' – ');
       return `<div class="pcard-ed-timeline-item"><b>${esc(s.temple)}</b><span>${esc([s.role||'Trú xứ',dates].filter(Boolean).join(' · '))}</span></div>`;
     });
-    const edEvents=d.events.slice(0,4).map(ev=>{
+    const stayKeys=new Set(d.stays.map(s=>`${String(s.temple||'').toLowerCase()}|${String(s.from||'').trim()}`));
+    const edEvents=d.events.filter(ev=>{
+      if(ev.type==='Trụ trì'&&ev.temple&&stayKeys.has(`${String(ev.temple||'').toLowerCase()}|${String(ev.from||'').trim()}`))return false;
+      return true;
+    }).slice(0,4).map(ev=>{
       const dt=monasticEventDate(ev);
       return `<div class="pcard-ed-timeline-item"><b>${esc(monasticEventLabel(ev))}</b><span>${esc([dt,ev.temple].filter(Boolean).join(' · ')||'Đã ghi nhận')}</span></div>`;
     });
-    if(!edEvents.length&&d.founding)edEvents.push(`<div class="pcard-ed-timeline-item"><b>Khai sơn / lập chùa</b><span>${esc(d.founding)}</span></div>`);
+    const edHeroSub=[d.hao?`Pháp tự / hiệu: ${d.hao}`:'',d.secular?`Thế danh: ${d.secular}`:'',rankDeg].filter(Boolean).join(' · ');
+    const edDisciples=[];
+    if(d.lead)edDisciples.push(`<div class="pcard-ed-timeline-item"><b>Đại đệ tử</b><span>${esc(rankPrefix(d.lead)+(d.lead.name||''))}</span></div>`);
+    if(d.successor)edDisciples.push(`<div class="pcard-ed-timeline-item"><b>Đệ tử kế thế</b><span>${esc(rankPrefix(d.successor)+(d.successor.name||''))}</span></div>`);
+    if(d.expansion.length)edDisciples.push(`<div class="pcard-ed-timeline-item"><b>Mở rộng Pháp mạch</b><span>${esc(d.expansion.slice(0,3).map(x=>x.name).join(', '))}</span></div>`);
+    if(!edDisciples.length&&d.children.length){
+      edDisciples.push(`<div class="pcard-ed-timeline-item"><b>Đệ tử tiếp nối</b><span>${esc(d.children.slice(0,3).map(x=>rankPrefix(x)+(x.name||'')).join(', '))}${d.children.length>3?` (+${d.children.length-3} vị)`:''}</span></div>`);
+    }
+    if(d.relList.length){
+      edDisciples.push(`<div class="pcard-ed-timeline-item"><b>Liên kết khác</b><span>${esc(d.relList.slice(0,2).map(x=>`${x.type}: ${x.other.name}`).join('; '))}</span></div>`);
+    }
+    const edFooterItems=[
+      d.roleText?{ico:'lotus',text:`Vai trò: ${d.roleText}`}:null,
+      d.skill?{ico:'scroll',text:`Sở trường: ${d.skill}`}:null,
+      d.source?{ico:'scroll',text:`Nguồn: ${d.source}`}:null,
+      d.roles.length?{ico:'lineage',text:d.roles.join(' · ')}:null,
+      {ico:'calendar',text:`Trích xuất ${new Date().toLocaleDateString('vi-VN')}`}
+    ].filter(Boolean).slice(0,4);
+    const hasRightEvents=edEvents.length>0;
+    const hasRightExtra=!hasRightEvents&&(d.skill||d.source);
+
     return `<article class="pcard-doc pcard-editorial${exportClass}">
       <div class="pcard-ed-top">
         <div class="pcard-ed-photo-col">
           <div class="pcard-ed-photo-frame">
             ${photo?`<img src="${esc(photo)}" alt="">`:`<div class="pcard-ed-photo-monogram"><strong>${esc(d.initial)}</strong><span>Pháp danh</span></div>`}
           </div>
-          <div class="pcard-ed-photo-cap">${esc(`Đời thứ ${d.generation} · ${d.statusLabel}`)}</div>
+          <div class="pcard-ed-photo-cap">${esc(`Đời thứ ${d.generation}`)}</div>
         </div>
         <div class="pcard-ed-content">
           <div class="pcard-ed-eyebrow">
             <span>${esc([d.lineName,d.sect].filter(Boolean).join(' · '))}</span>
-            <span>${esc(d.reliabilityLabel)}</span>
+            <span>${esc(`${d.statusLabel} · ${d.reliabilityLabel}`)}</span>
           </div>
           <div class="pcard-ed-hero">
             <h2 class="pcard-serif">${esc(d.fullName)}</h2>
-            <div class="pcard-ed-hero-sub">${esc([d.hao?`Pháp tự / hiệu: ${d.hao}`:'',d.secular?`Thế danh: ${d.secular}`:'',rankDeg].filter(Boolean).join(' · ')||`Thành viên đời thứ ${d.generation}`)}</div>
+            ${edHeroSub?`<div class="pcard-ed-hero-sub">${esc(edHeroSub)}</div>`:''}
           </div>
-          <p class="pcard-ed-bio">${esc(d.bio)}</p>
+          ${d.bio?`<p class="pcard-ed-bio">${esc(d.bio)}</p>`:''}
           <div class="pcard-ed-cols">
             <div class="pcard-ed-sec">
-              <h3 class="pcard-ed-sec-title">Thế thứ &amp; Sinh – Tịch</h3>
+              <h3 class="pcard-ed-sec-title">Niên đại &amp; Thế thứ</h3>
               <div class="pcard-ed-kv">
                 ${d.lifeDates?`<div><b>${d.deceased?'Sinh – Viên tịch':'Sinh'}:</b> ${esc(d.lifeDates)}</div>`:''}
                 ${d.ageText?`<div><b>${d.deceased?'Thế thọ':'Tuổi'}:</b> ${esc(d.ageText)}</div>`:''}
                 <div><b>Bổn sư:</b> ${esc(d.teacherText)}</div>
                 ${d.hometown?`<div><b>Quê quán:</b> ${esc(d.hometown)}</div>`:''}
+                ${d.founding?`<div><b>Khai sơn / lập chùa:</b> ${esc(d.founding)}</div>`:''}
               </div>
               <h3 class="pcard-ed-sec-title" style="margin-top:6px">Trú xứ &amp; Hành đạo</h3>
-              <div class="pcard-ed-timeline">${edStays.join('')||`<div class="pcard-ed-timeline-item"><b>${esc(d.mainTemple||'Chưa ghi trú xứ')}</b><span>${esc(d.sect||'Hồ sơ truyền thừa')}</span></div>`}</div>
+              <div class="pcard-ed-timeline">${edStays.join('')||`<div class="pcard-ed-timeline-item"><b>${esc(d.mainTemple||'Chưa ghi nhận trú xứ')}</b><span>${esc(d.sect||'Hồ sơ truyền thừa')}</span></div>`}</div>
             </div>
             <div class="pcard-ed-sec">
-              <h3 class="pcard-ed-sec-title">Pháp mạch &amp; Giáo phẩm</h3>
-              <div class="pcard-ed-badges">${d.badges.map(b=>`<div class="pcard-ed-badge"><strong>${esc(b.val)}</strong><span>${esc(b.lbl)}</span></div>`).join('')}</div>
-              <h3 class="pcard-ed-sec-title" style="margin-top:6px">Mốc đời tu</h3>
-              <div class="pcard-ed-timeline">${edEvents.join('')||`<div class="pcard-ed-timeline-item"><b>Đời thứ ${d.generation}</b><span>${esc(d.statusLabel)}</span></div>`}</div>
+              <h3 class="pcard-ed-sec-title">Pháp mạch &amp; Đệ tử</h3>
+              ${d.edBadges.length?`<div class="pcard-ed-badges">${d.edBadges.map(b=>`<div class="pcard-ed-badge"><strong>${esc(b.val)}</strong><span>${esc(b.lbl)}</span></div>`).join('')}</div>`:''}
+              <div class="pcard-ed-timeline">${edDisciples.join('')||'<div class="pcard-ed-timeline-item"><b>Hàng đệ tử</b><span>Chưa ghi nhận đệ tử</span></div>'}</div>
+              ${hasRightEvents?`<h3 class="pcard-ed-sec-title" style="margin-top:6px">Mốc đời tu</h3><div class="pcard-ed-timeline">${edEvents.join('')}</div>`:''}
+              ${hasRightExtra?`<h3 class="pcard-ed-sec-title" style="margin-top:6px">Tư liệu &amp; Sở trường</h3><div class="pcard-ed-kv">${d.skill?`<div><b>Sở trường:</b> ${esc(d.skill)}</div>`:''}${d.source?`<div><b>Nguồn:</b> ${esc(d.source)}</div>`:''}</div>`:''}
             </div>
           </div>
         </div>
       </div>
       <div class="pcard-ed-footer">
-        <div class="pcard-ed-foot-item"><span class="pcard-ed-foot-ico">${personCardIcon('temple')}</span><span title="${esc(d.mainTemple||'Chưa ghi trú xứ')}">${esc(d.mainTemple||'Chưa ghi trú xứ')}</span></div>
-        <div class="pcard-ed-foot-item"><span class="pcard-ed-foot-ico">${personCardIcon('teacher')}</span><span title="${esc(d.teacherText)}">${esc(d.teacherText)}</span></div>
-        <div class="pcard-ed-foot-item"><span class="pcard-ed-foot-ico">${personCardIcon('lotus')}</span><span title="${esc(d.sect||d.lineName)}">${esc(d.sect||d.lineName)}</span></div>
-        <div class="pcard-ed-foot-item"><span class="pcard-ed-foot-ico">${personCardIcon('pin')}</span><span title="${esc(d.hometown||d.reliabilityLabel)}">${esc(d.hometown||d.reliabilityLabel)}</span></div>
+        ${edFooterItems.map(item=>`<div class="pcard-ed-foot-item"><span class="pcard-ed-foot-ico">${personCardIcon(item.ico)}</span><span title="${esc(item.text)}">${esc(item.text)}</span></div>`).join('')}
       </div>
     </article>`;
   }
@@ -4309,7 +4325,7 @@ function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=
         <span class="pcard-accent-rule" aria-hidden="true"></span>
         <span class="pcard-lineage-pill">${esc(d.lineName)}</span>
       </header>
-      <p class="pcard-split-bio">${esc(d.bio)}</p>
+      ${d.bio?`<p class="pcard-split-bio">${esc(d.bio)}</p>`:''}
       <h3 class="pcard-split-subhead pcard-serif">Trú xứ, Đời tu &amp; Pháp mạch</h3>
       <div class="pcard-split-grid">
         <div class="pcard-tile is-warm">
@@ -4331,7 +4347,7 @@ function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=
       </div>
       <footer class="pcard-split-foot">
         <span>${esc(d.reliabilityLabel)}</span>
-        <span>${esc(`Truyền thừa tông môn · Đời thứ ${d.generation}`)}</span>
+        <span>${esc(`Trích xuất ${new Date().toLocaleDateString('vi-VN')}`)}</span>
       </footer>
     </section>
   </article>`;
