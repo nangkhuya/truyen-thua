@@ -2219,6 +2219,519 @@ body.mint-mode .graph3d-stage.is-theme-bg{background:radial-gradient(ellipse at 
 body.mint-mode .graph3d-stage.is-theme-bg .graph3d-chip-btn,
 body.mint-mode .graph3d-stage.is-theme-bg .graph3d-dock{border-color:var(--line);box-shadow:var(--mint-shadow)}
 
+/* === GIAO DIỆN MỚI: clean (Pearl / Monochrome Crisp · Tối ưu nhẹ mượt) === */
+body.clean-mode{
+  --bg:#ECECEF;
+  --card:#FFFFFF;
+  --ink:#161619;
+  --mute:#6E6E77;
+  --line:#E2E2E7;
+  --moss:#18181B;
+  --gold:#43509C;
+  --soft:#EFEFF3;
+  --import-mark:#c62828;
+  --import-mark-bg:#fff1f0;
+  --import-mark-border:#d9483b;
+  --clean-panel:#F6F6F8;
+  --clean-hover:#EFEFF3;
+  --clean-pill:#161619;
+  --clean-shadow:0 8px 24px rgba(17,17,22,.055),0 1px 3px rgba(17,17,22,.035);
+  --clean-shadow-sm:0 1px 4px rgba(17,17,22,.05);
+  --btn-c-bezel:transparent;
+  --btn-c-ring:#DCDCE2;
+  --btn-c-edge:transparent;
+  --btn-c-gloss-hi:transparent;
+  --btn-c-gloss-lo:transparent;
+  --btn-c-shadow:var(--clean-shadow-sm);
+  --btn-c-shadow-hv:0 3px 10px rgba(17,17,22,.08);
+  --btn-sq-grad-hi:transparent;
+  --btn-sq-grad-lo:transparent;
+  --btn-sq-hi:transparent;
+  --btn-sq-lo:transparent;
+  --btn-sq-shadow:var(--clean-shadow-sm);
+  --btn-sq-shadow-hv:0 3px 10px rgba(17,17,22,.08);
+  background-color:var(--bg);
+  background-image:none;
+  color:var(--ink);
+  accent-color:#18181B;
+}
+body.clean-mode .hm-title,
+body.clean-mode .header-identity h1,
+body.clean-mode .viz-toolbar h2,
+body.clean-mode .temple-hero-head h3,
+body.clean-mode #noteTitle,
+body.clean-mode .info-title,
+body.clean-mode .az-coach-title,
+body.clean-mode .guide-section-head h3,
+body.clean-mode .settings-group-title{
+  color:#161619;
+  letter-spacing:-0.015em;
+}
+body.clean-mode .app-header,
+body.clean-mode .tree-left-sidebar,
+body.clean-mode .home-bottom-bar,
+body.clean-mode aside#pn,
+body.clean-mode #visualizationPanel:not(.is-graph3d){
+  background-color:var(--clean-panel);
+  border-color:var(--line);
+}
+body.clean-mode .app-header{box-shadow:0 1px 0 var(--line)}
+body.clean-mode .tree-left-sidebar{box-shadow:1px 0 14px rgba(17,17,22,.04)}
+body.clean-mode #cv{background:#F3F3F6}
+body.clean-mode button{
+  border-radius:11px;
+  border-color:var(--line);
+  background:var(--card);
+  color:var(--ink);
+  box-shadow:none;
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+body.clean-mode button:hover:not(:disabled){
+  border-color:#CFCFD7;
+  background:var(--clean-hover);
+}
+body.clean-mode button.pri,
+body.clean-mode .viz-toolbar-actions button.temple-add-button,
+body.clean-mode .search-result-actions .pri,
+body.clean-mode .anniv-tabs button.active,
+body.clean-mode .ics-year-group button.active,
+body.clean-mode .reminder-period-active,
+body.clean-mode .header-context button[aria-pressed="true"],
+body.clean-mode .viz-temple-menu-list button.active{
+  background:var(--clean-pill);
+  color:#FFFFFF;
+  border-color:var(--clean-pill);
+  box-shadow:0 2px 8px rgba(17,17,22,.14);
+}
+body.clean-mode button.pri:hover:not(:disabled),
+body.clean-mode .viz-toolbar-actions button.temple-add-button:hover:not(:disabled),
+body.clean-mode .search-result-actions .pri:hover:not(:disabled){
+  background:#2A2A30;
+  border-color:#2A2A30;
+}
+body.clean-mode button.dng{color:#B3392B;border-color:#E7C3BE;background:#FDF6F5}
+body.clean-mode button.dng:hover:not(:disabled){background:#FAE8E6;border-color:#B3392B}
+body.clean-mode input,
+body.clean-mode select,
+body.clean-mode textarea{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:11px;
+  color:var(--ink);
+}
+body.clean-mode input:focus,
+body.clean-mode select:focus,
+body.clean-mode textarea:focus{
+  border-color:#18181B;
+}
+body.clean-mode button:focus-visible,
+body.clean-mode input:focus-visible,
+body.clean-mode select:focus-visible,
+body.clean-mode textarea:focus-visible{
+  outline:2px solid #18181B;
+  outline-offset:1px;
+}
+body.clean-mode button.theme-picker-btn{
+  border-radius:999px;
+  background:var(--card);
+  border-color:var(--line);
+  color:var(--ink);
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode button.theme-picker-btn:hover,
+body.clean-mode button.theme-picker-btn[aria-pressed="true"]{
+  background:var(--clean-pill);
+  border-color:var(--clean-pill);
+  color:#FFFFFF;
+}
+body.clean-mode button.theme-picker-btn[aria-pressed="true"] .theme-picker-icon{color:#FFFFFF}
+body.clean-mode .theme-picker-icon{color:var(--ink)}
+body.clean-mode .chip,
+body.clean-mode .storage-pill,
+body.clean-mode .temple-stat-badge,
+body.clean-mode .line-lock-badge,
+body.clean-mode .audit-tag{
+  border-radius:999px;
+  background:#FFFFFF;
+  border-color:var(--line);
+  color:var(--ink);
+}
+body.clean-mode .chip:hover{background:var(--clean-hover);border-color:#C8C8D0}
+body.clean-mode .view-only-status,
+body.clean-mode .tree-left-sidebar .header-tail .view-only-status{
+  border-radius:999px;
+  background:#EEF0F9;
+  border-color:var(--gold);
+  color:var(--gold);
+}
+body.clean-mode .ph,
+body.clean-mode .temple-history-card .avatar-box{
+  background:#EAEAEF;
+  color:#161619;
+  box-shadow:inset 0 0 0 1px #DCDCE2;
+}
+body.clean-mode .card,
+body.clean-mode .temple-hero-card,
+body.clean-mode .temple-entity-card,
+body.clean-mode .temple-history-card,
+body.clean-mode .abbot-card,
+body.clean-mode .viz-temple,
+body.clean-mode .viz-table-wrap,
+body.clean-mode .viz-temple-select-row,
+body.clean-mode .milestone-panel,
+body.clean-mode .source-library-panel,
+body.clean-mode .evidence-editor,
+body.clean-mode .changelog-entry,
+body.clean-mode .recovery-item,
+body.clean-mode .source-item{
+  background:var(--card);
+  border-color:var(--line);
+  border-radius:18px;
+  box-shadow:var(--clean-shadow);
+}
+body.clean-mode .card:hover,
+body.clean-mode .card:focus-visible{
+  border-color:#C8C8D2;
+  box-shadow:0 12px 28px rgba(17,17,22,.085),0 2px 6px rgba(17,17,22,.04);
+}
+body.clean-mode .card-new{
+  border-style:dashed;
+  border-color:#CFCFD8;
+  background:var(--clean-panel);
+}
+body.clean-mode .card-new-motif,
+body.clean-mode .hm-title-emblem{
+  color:#161619;
+}
+body.clean-mode .card-new-btn{
+  border-radius:999px;
+  background:var(--clean-pill);
+  color:#FFFFFF;
+  border-color:var(--clean-pill);
+  box-shadow:0 2px 8px rgba(17,17,22,.16);
+}
+body.clean-mode .card-new-btn:hover{background:#2A2A30;border-color:#2A2A30}
+body.clean-mode .search-wrap{
+  background:var(--card);
+  border-color:var(--line);
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode .search-wrap.is-open,
+body.clean-mode .mobile-search-pill{
+  background:#FFFFFF;
+  border-color:#C6C6D0;
+  box-shadow:0 6px 18px rgba(17,17,22,.08);
+}
+body.clean-mode #notesSearch,
+body.clean-mode #timelineSearch,
+body.clean-mode #auditSearch,
+body.clean-mode #hometownSearch{
+  border-radius:999px;
+  background:#FFFFFF;
+  border-color:var(--line);
+}
+body.clean-mode .header-primary .search-wrap:not(.is-open),
+body.clean-mode .header-primary button.header-export-btn,
+body.clean-mode .header-identity>[data-a="home"],
+body.clean-mode .tree-sidebar-toggle,
+body.clean-mode .hm-nav-btn,
+body.clean-mode .note-row-delete{
+  border-radius:999px;
+  background:var(--card);
+  background-image:none;
+  border:1px solid var(--line);
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode .header-primary .search-wrap:not(.is-open):hover,
+body.clean-mode .header-primary button.header-export-btn:hover:not(:disabled),
+body.clean-mode .header-identity>[data-a="home"]:hover,
+body.clean-mode .tree-sidebar-toggle:hover,
+body.clean-mode .hm-nav-btn:hover:not(:disabled){
+  background:#FFFFFF;
+  background-image:none;
+  border-color:#BFC0CA;
+  box-shadow:0 3px 10px rgba(17,17,22,.08);
+}
+body.clean-mode .header-primary button.quick-create-btn{
+  --btn-c-ring:#18181B;
+  border-radius:999px;
+  border:1.5px solid #18181B;
+  color:#18181B;
+  background:#FFFFFF;
+  background-image:none;
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode .header-primary button.quick-create-btn:hover:not(:disabled){
+  background:var(--clean-hover);
+  background-image:none;
+  border-color:#18181B;
+  box-shadow:0 3px 10px rgba(17,17,22,.10);
+}
+body.clean-mode .header-primary button.quick-create-btn[aria-expanded="true"]{
+  background:var(--clean-pill);
+  background-image:none;
+  border-color:var(--clean-pill);
+  color:#FFFFFF;
+  box-shadow:0 4px 14px rgba(17,17,22,.20);
+}
+body.clean-mode .quick-create-item{
+  background:var(--card);
+  border-color:var(--line);
+  box-shadow:var(--clean-shadow);
+}
+body.clean-mode .quick-create-item:hover:not(:disabled),
+body.clean-mode .quick-create-item:focus-visible:not(:disabled){
+  border-color:#18181B;
+  box-shadow:0 8px 22px rgba(17,17,22,.10);
+}
+body.clean-mode .qc-circle{background:var(--clean-panel);border-color:var(--line);color:#161619}
+body.clean-mode .qc-circle-member{background:#EAEAEF;border-color:#D2D2DA;color:#161619}
+body.clean-mode .modal-close-x,
+body.clean-mode .az-coach-collapse,
+body.clean-mode .az-coach-close,
+body.clean-mode .viz-back-btn,
+body.clean-mode .reminder-export-menu>summary,
+body.clean-mode .ics-export-menu>summary,
+body.clean-mode .person-card-rail-btn,
+body.clean-mode .person-card-export-menu>summary,
+body.clean-mode .pce-btn.is-icon-only,
+body.clean-mode .pce-mini-btn[data-a="pceClearStyle"],
+body.clean-mode .pce-mini-btn[data-a="pceSizeStep"],
+body.clean-mode .nav-actions button,
+body.clean-mode .tree-legend-head button,
+body.clean-mode .notes-reminder button[data-a="noteReminderClear"]{
+  background:var(--card);
+  background-image:none;
+  border-color:var(--line);
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode .tree-left-sidebar .header-canvas-tools .header-gdrive-btn{
+  border-radius:999px;
+  background:var(--card);
+  border-color:var(--line);
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode .tree-left-sidebar .sidebar-quick-bar,
+body.clean-mode .tree-left-sidebar .zoom-controls{
+  border-radius:999px;
+  background:#EAEAEF;
+  border-color:var(--line);
+  padding:3px 4px;
+  box-shadow:none;
+}
+body.clean-mode .tree-left-sidebar .sidebar-icon-btn,
+body.clean-mode .tree-left-sidebar .zoom-controls button{
+  border-radius:999px;
+  border-color:transparent;
+  background:transparent;
+  box-shadow:none;
+}
+body.clean-mode .tree-left-sidebar .sidebar-icon-btn:hover,
+body.clean-mode .tree-left-sidebar .zoom-controls button:hover{
+  background:#FFFFFF;
+  border-color:var(--line);
+  color:#161619;
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode .tree-left-sidebar .tool-groups{
+  border-radius:16px;
+  border-color:var(--line);
+  background:var(--card);
+}
+body.clean-mode .tree-left-sidebar .tool-menu>summary{border-radius:999px}
+body.clean-mode .tree-left-sidebar .tool-menu[open]>summary{
+  background:var(--clean-pill);
+  border-color:var(--clean-pill);
+  color:#FFFFFF;
+}
+body.clean-mode .tree-left-sidebar .tool-menu[open]>summary:after{color:#FFFFFF}
+body.clean-mode .tree-left-sidebar .tool-menu-panel,
+body.clean-mode .tree-left-sidebar .tool-submenu-panel,
+body.clean-mode .sidebar-recent-panel{
+  border-radius:14px;
+  border-color:var(--line);
+  border-left-width:1px;
+  border-left-color:var(--line);
+  background:var(--clean-panel);
+}
+body.clean-mode .sidebar-recent-toggle{
+  border-radius:999px;
+  background:#FFFFFF;
+  border-color:var(--line);
+}
+body.clean-mode .sidebar-recent-toggle:hover,
+body.clean-mode .sidebar-recent-toggle[aria-expanded="true"]{
+  background:var(--clean-hover);
+  border-color:#CFCFD8;
+}
+body.clean-mode .sidebar-recent-count{background:var(--clean-pill);color:#FFFFFF}
+body.clean-mode .sidebar-recent-item{border-radius:12px;background:var(--card);border-color:var(--line)}
+body.clean-mode .sidebar-recent-verb{background:#EAEAEF;color:#161619}
+body.clean-mode .sidebar-recent-verb[data-kind="create"]{background:#EEF0F9;color:var(--gold)}
+body.clean-mode .tree-bottom-bar{
+  border-top:1px solid var(--line);
+  background:var(--clean-panel);
+  box-shadow:0 -4px 16px rgba(17,17,22,.05);
+}
+body.clean-mode .tree-bottom-toggle{
+  border-radius:14px 14px 0 0;
+  border-color:var(--line);
+  background:var(--card);
+  color:var(--ink);
+  box-shadow:0 -2px 8px rgba(17,17,22,.04);
+}
+body.clean-mode .tree-bottom-toggle:hover{background:var(--clean-hover);border-color:#CFCFD8}
+body.clean-mode .tree-legend,
+body.clean-mode #navMap,
+body.clean-mode #searchResults,
+body.clean-mode .viz-temple-menu-list,
+body.clean-mode .country-picker-options,
+body.clean-mode .rel-list,
+body.clean-mode #sm{
+  border-radius:16px;
+  background:var(--card);
+  border-color:var(--line);
+  box-shadow:var(--clean-shadow);
+}
+body.clean-mode .edge-peek-tab{
+  background:var(--card);
+  border-color:var(--line);
+  color:var(--ink);
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode .legend-restore.edge-peek-left{border-radius:0 999px 999px 0}
+body.clean-mode .mini-map-restore.edge-peek-right{border-radius:999px 0 0 999px}
+body.clean-mode #md>div,
+body.clean-mode #cm>div,
+body.clean-mode #lm>div,
+body.clean-mode #em>div,
+body.clean-mode #im>div,
+body.clean-mode #gm>div,
+body.clean-mode #fm>div,
+body.clean-mode #rm>div,
+body.clean-mode #tm>div,
+body.clean-mode #audm>div,
+body.clean-mode #relm>div,
+body.clean-mode #referencem>div,
+body.clean-mode #jm>div,
+body.clean-mode #remindm>.reminder-dialog,
+body.clean-mode #backupm>div,
+body.clean-mode #gdrivem>div,
+body.clean-mode #gdriveConfirmModal>div,
+body.clean-mode #templem>div,
+body.clean-mode #hometownm>div,
+body.clean-mode #lockm>div,
+body.clean-mode #changelogm>div,
+body.clean-mode #guidem>div,
+body.clean-mode #notifm>div,
+body.clean-mode #settingm>div,
+body.clean-mode #sgm>div,
+body.clean-mode #yishiPlacementModal>div,
+body.clean-mode #memberImportModal>div,
+body.clean-mode #memberImportConfirmModal>div,
+body.clean-mode #exportPreview>div{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(17,17,22,.16);
+}
+body.clean-mode .person-card-shell{
+  background:var(--card);
+  border-color:var(--line);
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(17,17,22,.18);
+}
+body.clean-mode .person-card-style-switch{
+  border-radius:999px;
+  background:#EAEAEF;
+  border-color:var(--line);
+}
+body.clean-mode .person-card-style-switch button{border-radius:999px;box-shadow:none;background:transparent;border-color:transparent}
+body.clean-mode .person-card-style-switch button.is-active{background:var(--clean-pill);color:#FFFFFF}
+body.clean-mode .guide-section,
+body.clean-mode .settings-group,
+body.clean-mode .notif-stat-card{
+  border-radius:15px;
+  background:var(--clean-panel);
+}
+body.clean-mode .guide-az-hero{
+  border-radius:16px;
+  border-color:var(--line);
+  background:var(--clean-panel);
+}
+body.clean-mode .guide-item-btn,
+body.clean-mode .guide-az-step-btn,
+body.clean-mode .notif-card{
+  border-radius:14px;
+}
+body.clean-mode .az-coach-card{
+  border-radius:18px;
+  border-color:#CFCFD8;
+  background:var(--card);
+  box-shadow:0 14px 34px rgba(17,17,22,.16);
+}
+body.clean-mode .az-coach-badge{
+  background:#EAEAEF;
+  border-color:var(--line);
+  color:#161619;
+}
+body.clean-mode .anniv-tabs{
+  display:inline-flex;
+  padding:4px;
+  border-radius:999px;
+  background:#EAEAEF;
+  border:1px solid var(--line);
+  gap:4px;
+}
+body.clean-mode .anniv-tabs button{border-radius:999px;border-color:transparent;background:transparent;box-shadow:none}
+body.clean-mode .ics-export-options{border-radius:16px;box-shadow:var(--clean-shadow)}
+body.clean-mode .abbot-order-pill{background:var(--gold);color:#FFFFFF;border-radius:999px}
+body.clean-mode .abbot-order-pill.current{background:var(--clean-pill)}
+body.clean-mode .abbot-gap-alert{background:var(--clean-panel);border-color:var(--line);border-radius:14px}
+body.clean-mode .province-directory-heading{
+  border-radius:14px;
+  border-left-color:var(--clean-pill);
+  background:var(--clean-panel);
+}
+body.clean-mode .home-changelog-btn{
+  border-radius:999px;
+  background:#FFFFFF;
+  border-color:var(--line);
+  color:var(--ink);
+}
+body.clean-mode .home-changelog-btn:hover{background:var(--clean-hover);border-color:#CFCFD8}
+body.clean-mode #toast{
+  background:var(--clean-pill);
+  color:#FFFFFF;
+  border-color:var(--clean-pill);
+  border-radius:999px;
+  box-shadow:0 10px 26px rgba(17,17,22,.20);
+}
+body.clean-mode #toast.err{
+  background:#FAE8E6;
+  color:#A93529;
+  border-color:#D99B95;
+}
+body.clean-mode .node rect{
+  fill:#FFFFFF;
+  stroke:#D4D4DC;
+  stroke-width:1.25;
+}
+body.clean-mode .node[data-c] rect{fill:color-mix(in srgb,var(--nc) 9%,#FFFFFF)}
+body.clean-mode .node[data-g="tang"] rect{fill:color-mix(in srgb,var(--nc,#18181B) 13%,#FFFFFF)}
+body.clean-mode .node .av{fill:#EAEAEF}
+body.clean-mode .node .avt{fill:#161619}
+body.clean-mode .node.sel rect{stroke:#161619;stroke-width:2.3}
+body.clean-mode .node.hit rect{fill:#EEF0F9!important;stroke:var(--gold)!important;stroke-width:2.6}
+body.clean-mode .edge{stroke:#52525B}
+body.clean-mode .xl{stroke:var(--gold)}
+body.clean-mode .tg circle{fill:#FFFFFF;stroke:#CFCFD8}
+body.clean-mode .tg text{fill:#161619}
+body.clean-mode .visualization-panel.is-graph3d:not([data-g3d-bg="theme"]){background-color:#0b0916}
+body.clean-mode .graph3d-stage.is-theme-bg{background:#F3F3F6}
+body.clean-mode .graph3d-stage.is-theme-bg .graph3d-chip-btn,
+body.clean-mode .graph3d-stage.is-theme-bg .graph3d-dock{border-color:var(--line);box-shadow:var(--clean-shadow)}
+
 /* === TỐI ƯU TOÀN DIỆN TRÊN TỪNG THIẾT BỊ === */
 .stat,.card-created-at,.timeline-year,.viz-timeline-scale,.abbot-tenure-badge,.presentation-counter,.zoom-ind,.generation-range-stats{font-variant-numeric:tabular-nums}
 aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-panel,.sidebar-recent-body,.integrity-list,
@@ -2300,7 +2813,9 @@ body:not(.home):not(.presentation-mode) .header-primary button.header-reference-
 body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
 body.old-mode .tree-sidebar-toggle,
 body.mint-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
-body.mint-mode .tree-sidebar-toggle{
+body.mint-mode .tree-sidebar-toggle,
+body.clean-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+body.clean-mode .tree-sidebar-toggle{
   border-radius:999px;
   background-image:radial-gradient(circle at 50% 24%,var(--btn-c-gloss-hi) 0%,transparent 62%,var(--btn-c-gloss-lo) 100%);
   box-shadow:
@@ -2321,7 +2836,8 @@ body.mint-mode .tree-sidebar-toggle{
   }
 }
 body.old-mode .tree-sidebar-toggle,
-body.mint-mode .tree-sidebar-toggle{
+body.mint-mode .tree-sidebar-toggle,
+body.clean-mode .tree-sidebar-toggle{
   width:34px;
   min-width:34px;
   height:34px;
@@ -2341,7 +2857,9 @@ body button.note-row-delete:hover:not(:disabled),
 body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
 body.old-mode .tree-sidebar-toggle:hover,
 body.mint-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
-body.mint-mode .tree-sidebar-toggle:hover{
+body.mint-mode .tree-sidebar-toggle:hover,
+body.clean-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
+body.clean-mode .tree-sidebar-toggle:hover{
   background-image:radial-gradient(circle at 50% 24%,var(--btn-c-gloss-hi) 0%,transparent 62%,var(--btn-c-gloss-lo) 100%);
   box-shadow:
     inset 0 1px 0 var(--btn-c-edge),
@@ -2427,7 +2945,9 @@ body:not(.home):not(.presentation-mode) .header-primary button.header-reference-
 body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:active:not(:disabled),
 body.old-mode .tree-sidebar-toggle:active:not(:disabled),
 body.mint-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:active:not(:disabled),
-body.mint-mode .tree-sidebar-toggle:active:not(:disabled){
+body.mint-mode .tree-sidebar-toggle:active:not(:disabled),
+body.clean-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:active:not(:disabled),
+body.clean-mode .tree-sidebar-toggle:active:not(:disabled){
   transform:translateY(1px);
   box-shadow:
     inset 0 1px 2px rgba(0,0,0,.14),
@@ -2480,14 +3000,14 @@ body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn:
 .nav-actions button,
 .tree-legend-head button,
 .notes-reminder button[data-a="noteReminderClear"],
-body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
-body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle{
+body:not(.old-mode):not(.mint-mode):not(.clean-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle{
   background-image:linear-gradient(180deg,var(--btn-sq-grad-hi) 0%,transparent 56%,var(--btn-sq-grad-lo) 100%);
   box-shadow:inset 0 1px 0 var(--btn-sq-hi),inset 0 -1px 0 var(--btn-sq-lo),var(--btn-sq-shadow);
   transition:border-color .15s ease,background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s ease;
 }
-body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
-body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle{
+body:not(.old-mode):not(.mint-mode):not(.clean-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle{
   width:34px;
   min-width:34px;
   height:34px;
@@ -2495,8 +3015,8 @@ body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle{
   border-radius:9px;
 }
 @media(max-width:639px){
-  body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
-  body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle{
+  body:not(.old-mode):not(.mint-mode):not(.clean-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+  body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle{
     width:30px;
     min-width:30px;
     height:30px;
@@ -2504,8 +3024,8 @@ body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle{
   }
 }
 @media(max-width:400px){
-  body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
-  body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle{
+  body:not(.old-mode):not(.mint-mode):not(.clean-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+  body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle{
     width:28px;
     min-width:28px;
     height:28px;
@@ -2588,9 +3108,9 @@ body button.pce-mini-btn[data-a="pceSizeStep"]:hover:not(:disabled),
 body .nav-actions button:hover:not(:disabled),
 body .tree-legend-head button:hover:not(:disabled),
 body .notes-reminder button[data-a="noteReminderClear"]:hover:not(:disabled),
-body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
-body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:hover,
-body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle[aria-expanded="true"]{
+body:not(.old-mode):not(.mint-mode):not(.clean-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle:hover,
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle[aria-expanded="true"]{
   border-color:var(--moss);
   background-image:linear-gradient(180deg,var(--btn-sq-grad-hi) 0%,transparent 56%,var(--btn-sq-grad-lo) 100%);
   box-shadow:inset 0 1px 0 var(--btn-sq-hi),inset 0 -1px 0 var(--btn-sq-lo),var(--btn-sq-shadow-hv);
@@ -2623,10 +3143,93 @@ body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle[aria-expanded="true"]{
 .nav-actions button:active:not(:disabled),
 .tree-legend-head button:active:not(:disabled),
 .notes-reminder button[data-a="noteReminderClear"]:active:not(:disabled),
-body:not(.old-mode):not(.mint-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:active:not(:disabled),
-body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:active:not(:disabled){
+body:not(.old-mode):not(.mint-mode):not(.clean-mode):not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:active:not(:disabled),
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle:active:not(:disabled){
   transform:translateY(1px);
   box-shadow:inset 0 1px 2px rgba(0,0,0,.14),inset 0 -1px 0 var(--btn-sq-hi);
+}
+body.clean-mode .header-primary .search-wrap:not(.is-open),
+body.clean-mode:not(.home):not(.presentation-mode) .header-primary .search-wrap.is-open,
+body.clean-mode .header-primary button.header-export-btn,
+body.clean-mode .hm-nav-btn,
+body.clean-mode .note-row-delete,
+body.clean-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
+body.clean-mode .tree-sidebar-toggle{
+  background:var(--card);
+  background-image:none;
+  border:1px solid var(--line);
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode .header-primary .search-wrap:not(.is-open):hover,
+body.clean-mode .header-primary button.header-export-btn:hover:not(:disabled),
+body.clean-mode .hm-nav-btn:hover:not(:disabled),
+body.clean-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
+body.clean-mode .tree-sidebar-toggle:hover,
+body.clean-mode .tree-sidebar-toggle[aria-expanded="true"]{
+  background:#FFFFFF;
+  background-image:none;
+  border-color:#BFC0CA;
+  box-shadow:0 3px 10px rgba(17,17,22,.08);
+}
+body.clean-mode .header-primary button.quick-create-btn,
+body.clean-mode:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn{
+  background:#FFFFFF;
+  background-image:none;
+  border:1.5px solid #18181B;
+  color:#18181B;
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode .header-primary button.quick-create-btn:hover:not(:disabled),
+body.clean-mode:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn:hover:not(:disabled){
+  background:var(--clean-hover);
+  background-image:none;
+  border-color:#18181B;
+  box-shadow:0 3px 10px rgba(17,17,22,.10);
+}
+body.clean-mode .header-primary button.quick-create-btn[aria-expanded="true"],
+body.clean-mode:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn[aria-expanded="true"]{
+  background:var(--clean-pill);
+  background-image:none;
+  border-color:var(--clean-pill);
+  color:#FFFFFF;
+  box-shadow:0 4px 14px rgba(17,17,22,.20);
+}
+body.clean-mode .modal-close-x,
+body.clean-mode .az-coach-collapse,
+body.clean-mode .az-coach-close,
+body.clean-mode .viz-back-btn,
+body.clean-mode .reminder-export-menu>summary,
+body.clean-mode .ics-export-menu>summary,
+body.clean-mode .person-card-rail-btn,
+body.clean-mode .person-card-export-menu>summary,
+body.clean-mode .pce-btn.is-icon-only,
+body.clean-mode .pce-mini-btn[data-a="pceClearStyle"],
+body.clean-mode .pce-mini-btn[data-a="pceSizeStep"],
+body.clean-mode .nav-actions button,
+body.clean-mode .tree-legend-head button,
+body.clean-mode .notes-reminder button[data-a="noteReminderClear"]{
+  background:var(--card);
+  background-image:none;
+  box-shadow:var(--clean-shadow-sm);
+}
+body.clean-mode .modal-close-x:hover:not(:disabled),
+body.clean-mode .az-coach-collapse:hover:not(:disabled),
+body.clean-mode .az-coach-close:hover:not(:disabled),
+body.clean-mode .viz-back-btn:hover:not(:disabled),
+body.clean-mode .reminder-export-menu>summary:hover,
+body.clean-mode .ics-export-menu>summary:hover,
+body.clean-mode .person-card-rail-btn:hover:not(:disabled),
+body.clean-mode .person-card-export-menu>summary:hover,
+body.clean-mode .pce-btn.is-icon-only:hover:not(:disabled),
+body.clean-mode .pce-mini-btn[data-a="pceClearStyle"]:hover:not(:disabled),
+body.clean-mode .pce-mini-btn[data-a="pceSizeStep"]:hover:not(:disabled),
+body.clean-mode .nav-actions button:hover:not(:disabled),
+body.clean-mode .tree-legend-head button:hover:not(:disabled),
+body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:disabled){
+  background:var(--clean-hover);
+  background-image:none;
+  border-color:#CFCFD8;
+  box-shadow:var(--clean-shadow-sm);
 }
 @media(prefers-reduced-motion:reduce){
   .modal-close-x,.az-coach-collapse,.az-coach-close,.viz-back-btn,.reminder-export-menu>summary,.ics-export-menu>summary,.person-card-rail-btn,.person-card-export-menu>summary,.pce-btn.is-icon-only,.pce-mini-btn[data-a="pceClearStyle"],.pce-mini-btn[data-a="pceSizeStep"],.nav-actions button,.tree-legend-head button,.notes-reminder button[data-a="noteReminderClear"],.hm-nav-btn,.note-row-delete{transition:none!important;transform:none!important}
@@ -2704,7 +3307,7 @@ body:not(.old-mode):not(.mint-mode) .tree-sidebar-toggle:active:not(:disabled){
       <span class="gdrive-btn-label">Drive</span>
       <span id="headerGDriveDot" class="gdrive-dot" hidden aria-hidden="true"></span>
     </button>
-    <button type="button" id="appThemeToggle" class="theme-picker-btn" data-a="toggleAppTheme" title="Đổi giao diện (Mặc định / old / mint)" aria-label="Đổi giao diện">
+    <button type="button" id="appThemeToggle" class="theme-picker-btn" data-a="toggleAppTheme" title="Đổi giao diện (Mặc định / old / mint / clean)" aria-label="Đổi giao diện">
       <svg class="theme-picker-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12h1.2a1.6 1.6 0 0 0 1.6-1.6c0-.4-.16-.8-.42-1.08a1.5 1.5 0 0 1 1.12-2.52H12A2 2 0 0 0 14 6.8 4.8 4.8 0 0 0 8 2Z"/><circle cx="5.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="8" cy="5.2" r=".8" fill="currentColor" stroke="none"/><circle cx="10.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="5.2" cy="9.4" r=".8" fill="currentColor" stroke="none"/></svg>
       <span id="appThemeLabel">Mặc định</span>
     </button>
@@ -3060,9 +3663,9 @@ let dataIntegrityReport=createEmptyIntegrityReport(),integritySelectedKeys=new S
 let showEvidence=false,fresh=false,ALL=[],LN=[],cur=null,P=[],sel=null,ed=null,pendingYishiSave=null,zoom=1,col=new Set(),q='',pos={},photo=null,adminCountries=null,adminCountryData={},anniversaryKind='death',advFilter={generation:'',site:'',liveness:'',reliability:'',rank:'',degree:'',country:'',admin:'',branch:''},pathMode=false,diffBaseData=null,diffEditData=null,pendingJsonMerge=null,selectedTempleId=null;
 ALL=load();
 const VISUALIZATION_KEY='truyenthua-visualization-mode',TREE_COLOR_KEY='truyenthua-tree-color-mode',CARD_SIZE_KEY='truyenthua-card-size-mode';let visualizationMode='tree',treeColorMode='generation',cardSizeMode='detail',activeCardDensity='detail',vizSortKey='generation',vizSortDirection=1,leafletMap=null,leafletPromise=null,mapRenderSequence=0,lineageMapYear=new Date().getFullYear();try{visualizationMode=localStorage.getItem(VISUALIZATION_KEY)||'tree';if(!['tree','horizontal','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode))visualizationMode='tree';treeColorMode=localStorage.getItem(TREE_COLOR_KEY)||'generation';if(!['generation','branch','temple'].includes(treeColorMode))treeColorMode='generation';cardSizeMode=localStorage.getItem(CARD_SIZE_KEY)||'detail';if(!['auto','compact','photo','detail'].includes(cardSizeMode))cardSizeMode='detail'}catch(e){}
-const APP_THEME_KEY='truyenthua-app-theme';const APP_THEMES=['default','old','mint'];const APP_THEME_LABELS={default:'Mặc định',old:'old',mint:'mint'};let appTheme='default',presentationMode=false,presentationPeople=[],presentationIndex=0,presentationSession=null;
+const APP_THEME_KEY='truyenthua-app-theme';const APP_THEMES=['default','old','mint','clean'];const APP_THEME_LABELS={default:'Mặc định',old:'old',mint:'mint',clean:'clean'};let appTheme='default',presentationMode=false,presentationPeople=[],presentationIndex=0,presentationSession=null;
 try{localStorage.removeItem('truyenthua-paper-ink-theme');const storedTheme=localStorage.getItem(APP_THEME_KEY);if(APP_THEMES.includes(storedTheme))appTheme=storedTheme;else if(storedTheme==='paper')localStorage.setItem(APP_THEME_KEY,'default')}catch(e){}
-function syncAppTheme(){document.body.classList.remove('paper-mode');document.body.classList.toggle('old-mode',appTheme==='old');document.body.classList.toggle('mint-mode',appTheme==='mint');const btn=$('#appThemeToggle'),lbl=$('#appThemeLabel'),setSel=$('#settingAppTheme'),curLabel=APP_THEME_LABELS[appTheme]||'Mặc định',nextTheme=APP_THEMES[(APP_THEMES.indexOf(appTheme)+1)%APP_THEMES.length],nextLabel=APP_THEME_LABELS[nextTheme]||'Mặc định';if(lbl)lbl.textContent=curLabel;if(btn){btn.setAttribute('aria-pressed',String(appTheme!=='default'));btn.title=`Giao diện ${curLabel} · nhấn để chuyển sang ${nextLabel}`}if(setSel&&setSel.value!==appTheme)setSel.value=appTheme}
+function syncAppTheme(){document.body.classList.remove('paper-mode');document.body.classList.toggle('old-mode',appTheme==='old');document.body.classList.toggle('mint-mode',appTheme==='mint');document.body.classList.toggle('clean-mode',appTheme==='clean');const btn=$('#appThemeToggle'),lbl=$('#appThemeLabel'),setSel=$('#settingAppTheme'),curLabel=APP_THEME_LABELS[appTheme]||'Mặc định',nextTheme=APP_THEMES[(APP_THEMES.indexOf(appTheme)+1)%APP_THEMES.length],nextLabel=APP_THEME_LABELS[nextTheme]||'Mặc định';if(lbl)lbl.textContent=curLabel;if(btn){btn.setAttribute('aria-pressed',String(appTheme!=='default'));btn.title=`Giao diện ${curLabel} · nhấn để chuyển sang ${nextLabel}`}if(setSel&&setSel.value!==appTheme)setSel.value=appTheme}
 function setAppTheme(nextTheme){appTheme=APP_THEMES.includes(nextTheme)?nextTheme:'default';try{localStorage.setItem(APP_THEME_KEY,appTheme);localStorage.removeItem('truyenthua-paper-ink-theme')}catch(e){}syncAppTheme();if(visualizationMode==='graph3d'&&graph3dState.bgMode==='theme')refreshGraph3DStyles()}
 syncAppTheme();
 function presentationLifeText(person){return [person.born?String(person.born).replace(/\s*\([^)]*\)/g,''):'',person.died?String(person.died).replace(/\s*\([^)]*\)/g,''):'nay'].filter(Boolean).join(' – ')}
@@ -4867,6 +5470,7 @@ function renderSettingsModal(){
             <option value="default" ${appTheme==='default'?'selected':''}>Mặc định</option>
             <option value="old" ${appTheme==='old'?'selected':''}>old (ấm áp, dịu mắt)</option>
             <option value="mint" ${appTheme==='mint'?'selected':''}>mint (thanh nhã, dịu mắt)</option>
+            <option value="clean" ${appTheme==='clean'?'selected':''}>clean (tối giản, nhẹ mượt)</option>
           </select>
         </label>
         <label>Tô màu cây theo
@@ -6664,7 +7268,7 @@ function fitGraph3D(immediate=false){const nodes=graph3dState.nodes,stage=graph3
 function focusGraph3DNode(id){const n=graph3dState.nodeMap.get(id);if(!n)return;const cam=graph3dState.cam,cosY=Math.cos(cam.yaw),sinY=Math.sin(cam.yaw),cosP=Math.cos(cam.pitch),sinP=Math.sin(cam.pitch);const x1=n.x*cosY-n.z*sinY,z1=n.x*sinY+n.z*cosY,y2=n.y*cosP-z1*sinP;cam.targetPanX=-x1;cam.targetPanY=-y2;graph3dState.needsDraw=true}
 function stepGraph3DPhysics(){const nodes=graph3dState.nodes,edges=graph3dState.edges,nLen=nodes.length;if(!nLen)return false;const a=graph3dState.alpha;if(a<0.006&&!graph3dState.dragNode)return false;const repelK=2100*Math.max(0.25,a),maxPeers=180,stride=nLen<=maxPeers?1:Math.ceil(nLen/maxPeers),offset=stride>1?((Math.floor(performance.now()/16))%stride):0;for(let i=0;i<nLen;i++){const ni=nodes[i],step=stride===1?1:stride,start=stride===1?i+1:offset;for(let j=start;j<nLen;j+=step){if(j===i)continue;let dx=ni.x-nodes[j].x,dy=ni.y-nodes[j].y,dz=ni.z-nodes[j].z;let d2=dx*dx+dy*dy+dz*dz;if(d2<1){dx=0.5-((i*17)%10)*0.1;dy=0.5-((j*13)%10)*0.1;dz=0.3;d2=dx*dx+dy*dy+dz*dz}const dist=Math.sqrt(d2),minSep=(ni.r+nodes[j].r)*2.1;const force=(repelK/Math.max(64,d2))+(dist<minSep?(minSep-dist)*0.09*Math.max(0.3,a):0),fx=(dx/dist)*force*stride,fy=(dy/dist)*force*stride,fz=(dz/dist)*force*stride;if(ni!==graph3dState.dragNode){ni.vx+=fx;ni.vy+=fy;ni.vz+=fz}if(stride===1&&nodes[j]!==graph3dState.dragNode){nodes[j].vx-=fx;nodes[j].vy-=fy;nodes[j].vz-=fz}}}const linkFactor=Math.max(0.35,a);for(let i=0;i<edges.length;i++){const e=edges[i];if(e.kind==='secondary'&&!graph3dState.showLinks)continue;const s=e.source,t=e.target,dx=t.x-s.x,dy=t.y-s.y,dz=t.z-s.z,dist=Math.hypot(dx,dy,dz)||1;const rest=e.kind==='primary'?(44+(s.r+t.r)*1.85):(92+(s.r+t.r)*2.2),stiff=(e.kind==='primary'?0.068:0.016)*linkFactor,f=(dist-rest)*stiff,fx=(dx/dist)*f,fy=(dy/dist)*f,fz=(dz/dist)*f;if(s!==graph3dState.dragNode){s.vx+=fx;s.vy+=fy;s.vz+=fz}if(t!==graph3dState.dragNode){t.vx-=fx;t.vy-=fy;t.vz-=fz}}const meanGen=nodes.reduce((acc,n)=>acc+n.gen,0)/nLen,layerGap=68;for(let i=0;i<nLen;i++){const n=nodes[i];if(n===graph3dState.dragNode){n.vx=0;n.vy=0;n.vz=0;continue}n.vx+=-n.x*0.0085*linkFactor;n.vz+=-n.z*0.0085*linkFactor;if(graph3dState.stratify){const targetY=(n.gen-meanGen)*layerGap;n.vy+=(targetY-n.y)*0.058*linkFactor}else{n.vy+=-n.y*0.0085*linkFactor}n.vx*=0.80;n.vy*=0.80;n.vz*=0.80;const spd=Math.hypot(n.vx,n.vy,n.vz);if(spd>22){const s=22/spd;n.vx*=s;n.vy*=s;n.vz*=s}n.x+=n.vx;n.y+=n.vy;n.z+=n.vz}if(!graph3dState.dragNode)graph3dState.alpha*=0.982;else graph3dState.alpha=Math.max(graph3dState.alpha,0.38);return true}
 function projectGraph3D(w,h){const cam=graph3dState.cam,cosY=Math.cos(cam.yaw),sinY=Math.sin(cam.yaw),cosP=Math.cos(cam.pitch),sinP=Math.sin(cam.pitch),hw=w*0.5,hh=h*0.5,nodes=graph3dState.nodes;for(let i=0;i<nodes.length;i++){const n=nodes[i],x1=n.x*cosY-n.z*sinY,z1=n.x*sinY+n.z*cosY,y2=n.y*cosP-z1*sinP,z2=n.y*sinP+z1*cosP,dz=cam.dist+z2;if(dz<42){n.vis=false;continue}const sc=cam.fov/dz;n.sx=hw+(x1+cam.panX)*sc;n.sy=hh+(y2+cam.panY)*sc;n.sr=n.r*sc;n.zCam=z2;n.scale=sc;n.vis=n.sx+n.sr>=-60&&n.sx-n.sr<=w+60&&n.sy+n.sr>=-60&&n.sy-n.sr<=h+60}return nodes}
-function drawGraph3DScene(){const canvas=graph3dState.canvas,stage=graph3dState.stage;if(!canvas||!stage)return;const w=stage.clientWidth,h=stage.clientHeight;if(w<=0||h<=0)return;const dpr=Math.min(window.devicePixelRatio||1,2),pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const dark=graph3dState.bgMode!=='theme',nodes=projectGraph3D(w,h);if(!nodes.length)return;const activeId=graph3dState.hoverId||(sel&&graph3dState.nodeMap.has(sel)?sel:null),neighbors=activeId?graph3dState.adj.get(activeId):null,queryText=q.trim(),hasQuery=!!queryText,hitSet=new Set();if(hasQuery){nodes.forEach(n=>{if(match(n.person))hitSet.add(n.id)})}let minZ=Infinity,maxZ=-Infinity;for(let i=0;i<nodes.length;i++){if(!nodes[i].vis)continue;if(nodes[i].zCam<minZ)minZ=nodes[i].zCam;if(nodes[i].zCam>maxZ)maxZ=nodes[i].zCam}const zSpan=Math.max(80,maxZ-minZ),edges=graph3dState.edges;ctx.lineCap='round';for(let i=0;i<edges.length;i++){const e=edges[i];if(e.kind==='secondary'&&!graph3dState.showLinks)continue;const a=e.source,b=e.target;if(!a.vis||!b.vis)continue;const isFocus=!!activeId&&(a.id===activeId||b.id===activeId),isHitEdge=hasQuery&&(hitSet.has(a.id)||hitSet.has(b.id));const midZ=((a.zCam+b.zCam)*0.5-minZ)/zSpan,depthAlpha=g3dClamp(1.05-midZ*0.62,0.28,1);let alpha=e.kind==='primary'?(dark?0.42:0.48)*depthAlpha:(dark?0.48:0.55)*depthAlpha;if(activeId){alpha=isFocus?0.94:(dark?0.07:0.08)}else if(hasQuery&&!isHitEdge){alpha=dark?0.10:0.12}const lw=isFocus?(e.kind==='primary'?2.2:1.9):Math.max(0.7,Math.min(1.8,(e.kind==='primary'?1.15:1.1)*((a.scale+b.scale)*0.5)));ctx.save();if(e.kind==='secondary'){const ls=GRAPH3D_LINK_STYLES[e.linkType]||{color:dark?'#94a3b8':'#64748b',dash:[5,4]};ctx.setLineDash(ls.dash);ctx.strokeStyle=g3dRgba(g3dParseColor(ls.color),alpha);ctx.lineWidth=lw;const mx=(a.sx+b.sx)*0.5,my=(a.sy+b.sy)*0.5,dx=b.sx-a.sx,dy=b.sy-a.sy,len=Math.hypot(dx,dy)||1,bend=Math.min(26,len*0.14),cx=mx-(dy/len)*bend,cy=my+(dx/len)*bend;ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.quadraticCurveTo(cx,cy,b.sx,b.sy);ctx.stroke();if(isFocus){const edgeLabel=(activeId&&b.id===activeId&&e.inverseType)?e.inverseType:e.linkType;ctx.setLineDash([]);ctx.font='600 10.5px "Be Vietnam Pro",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle=dark?'rgba(11,9,22,0.88)':'rgba(255,255,255,0.9)';ctx.strokeText(edgeLabel,(a.sx+2*cx+b.sx)/4,(a.sy+2*cy+b.sy)/4);ctx.fillStyle=ls.color;ctx.fillText(edgeLabel,(a.sx+2*cx+b.sx)/4,(a.sy+2*cy+b.sy)/4)}}else{const grad=ctx.createLinearGradient(a.sx,a.sy,b.sx,b.sy);grad.addColorStop(0,g3dRgba(a.rgb,alpha));grad.addColorStop(1,g3dRgba(b.rgb,alpha*0.82));ctx.strokeStyle=grad;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);ctx.stroke()}ctx.restore()}const sorted=nodes.filter(n=>n.vis).sort((a,b)=>b.zCam-a.zCam);for(let i=0;i<sorted.length;i++){const n=sorted[i],isSel=n.id===sel,isHover=n.id===graph3dState.hoverId,isHit=hitSet.has(n.id),isNeighbor=!!(neighbors&&neighbors.has(n.id));let dim=1;if(activeId&&!isSel&&!isHover&&!isNeighbor)dim=dark?0.22:0.25;else if(hasQuery&&!isHit&&!isSel&&!isHover)dim=dark?0.28:0.30;const zT=(n.zCam-minZ)/zSpan,depthAlpha=g3dClamp(1.06-zT*0.48,0.45,1)*dim,sr=Math.max(2.6,n.sr);if((n.r>=10.5||isSel||isHover||isHit)&&dim>0.4){const glowR=sr*(isSel||isHover?2.35:isHit?2.15:1.85),glow=ctx.createRadialGradient(n.sx,n.sy,sr*0.25,n.sx,n.sy,glowR);glow.addColorStop(0,g3dRgba(isHit?[250,204,21]:n.rgb,(isSel||isHover?0.42:0.26)*dim));glow.addColorStop(1,g3dRgba(n.rgb,0));ctx.fillStyle=glow;ctx.beginPath();ctx.arc(n.sx,n.sy,glowR,0,Math.PI*2);ctx.fill()}const hiRgb=g3dMixRgb(n.rgb,[255,255,255],dark?0.58:0.46),loRgb=g3dMixRgb(n.rgb,dark?[8,6,18]:[30,36,40],0.45),sph=ctx.createRadialGradient(n.sx-sr*0.32,n.sy-sr*0.32,Math.max(0.5,sr*0.08),n.sx,n.sy,sr);sph.addColorStop(0,g3dRgba(hiRgb,depthAlpha));sph.addColorStop(0.58,g3dRgba(n.rgb,depthAlpha));sph.addColorStop(1,g3dRgba(loRgb,depthAlpha));ctx.fillStyle=sph;ctx.beginPath();ctx.arc(n.sx,n.sy,sr,0,Math.PI*2);ctx.fill();if(isSel||isHover||isHit||n.isLead||n.isSuccessor||n.isLegend){ctx.save();if(n.isLegend&&!isSel&&!isHover)ctx.setLineDash([3,2]);ctx.beginPath();ctx.arc(n.sx,n.sy,sr+(isSel||isHover?2.8:1.6),0,Math.PI*2);ctx.strokeStyle=isSel?'#facc15':isHover?(dark?'#ffffff':'#1f2a2e'):isHit?'#fde047':n.isSuccessor?(dark?'#4ade80':'#2b7857'):g3dRgba(hiRgb,depthAlpha*0.85);ctx.lineWidth=isSel||isHover?2.2:1.25;ctx.stroke();ctx.restore()}}if(graph3dState.showLabels){const labelCandidates=sorted.slice().sort((a,b)=>{const pa=(a.id===sel||a.id===graph3dState.hoverId)?4:(hitSet.has(a.id)?3:(neighbors&&neighbors.has(a.id)?2:(a.r>=10?1:0)));const pb=(b.id===sel||b.id===graph3dState.hoverId)?4:(hitSet.has(b.id)?3:(neighbors&&neighbors.has(b.id)?2:(b.r>=10?1:0)));return pb-pa||(b.r-a.r)||(a.zCam-b.zCam)});const placed=[];for(let i=0;i<labelCandidates.length;i++){const n=labelCandidates[i],isPrimary=n.id===sel||n.id===graph3dState.hoverId||hitSet.has(n.id)||(neighbors&&neighbors.has(n.id)),sr=Math.max(2.6,n.sr);if(!isPrimary&&sr<4.2)continue;if(activeId&&!isPrimary)continue;if(hasQuery&&!isPrimary&&!hitSet.has(n.id))continue;const fontSize=Math.round(g3dClamp(9.5+sr*0.24,10.5,14.5)),isHub=n.r>=11||isPrimary;ctx.font=`${isHub?600:500} ${fontSize}px "Be Vietnam Pro",system-ui,sans-serif`;const label=n.name,tw=ctx.measureText(label).width,lx=n.sx,ly=n.sy+sr+fontSize*0.85+2;const box={l:lx-tw*0.5-4,r:lx+tw*0.5+4,t:ly-fontSize*0.65,b:ly+fontSize*0.55};if(box.r<0||box.l>w||box.b<50||box.t>h-42)continue;let overlaps=false;if(!isPrimary){for(let k=0;k<placed.length;k++){const p=placed[k];if(box.l<p.r&&box.r>p.l&&box.t<p.b&&box.b>p.t){overlaps=true;break}}}if(overlaps)continue;placed.push(box);const zT=(n.zCam-minZ)/zSpan,tAlpha=isPrimary?1:g3dClamp(1.05-zT*0.52,0.52,0.95);const isOldTheme=!dark&&document.body.classList.contains('old-mode'),isMintTheme=!dark&&document.body.classList.contains('mint-mode');ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3.2;ctx.lineJoin='round';ctx.strokeStyle=dark?'rgba(10,8,20,0.90)':(isOldTheme?'rgba(253,251,248,0.94)':(isMintTheme?'rgba(250,251,246,0.94)':'rgba(251,251,248,0.92)'));ctx.strokeText(label,lx,ly);ctx.fillStyle=isPrimary?(dark?'#fffbeb':(isOldTheme?'#4A3528':(isMintTheme?'#162B22':'#111827'))):(dark?`rgba(232,236,252,${tAlpha.toFixed(2)})`:(isOldTheme?`rgba(74,53,40,${tAlpha.toFixed(2)})`:(isMintTheme?`rgba(22,43,34,${tAlpha.toFixed(2)})`:`rgba(31,42,46,${tAlpha.toFixed(2)})`)));ctx.fillText(label,lx,ly)}}}
+function drawGraph3DScene(){const canvas=graph3dState.canvas,stage=graph3dState.stage;if(!canvas||!stage)return;const w=stage.clientWidth,h=stage.clientHeight;if(w<=0||h<=0)return;const dpr=Math.min(window.devicePixelRatio||1,2),pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const dark=graph3dState.bgMode!=='theme',nodes=projectGraph3D(w,h);if(!nodes.length)return;const activeId=graph3dState.hoverId||(sel&&graph3dState.nodeMap.has(sel)?sel:null),neighbors=activeId?graph3dState.adj.get(activeId):null,queryText=q.trim(),hasQuery=!!queryText,hitSet=new Set();if(hasQuery){nodes.forEach(n=>{if(match(n.person))hitSet.add(n.id)})}let minZ=Infinity,maxZ=-Infinity;for(let i=0;i<nodes.length;i++){if(!nodes[i].vis)continue;if(nodes[i].zCam<minZ)minZ=nodes[i].zCam;if(nodes[i].zCam>maxZ)maxZ=nodes[i].zCam}const zSpan=Math.max(80,maxZ-minZ),edges=graph3dState.edges;ctx.lineCap='round';for(let i=0;i<edges.length;i++){const e=edges[i];if(e.kind==='secondary'&&!graph3dState.showLinks)continue;const a=e.source,b=e.target;if(!a.vis||!b.vis)continue;const isFocus=!!activeId&&(a.id===activeId||b.id===activeId),isHitEdge=hasQuery&&(hitSet.has(a.id)||hitSet.has(b.id));const midZ=((a.zCam+b.zCam)*0.5-minZ)/zSpan,depthAlpha=g3dClamp(1.05-midZ*0.62,0.28,1);let alpha=e.kind==='primary'?(dark?0.42:0.48)*depthAlpha:(dark?0.48:0.55)*depthAlpha;if(activeId){alpha=isFocus?0.94:(dark?0.07:0.08)}else if(hasQuery&&!isHitEdge){alpha=dark?0.10:0.12}const lw=isFocus?(e.kind==='primary'?2.2:1.9):Math.max(0.7,Math.min(1.8,(e.kind==='primary'?1.15:1.1)*((a.scale+b.scale)*0.5)));ctx.save();if(e.kind==='secondary'){const ls=GRAPH3D_LINK_STYLES[e.linkType]||{color:dark?'#94a3b8':'#64748b',dash:[5,4]};ctx.setLineDash(ls.dash);ctx.strokeStyle=g3dRgba(g3dParseColor(ls.color),alpha);ctx.lineWidth=lw;const mx=(a.sx+b.sx)*0.5,my=(a.sy+b.sy)*0.5,dx=b.sx-a.sx,dy=b.sy-a.sy,len=Math.hypot(dx,dy)||1,bend=Math.min(26,len*0.14),cx=mx-(dy/len)*bend,cy=my+(dx/len)*bend;ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.quadraticCurveTo(cx,cy,b.sx,b.sy);ctx.stroke();if(isFocus){const edgeLabel=(activeId&&b.id===activeId&&e.inverseType)?e.inverseType:e.linkType;ctx.setLineDash([]);ctx.font='600 10.5px "Be Vietnam Pro",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle=dark?'rgba(11,9,22,0.88)':'rgba(255,255,255,0.9)';ctx.strokeText(edgeLabel,(a.sx+2*cx+b.sx)/4,(a.sy+2*cy+b.sy)/4);ctx.fillStyle=ls.color;ctx.fillText(edgeLabel,(a.sx+2*cx+b.sx)/4,(a.sy+2*cy+b.sy)/4)}}else{const grad=ctx.createLinearGradient(a.sx,a.sy,b.sx,b.sy);grad.addColorStop(0,g3dRgba(a.rgb,alpha));grad.addColorStop(1,g3dRgba(b.rgb,alpha*0.82));ctx.strokeStyle=grad;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);ctx.stroke()}ctx.restore()}const sorted=nodes.filter(n=>n.vis).sort((a,b)=>b.zCam-a.zCam);for(let i=0;i<sorted.length;i++){const n=sorted[i],isSel=n.id===sel,isHover=n.id===graph3dState.hoverId,isHit=hitSet.has(n.id),isNeighbor=!!(neighbors&&neighbors.has(n.id));let dim=1;if(activeId&&!isSel&&!isHover&&!isNeighbor)dim=dark?0.22:0.25;else if(hasQuery&&!isHit&&!isSel&&!isHover)dim=dark?0.28:0.30;const zT=(n.zCam-minZ)/zSpan,depthAlpha=g3dClamp(1.06-zT*0.48,0.45,1)*dim,sr=Math.max(2.6,n.sr);if((n.r>=10.5||isSel||isHover||isHit)&&dim>0.4){const glowR=sr*(isSel||isHover?2.35:isHit?2.15:1.85),glow=ctx.createRadialGradient(n.sx,n.sy,sr*0.25,n.sx,n.sy,glowR);glow.addColorStop(0,g3dRgba(isHit?[250,204,21]:n.rgb,(isSel||isHover?0.42:0.26)*dim));glow.addColorStop(1,g3dRgba(n.rgb,0));ctx.fillStyle=glow;ctx.beginPath();ctx.arc(n.sx,n.sy,glowR,0,Math.PI*2);ctx.fill()}const hiRgb=g3dMixRgb(n.rgb,[255,255,255],dark?0.58:0.46),loRgb=g3dMixRgb(n.rgb,dark?[8,6,18]:[30,36,40],0.45),sph=ctx.createRadialGradient(n.sx-sr*0.32,n.sy-sr*0.32,Math.max(0.5,sr*0.08),n.sx,n.sy,sr);sph.addColorStop(0,g3dRgba(hiRgb,depthAlpha));sph.addColorStop(0.58,g3dRgba(n.rgb,depthAlpha));sph.addColorStop(1,g3dRgba(loRgb,depthAlpha));ctx.fillStyle=sph;ctx.beginPath();ctx.arc(n.sx,n.sy,sr,0,Math.PI*2);ctx.fill();if(isSel||isHover||isHit||n.isLead||n.isSuccessor||n.isLegend){ctx.save();if(n.isLegend&&!isSel&&!isHover)ctx.setLineDash([3,2]);ctx.beginPath();ctx.arc(n.sx,n.sy,sr+(isSel||isHover?2.8:1.6),0,Math.PI*2);ctx.strokeStyle=isSel?'#facc15':isHover?(dark?'#ffffff':'#1f2a2e'):isHit?'#fde047':n.isSuccessor?(dark?'#4ade80':'#2b7857'):g3dRgba(hiRgb,depthAlpha*0.85);ctx.lineWidth=isSel||isHover?2.2:1.25;ctx.stroke();ctx.restore()}}if(graph3dState.showLabels){const labelCandidates=sorted.slice().sort((a,b)=>{const pa=(a.id===sel||a.id===graph3dState.hoverId)?4:(hitSet.has(a.id)?3:(neighbors&&neighbors.has(a.id)?2:(a.r>=10?1:0)));const pb=(b.id===sel||b.id===graph3dState.hoverId)?4:(hitSet.has(b.id)?3:(neighbors&&neighbors.has(b.id)?2:(b.r>=10?1:0)));return pb-pa||(b.r-a.r)||(a.zCam-b.zCam)});const placed=[];for(let i=0;i<labelCandidates.length;i++){const n=labelCandidates[i],isPrimary=n.id===sel||n.id===graph3dState.hoverId||hitSet.has(n.id)||(neighbors&&neighbors.has(n.id)),sr=Math.max(2.6,n.sr);if(!isPrimary&&sr<4.2)continue;if(activeId&&!isPrimary)continue;if(hasQuery&&!isPrimary&&!hitSet.has(n.id))continue;const fontSize=Math.round(g3dClamp(9.5+sr*0.24,10.5,14.5)),isHub=n.r>=11||isPrimary;ctx.font=`${isHub?600:500} ${fontSize}px "Be Vietnam Pro",system-ui,sans-serif`;const label=n.name,tw=ctx.measureText(label).width,lx=n.sx,ly=n.sy+sr+fontSize*0.85+2;const box={l:lx-tw*0.5-4,r:lx+tw*0.5+4,t:ly-fontSize*0.65,b:ly+fontSize*0.55};if(box.r<0||box.l>w||box.b<50||box.t>h-42)continue;let overlaps=false;if(!isPrimary){for(let k=0;k<placed.length;k++){const p=placed[k];if(box.l<p.r&&box.r>p.l&&box.t<p.b&&box.b>p.t){overlaps=true;break}}}if(overlaps)continue;placed.push(box);const zT=(n.zCam-minZ)/zSpan,tAlpha=isPrimary?1:g3dClamp(1.05-zT*0.52,0.52,0.95);const isOldTheme=!dark&&document.body.classList.contains('old-mode'),isMintTheme=!dark&&document.body.classList.contains('mint-mode'),isCleanTheme=!dark&&document.body.classList.contains('clean-mode');ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3.2;ctx.lineJoin='round';ctx.strokeStyle=dark?'rgba(10,8,20,0.90)':(isOldTheme?'rgba(253,251,248,0.94)':(isMintTheme?'rgba(250,251,246,0.94)':(isCleanTheme?'rgba(243,243,246,0.94)':'rgba(251,251,248,0.92)')));ctx.strokeText(label,lx,ly);ctx.fillStyle=isPrimary?(dark?'#fffbeb':(isOldTheme?'#4A3528':(isMintTheme?'#162B22':(isCleanTheme?'#161619':'#111827')))):(dark?`rgba(232,236,252,${tAlpha.toFixed(2)})`:(isOldTheme?`rgba(74,53,40,${tAlpha.toFixed(2)})`:(isMintTheme?`rgba(22,43,34,${tAlpha.toFixed(2)})`:(isCleanTheme?`rgba(22,22,25,${tAlpha.toFixed(2)})`:`rgba(31,42,46,${tAlpha.toFixed(2)})`))));ctx.fillText(label,lx,ly)}}}
 function updateGraph3DHud(){const hud=$('#graph3dHud');if(!hud)return;const targetId=graph3dState.hoverId||sel,node=targetId?graph3dState.nodeMap.get(targetId):null;if(!node){hud.hidden=true;hud.innerHTML='';return}const p=node.person,teacher=node.parentId?by(node.parentId):null,metaParts=[`Đời ${node.gen+1}`,p.place||adminPathLabel(p.adminPath)||'',p.role||''].filter(Boolean),statsParts=[`${node.deg} kết nối`,node.descCount?`${node.descCount} hậu duệ`:'',teacher?`Bổn sư: ${teacher.name}`:''].filter(Boolean);hud.innerHTML=`<div class="graph3d-hud-title"><span class="graph3d-hud-dot" style="background:${esc(node.color)}"></span><span>${esc(node.name)}</span></div>${metaParts.length?`<div class="graph3d-hud-meta">${esc(metaParts.join(' · '))}</div>`:''}<div class="graph3d-hud-links">${esc(statsParts.join(' · '))}</div>`;hud.hidden=false}
 function updateGraph3DLegendAndControls(){const stage=graph3dState.stage;if(!stage)return;const dark=graph3dState.bgMode!=='theme';stage.classList.toggle('is-theme-bg',!dark);const vp=$('#visualizationPanel');if(vp)vp.setAttribute('data-g3d-bg',graph3dState.bgMode);const colorSel=$('#g3dColorMode'),sizeSel=$('#g3dSizeMode');if(colorSel)colorSel.value=treeColorMode;if(sizeSel)sizeSel.value=graph3dState.sizeMode;const toggleMap={stratify:graph3dState.stratify,links:graph3dState.showLinks,labels:graph3dState.showLabels,rotate:graph3dState.autoRotate,bg:!dark};Object.entries(toggleMap).forEach(([k,v])=>{const btn=stage.querySelector(`[data-g3d="${k}"]`);if(btn)btn.setAttribute('aria-pressed',String(!!v))});const dock=stage.querySelector('.graph3d-dock'),dockBody=$('#g3dDockBody'),dockBtn=stage.querySelector('[data-g3d="dock"]');if(dock)dock.classList.toggle('is-collapsed',graph3dState.dockCollapsed);if(dockBody)dockBody.hidden=graph3dState.dockCollapsed;if(dockBtn){dockBtn.innerHTML=g3dDockToggleMarkup(graph3dState.dockCollapsed);dockBtn.setAttribute('aria-expanded',String(!graph3dState.dockCollapsed));dockBtn.setAttribute('aria-label',graph3dState.dockCollapsed?'Tùy chỉnh 3D':'Thu gọn tùy chỉnh 3D')}const statsEl=$('#graph3dStats');if(statsEl)statsEl.textContent=`${graph3dState.nodes.length} vị · ${graph3dState.edges.length} kết nối`;const strip=$('#g3dLegendStrip');if(!strip)return;const groups=new Map();graph3dState.nodes.forEach(n=>{let key,label;if(treeColorMode==='generation'){key='g:'+n.gen;label='Đời '+(n.gen+1)}else if(treeColorMode==='branch'){const bId=topBranchKey(n.person),bPerson=by(bId);key='b:'+bId;label=bPerson?(bPerson.name||'Nhánh'):'Nhánh'}else{const pl=String(n.person.place||adminPathLabel(n.person.adminPath)||'Chưa ghi chùa').trim();key='p:'+pl.toLowerCase();label=pl}if(!groups.has(key))groups.set(key,{label,color:n.color,count:0,gen:n.gen});groups.get(key).count++});const items=[...groups.values()].sort((a,b)=>treeColorMode==='generation'?(a.gen-b.gen):(b.count-a.count)).slice(0,7);const hasSec=graph3dState.edges.some(e=>e.kind==='secondary');strip.innerHTML=items.map(it=>`<span class="graph3d-legend-item"><span class="graph3d-legend-swatch" style="background:${esc(it.color)}"></span>${esc(it.label)}</span>`).join('')+(items.length>0&&graph3dState.nodes.length?'':'')+(hasSec?`<span class="graph3d-legend-item" style="color:#f5b83d"><span class="graph3d-legend-line"></span>Liên kết phụ</span>`:'')}
 function refreshGraph3DStyles(){const dark=graph3dState.bgMode!=='theme';graph3dState.nodes.forEach(n=>{n.color=g3dColorForPerson(n.person,n.gen,dark);n.rgb=g3dParseColor(n.color)});computeGraph3DRadii(graph3dState.nodes);updateGraph3DLegendAndControls();updateGraph3DHud();graph3dState.needsDraw=true}
