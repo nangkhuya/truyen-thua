@@ -11,9 +11,32 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.1.2',
+  version: '1.2.1',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.2.1',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Sửa lỗi khởi tạo biến bộ lọc đời/nhánh trước khi đồng bộ trạng thái thanh công cụ đáy màn hình.',
+      ],
+    },
+    {
+      version: '1.2.0',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Thêm nút thu gọn/mở rộng cho thanh bộ lọc (Từ đời, Đến đời, Từ nhánh) và thống kê ở đáy màn hình với hiệu ứng trượt mượt mà.',
+        'Mặc định thu gọn thanh bộ lọc sát mép dưới để mở rộng tối đa không gian xem sơ đồ và giữ nguyên trạng thái lọc khi ẩn/hiện.',
+      ],
+    },
+    {
+      version: '1.1.3',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Mặc định ẩn Chú giải và Mini map để không gian quan sát sơ đồ rộng thoáng hơn.',
+        'Khi đóng hoặc ở trạng thái mặc định, hai nút Chú giải và Mini map tự động gài sát hai mép trái, phải màn hình, dễ nhận diện và bấm mở lại.',
+      ],
+    },
     {
       version: '1.1.2',
       updatedAt: '2026-12-03',
