@@ -328,21 +328,27 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 #em .egrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
 #em .egrid button{padding:12px 8px;font-size:13px}
 #md textarea{height:260px;font:12px monospace}
-body.home .ln,body.home #treeLeftSidebar,body.home #treeSidebarBackdrop,body.home #treeBottomBar,body.home #cv,body.home aside,body.home #visualizationPanel,body.home #navMap,body.home #miniMapRestore,body.home #treeLegend,body.home #legendRestore,body.home #viewOnlyStatus{display:none!important}
+body.home .ln,body.home #treeLeftSidebar,body.home #treeSidebarBackdrop,body.home #treeBottomBar,body.home #cv,body.home aside,body.home #visualizationPanel,body.home #navMap,body.home #miniMapRestore,body.home #treeLegend,body.home #legendRestore,body.home #viewOnlyStatus,body.home #headerGDriveBtn{display:none!important}
 body.home .app-header{padding:9px clamp(10px,2vw,22px)}
 body.home .header-main{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
 body.home .header-identity{display:flex;align-items:center;flex:1 1 auto;min-width:0}
 body.home .header-title-wrap{min-width:0;flex:1 1 auto}
 body.home .header-identity h1{max-width:none;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,3.15vw,20px);line-height:1.25}
 body.home .header-tail{display:inline-flex;align-items:center;gap:6px;flex:none;margin-left:auto}
-body.home .header-tail button,body.home .header-tail .theme-picker-wrap{flex:none;height:34px}
-body.home .header-tail button{padding:0 11px;font-size:12.5px}
+body.home .header-tail .sidebar-quick-bar{width:auto;flex:none;height:34px;padding:2px 4px;gap:4px}
+body.home .header-tail .sidebar-quick-bar>button,body.home .header-tail .sidebar-quick-bar #appThemeToggle{width:40px;min-width:40px;height:28px;padding:0;flex:none}
+@media(max-width:760px){
+  body.home .header-tail .sidebar-quick-bar{height:34px;padding:2px 3px;gap:2px}
+  body.home .header-tail .sidebar-quick-bar>button,body.home .header-tail .sidebar-quick-bar #appThemeToggle{width:34px;min-width:34px;height:28px}
+}
 @media(max-width:480px){
   body.home .app-header{padding:8px 10px}
   body.home .header-main{gap:6px}
   body.home .header-identity h1{font-size:clamp(10.5px,3.1vw,14px);letter-spacing:-0.015em}
-  body.home .header-tail button,body.home .header-tail .theme-picker-wrap{height:30px}
-  body.home .header-tail button{padding:0 8px;font-size:11.5px}
+  body.home .header-tail .sidebar-quick-bar{height:32px;padding:2px 3px;gap:2px}
+  body.home .header-tail .sidebar-quick-bar>button,body.home .header-tail .sidebar-quick-bar #appThemeToggle{width:30px;min-width:30px;height:26px}
+  body.home .header-tail .sidebar-quick-bar svg,body.home .header-tail .sidebar-quick-bar #appThemeToggle svg{width:14px;height:14px}
+  body.home .header-tail .sidebar-notif-dot{top:3px;right:calc(50% - 9px)}
 }
 body:not(.home):not(.presentation-mode) .app-header{padding:7px clamp(10px,2vw,22px)}
 body:not(.home):not(.presentation-mode) .header-main{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px}
@@ -406,12 +412,12 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
 .tree-left-sidebar[hidden],body.home #treeLeftSidebar,body.presentation-mode #treeLeftSidebar{display:none!important}
 .tree-sidebar-body{display:flex;flex-direction:column;gap:10px;min-width:0}
 .sidebar-quick-bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;gap:4px;height:34px;padding:2px 4px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:8px;background:color-mix(in srgb,var(--bg) 58%,var(--card));width:100%;min-width:0;box-sizing:border-box}
-.sidebar-icon-btn,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus{position:relative;width:100%;min-width:0;height:28px;padding:0;gap:0;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
-.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus[hidden]{display:none!important}
-.tree-left-sidebar .sidebar-quick-bar #appThemeToggle #appThemeLabel{display:none}
-.sidebar-icon-btn:hover,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle:hover{border-color:var(--moss);background:var(--soft);color:var(--moss)}
-.sidebar-icon-btn:focus-visible,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-.sidebar-icon-btn svg,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle svg,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus svg{display:block;flex:none;width:15px;height:15px}
+.sidebar-icon-btn,.sidebar-quick-bar #appThemeToggle,.sidebar-quick-bar #viewOnlyStatus{position:relative;width:100%;min-width:0;height:28px;padding:0;gap:0;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.sidebar-quick-bar #viewOnlyStatus[hidden]{display:none!important}
+.sidebar-quick-bar #appThemeToggle #appThemeLabel{display:none}
+.sidebar-icon-btn:hover,.sidebar-quick-bar #appThemeToggle:hover{border-color:var(--moss);background:var(--soft);color:var(--moss)}
+.sidebar-icon-btn:focus-visible,.sidebar-quick-bar #appThemeToggle:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.sidebar-icon-btn svg,.sidebar-quick-bar #appThemeToggle svg,.sidebar-quick-bar #viewOnlyStatus svg{display:block;flex:none;width:15px;height:15px}
 #viewOnlyStatus{--lock-clr:#c88a04}
 #viewOnlyStatus[data-lock-state="unset"]{--lock-clr:#c88a04}
 #viewOnlyStatus[data-lock-state="locked"]{--lock-clr:#c62828}
@@ -420,9 +426,9 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
 :root[data-theme="dark"] body:not(.old-mode):not(.mint-mode):not(.clean-mode) #viewOnlyStatus[data-lock-state="unset"]{--lock-clr:#f0b92b}
 :root[data-theme="dark"] body:not(.old-mode):not(.mint-mode):not(.clean-mode) #viewOnlyStatus[data-lock-state="locked"]{--lock-clr:#ff7b72}
 :root[data-theme="dark"] body:not(.old-mode):not(.mint-mode):not(.clean-mode) #viewOnlyStatus[data-lock-state="unlocked"]{--lock-clr:#5ec47c}
-.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus{color:var(--lock-clr)}
-.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus:hover:not(:disabled){border-color:var(--lock-clr);background:color-mix(in srgb,var(--lock-clr) 12%,var(--card));color:var(--lock-clr)}
-.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus:focus-visible{outline:2px solid var(--lock-clr);outline-offset:1px}
+.sidebar-quick-bar #viewOnlyStatus{color:var(--lock-clr)}
+.sidebar-quick-bar #viewOnlyStatus:hover:not(:disabled){border-color:var(--lock-clr);background:color-mix(in srgb,var(--lock-clr) 12%,var(--card));color:var(--lock-clr)}
+.sidebar-quick-bar #viewOnlyStatus:focus-visible{outline:2px solid var(--lock-clr);outline-offset:1px}
 .header-tail[hidden]{display:none!important}
 .sidebar-notif-dot{position:absolute;top:4px;right:calc(50% - 11px);width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1.5px var(--card);pointer-events:none}
 .sidebar-notif-dot.is-danger{background:#c63b2d}
@@ -498,18 +504,18 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
 @media(min-width:761px){.tree-sidebar-backdrop{display:none!important}}
 @media(max-width:760px){
   .tree-left-sidebar{position:fixed;left:0;top:0;bottom:0;width:min(296px,86vw);z-index:35;box-shadow:8px 0 32px #0004}
-  .sidebar-quick-bar{height:38px;gap:3px;padding:3px 4px}
-  .sidebar-icon-btn,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus{height:30px}
-  .sidebar-icon-btn svg,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle svg,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus svg{width:16px;height:16px}
-  .sidebar-notif-dot{top:5px;right:calc(50% - 11px)}
+  .tree-left-sidebar .sidebar-quick-bar{height:38px;gap:3px;padding:3px 4px}
+  .tree-left-sidebar .sidebar-icon-btn,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus{height:30px}
+  .tree-left-sidebar .sidebar-icon-btn svg,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle svg,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus svg{width:16px;height:16px}
+  .tree-left-sidebar .sidebar-notif-dot{top:5px;right:calc(50% - 11px)}
   .sidebar-recent-body{max-height:min(210px,36vh)}
   .sidebar-recent-item{padding:7px 8px;font-size:12px}
   .sidebar-recent-link{padding:1px 0}
 }
 @media(max-width:360px){
-  .sidebar-quick-bar{gap:2px;padding:3px}
-  .sidebar-icon-btn svg,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle svg,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus svg{width:14px;height:14px}
-  .sidebar-notif-dot{top:5px;right:calc(50% - 9px)}
+  .tree-left-sidebar .sidebar-quick-bar{gap:2px;padding:3px}
+  .tree-left-sidebar .sidebar-icon-btn svg,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle svg,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus svg{width:14px;height:14px}
+  .tree-left-sidebar .sidebar-notif-dot{top:5px;right:calc(50% - 9px)}
 }
 .tree-bottom-bar{flex:none;position:relative;z-index:4;border-top:1.5px solid color-mix(in srgb,var(--moss) 36%,var(--line));background:color-mix(in srgb,var(--soft) 88%,var(--bg));box-shadow:0 -4px 18px #00000018}
 .tree-bottom-bar[hidden],body.home #treeBottomBar,body.presentation-mode #treeBottomBar{display:none!important}
@@ -1760,30 +1766,30 @@ body.old-mode .quick-create-item:focus-visible:not(:disabled){
   box-shadow:var(--old-shadow),0 0 0 2px rgba(158,99,39,.18);
 }
 body.old-mode .qc-circle-member{background:color-mix(in srgb,var(--gold) 16%,var(--card));border-color:color-mix(in srgb,var(--gold) 45%,var(--line));color:var(--gold)}
-body.old-mode .tree-left-sidebar .sidebar-quick-bar{
+body.old-mode .sidebar-quick-bar{
   border-radius:999px;
   background:#EFE7DA;
   border-color:var(--line);
   padding:3px 4px;
 }
-body.old-mode .tree-left-sidebar .sidebar-icon-btn,
-body.old-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle,
-body.old-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle[aria-pressed="true"],
-body.old-mode .tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus{
+body.old-mode .sidebar-quick-bar .sidebar-icon-btn,
+body.old-mode .sidebar-quick-bar #appThemeToggle,
+body.old-mode .sidebar-quick-bar #appThemeToggle[aria-pressed="true"],
+body.old-mode .sidebar-quick-bar #viewOnlyStatus{
   border-radius:999px;
   border-color:transparent;
   background:transparent;
   box-shadow:none;
 }
-body.old-mode .tree-left-sidebar .sidebar-icon-btn:hover,
-body.old-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle:hover{
+body.old-mode .sidebar-quick-bar .sidebar-icon-btn:hover,
+body.old-mode .sidebar-quick-bar #appThemeToggle:hover{
   background:var(--card);
   border-color:var(--line);
   color:var(--gold);
 }
-body.old-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle .theme-picker-icon{color:var(--gold)}
-body.old-mode .tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus{color:var(--lock-clr)}
-body.old-mode .tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus:hover:not(:disabled){
+body.old-mode .sidebar-quick-bar #appThemeToggle .theme-picker-icon{color:var(--gold)}
+body.old-mode .sidebar-quick-bar #viewOnlyStatus{color:var(--lock-clr)}
+body.old-mode .sidebar-quick-bar #viewOnlyStatus:hover:not(:disabled){
   background:var(--card);
   border-color:color-mix(in srgb,var(--lock-clr) 55%,var(--line));
   color:var(--lock-clr);
@@ -2252,7 +2258,7 @@ body.mint-mode .tree-left-sidebar .header-canvas-tools .header-gdrive-btn{
   border-color:#D0DDD1;
   box-shadow:var(--mint-shadow-sm),var(--mint-inset);
 }
-body.mint-mode .tree-left-sidebar .sidebar-quick-bar,
+body.mint-mode .sidebar-quick-bar,
 body.mint-mode .tree-left-sidebar .zoom-controls{
   border-radius:999px;
   background:#E9EEE6;
@@ -2260,27 +2266,27 @@ body.mint-mode .tree-left-sidebar .zoom-controls{
   padding:3px 4px;
   box-shadow:inset 0 1px 2px rgba(22,43,34,.04);
 }
-body.mint-mode .tree-left-sidebar .sidebar-icon-btn,
-body.mint-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle,
-body.mint-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle[aria-pressed="true"],
-body.mint-mode .tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus,
+body.mint-mode .sidebar-quick-bar .sidebar-icon-btn,
+body.mint-mode .sidebar-quick-bar #appThemeToggle,
+body.mint-mode .sidebar-quick-bar #appThemeToggle[aria-pressed="true"],
+body.mint-mode .sidebar-quick-bar #viewOnlyStatus,
 body.mint-mode .tree-left-sidebar .zoom-controls button{
   border-radius:999px;
   border-color:transparent;
   background:transparent;
   box-shadow:none;
 }
-body.mint-mode .tree-left-sidebar .sidebar-icon-btn:hover,
-body.mint-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle:hover,
+body.mint-mode .sidebar-quick-bar .sidebar-icon-btn:hover,
+body.mint-mode .sidebar-quick-bar #appThemeToggle:hover,
 body.mint-mode .tree-left-sidebar .zoom-controls button:hover{
   background:var(--card);
   border-color:#CFDCD1;
   color:var(--mint-deep);
   box-shadow:var(--mint-shadow-sm);
 }
-body.mint-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle .theme-picker-icon{color:var(--mint-deep)}
-body.mint-mode .tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus{color:var(--lock-clr)}
-body.mint-mode .tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus:hover:not(:disabled){
+body.mint-mode .sidebar-quick-bar #appThemeToggle .theme-picker-icon{color:var(--mint-deep)}
+body.mint-mode .sidebar-quick-bar #viewOnlyStatus{color:var(--lock-clr)}
+body.mint-mode .sidebar-quick-bar #viewOnlyStatus:hover:not(:disabled){
   background:var(--card);
   border-color:color-mix(in srgb,var(--lock-clr) 52%,#CFDCD1);
   color:var(--lock-clr);
@@ -2785,7 +2791,7 @@ body.clean-mode .tree-left-sidebar .header-canvas-tools .header-gdrive-btn{
   border-color:var(--line);
   box-shadow:var(--clean-shadow-sm);
 }
-body.clean-mode .tree-left-sidebar .sidebar-quick-bar,
+body.clean-mode .sidebar-quick-bar,
 body.clean-mode .tree-left-sidebar .zoom-controls{
   border-radius:999px;
   background:#EAEAEF;
@@ -2793,10 +2799,10 @@ body.clean-mode .tree-left-sidebar .zoom-controls{
   padding:3px 4px;
   box-shadow:none;
 }
-body.clean-mode .tree-left-sidebar .sidebar-icon-btn,
-body.clean-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle,
-body.clean-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle[aria-pressed="true"],
-body.clean-mode .tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus,
+body.clean-mode .sidebar-quick-bar .sidebar-icon-btn,
+body.clean-mode .sidebar-quick-bar #appThemeToggle,
+body.clean-mode .sidebar-quick-bar #appThemeToggle[aria-pressed="true"],
+body.clean-mode .sidebar-quick-bar #viewOnlyStatus,
 body.clean-mode .tree-left-sidebar .zoom-controls button{
   border-radius:999px;
   border-color:transparent;
@@ -2804,18 +2810,18 @@ body.clean-mode .tree-left-sidebar .zoom-controls button{
   color:var(--ink);
   box-shadow:none;
 }
-body.clean-mode .tree-left-sidebar .sidebar-icon-btn:hover,
-body.clean-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle:hover,
+body.clean-mode .sidebar-quick-bar .sidebar-icon-btn:hover,
+body.clean-mode .sidebar-quick-bar #appThemeToggle:hover,
 body.clean-mode .tree-left-sidebar .zoom-controls button:hover{
   background:#FFFFFF;
   border-color:var(--line);
   color:#161619;
   box-shadow:var(--clean-shadow-sm);
 }
-body.clean-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle .theme-picker-icon,
-body.clean-mode .tree-left-sidebar .sidebar-quick-bar #appThemeToggle[aria-pressed="true"] .theme-picker-icon{color:var(--ink)}
-body.clean-mode .tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus{color:var(--lock-clr)}
-body.clean-mode .tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus:hover:not(:disabled){
+body.clean-mode .sidebar-quick-bar #appThemeToggle .theme-picker-icon,
+body.clean-mode .sidebar-quick-bar #appThemeToggle[aria-pressed="true"] .theme-picker-icon{color:var(--ink)}
+body.clean-mode .sidebar-quick-bar #viewOnlyStatus{color:var(--lock-clr)}
+body.clean-mode .sidebar-quick-bar #viewOnlyStatus:hover:not(:disabled){
   background:#FFFFFF;
   border-color:color-mix(in srgb,var(--lock-clr) 52%,var(--line));
   color:var(--lock-clr);
@@ -3041,8 +3047,8 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
 @media(min-width:761px) and (max-width:1080px){
   .tree-left-sidebar{width:clamp(220px,24vw,252px);padding:10px;gap:8px}
   .tree-left-sidebar .sidebar-quick-bar{gap:2px;padding:2px 3px}
-  .sidebar-icon-btn svg,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle svg,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus svg{width:14px;height:14px}
-  .sidebar-notif-dot{top:4px;right:calc(50% - 9px)}
+  .tree-left-sidebar .sidebar-icon-btn svg,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle svg,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus svg{width:14px;height:14px}
+  .tree-left-sidebar .sidebar-notif-dot{top:4px;right:calc(50% - 9px)}
   aside{width:clamp(268px,34vw,320px);padding:14px}
   .visualization-panel{padding:14px 16px 48px}
   .notif-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3600,16 +3606,23 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
     </div>
   </div>
   <div class="header-tail">
-    <button type="button" id="headerGDriveBtn" class="header-gdrive-btn" data-a="openGDriveBackup" title="Sao lưu lên Google Drive" aria-label="Sao lưu lên Google Drive">
-      <span class="gdrive-cloud-icon" aria-hidden="true">☁</span>
-      <span class="gdrive-btn-label">Drive</span>
-      <span id="headerGDriveDot" class="gdrive-dot" hidden aria-hidden="true"></span>
-    </button>
-    <button type="button" id="appThemeToggle" class="theme-picker-btn" data-a="toggleAppTheme" title="Đổi giao diện (Mặc định / old / mint / clean)" aria-label="Đổi giao diện">
-      <svg class="theme-picker-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12h1.2a1.6 1.6 0 0 0 1.6-1.6c0-.4-.16-.8-.42-1.08a1.5 1.5 0 0 1 1.12-2.52H12A2 2 0 0 0 14 6.8 4.8 4.8 0 0 0 8 2Z"/><circle cx="5.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="8" cy="5.2" r=".8" fill="currentColor" stroke="none"/><circle cx="10.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="5.2" cy="9.4" r=".8" fill="currentColor" stroke="none"/></svg>
-      <span id="appThemeLabel">Mặc định</span>
-    </button>
-    <button type="button" id="viewOnlyStatus" class="view-only-status" data-a="setLinePassword" hidden></button>
+    <div id="sidebarQuickBar" class="sidebar-quick-bar" role="toolbar" aria-label="Tiện ích nhanh">
+      <button type="button" id="guideQuickBtn" class="sidebar-icon-btn" data-a="openGuide" title="Hướng dẫn sử dụng" aria-label="Hướng dẫn sử dụng">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.3v3.5"/><circle cx="8" cy="4.9" r=".7" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button type="button" id="appThemeToggle" class="theme-picker-btn" data-a="toggleAppTheme" title="Đổi giao diện (Mặc định / old / mint / clean)" aria-label="Đổi giao diện">
+        <svg class="theme-picker-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12h1.2a1.6 1.6 0 0 0 1.6-1.6c0-.4-.16-.8-.42-1.08a1.5 1.5 0 0 1 1.12-2.52H12A2 2 0 0 0 14 6.8 4.8 4.8 0 0 0 8 2Z"/><circle cx="5.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="8" cy="5.2" r=".8" fill="currentColor" stroke="none"/><circle cx="10.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="5.2" cy="9.4" r=".8" fill="currentColor" stroke="none"/></svg>
+        <span id="appThemeLabel">Mặc định</span>
+      </button>
+      <button type="button" id="viewOnlyStatus" class="view-only-status" data-a="setLinePassword" hidden></button>
+      <button type="button" id="notifQuickBtn" class="sidebar-icon-btn" data-a="openNotifs" title="Thông báo lưu trữ &amp; sao lưu" aria-label="Thông báo lưu trữ và sao lưu">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 6.6a3.7 3.7 0 0 1 7.4 0c0 3 1.2 4.3 1.7 4.9H2.6c.5-.6 1.7-1.9 1.7-4.9Z"/><path d="M6.6 13.2a1.5 1.5 0 0 0 2.8 0"/></svg>
+        <span id="notifAlertDot" class="sidebar-notif-dot" hidden aria-hidden="true"></span>
+      </button>
+      <button type="button" id="settingsQuickBtn" class="sidebar-icon-btn" data-a="openSettings" title="Cài đặt &amp; lịch sao lưu" aria-label="Cài đặt và lịch sao lưu">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M12.9 9.7a1.1 1.1 0 0 0 .22 1.21l.04.04a1.33 1.33 0 1 1-1.88 1.88l-.04-.04a1.1 1.1 0 0 0-1.21-.22 1.1 1.1 0 0 0-.67 1.01v.12a1.33 1.33 0 1 1-2.66 0v-.06a1.1 1.1 0 0 0-.72-1.01 1.1 1.1 0 0 0-1.21.22l-.04.04a1.33 1.33 0 1 1-1.88-1.88l.04-.04a1.1 1.1 0 0 0 .22-1.21 1.1 1.1 0 0 0-1.01-.67h-.12a1.33 1.33 0 1 1 0-2.66h.06a1.1 1.1 0 0 0 1.01-.72 1.1 1.1 0 0 0-.22-1.21l-.04-.04a1.33 1.33 0 1 1 1.88-1.88l.04.04a1.1 1.1 0 0 0 1.21.22h.05a1.1 1.1 0 0 0 .67-1.01v-.12a1.33 1.33 0 1 1 2.66 0v.06a1.1 1.1 0 0 0 .67 1.01 1.1 1.1 0 0 0 1.21-.22l.04-.04a1.33 1.33 0 1 1 1.88 1.88l-.04.04a1.1 1.1 0 0 0-.22 1.21v.05a1.1 1.1 0 0 0 1.01.67h.12a1.33 1.33 0 1 1 0 2.66h-.06a1.1 1.1 0 0 0-1.01.67Z"/></svg>
+      </button>
+    </div>
   </div>
 </div>
 <div id="headerSearchRow" class="header-search-row ln" aria-hidden="true">
@@ -3620,19 +3633,12 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
 <input id="lineFile" type="file" accept="application/json,.json,image/*" multiple hidden>
 </header>
 <main><div id="treeSidebarBackdrop" class="tree-sidebar-backdrop" data-a="closeTreeSidebar" hidden></div><aside id="treeLeftSidebar" class="tree-left-sidebar ln" aria-label="Công cụ cây truyền thừa" hidden><div id="treeSidebarBody" class="tree-sidebar-body">
-  <div class="sidebar-quick-bar" role="toolbar" aria-label="Tiện ích nhanh">
-    <button type="button" id="guideQuickBtn" class="sidebar-icon-btn" data-a="openGuide" title="Hướng dẫn sử dụng" aria-label="Hướng dẫn sử dụng">
-      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.3v3.5"/><circle cx="8" cy="4.9" r=".7" fill="currentColor" stroke="none"/></svg>
-    </button>
-    <button type="button" id="notifQuickBtn" class="sidebar-icon-btn" data-a="openNotifs" title="Thông báo lưu trữ &amp; sao lưu" aria-label="Thông báo lưu trữ và sao lưu">
-      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 6.6a3.7 3.7 0 0 1 7.4 0c0 3 1.2 4.3 1.7 4.9H2.6c.5-.6 1.7-1.9 1.7-4.9Z"/><path d="M6.6 13.2a1.5 1.5 0 0 0 2.8 0"/></svg>
-      <span id="notifAlertDot" class="sidebar-notif-dot" hidden aria-hidden="true"></span>
-    </button>
-    <button type="button" id="settingsQuickBtn" class="sidebar-icon-btn" data-a="openSettings" title="Cài đặt &amp; lịch sao lưu" aria-label="Cài đặt và lịch sao lưu">
-      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M12.9 9.7a1.1 1.1 0 0 0 .22 1.21l.04.04a1.33 1.33 0 1 1-1.88 1.88l-.04-.04a1.1 1.1 0 0 0-1.21-.22 1.1 1.1 0 0 0-.67 1.01v.12a1.33 1.33 0 1 1-2.66 0v-.06a1.1 1.1 0 0 0-.72-1.01 1.1 1.1 0 0 0-1.21.22l-.04.04a1.33 1.33 0 1 1-1.88-1.88l.04-.04a1.1 1.1 0 0 0 .22-1.21 1.1 1.1 0 0 0-1.01-.67h-.12a1.33 1.33 0 1 1 0-2.66h.06a1.1 1.1 0 0 0 1.01-.72 1.1 1.1 0 0 0-.22-1.21l-.04-.04a1.33 1.33 0 1 1 1.88-1.88l.04.04a1.1 1.1 0 0 0 1.21.22h.05a1.1 1.1 0 0 0 .67-1.01v-.12a1.33 1.33 0 1 1 2.66 0v.06a1.1 1.1 0 0 0 .67 1.01 1.1 1.1 0 0 0 1.21-.22l.04-.04a1.33 1.33 0 1 1 1.88 1.88l-.04.04a1.1 1.1 0 0 0-.22 1.21v.05a1.1 1.1 0 0 0 1.01.67h.12a1.33 1.33 0 1 1 0 2.66h-.06a1.1 1.1 0 0 0-1.01.67Z"/></svg>
-    </button>
-  </div>
   <div class="header-canvas-tools">
+    <button type="button" id="headerGDriveBtn" class="header-gdrive-btn" data-a="openGDriveBackup" title="Sao lưu lên Google Drive" aria-label="Sao lưu lên Google Drive">
+      <span class="gdrive-cloud-icon" aria-hidden="true">☁</span>
+      <span class="gdrive-btn-label">Drive</span>
+      <span id="headerGDriveDot" class="gdrive-dot" hidden aria-hidden="true"></span>
+    </button>
     <div class="zoom-controls" aria-label="Thu phóng cây"><button data-a="zf" title="Vừa khung">Fit</button><button data-a="zi" aria-label="Phóng to">+</button><span class="zoom-ind" id="zi">100%</span><button data-a="zo" aria-label="Thu nhỏ">−</button></div>
   </div>
   <nav class="tool-groups ln" aria-label="Nhóm tính năng">
@@ -3995,7 +4001,7 @@ function toggleTreeBottomBar(){treeBottomBarOpen=!treeBottomBarOpen;try{localSto
 function syncTreeBottomBarMetrics(){const bar=$('#treeBottomBar'),barActive=!!bar&&!bar.hidden&&!document.body.classList.contains('home')&&!document.body.classList.contains('presentation-mode'),bh=barActive?Math.ceil(bar.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--tree-bottom-bar-h',bh+'px');const sb=$('#treeLeftSidebar'),sbDocked=!!sb&&!sb.hidden&&window.innerWidth>760&&!document.body.classList.contains('home')&&!document.body.classList.contains('presentation-mode'),sw=sbDocked?Math.ceil(sb.getBoundingClientRect().width):0;document.documentElement.style.setProperty('--tree-left-sidebar-w',sw+'px');const pn=$('#pn'),pnDocked=!!pn&&pn.classList.contains('open')&&window.innerWidth>=760&&!document.body.classList.contains('home')&&!document.body.classList.contains('presentation-mode'),rw=pnDocked?Math.ceil(pn.getBoundingClientRect().width):0;document.documentElement.style.setProperty('--tree-right-panel-w',rw+'px')}
 function setTreeSidebarOpen(open){const active=!!cur&&!document.body.classList.contains('home')&&!presentationMode;treeSidebarOpen=!!(open&&active);const sidebar=$('#treeLeftSidebar'),backdrop=$('#treeSidebarBackdrop'),toggle=$('#treeSidebarToggle');if(sidebar)sidebar.hidden=!treeSidebarOpen;if(backdrop)backdrop.hidden=!treeSidebarOpen;if(toggle){toggle.setAttribute('aria-expanded',String(treeSidebarOpen));toggle.title=treeSidebarOpen?'Đóng thanh công cụ bên trái':'Mở thanh công cụ bên trái'}syncTreeBottomBarMetrics();requestAnimationFrame(syncTreeBottomBarMetrics)}
 function toggleTreeSidebar(){setTreeSidebarOpen(!treeSidebarOpen)}
-function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),sidebarToggle=$('#treeSidebarToggle'),bottomBar=$('#treeBottomBar'),headerMain=$('.header-main'),headerTail=$('.header-tail'),quickBar=$('.sidebar-quick-bar'),guideBtn=$('#guideQuickBtn'),notifBtn=$('#notifQuickBtn'),canvasTools=$('.header-canvas-tools'),zoomControls=canvasTools?.querySelector('.zoom-controls'),gdriveBtn=$('#headerGDriveBtn'),themeBtn=$('#appThemeToggle'),lockBtn=$('#viewOnlyStatus');if(sidebarToggle)sidebarToggle.hidden=!active;if(bottomBar)bottomBar.hidden=!active;if(active){if(gdriveBtn&&canvasTools&&zoomControls&&gdriveBtn.parentElement!==canvasTools)canvasTools.insertBefore(gdriveBtn,zoomControls);if(quickBar){const anchor=notifBtn&&notifBtn.parentElement===quickBar?notifBtn:null;if(themeBtn&&(themeBtn.parentElement!==quickBar||themeBtn.previousElementSibling!==guideBtn))quickBar.insertBefore(themeBtn,anchor);if(lockBtn&&(lockBtn.parentElement!==quickBar||lockBtn.previousElementSibling!==themeBtn))quickBar.insertBefore(lockBtn,anchor)}if(headerTail)headerTail.hidden=true;const color=$('#treeColorMode'),size=$('#cardSizeMode'),thresh=$('#siblingGroupThreshold');if(color)color.value=treeColorMode;if(size)size.value=cardSizeMode;if(thresh)thresh.value=String(siblingGroupThreshold);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI()}else{closeAllToolMenus();setQuickCreateOpen(false,true);setSearchOpen(false);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI(false);if(headerTail){headerTail.hidden=false;if(gdriveBtn&&gdriveBtn.parentElement!==headerTail)headerTail.insertBefore(gdriveBtn,headerTail.firstChild);if(themeBtn&&themeBtn.parentElement!==headerTail)headerTail.insertBefore(themeBtn,lockBtn&&lockBtn.parentElement===headerTail?lockBtn:null);if(lockBtn){if(lockBtn.parentElement!==headerTail)headerTail.appendChild(lockBtn);lockBtn.hidden=true}if(headerMain&&headerTail.parentElement!==headerMain)headerMain.appendChild(headerTail)}}if(!active)treeSidebarOpen=false;setTreeSidebarOpen(active&&treeSidebarOpen);syncTreeBottomBarState()}
+function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),sidebarToggle=$('#treeSidebarToggle'),bottomBar=$('#treeBottomBar'),headerMain=$('.header-main'),sidebarBody=$('#treeSidebarBody'),headerTail=$('.header-tail'),quickBar=$('#sidebarQuickBar')||$('.sidebar-quick-bar'),guideBtn=$('#guideQuickBtn'),notifBtn=$('#notifQuickBtn'),canvasTools=$('.header-canvas-tools'),zoomControls=canvasTools?.querySelector('.zoom-controls'),gdriveBtn=$('#headerGDriveBtn'),themeBtn=$('#appThemeToggle'),lockBtn=$('#viewOnlyStatus');if(sidebarToggle)sidebarToggle.hidden=!active;if(bottomBar)bottomBar.hidden=!active;if(quickBar){const anchor=notifBtn&&notifBtn.parentElement===quickBar?notifBtn:null;if(themeBtn&&(themeBtn.parentElement!==quickBar||themeBtn.previousElementSibling!==guideBtn))quickBar.insertBefore(themeBtn,anchor);if(lockBtn&&(lockBtn.parentElement!==quickBar||lockBtn.previousElementSibling!==themeBtn))quickBar.insertBefore(lockBtn,anchor)}if(gdriveBtn&&canvasTools&&zoomControls&&gdriveBtn.parentElement!==canvasTools)canvasTools.insertBefore(gdriveBtn,zoomControls);if(active){if(sidebarBody&&quickBar&&quickBar.parentElement!==sidebarBody)sidebarBody.insertBefore(quickBar,sidebarBody.firstChild);if(headerTail)headerTail.hidden=true;const color=$('#treeColorMode'),size=$('#cardSizeMode'),thresh=$('#siblingGroupThreshold');if(color)color.value=treeColorMode;if(size)size.value=cardSizeMode;if(thresh)thresh.value=String(siblingGroupThreshold);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI()}else{closeAllToolMenus();setQuickCreateOpen(false,true);setSearchOpen(false);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI(false);if(lockBtn)lockBtn.hidden=true;if(headerTail){headerTail.hidden=false;if(quickBar&&quickBar.parentElement!==headerTail)headerTail.appendChild(quickBar);if(headerMain&&headerTail.parentElement!==headerMain)headerMain.appendChild(headerTail)}}if(!active)treeSidebarOpen=false;setTreeSidebarOpen(active&&treeSidebarOpen);syncTreeBottomBarState()}
 syncTreeBottomBarState();
 if(window.ResizeObserver){const chromeRo=new ResizeObserver(()=>syncTreeBottomBarMetrics());if($('#treeBottomBar'))chromeRo.observe($('#treeBottomBar'));if($('#treeLeftSidebar'))chromeRo.observe($('#treeLeftSidebar'));if($('#pn'))chromeRo.observe($('#pn'))}
 window.addEventListener('resize',syncTreeBottomBarMetrics);
