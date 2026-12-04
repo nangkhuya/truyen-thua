@@ -268,6 +268,10 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 .gdrive-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--mute)}
 .gdrive-badge.is-ok{border-color:color-mix(in srgb,var(--moss) 55%,var(--line));color:var(--moss);background:color-mix(in srgb,var(--moss) 10%,var(--card))}
 .gdrive-badge.is-warn{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.gdrive-badge.is-err{border-color:color-mix(in srgb,#b3392b 45%,var(--line));color:#b3392b;background:color-mix(in srgb,#b3392b 8%,var(--card))}
+.gdrive-env-notice{padding:10px 12px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-left:4px solid var(--gold);border-radius:8px;background:color-mix(in srgb,var(--gold) 8%,var(--card));font-size:12.5px;line-height:1.5;color:var(--ink)}
+.gdrive-env-notice strong{display:block;margin-bottom:4px}
+.gdrive-ios-tip,.gdrive-privacy-note{margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
 .gdrive-auto-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .gdrive-auto-check{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-weight:600;color:var(--ink)}
 .gdrive-auto-check input[type="checkbox"]{width:auto;margin:0;accent-color:var(--moss)}
@@ -3386,7 +3390,7 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
     <details class="tool-menu"><summary>Tra cứu</summary><div class="tool-menu-panel"><button data-a="advanced">Lọc nâng cao</button><button data-a="relation">Tra quan hệ hai vị</button><button data-a="audit">Kiểm tra hồ sơ</button><hr class="tool-menu-divider is-dashed" aria-hidden="true"><button data-a="timeline">Niên biểu</button><button data-a="anniversaries">Ngày giỗ &amp; sinh nhật</button><button data-a="reminders">Nhắc</button><button data-a="openReference"><span aria-hidden="true">☯</span> Tham khảo</button><hr class="tool-menu-divider is-dashed" aria-hidden="true"><button data-a="toggleEvidence" aria-pressed="false" title="Ẩn hoặc hiện dẫn chứng đã gắn cho thông tin">Ẩn/hiện nguồn</button></div></details>
     <details class="tool-menu"><summary>Sơ đồ cây</summary><div class="tool-menu-panel"><button data-a="foldSubtree" title="Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn">Thu gọn nhánh</button><button data-a="manageFolds">Thu gọn đời</button></div></details>
     <details class="tool-menu"><summary>Trực quan hóa</summary><div class="tool-menu-panel"><details class="tool-submenu"><summary>Dạng cây</summary><div class="tool-submenu-panel"><button data-a="vizMode" data-mode="tree">Cây đứng</button><button data-a="vizMode" data-mode="horizontal">Cây ngang</button><button data-a="vizMode" data-mode="timeline">Dải thời gian</button><button data-a="vizMode" data-mode="map">Bản đồ lan tỏa</button></div></details><hr class="tool-menu-divider" aria-hidden="true"><button data-a="vizMode" data-mode="graph3d">3D</button><hr class="tool-menu-divider" aria-hidden="true"><details class="tool-submenu"><summary>Danh mục</summary><div class="tool-submenu-panel"><button data-a="vizMode" data-mode="table">Bảng thành viên</button><button data-a="vizMode" data-mode="temple">🏛️ Danh mục Chùa</button><button data-a="vizMode" data-mode="hermitage">🪷 Danh mục Tịnh thất / Niệm Phật Đường</button><button data-a="vizMode" data-mode="hometown">📍 Danh mục Quê Quán</button><button data-a="vizMode" data-mode="temple-history">📜 Danh sách cộng trú</button><button data-a="vizMode" data-mode="temple-abbots">👑 Danh sách trụ trì</button></div></details><hr class="tool-menu-divider" aria-hidden="true"><button data-a="startPresentation" title="Trình chiếu sơ đồ cây">▶ Trình chiếu</button></div></details>
-    <details class="tool-menu"><summary>Dữ liệu</summary><div class="tool-menu-panel"><button data-a="ex">Xuất cây <span aria-hidden="true">↓</span></button><hr class="tool-menu-divider" aria-hidden="true"><button data-a="info">Thông tin</button><button data-a="notes">Ghi chú</button><button data-a="invite">Mời tham gia</button><hr class="tool-menu-divider" aria-hidden="true"><button data-a="share">Chia sẻ dòng</button><button data-a="duplicateLine" title="Tạo bản sao của dòng đang mở">Nhân đôi dòng</button><button data-a="bk">Sao lưu / Nạp</button><button data-a="openGDriveBackup"><span aria-hidden="true">☁</span> Sao lưu Google Drive</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="importLine" title="Nhập JSON và thêm thành dòng mới; dữ liệu đang có được giữ nguyên">Nhập dòng JSON</button></div></details>
+    <details class="tool-menu"><summary>Dữ liệu</summary><div class="tool-menu-panel"><button data-a="ex">Xuất cây <span aria-hidden="true">↓</span></button><hr class="tool-menu-divider" aria-hidden="true"><button data-a="info">Thông tin</button><button data-a="notes">Ghi chú</button><button data-a="invite">Mời tham gia</button><hr class="tool-menu-divider" aria-hidden="true"><button data-a="share">Chia sẻ dòng</button><button data-a="duplicateLine" title="Tạo bản sao của dòng đang mở">Nhân đôi dòng</button><button data-a="bk">Sao lưu / Nạp</button><button id="sidebarGDriveBtn" data-a="openGDriveBackup"><span aria-hidden="true">☁</span> Sao lưu Google Drive</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="importLine" title="Nhập JSON và thêm thành dòng mới; dữ liệu đang có được giữ nguyên">Nhập dòng JSON</button></div></details>
   </nav>
   <div class="header-context ln" aria-label="Thao tác với vị đang chọn"><button data-a="routeToggle" aria-pressed="false" title="Chọn một vị trên cây để làm nổi mạch truyền">Mạch truyền</button><button data-a="foldPeers" title="Chọn một vị để thu gọn các thành viên cùng đời">Thu gọn cùng đời</button></div>
   <section id="sidebarRecentSection" class="sidebar-recent-section" aria-label="Chỉnh sửa lần trước">
@@ -3435,7 +3439,7 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
 <div id="generationRail" hidden aria-label="Mốc đời cố định"></div>
 <section id="presentationControls" class="presentation-controls" hidden aria-label="Điều khiển trình chiếu"><div class="presentation-nav"><button type="button" data-a="presentPrev" aria-label="Thành viên trước">← Trước</button><button type="button" data-a="presentNext" aria-label="Thành viên tiếp theo">Tiếp →</button></div><div class="presentation-person" aria-live="polite"><strong id="presentationName"></strong><span id="presentationMeta"></span></div><div class="presentation-nav"><span id="presentationCounter" class="presentation-counter"></span><button type="button" class="presentation-exit" data-a="exitPresentation">Thoát · Esc</button></div></section>
 <section id="searchResults" hidden aria-label="Kết quả tìm kiếm" aria-live="polite"></section>
-<div id="md"><div><button type="button" class="modal-close-x" data-a="cl" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Sao lưu dữ liệu</b><p class="note">Sao chép đoạn văn bản này để lưu lại, hoặc tải về file. Muốn nạp dữ liệu, dán văn bản vào ô rồi bấm “Nạp dữ liệu”, hoặc chọn file.</p><textarea id="bt"></textarea><div class="btns"><button data-a="cp">Sao chép</button><button data-a="dl">Tải file .json</button><button class="pri" data-a="openGDriveBackup">☁ Sao lưu Google Drive…</button><button data-a="ul">Chọn file…</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="cleanupShares" title="Xóa dữ liệu các file chia sẻ không hoạt động trong hơn 24 giờ">Dọn dữ liệu share cũ</button><button data-a="backupHistory">Điểm khôi phục / lịch sử sao lưu</button><button class="pri" data-a="ld">Nạp dữ liệu</button><button data-a="sm">Dữ liệu mẫu</button></div><span class="note" id="bm"></span><input type="file" id="bf" accept="application/json,.json" hidden></div></div>
+<div id="md"><div><button type="button" class="modal-close-x" data-a="cl" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Sao lưu dữ liệu</b><p class="note">Sao chép đoạn văn bản này để lưu lại, hoặc tải về file. Muốn nạp dữ liệu, dán văn bản vào ô rồi bấm “Nạp dữ liệu”, hoặc chọn file.</p><textarea id="bt"></textarea><div class="btns"><button data-a="cp">Sao chép</button><button data-a="dl">Tải file .json</button><button id="mdShareJsonBtn" data-a="shareBackupJson" hidden>Lưu / chia sẻ tệp sao lưu</button><button id="mdDriveBtn" class="pri" data-a="openGDriveBackup">☁ Sao lưu Google Drive…</button><button data-a="ul">Chọn file…</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="cleanupShares" title="Xóa dữ liệu các file chia sẻ không hoạt động trong hơn 24 giờ">Dọn dữ liệu share cũ</button><button data-a="backupHistory">Điểm khôi phục / lịch sử sao lưu</button><button class="pri" data-a="ld">Nạp dữ liệu</button><button data-a="sm">Dữ liệu mẫu</button></div><span class="note" id="bm"></span><input type="file" id="bf" accept="application/json,.json" hidden></div></div>
 <div id="cm"><div><button type="button" class="modal-close-x" data-a="cc" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Màu các đời</b><p class="note">Chọn màu cho từng đời. Ô, đường nối và nhãn đời sẽ đổi theo màu đã chọn.</p><div class="btns color-modal-actions"><button data-a="gp">Gợi ý bảng màu</button><button data-a="ga">Bỏ hết màu</button></div><div id="cl"></div></div></div>
 <div id="yishiPlacementModal" role="dialog" aria-modal="true" aria-labelledby="yishiPlacementTitle"><div><button type="button" class="modal-close-x" data-yishi-choice="cancel" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="yishiPlacementTitle" class="serif" style="font-size:18px">Chọn nhánh hiển thị</b><p id="yishiPlacementPrompt" class="note">Vị này có Y Chỉ Sư. Muốn hiển thị trong nhánh nào?</p><div class="btns"><button type="button" data-yishi-choice="teacher">Nhánh Bổn Sư</button><span id="yishiPlacementTargets" style="display:contents"></span><button type="button" data-yishi-choice="cancel">Quay lại chỉnh sửa</button></div></div></div>
 <div id="memberImportModal" role="dialog" aria-modal="true" aria-labelledby="memberImportTitle"><div><button type="button" class="modal-close-x" data-a="closeMemberImport" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="memberImportTitle" class="serif" style="font-size:18px">Nhập liệu hồ sơ thành viên</b><p class="note">Hỗ trợ dán văn bản tiểu sử, bảng Excel (.xlsx, .xls) hoặc CSV/TSV. Hệ thống sẽ tự điền vào các trường thông tin bên dưới và tự động bỏ qua các mục thiếu hoặc chưa rõ.</p><div id="memberImportDropzone" class="member-import-dropzone"><div class="member-import-drop-info"><strong>Tải file Excel / CSV / Văn bản hoặc kéo thả vào đây</strong><span class="note">Định dạng hỗ trợ: .xlsx, .xls, .csv, .tsv, .txt</span><div><span id="memberImportFileBadge" class="member-import-file-badge" hidden></span></div></div><button type="button" data-a="pickMemberImportFile">Chọn file…</button><input id="memberImportFile" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt,text/plain,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div><div id="memberImportTableControls" class="member-import-table-controls" hidden><div id="memberImportSheetWrap" hidden><label for="memberImportSheetSelect">Trang tính (Sheet)</label><select id="memberImportSheetSelect"></select></div><div><label for="memberImportRowSelect">Dòng dữ liệu cần điền</label><select id="memberImportRowSelect"></select></div></div><label for="memberImportText">Nội dung văn bản / dữ liệu bảng</label><textarea id="memberImportText" placeholder="Dán văn bản hồ sơ hoặc chọn file Excel / CSV bên trên…&#10;&#10;Ví dụ:&#10;Pháp danh: Thích Minh Tâm&#10;Pháp tự - Pháp hiệu: Tự Nguyên An, Hiệu Tịnh Đức&#10;Thế danh: Nguyễn Văn An&#10;Giới tính: Tăng&#10;Giới phẩm: Hòa thượng&#10;Ngày sinh: 12/03/1945 (ÂL)&#10;Xuất gia: 1962&#10;Trụ trì: 1978 - 2010 tại Chùa Linh Sơn&#10;Quê quán: Xã An Hải, Tuy An, Phú Yên"></textarea><div id="memberImportStatus" class="member-import-status" aria-live="polite"></div><div class="btns"><button type="button" class="pri" data-a="applyMemberImport">Phân tích &amp; Điền vào hồ sơ</button><button type="button" data-a="clearMemberImport">Xóa nội dung</button><button type="button" data-a="closeMemberImport">Hủy</button></div></div></div>
@@ -3453,8 +3457,8 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
 <div id="lm"><div><button type="button" class="modal-close-x" data-a="lcl" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lt">Dòng truyền thừa</b><label>Tên dòng</label><input id="ln1"><label>Mô tả (tông phái, nguồn gốc…)</label><textarea id="ld" rows="3"></textarea><div class="btns"><button class="pri" data-a="lsv">Lưu</button><button data-a="lcl">Hủy</button></div></div></div>
 <div id="templem" role="dialog" aria-modal="true" aria-labelledby="templeModalTitle"><div><button type="button" class="modal-close-x" data-a="templeClose" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="templeModalTitle" class="serif" style="font-size:18px">Chùa / Địa điểm</b><p class="note">Thông tin chi tiết về thực thể chùa, tổ đình, tự viện hoặc trú xứ trong dòng truyền thừa.</p><form id="templeForm" onsubmit="return false;"><input type="hidden" id="templeEditId"><div class="advgrid"><div><label for="templeKindSelect">Danh mục</label><select id="templeKindSelect" disabled><option value="temple">Cơ sở Chùa / Tổ đình</option><option value="hermitage">Cơ sở Tịnh thất / Niệm Phật Đường</option></select></div><div style="grid-column:1/-1"><label for="templeNameInput">Tên địa điểm *</label><input id="templeNameInput" required placeholder="Ví dụ: Chùa Linh Sơn, Tổ đình Thập Tháp"></div><div style="grid-column:1/-1"><label for="templeAddressInput">Địa chỉ</label><input id="templeAddressInput" placeholder="Ví dụ: Xã Tân Hải, Thị xã Phú Mỹ, Tỉnh Bà Rịa - Vũng Tàu"></div><div><label for="templeLatInput">Vĩ độ (Latitude)</label><input id="templeLatInput" type="number" step="any" placeholder="Ví dụ: 10.5123"></div><div><label for="templeLonInput">Kinh độ (Longitude)</label><input id="templeLonInput" type="number" step="any" placeholder="Ví dụ: 107.1234"></div><div><label for="templeFoundedYearInput">Năm thành lập / Khai sơn</label><input id="templeFoundedYearInput" placeholder="Ví dụ: 1840 hoặc Thời Hậu Lê"></div><div><label for="templeBranchInput">Tông phong / Nhánh</label><input id="templeBranchInput" placeholder="Ví dụ: Lâm Tế Chánh Tông, Liễu Quán, Chúc Thánh"></div><div style="grid-column:1/-1"><label for="templeFounderInput">Vị khai sơn / Tổ đình</label><input id="templeFounderInput" placeholder="Ví dụ: Thiền sư Thích Tịnh Quang"></div><div style="grid-column:1/-1"><label for="templeNotesInput">Ghi chú &amp; Lịch sử chùa</label><textarea id="templeNotesInput" rows="3" placeholder="Lịch sử hình thành, trùng tu, đặc điểm kiến trúc, văn bia..."></textarea></div></div><div class="btns"><button type="button" class="pri" data-a="templeSave">Lưu thông tin địa điểm</button><button type="button" data-a="templeClose">Hủy</button></div></form></div></div>
 <div id="hometownm" role="dialog" aria-modal="true" aria-labelledby="hometownModalTitle"><div><button type="button" class="modal-close-x" data-a="hometownClose" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="hometownModalTitle" class="serif" style="font-size:18px">Thêm Quê quán</b><p class="note">Tạo một quê quán hiện nay. Nếu trùng một mục đã có, tên mới và địa chỉ cũ sẽ được gộp vào mục đó sau khi bạn xác nhận.</p><label for="hometownNameInput">Tên Quê quán *</label><input id="hometownNameInput" required placeholder="Ví dụ: làng An Hải, tỉnh Khánh Hòa"><label for="hometownOldAddressesInput">Tên / địa chỉ hành chính cũ (mỗi dòng một mục)</label><textarea id="hometownOldAddressesInput" rows="4" placeholder="Nhập từng địa chỉ cũ trên một dòng"></textarea><label for="hometownNotesInput">Ghi chú</label><textarea id="hometownNotesInput" rows="3" placeholder="Thông tin bổ sung nếu có"></textarea><div class="btns"><button type="button" class="pri" data-a="hometownSave">Lưu Quê quán</button><button type="button" data-a="hometownClose">Hủy</button></div></div></div>
-<div id="backupm" role="dialog" aria-modal="true" aria-labelledby="backupTitle"><div><button type="button" class="modal-close-x" data-a="closeRecovery" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="backupTitle" class="serif" style="font-size:18px">Điểm khôi phục</b><p class="note">Bản sao được lưu riêng trong bộ nhớ của trình duyệt này. Ứng dụng tự tạo bản sao định kỳ khi có thay đổi, và trước khi thay thế hoặc gộp JSON. Hãy tải thêm file sao lưu để giữ một bản ngoài thiết bị.</p><div class="ttd-panel"><label><input type="checkbox" id="abOn"> Tự động sao lưu</label><label>mỗi <select id="abMin"><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option><option value="180">3 giờ</option></select></label><button type="button" id="ttdPersistBtn">Yêu cầu lưu bền</button><div id="ttdStatus" class="note" aria-live="polite"></div></div><div class="btns"><button class="pri" data-a="createRecovery">Tạo bản sao ngay</button><button data-a="openGDriveBackup">☁ Sao lưu Google Drive…</button></div><div id="recoveryStatus" class="note" aria-live="polite"></div><ul id="recoveryList" class="recovery-list"></ul></div></div>
-<div id="gdrivem" role="dialog" aria-modal="true" aria-labelledby="gdriveModalTitle"><div><button type="button" class="modal-close-x" data-a="closeGDriveBackup" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="gdriveModalTitle" class="serif" style="font-size:18px"><span aria-hidden="true">☁</span> Sao lưu lên Google Drive</b><p class="note">Gửi tệp JSON dự phòng toàn bộ các dòng truyền thừa vào thư mục riêng <b>Truyền thừa tông môn - Sao lưu</b> trên Google Drive cá nhân của bạn. Ứng dụng chỉ tạo và quản lý các tệp sao lưu do chính ứng dụng tạo ra.</p><div id="gdriveAuthBox" class="gdrive-account-card" aria-live="polite"></div><div id="gdriveAutoBox" class="gdrive-auto-card"></div><div class="btns" id="gdrivePrimaryActions"></div><div id="gdriveStatus" class="gdrive-status-banner" aria-live="polite"></div><div class="gdrive-list-head"><b style="font-size:14px">Các bản sao lưu trên Google Drive</b><button type="button" id="gdriveRefreshBtn" data-a="gdriveRefresh">Làm mới danh sách</button></div><ul id="gdriveFileList" class="recovery-list"></ul></div></div>
+<div id="backupm" role="dialog" aria-modal="true" aria-labelledby="backupTitle"><div><button type="button" class="modal-close-x" data-a="closeRecovery" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="backupTitle" class="serif" style="font-size:18px">Điểm khôi phục</b><p class="note">Bản sao được lưu riêng trong bộ nhớ của trình duyệt này. Ứng dụng tự tạo bản sao định kỳ khi có thay đổi, và trước khi thay thế hoặc gộp JSON. Hãy tải thêm file sao lưu để giữ một bản ngoài thiết bị.</p><div class="ttd-panel"><label><input type="checkbox" id="abOn"> Tự động sao lưu</label><label>mỗi <select id="abMin"><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option><option value="180">3 giờ</option></select></label><button type="button" id="ttdPersistBtn">Yêu cầu lưu bền</button><div id="ttdStatus" class="note" aria-live="polite"></div></div><div class="btns"><button class="pri" data-a="createRecovery">Tạo bản sao ngay</button><button id="backupmDriveBtn" data-a="openGDriveBackup">☁ Sao lưu Google Drive…</button></div><div id="recoveryStatus" class="note" aria-live="polite"></div><ul id="recoveryList" class="recovery-list"></ul></div></div>
+<div id="gdrivem" role="dialog" aria-modal="true" aria-labelledby="gdriveModalTitle"><div><button type="button" class="modal-close-x" data-a="closeGDriveBackup" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="gdriveModalTitle" class="serif" style="font-size:18px"><span aria-hidden="true">☁</span> Sao lưu lên Google Drive</b><p class="note">Gửi tệp JSON dự phòng toàn bộ các dòng truyền thừa vào thư mục riêng <b>Truyền thừa tông môn - Sao lưu</b> trên Google Drive cá nhân của bạn. Ứng dụng chỉ tạo và quản lý các tệp sao lưu do chính ứng dụng tạo ra.</p><p id="gdrivePrivacyNote" class="gdrive-privacy-note">Kết nối Drive được lưu an toàn bằng cookie mã hóa trên trình duyệt này; dữ liệu sao lưu được trình duyệt tải thẳng lên Google Drive, không đi qua máy chủ của ứng dụng.</p><div id="gdriveAuthBox" class="gdrive-account-card" aria-live="polite"></div><div id="gdriveAutoBox" class="gdrive-auto-card"></div><div class="btns" id="gdrivePrimaryActions"></div><div id="gdriveStatus" class="gdrive-status-banner" aria-live="polite"></div><div id="gdriveListSection"><div class="gdrive-list-head"><b style="font-size:14px">Các bản sao lưu trên Google Drive</b><button type="button" id="gdriveRefreshBtn" data-a="gdriveRefresh">Làm mới danh sách</button></div><ul id="gdriveFileList" class="recovery-list"></ul></div></div></div>
 <div id="gdriveConfirmModal" role="dialog" aria-modal="true" aria-labelledby="gdriveConfirmTitle"><div><button type="button" class="modal-close-x" data-a="gdriveCancelConfirm" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="gdriveConfirmTitle" class="serif" style="font-size:17px">Xác nhận thao tác Google Drive</b><div id="gdriveConfirmBody" class="gdrive-confirm-warn"></div><div class="btns"><button type="button" id="gdriveConfirmProceedBtn" class="pri" data-a="gdriveProceedConfirm">Xác nhận</button><button type="button" data-a="gdriveCancelConfirm">Hủy</button></div></div></div>
 <div id="lockm" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div><button type="button" class="modal-close-x" data-a="lineLockCancel" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lockTitle">Mật khẩu dòng truyền thừa</b><p id="lockDescription" class="note"></p><div id="lockCurrentWrap"><label for="lockCurrentPassword">Mật khẩu hiện tại</label><input id="lockCurrentPassword" type="password" autocomplete="current-password"></div><div id="lockNewWrap"><label for="lockNewPassword">Mật khẩu mới</label><input id="lockNewPassword" type="password" autocomplete="new-password"></div><div id="lockConfirmWrap"><label for="lockConfirmPassword">Nhập lại mật khẩu mới</label><input id="lockConfirmPassword" type="password" autocomplete="new-password"></div><p class="note">Mật khẩu khóa thao tác trong ứng dụng này; dữ liệu vẫn được lưu trên thiết bị dưới dạng JSON.</p><div class="btns"><button class="pri" data-a="lineLockSubmit">Xác nhận</button><button class="dng" data-a="lineLockRemove" hidden>Gỡ mật khẩu</button><button data-a="lineLockCancel">Hủy</button></div></div></div>
 <div id="changelogm" role="dialog" aria-modal="true" aria-labelledby="changelogTitle"><div><button type="button" class="modal-close-x" data-a="closeChangelog" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="changelogTitle" class="serif" style="font-size:18px">Lịch sử thay đổi</b><p class="note">Phiên bản hiện tại: <strong id="changelogCurrentVersion"></strong> <span id="changelogUpdatedAt"></span></p><div id="changelogList" class="changelog-list"></div></div></div>
@@ -4284,7 +4288,7 @@ const STORAGE_BUDGET=5*1024*1024;
 const TT_REV_KEY='truyenthua-store-rev',AB_KEY='truyenthua-auto-backup',AUTO_LIMIT=10;
 const ttdS={pending:null,timer:0,lsOverflow:false,lsOk:true,lastOk:0,err:'',sig:'',abDirty:false,abLast:0,busy:false,last:null,persisted:false};
 const ttdOn=()=>!!(window.TTIDB&&window.TTIDB.durable&&window.TTIDB.db);
-function ttdAux(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k===KEY||k===LK||k===TT_REV_KEY||k.startsWith('truyenthua-share-')||k.startsWith('tt-admin-'))continue;if(k.startsWith('truyenthua-')||k.startsWith('tt-'))o[k]=localStorage.getItem(k)}}catch(e){}return o}
+function ttdAux(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k===KEY||k===LK||k===TT_REV_KEY||k==='truyenthua-gdrive-prefs'||k.startsWith('truyenthua-share-')||k.startsWith('tt-admin-'))continue;if(k.startsWith('truyenthua-')||k.startsWith('tt-'))o[k]=localStorage.getItem(k)}}catch(e){}return o}
 function ttdCommit(pt,lt){const T=window.TTIDB;T.rev=(T.rev||0)+1;ttdS.last={pt,lt};ttdS.abDirty=true;let ok=false;if(!ttdS.lsOverflow){try{localStorage.setItem(KEY,pt);localStorage.setItem(LK,lt);localStorage.setItem(TT_REV_KEY,JSON.stringify({rev:T.rev,ts:Date.now()}));ok=true}catch(e){ttdS.lsOverflow=true}}ttdS.lsOk=ok;ttdS.pending={pt,lt,rev:T.rev};clearTimeout(ttdS.timer);ttdS.timer=setTimeout(()=>ttdFlush(false),ok?700:0)}
 async function ttdFlush(auxOnly){const p=ttdS.pending,T=window.TTIDB;if(!ttdOn()||(!p&&!auxOnly))return;clearTimeout(ttdS.timer);ttdS.pending=null;const recs=[{id:'aux',ts:Date.now(),items:ttdAux()}];if(p)recs.unshift({id:'main',rev:p.rev,ts:Date.now(),people:p.pt,lines:p.lt});try{await T.put(recs);ttdS.lastOk=Date.now();ttdS.err='';if(p&&ttdS.lsOverflow){try{localStorage.removeItem(KEY);localStorage.removeItem(LK)}catch(e){}}}catch(e){ttdS.err=(e&&e.message)||'Lỗi ghi IndexedDB';if(p&&!ttdS.pending)ttdS.pending=p;if(!ttdS.lsOk)toast('Không lưu được vào IndexedDB lẫn localStorage. Hãy xuất JSON sao lưu ngay.','err')}updateStorageUsage();scheduleNotifBadgeRefresh()}
 const abCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(AB_KEY)||'{}')||{}}catch(e){}return {on:c.on!==false,min:[15,30,60,180].includes(c.min)?c.min:30}};
@@ -4316,11 +4320,22 @@ function shareDataSuffix(key){if(key.startsWith('truyenthua-share-active-'))retu
 function startShareLease(){const m=KEY.match(/^truyenthua-share-(?!active-|lines-|colors-|folds-|peer-folds-)(.+)$/);if(!m)return;shareSessionSuffix=m[1];const lease='truyenthua-share-active-'+shareSessionSuffix,touch=()=>{try{localStorage.setItem(lease,String(Date.now()))}catch(e){}};touch();const timer=setInterval(touch,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')touch()});window.addEventListener('beforeunload',()=>{clearInterval(timer);try{localStorage.removeItem(lease)}catch(e){}})}
 function cleanupOldShareData(){const now=Date.now(),maxAge=24*60*60*1000;let keys=[];try{keys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(Boolean)}catch(e){}const active=new Set(shareSessionSuffix?[shareSessionSuffix]:[]);for(const key of keys){if(!key.startsWith('truyenthua-share-active-'))continue;const suffix=key.slice('truyenthua-share-active-'.length),last=Number(localStorage.getItem(key));if(Number.isFinite(last)&&now-last<maxAge)active.add(suffix)}const remove=[];for(const key of keys){if(!key.startsWith('truyenthua-share-')||key.startsWith('truyenthua-share-active-'))continue;const suffix=shareDataSuffix(key);if(suffix&&!active.has(suffix))remove.push(key)}for(const key of keys){if(key.startsWith('truyenthua-share-active-')&&now-Number(localStorage.getItem(key))>=maxAge)remove.push(key)}const before=localStorageBytes();remove.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});const freed=Math.max(0,before-localStorageBytes());updateStorageUsage();scheduleNotifBadgeRefresh();if($('#notifm')?.classList.contains('open'))renderNotifModal();toast(remove.length?`Đã dọn ${remove.length} mục share cũ · giải phóng khoảng ${formatBytes(freed)}`:'Không có dữ liệu share cũ cần dọn')}
 
-/* === SAO LƯU LÊN GOOGLE DRIVE (OAUTH / FIREBASE AUTH + DRIVE FILE API) === */
+/* === SAO LƯU LÊN GOOGLE DRIVE (OAUTH PKCE HTTPONLY COOKIE + DRIVE FILE API) === */
 const GDRIVE_PREFS_KEY='truyenthua-gdrive-prefs';
+const GDRIVE_PENDING_KEY='truyenthua-gdrive-pending';
 const GDRIVE_FOLDER_NAME='Truyền thừa tông môn - Sao lưu';
 const gdriveState={
-  auth:{ready:false,needsAuth:true,user:null,hasToken:false},
+  auth:{
+    ready:false,
+    serverAvailable:false,
+    configured:false,
+    connected:false,
+    needsAuth:true,
+    needsReauth:false,
+    hasToken:false,
+    lastErrorCode:'',
+    env:{isInAppBrowser:false,inAppBrowserName:'',isStandaloneIos:false,isFileOrShare:false,supportsAuthRedirect:true}
+  },
   folderId:'',
   files:[],
   loadingFiles:false,
@@ -4331,14 +4346,17 @@ const gdriveState={
   statusKind:'info',
   autoTimer:0,
   tickTimer:0,
-  uploadAfterSignIn:false,
+  autoBackoffMs:0,
+  autoBackoffUntil:0,
+  reauthStopped:false,
+  profileFetched:false,
   pendingConfirm:null,
   initialized:false
 };
 function loadGDrivePrefs(){
   const raw=readStoredJSON(GDRIVE_PREFS_KEY,null);
   const freqs=['on-change','15','30','60','daily'];
-  if(!raw||typeof raw!=='object')return {autoUpload:false,freq:'30',lastBackupAt:0,lastBackupName:'',lastBackupSig:'',lastBackupPeopleCount:0,lastBackupLineCount:0};
+  if(!raw||typeof raw!=='object')return {autoUpload:false,freq:'30',lastBackupAt:0,lastBackupName:'',lastBackupSig:'',lastBackupPeopleCount:0,lastBackupLineCount:0,accountEmail:'',accountName:'',wasConnected:false};
   return {
     autoUpload:!!raw.autoUpload,
     freq:freqs.includes(String(raw.freq))?String(raw.freq):'30',
@@ -4346,18 +4364,36 @@ function loadGDrivePrefs(){
     lastBackupName:String(raw.lastBackupName||''),
     lastBackupSig:String(raw.lastBackupSig||''),
     lastBackupPeopleCount:Number(raw.lastBackupPeopleCount)||0,
-    lastBackupLineCount:Number(raw.lastBackupLineCount)||0
+    lastBackupLineCount:Number(raw.lastBackupLineCount)||0,
+    accountEmail:String(raw.accountEmail||''),
+    accountName:String(raw.accountName||''),
+    wasConnected:!!raw.wasConnected
   };
 }
 function saveGDrivePrefs(next){
   const prefs={...loadGDrivePrefs(),...next};
   try{localStorage.setItem(GDRIVE_PREFS_KEY,JSON.stringify(prefs))}catch(e){}
-  if(ttdOn())ttdFlush(true);
   gdSyncHeaderBadge();
   return prefs;
 }
 function gdAuthBridge(){
   return (typeof window!=='undefined'&&window.TTGDriveAuth)?window.TTGDriveAuth:null;
+}
+function gdHasCloudServer(){
+  const a=gdriveState.auth;
+  return !!(gdAuthBridge()&&a&&a.serverAvailable&&a.configured&&!a.env?.isFileOrShare);
+}
+function gdIsConnected(){
+  const a=gdriveState.auth;
+  return !!(gdHasCloudServer()&&a.connected&&!a.needsReauth);
+}
+function gdStatusBadgeInfo(){
+  const a=gdriveState.auth||{},prefs=loadGDrivePrefs();
+  if(a.env?.isInAppBrowser)return {label:'Không khả dụng ở trình duyệt này',cls:'is-err'};
+  if(a.ready&&!gdHasCloudServer())return {label:'Không khả dụng ở phiên bản này',cls:'is-err'};
+  if(a.connected&&!a.needsReauth)return {label:'Đã kết nối',cls:'is-ok'};
+  if(a.needsReauth||(prefs.wasConnected&&a.lastErrorCode==='reauth_required'))return {label:'Cần kết nối lại',cls:'is-warn'};
+  return {label:'Chưa kết nối',cls:''};
 }
 function gdCurrentSig(){
   try{
@@ -4389,6 +4425,33 @@ function gdBuildBackupPayload(kind='manual'){
     }
   };
 }
+function gdBuildFullJsonBackupText(){
+  if(cur&&!isLineLocked()&&!ed)save();
+  return JSON.stringify({version:2,exportNotes:JSON_EXPORT_NOTES,lineages:LN,people:ALL,viewState:allViewStates()},null,1);
+}
+function canShareBackupJsonFile(){
+  try{
+    if(typeof navigator==='undefined'||typeof navigator.share!=='function'||typeof navigator.canShare!=='function'||typeof File!=='function')return false;
+    const probe=new File(['{}'],'truyenthua-probe.json',{type:'application/json'});
+    return !!navigator.canShare({files:[probe]});
+  }catch(e){return false}
+}
+async function shareBackupJsonFile(){
+  const data=gdBuildFullJsonBackupText();
+  const name='truyenthua-'+new Date().toISOString().slice(0,10)+'.json';
+  try{
+    const file=new File([data],name,{type:'application/json'});
+    if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Sao lưu Truyền thừa tông môn'});
+      markBackupDownloaded();
+      toast('Đã lưu / chia sẻ tệp sao lưu .json');
+      return;
+    }
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+  }
+  downloadJSON();
+}
 function gdSetStatus(msg='',kind='info'){
   gdriveState.statusText=String(msg||'');
   gdriveState.statusKind=kind||'info';
@@ -4400,17 +4463,31 @@ function gdSetStatus(msg='',kind='info'){
 }
 function gdSyncHeaderBadge(){
   const dot=$('#headerGDriveDot'),btn=$('#headerGDriveBtn');
+  const sideBtn=$('#sidebarGDriveBtn'),mdBtn=$('#mdDriveBtn'),bmBtn=$('#backupmDriveBtn');
+  const mdShareBtn=$('#mdShareJsonBtn');
+  if(mdShareBtn)mdShareBtn.hidden=!canShareBackupJsonFile();
+  const auth=gdriveState.auth||{};
+  const showCloud=!auth.ready||gdHasCloudServer();
+  if(btn)btn.hidden=!showCloud;
+  if(sideBtn)sideBtn.hidden=!showCloud;
+  if(mdBtn)mdBtn.hidden=!showCloud;
+  if(bmBtn)bmBtn.hidden=!showCloud;
   if(!dot||!btn)return;
-  const prefs=loadGDrivePrefs(),hasToken=!!gdriveState.auth?.hasToken;
+  if(!showCloud)return;
+  const prefs=loadGDrivePrefs();
   const sig=gdCurrentSig(),dirty=!!sig&&sig!==prefs.lastBackupSig&&ALL.length>0;
-  if(hasToken){
+  if(auth.env?.isInAppBrowser){
+    dot.hidden=false;
+    dot.classList.add('is-warn');
+    btn.title='Không khả dụng ở trình duyệt này · bấm để xem hướng dẫn mở bằng Safari/Chrome';
+  }else if(gdIsConnected()){
     dot.hidden=false;
     dot.classList.toggle('is-warn',!!(prefs.autoUpload&&dirty));
     btn.title=prefs.lastBackupAt?`Google Drive đã kết nối · sao lưu gần nhất ${recoveryDate(prefs.lastBackupAt)}`:'Google Drive đã kết nối';
-  }else if(prefs.autoUpload){
+  }else if(auth.needsReauth){
     dot.hidden=false;
     dot.classList.add('is-warn');
-    btn.title='Tự động sao lưu Google Drive đang bật · bấm để kết nối phiên này';
+    btn.title='Google Drive cần kết nối lại';
   }else{
     dot.hidden=true;
     dot.classList.remove('is-warn');
@@ -4430,37 +4507,103 @@ function gdGsiButtonMarkup(label='Sign in with Google'){
           <path fill="none" d="M0 0h48v48H0z"></path>
         </svg>
       </div>
-      <span class="gsi-material-button-contents">${esc(gdriveState.signingIn?'Đang kết nối Google…':label)}</span>
+      <span class="gsi-material-button-contents">${esc(gdriveState.signingIn?'Đang chuyển tới Google…':label)}</span>
       <span style="display:none">${esc(label)}</span>
     </div>
   </button>`;
 }
-async function gdGetToken(){
+async function flushBeforeDriveRedirect(){
+  if(infoSaveTimer){clearTimeout(infoSaveTimer);infoSaveTimer=null;saveInfo()}
+  if(cur&&!isLineLocked()&&!ed)save();
+  if(ttdOn())await ttdFlush(true);
+}
+function savePendingDriveAction(action){
+  try{
+    sessionStorage.setItem(GDRIVE_PENDING_KEY,JSON.stringify({action:action==='backupNow'?'backupNow':'openModal',ts:Date.now()}));
+  }catch(e){}
+}
+function consumePendingDriveAction(){
+  try{
+    const raw=sessionStorage.getItem(GDRIVE_PENDING_KEY);
+    sessionStorage.removeItem(GDRIVE_PENDING_KEY);
+    if(!raw)return null;
+    const parsed=JSON.parse(raw);
+    if(!parsed||typeof parsed!=='object')return null;
+    if(Date.now()-Number(parsed.ts||0)>10*60*1000)return null;
+    if(parsed.action==='backupNow'||parsed.action==='openModal')return parsed;
+  }catch(e){}
+  return null;
+}
+async function gdGetToken(forceRefresh=false){
   const bridge=gdAuthBridge();
   if(!bridge)return null;
-  return await bridge.getAccessToken();
+  return await bridge.getAccessToken(forceRefresh);
+}
+async function gdFetchUserProfile(force=false){
+  if(!gdIsConnected())return null;
+  const prefs=loadGDrivePrefs();
+  if(!force&&gdriveState.profileFetched&&prefs.accountEmail)return {email:prefs.accountEmail,name:prefs.accountName};
+  try{
+    const res=await gdApiFetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress,displayName)');
+    const info=await res.json();
+    const email=String(info?.user?.emailAddress||'').trim();
+    const name=String(info?.user?.displayName||'').trim();
+    gdriveState.profileFetched=true;
+    if(email||name){
+      saveGDrivePrefs({accountEmail:email,accountName:name,wasConnected:true});
+      renderGDriveModal();
+      if($('#settingm')?.classList.contains('open'))renderSettingsModal();
+    }
+    return {email,name};
+  }catch(e){
+    return null;
+  }
 }
 async function gdApiFetch(url,options={}){
-  const token=await gdGetToken();
+  const bridge=gdAuthBridge();
+  let token=await gdGetToken(false);
   if(!token){
-    gdriveState.auth={...gdriveState.auth,needsAuth:true,hasToken:false};
-    renderGDriveModal();
-    throw new Error('Phiên Google Drive chưa kết nối hoặc đã hết hạn. Vui lòng đăng nhập lại bằng Google.');
+    const code=bridge?.getLastError?.()||gdriveState.auth?.lastErrorCode||'reauth_required';
+    const err=new Error(code==='temporary'?'Tạm thời không kết nối được tới máy chủ Google Drive. Vui lòng thử lại sau.':'Cần kết nối lại tài khoản Google Drive để tiếp tục.');
+    err.code=code;
+    throw err;
   }
-  const headers=new Headers(options.headers||{});
-  headers.set('Authorization','Bearer '+token);
-  const res=await fetch(url,{...options,headers});
+  const doReq=t=>{
+    const headers=new Headers(options.headers||{});
+    headers.set('Authorization','Bearer '+t);
+    return fetch(url,{...options,headers});
+  };
+  let res=await doReq(token);
   if(res.status===401){
-    gdAuthBridge()?.invalidateAccessToken();
-    gdriveState.folderId='';
-    gdriveState.auth={...gdriveState.auth,needsAuth:true,hasToken:false};
-    renderGDriveModal();
-    throw new Error('Phiên truy cập Google Drive đã hết hạn. Vui lòng bấm Đăng nhập bằng Google để tiếp tục.');
+    bridge?.invalidateAccessToken?.();
+    const refreshed=await gdGetToken(true);
+    if(refreshed){
+      res=await doReq(refreshed);
+    }
+    if(!refreshed||res.status===401){
+      const lastCode=bridge?.getLastError?.()||'reauth_required';
+      if(lastCode!=='temporary'){
+        gdriveState.folderId='';
+        gdriveState.reauthStopped=true;
+        gdriveState.auth={...gdriveState.auth,connected:false,needsAuth:true,needsReauth:true,hasToken:false,lastErrorCode:'reauth_required'};
+        gdSyncHeaderBadge();
+        renderGDriveModal();
+        if($('#settingm')?.classList.contains('open'))renderSettingsModal();
+        const err=new Error('Phiên kết nối Google Drive đã hết hạn. Vui lòng bấm Kết nối lại bằng Google.');
+        err.code='reauth_required';
+        throw err;
+      }
+      const err=new Error('Tạm thời chưa làm mới được quyền truy cập Google Drive. Vui lòng thử lại sau.');
+      err.code='temporary';
+      throw err;
+    }
   }
   if(!res.ok){
     let detail='';
     try{const errJson=await res.json();detail=errJson?.error?.message||''}catch(e){}
-    throw new Error(detail||`Lỗi kết nối Google Drive (HTTP ${res.status}).`);
+    const err=new Error(detail||`Lỗi kết nối Google Drive (HTTP ${res.status}).`);
+    err.status=res.status;
+    throw err;
   }
   return res;
 }
@@ -4471,7 +4614,7 @@ async function gdEnsureFolder(){
       const meta=await chk.json();
       if(meta&&meta.id&&!meta.trashed)return gdriveState.folderId;
     }catch(e){
-      if(String(e?.message||'').includes('hết hạn'))throw e;
+      if(e?.code==='reauth_required'||e?.code==='temporary')throw e;
       gdriveState.folderId='';
     }
   }
@@ -4497,8 +4640,7 @@ async function gdEnsureFolder(){
   return gdriveState.folderId;
 }
 async function gdListBackupFiles(silent=false){
-  const token=await gdGetToken();
-  if(!token){
+  if(!gdIsConnected()){
     gdriveState.files=[];
     renderGDriveModal();
     return [];
@@ -4511,6 +4653,7 @@ async function gdListBackupFiles(silent=false){
     const res=await gdApiFetch(url);
     const data=await res.json();
     gdriveState.files=Array.isArray(data.files)?data.files:[];
+    if(!loadGDrivePrefs().accountEmail)void gdFetchUserProfile(false);
     return gdriveState.files;
   }catch(err){
     if(!silent)gdSetStatus(err.message||'Không tải được danh sách bản sao lưu từ Google Drive.','err');
@@ -4526,12 +4669,31 @@ async function gdUploadBackup({kind='manual',silent=false}={}){
     toast('Dòng đang khóa. Hãy mở khóa trước khi sao lưu thủ công lên Google Drive.','err');
     return null;
   }
-  const token=await gdGetToken();
-  if(!token){
+  const bridge=gdAuthBridge();
+  if(!bridge){
+    if(!silent)gdSetStatus('Không tải được mô-đun kết nối Google Drive. Bạn có thể dùng “Tải file .json”.','err');
+    return null;
+  }
+  if(!gdriveState.auth?.ready){
+    await bridge.checkStatus();
+  }
+  if(!gdHasCloudServer()){
     if(!silent){
-      gdriveState.uploadAfterSignIn=true;
-      gdSetStatus('Vui lòng bấm “Sign in with Google” để kết nối và gửi bản sao lưu JSON lên Google Drive.');
+      gdSetStatus('Chức năng Google Drive không khả dụng ở phiên bản này. Hãy dùng “Tải file .json”.','err');
       renderGDriveModal();
+    }
+    return null;
+  }
+  if(gdriveState.auth?.env?.isInAppBrowser){
+    if(!silent){
+      gdSetStatus(`Không khả dụng ở trình duyệt trong ${gdriveState.auth.env.inAppBrowserName}. Hãy mở bằng Safari hoặc Chrome.`,'err');
+      renderGDriveModal();
+    }
+    return null;
+  }
+  if(!gdIsConnected()){
+    if(!silent){
+      await gdSignIn({pendingAction:'backupNow'});
     }
     return null;
   }
@@ -4540,50 +4702,56 @@ async function gdUploadBackup({kind='manual',silent=false}={}){
   const sig=gdCurrentSig();
   const jsonText=JSON.stringify(payload,null,1);
   const fileName=gdBackupFileName(kind);
-  const metadata={
-    name:fileName,
-    mimeType:'application/json',
-    parents:[await gdEnsureFolder()],
-    appProperties:{
-      truyenThuaBackup:'1',
-      kind:kind==='auto'?'auto':'manual',
-      lineageCount:String((payload.lineages||[]).length),
-      peopleCount:String((payload.people||[]).length),
-      appVersion:String(APP_VERSION||'')
-    }
-  };
-  const boundary='-------ttBackup'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  const body=[
-    `--${boundary}`,
-    'Content-Type: application/json; charset=UTF-8',
-    '',
-    JSON.stringify(metadata),
-    `--${boundary}`,
-    'Content-Type: application/json; charset=UTF-8',
-    '',
-    jsonText,
-    `--${boundary}--`,
-    ''
-  ].join('\r\n');
   gdriveState.uploading=true;
   if(!silent){
     gdSetStatus(`Đang tải ${fileName} lên Google Drive…`);
     renderGDriveModal();
   }
   try{
+    const folderId=await gdEnsureFolder();
+    const metadata={
+      name:fileName,
+      mimeType:'application/json',
+      parents:[folderId],
+      appProperties:{
+        truyenThuaBackup:'1',
+        kind:kind==='auto'?'auto':'manual',
+        lineageCount:String((payload.lineages||[]).length),
+        peopleCount:String((payload.people||[]).length),
+        appVersion:String(APP_VERSION||'')
+      }
+    };
+    const boundary='-------ttBackup'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    const body=[
+      `--${boundary}`,
+      'Content-Type: application/json; charset=UTF-8',
+      '',
+      JSON.stringify(metadata),
+      `--${boundary}`,
+      'Content-Type: application/json; charset=UTF-8',
+      '',
+      jsonText,
+      `--${boundary}--`,
+      ''
+    ].join('\r\n');
     const res=await gdApiFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,size,modifiedTime,webViewLink,appProperties',{
       method:'POST',
       headers:{'Content-Type':`multipart/related; boundary="${boundary}"`},
       body
     });
     const uploaded=await res.json();
+    gdriveState.autoBackoffMs=0;
+    gdriveState.autoBackoffUntil=0;
+    gdriveState.reauthStopped=false;
     saveGDrivePrefs({
       lastBackupAt:Date.now(),
       lastBackupName:uploaded.name||fileName,
       lastBackupSig:sig,
       lastBackupPeopleCount:(payload.people||[]).length,
-      lastBackupLineCount:(payload.lineages||[]).length
+      lastBackupLineCount:(payload.lineages||[]).length,
+      wasConnected:true
     });
+    if(!loadGDrivePrefs().accountEmail)void gdFetchUserProfile(false);
     if(!silent){
       gdSetStatus(`Đã sao lưu thành công lên Google Drive: ${uploaded.name||fileName} (${formatBytes(Number(uploaded.size)||jsonText.length)}).`,'ok');
       toast('Đã sao lưu JSON lên Google Drive');
@@ -4593,7 +4761,16 @@ async function gdUploadBackup({kind='manual',silent=false}={}){
     if($('#notifm')?.classList.contains('open'))renderNotifModal();
     return uploaded;
   }catch(err){
-    if(!silent){
+    if(err?.code==='reauth_required'||err?.code==='not_connected'){
+      gdriveState.reauthStopped=true;
+      if(!silent){
+        await gdSignIn({pendingAction:'backupNow'});
+        return null;
+      }
+    }else if(silent){
+      gdriveState.autoBackoffMs=gdriveState.autoBackoffMs?Math.min(15*60*1000,gdriveState.autoBackoffMs*2):60*1000;
+      gdriveState.autoBackoffUntil=Date.now()+gdriveState.autoBackoffMs;
+    }else{
       gdSetStatus(err.message||'Không thể tải bản sao lưu lên Google Drive.','err');
       toast(err.message||'Sao lưu Google Drive thất bại','err');
     }
@@ -4785,41 +4962,38 @@ async function gdDownloadBackupToDisk(fileId){
     renderGDriveModal();
   }
 }
-async function gdSignIn(){
+async function gdSignIn({pendingAction='openModal'}={}){
   const bridge=gdAuthBridge();
   if(!bridge){
     gdSetStatus('Không tải được mô-đun kết nối Google. Vui lòng mở ứng dụng qua máy chủ web để sử dụng Google Drive.','err');
+    renderGDriveModal();
+    return;
+  }
+  if(!gdriveState.auth?.ready){
+    await bridge.checkStatus();
+  }
+  if(!gdHasCloudServer()){
+    gdSetStatus('Chức năng Google Drive không khả dụng ở phiên bản này. Bạn có thể dùng “Tải file .json”.','err');
+    renderGDriveModal();
+    return;
+  }
+  if(gdriveState.auth?.env?.isInAppBrowser){
+    gdSetStatus(`Không khả dụng ở trình duyệt trong ${gdriveState.auth.env.inAppBrowserName}. Hãy mở bằng Safari hoặc Chrome.`,'err');
+    renderGDriveModal();
     return;
   }
   gdriveState.signingIn=true;
-  gdSetStatus('Đang mở cửa sổ đăng nhập Google…');
+  gdSetStatus('Đang lưu dữ liệu và chuyển sang trang đăng nhập Google…');
   renderGDriveModal();
   try{
-    const res=await bridge.googleSignIn();
-    gdriveState.auth={ready:true,needsAuth:false,user:res.user,hasToken:true};
-    gdSetStatus(`Đã kết nối tài khoản Google: ${res.user?.email||res.user?.displayName||''}.`,'ok');
-    await gdListBackupFiles(true);
-    if(gdriveState.uploadAfterSignIn){
-      gdriveState.uploadAfterSignIn=false;
-      await gdUploadBackup({kind:'manual',silent:false});
-    }else if(loadGDrivePrefs().autoUpload){
-      gdScheduleAutoBackup();
-    }
+    await flushBeforeDriveRedirect();
+    savePendingDriveAction(pendingAction);
+    const prefs=loadGDrivePrefs();
+    bridge.googleSignIn({loginHint:prefs.accountEmail||''});
   }catch(err){
-    const code=String(err?.code||'');
-    if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request'){
-      gdSetStatus('Đã hủy đăng nhập Google.');
-    }else if(code==='auth/popup-blocked'){
-      gdSetStatus('Trình duyệt đang chặn cửa sổ đăng nhập bật lên. Vui lòng cho phép popup rồi thử lại.','err');
-    }else{
-      gdSetStatus(err?.message||'Đăng nhập Google chưa thành công.','err');
-    }
-  }finally{
     gdriveState.signingIn=false;
-    gdSyncHeaderBadge();
+    gdSetStatus(err?.message||'Chưa chuyển sang trang đăng nhập Google được.','err');
     renderGDriveModal();
-    if($('#settingm')?.classList.contains('open'))renderSettingsModal();
-    if($('#notifm')?.classList.contains('open'))renderNotifModal();
   }
 }
 async function gdSignOut(){
@@ -4829,17 +5003,44 @@ async function gdSignOut(){
     await bridge.logout();
     gdriveState.folderId='';
     gdriveState.files=[];
-    gdriveState.auth={ready:true,needsAuth:true,user:null,hasToken:false};
+    gdriveState.profileFetched=false;
+    gdriveState.reauthStopped=false;
+    saveGDrivePrefs({accountEmail:'',accountName:'',wasConnected:false});
     gdSetStatus('Đã ngắt kết nối tài khoản Google khỏi trình duyệt này.');
-    toast('Đã đăng xuất Google Drive');
+    toast('Đã ngắt kết nối Google Drive');
   }catch(err){
-    toast('Không đăng xuất được: '+(err?.message||''),'err');
+    toast('Không ngắt kết nối được: '+(err?.message||''),'err');
   }finally{
     gdSyncHeaderBadge();
     renderGDriveModal();
     if($('#settingm')?.classList.contains('open'))renderSettingsModal();
     if($('#notifm')?.classList.contains('open'))renderNotifModal();
   }
+}
+async function gdCopyAppLink(){
+  const url=window.location.href;
+  let ok=false;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(url);
+      ok=true;
+    }
+  }catch(e){}
+  if(!ok){
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();
+    }catch(e){}
+  }
+  if(ok){
+    gdSetStatus('Đã sao chép liên kết. Hãy mở bằng Safari hoặc Chrome rồi dán liên kết để kết nối Google Drive.','ok');
+    toast('Đã sao chép liên kết');
+  }else{
+    gdSetStatus('Không sao chép tự động được. Hãy sao chép địa chỉ trên thanh trình duyệt rồi mở bằng Safari hoặc Chrome.','err');
+    toast('Không sao chép được liên kết','err');
+  }
+  renderGDriveModal();
 }
 function gdAutoFreqMs(freq){
   if(freq==='15')return 15*60*1000;
@@ -4860,7 +5061,7 @@ function gdScheduleAutoBackup(){
   const prefs=loadGDrivePrefs();
   gdSyncHeaderBadge();
   clearTimeout(gdriveState.autoTimer);
-  if(!prefs.autoUpload||fresh||!ALL.length||!gdriveState.auth?.hasToken)return;
+  if(!prefs.autoUpload||fresh||!ALL.length||!gdIsConnected()||gdriveState.reauthStopped)return;
   const sig=gdCurrentSig();
   if(!sig||sig===prefs.lastBackupSig)return;
   if(prefs.freq==='on-change'){
@@ -4869,8 +5070,9 @@ function gdScheduleAutoBackup(){
 }
 async function gdTickAutoBackup(forceOnChange=false){
   const prefs=loadGDrivePrefs();
-  if(!prefs.autoUpload||fresh||!ALL.length||gdriveState.uploading)return;
-  if(!gdriveState.auth?.hasToken)return;
+  if(!prefs.autoUpload||fresh||!ALL.length||gdriveState.uploading||gdriveState.reauthStopped)return;
+  if(!gdIsConnected())return;
+  if(gdriveState.autoBackoffUntil&&Date.now()<gdriveState.autoBackoffUntil)return;
   const sig=gdCurrentSig();
   if(!sig||sig===prefs.lastBackupSig)return;
   if(prefs.freq==='on-change'){
@@ -4882,57 +5084,97 @@ async function gdTickAutoBackup(forceOnChange=false){
   await gdUploadBackup({kind:'auto',silent:true});
 }
 function renderGDriveModal(){
-  const authBox=$('#gdriveAuthBox'),autoBox=$('#gdriveAutoBox'),actionsBox=$('#gdrivePrimaryActions'),list=$('#gdriveFileList'),refreshBtn=$('#gdriveRefreshBtn'),statusEl=$('#gdriveStatus');
+  const authBox=$('#gdriveAuthBox'),autoBox=$('#gdriveAutoBox'),actionsBox=$('#gdrivePrimaryActions'),list=$('#gdriveFileList'),refreshBtn=$('#gdriveRefreshBtn'),statusEl=$('#gdriveStatus'),listSec=$('#gdriveListSection'),privacyNote=$('#gdrivePrivacyNote');
   if(!authBox||!autoBox||!actionsBox||!list)return;
-  const prefs=loadGDrivePrefs(),auth=gdriveState.auth||{ready:false,needsAuth:true,user:null,hasToken:false};
+  const prefs=loadGDrivePrefs(),auth=gdriveState.auth||{ready:false,serverAvailable:false,configured:false,connected:false,needsAuth:true,needsReauth:false,hasToken:false,env:{}};
   const bridgeAvailable=!!gdAuthBridge();
+  const cloudAvailable=gdHasCloudServer();
+  const connected=gdIsConnected();
+  const badge=gdStatusBadgeInfo();
+  const showShareBtn=canShareBackupJsonFile();
+  const shareBtnHtml=showShareBtn?'<button type="button" data-a="shareBackupJson">Lưu / chia sẻ tệp sao lưu</button>':'';
   if(statusEl){
     statusEl.textContent=gdriveState.statusText||'';
     statusEl.className='gdrive-status-banner'+(gdriveState.statusKind==='err'?' is-err':'');
   }
-  if(!bridgeAvailable){
-    authBox.innerHTML='<div class="note">Mô-đun đăng nhập Google Drive chưa sẵn sàng (chỉ khả dụng khi chạy trên ứng dụng web). Bạn vẫn có thể dùng sao lưu .json cục bộ.</div>';
-  }else if(auth.hasToken&&auth.user){
+  if(privacyNote)privacyNote.hidden=!cloudAvailable;
+  if(!bridgeAvailable||(auth.ready&&!cloudAvailable)){
+    authBox.innerHTML=`<div class="gdrive-env-notice">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <strong>Sao lưu Google Drive không khả dụng ở phiên bản này</strong>
+        <span class="gdrive-badge is-err">Chưa có máy chủ Drive</span>
+      </div>
+      Phiên bản mở từ tệp cục bộ hoặc tên miền chưa kết nối máy chủ Drive. Dữ liệu của bạn vẫn lưu đầy đủ trên thiết bị — hãy dùng “Tải .json về máy” để dự phòng.
+    </div>`;
+    autoBox.hidden=true;
+    if(listSec)listSec.hidden=true;
+    actionsBox.innerHTML=`<button type="button" class="pri" data-a="dl">Tải .json về máy</button>${shareBtnHtml}`;
+    return;
+  }
+  if(auth.env?.isInAppBrowser){
+    authBox.innerHTML=`<div class="gdrive-env-notice">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <strong>Không thể kết nối Google Drive trong ${esc(auth.env.inAppBrowserName||'trình duyệt này')}</strong>
+        <span class="gdrive-badge is-err">${esc(badge.label)}</span>
+      </div>
+      Trình duyệt tích hợp không hỗ trợ đăng nhập Google an toàn. Vui lòng <b>mở bằng Safari hoặc Chrome</b> để kết nối Google Drive (hoặc tải tệp .json về máy ngay bên dưới).
+    </div>`;
+    autoBox.hidden=true;
+    if(listSec)listSec.hidden=true;
+    actionsBox.innerHTML=`<button type="button" class="pri" data-a="gdriveCopyLink">Sao chép liên kết (Mở bằng Safari/Chrome)</button>
+      <button type="button" data-a="dl">Tải .json về máy</button>${shareBtnHtml}`;
+    return;
+  }
+  autoBox.hidden=false;
+  if(listSec)listSec.hidden=false;
+  const iosTipHtml=auth.env?.isStandaloneIos?'<p class="gdrive-ios-tip">Mẹo trên iPhone/iPad (Màn hình chính): Nếu không tự quay lại ứng dụng sau khi đăng nhập Google, hãy mở trang này trực tiếp bằng Safari.</p>':'';
+  if(connected){
+    const displayName=prefs.accountName||prefs.accountEmail||'Tài khoản Google';
+    const subEmail=prefs.accountEmail||(gdriveState.profileFetched?'Đã cấp quyền lưu tệp sao lưu trên Drive':'Đang đọc thông tin tài khoản…');
     authBox.innerHTML=`<div class="gdrive-account-row">
       <div class="gdrive-user-info">
-        ${auth.user.photoURL?`<img class="gdrive-avatar" src="${esc(auth.user.photoURL)}" alt="">`:'<div class="gdrive-avatar" aria-hidden="true"></div>'}
+        <div class="gdrive-avatar" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--moss)">${esc((displayName||'G').charAt(0).toUpperCase())}</div>
         <div class="gdrive-user-copy">
-          <span class="gdrive-user-name">${esc(auth.user.displayName||'Tài khoản Google')}</span>
-          <span class="gdrive-user-email">${esc(auth.user.email||'')}</span>
+          <span class="gdrive-user-name">${esc(displayName)}</span>
+          <span class="gdrive-user-email">${esc(subEmail)}</span>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="gdrive-badge is-ok">Đã kết nối Drive</span>
-        <button type="button" data-a="gdriveSignOut">Đăng xuất</button>
+        <span class="gdrive-badge is-ok">Đã kết nối</span>
+        <button type="button" data-a="gdriveSignOut">Ngắt kết nối</button>
       </div>
-    </div>`;
-  }else if(auth.user){
+    </div>${iosTipHtml}`;
+  }else if(auth.needsReauth){
     authBox.innerHTML=`<div class="gdrive-account-row">
-      <div class="gdrive-user-info">
-        ${auth.user.photoURL?`<img class="gdrive-avatar" src="${esc(auth.user.photoURL)}" alt="">`:'<div class="gdrive-avatar" aria-hidden="true"></div>'}
-        <div class="gdrive-user-copy">
-          <span class="gdrive-user-name">${esc(auth.user.displayName||'Tài khoản Google')}</span>
-          <span class="gdrive-user-email">${esc(auth.user.email||'')} · Phiên làm việc mới cần xác nhận lại quyền truy cập Drive</span>
+      <div style="flex:1 1 220px;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">
+          <strong style="font-size:13.5px">${esc(prefs.accountEmail||'Tài khoản Google đã kết nối trước đó')}</strong>
+          <span class="gdrive-badge is-warn">Cần kết nối lại</span>
         </div>
+        <span class="note">Quyền duy trì kết nối đã hết hạn hoặc bị thu hồi. Dữ liệu cục bộ vẫn an toàn; bấm kết nối lại để tiếp tục sao lưu Drive.</span>
       </div>
-      ${gdGsiButtonMarkup('Sign in with Google')}
-    </div>`;
+      ${gdGsiButtonMarkup('Kết nối lại bằng Google')}
+    </div>${iosTipHtml}`;
   }else{
     authBox.innerHTML=`<div class="gdrive-account-row">
       <div style="flex:1 1 220px;min-width:0">
-        <strong style="display:block;font-size:13.5px">Chưa kết nối tài khoản Google</strong>
-        <span class="note">Đăng nhập Google để gửi tệp JSON dự phòng lên Google Drive cá nhân.</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">
+          <strong style="font-size:13.5px">Chưa kết nối tài khoản Google</strong>
+          <span class="gdrive-badge">Chưa kết nối</span>
+        </div>
+        <span class="note">Kết nối một lần để tự động sao lưu tệp JSON dự phòng vào Google Drive cá nhân, không cần đăng nhập lại sau mỗi lần mở trang.</span>
       </div>
       ${gdGsiButtonMarkup('Sign in with Google')}
-    </div>`;
+    </div>${iosTipHtml}`;
   }
   const lastDriveText=prefs.lastBackupAt?`${recoveryDate(prefs.lastBackupAt)}${prefs.lastBackupName?` (${prefs.lastBackupName})`:''}`:'Chưa sao lưu lên Google Drive';
+  const autoBadge=prefs.autoUpload?(connected?{label:'Đang bật',cls:'is-ok'}:auth.needsReauth?{label:'Cần kết nối lại',cls:'is-warn'}:{label:'Chưa kết nối',cls:''}):{label:'Đang tắt',cls:''};
   autoBox.innerHTML=`<div class="gdrive-auto-row">
       <label class="gdrive-auto-check" for="gdriveAutoCheck">
         <input type="checkbox" id="gdriveAutoCheck" ${prefs.autoUpload?'checked':''}>
         <span>Tự động sao lưu JSON lên Google Drive khi có thay đổi</span>
       </label>
-      <span class="gdrive-badge ${prefs.autoUpload?(auth.hasToken?'is-ok':'is-warn'):''}">${prefs.autoUpload?(auth.hasToken?'Đang bật':'Chờ đăng nhập phiên này'):'Đang tắt'}</span>
+      <span class="gdrive-badge ${autoBadge.cls}">${esc(autoBadge.label)}</span>
     </div>
     <div class="gdrive-auto-grid">
       <div><label for="gdriveAutoFreq">Chu kỳ tự động gửi bản sao lưu</label><select id="gdriveAutoFreq" ${prefs.autoUpload?'':'disabled'}>
@@ -4944,11 +5186,11 @@ function renderGDriveModal(){
       </select></div>
       <div class="note" style="text-align:left">Lần gửi Drive gần nhất:<br><b>${esc(lastDriveText)}</b></div>
     </div>`;
-  actionsBox.innerHTML=`<button type="button" class="pri" data-a="gdriveUploadNow" ${!bridgeAvailable||gdriveState.uploading?'disabled':''}>${gdriveState.uploading?'Đang tải lên Google Drive…':'☁ Sao lưu ngay lên Google Drive'}</button>
-    <button type="button" data-a="dl">Tải .json về máy</button>`;
-  if(refreshBtn)refreshBtn.disabled=!auth.hasToken||gdriveState.loadingFiles;
-  if(!auth.hasToken){
-    list.innerHTML='<li class="recovery-empty">Đăng nhập bằng Google ở phía trên để xem và khôi phục các bản sao lưu JSON trên Google Drive của bạn.</li>';
+  actionsBox.innerHTML=`<button type="button" class="pri" data-a="gdriveUploadNow" ${!cloudAvailable||gdriveState.uploading||gdriveState.signingIn?'disabled':''}>${gdriveState.uploading?'Đang tải lên Google Drive…':'☁ Sao lưu ngay lên Google Drive'}</button>
+    <button type="button" data-a="dl">Tải .json về máy</button>${shareBtnHtml}`;
+  if(refreshBtn)refreshBtn.disabled=!connected||gdriveState.loadingFiles;
+  if(!connected){
+    list.innerHTML='<li class="recovery-empty">Kết nối tài khoản Google ở phía trên để xem và khôi phục các bản sao lưu JSON trên Google Drive của bạn.</li>';
   }else if(gdriveState.loadingFiles&&!gdriveState.files.length){
     list.innerHTML='<li class="recovery-empty">Đang tải danh sách bản sao lưu từ Google Drive…</li>';
   }else if(!gdriveState.files.length){
@@ -4981,35 +5223,90 @@ function openGDriveBackupModal(){
   gdSetStatus('');
   renderGDriveModal();
   $('#gdrivem')?.classList.add('open');
-  if(gdriveState.auth?.hasToken)gdListBackupFiles(false);
+  if(gdIsConnected())void gdListBackupFiles(false);
+  else void gdAuthBridge()?.checkStatus();
 }
 function closeGDriveModal(){
   gdCloseConfirmDialog();
   $('#gdrivem')?.classList.remove('open');
+}
+async function gdHandleOAuthReturn(){
+  const bridge=gdAuthBridge();
+  if(!bridge)return;
+  const parsed=bridge.parseAuthParams(window.location.search||'');
+  if(!parsed.drive)return;
+  const cleanUrl=window.location.pathname+parsed.cleanSearch+(window.location.hash||'');
+  try{history.replaceState(null,'',cleanUrl)}catch(e){}
+  if(parsed.drive==='connected'){
+    const pending=consumePendingDriveAction();
+    gdriveState.reauthStopped=false;
+    gdriveState.autoBackoffMs=0;
+    gdriveState.autoBackoffUntil=0;
+    const st=await bridge.checkStatus();
+    gdriveState.auth=st;
+    if(st.connected){
+      saveGDrivePrefs({wasConnected:true});
+      void gdFetchUserProfile(true);
+      if(pending?.action==='backupNow'){
+        openGDriveBackupModal();
+        await gdUploadBackup({kind:'manual',silent:false});
+      }else if(pending?.action==='openModal'){
+        openGDriveBackupModal();
+        gdSetStatus('Đã kết nối tài khoản Google Drive thành công.','ok');
+        toast('Đã kết nối Google Drive');
+      }else{
+        toast('Đã kết nối Google Drive');
+        if(loadGDrivePrefs().autoUpload)gdScheduleAutoBackup();
+      }
+    }
+    return;
+  }
+  consumePendingDriveAction();
+  const reasonMap={
+    denied:'Bạn đã hủy cấp quyền truy cập Google Drive.',
+    state:'Phiên đăng nhập Google Drive đã hết hạn hoặc không hợp lệ. Vui lòng thử lại.',
+    scope:'Ứng dụng cần quyền truy cập tệp sao lưu trên Google Drive. Vui lòng đồng ý cấp quyền khi đăng nhập.',
+    no_refresh:'Google chưa cấp quyền duy trì kết nối lâu dài. Vui lòng bấm kết nối lại và xác nhận quyền truy cập.',
+    config:'Máy chủ chưa cấu hình xong kết nối Google Drive.',
+    exchange:'Kết nối Google Drive chưa hoàn tất. Vui lòng thử lại.'
+  };
+  const msg=reasonMap[parsed.reason]||reasonMap.exchange;
+  const isCancel=parsed.reason==='denied';
+  toast(msg,isCancel?undefined:'err');
+  openGDriveBackupModal();
+  gdSetStatus(msg,isCancel?'info':'err');
 }
 function gdInit(){
   if(gdriveState.initialized)return;
   gdriveState.initialized=true;
   const bridge=gdAuthBridge();
   if(bridge){
+    gdriveState.auth=bridge.getAuthState();
     bridge.initAuth(
-      (user)=>{
-        gdriveState.auth={ready:true,needsAuth:false,user,hasToken:true};
+      (state)=>{
+        gdriveState.auth=state;
+        gdriveState.reauthStopped=false;
+        saveGDrivePrefs({wasConnected:true});
         gdSyncHeaderBadge();
-        if($('#gdrivem')?.classList.contains('open'))gdListBackupFiles(true);
+        if(!loadGDrivePrefs().accountEmail)void gdFetchUserProfile(false);
+        if($('#gdrivem')?.classList.contains('open'))void gdListBackupFiles(true);
         if($('#settingm')?.classList.contains('open'))renderSettingsModal();
         if($('#notifm')?.classList.contains('open'))renderNotifModal();
+        if(loadGDrivePrefs().autoUpload)gdScheduleAutoBackup();
       },
-      (user)=>{
-        gdriveState.auth={ready:true,needsAuth:true,user,hasToken:false};
-        gdriveState.folderId='';
-        if(!user)gdriveState.files=[];
+      (state)=>{
+        gdriveState.auth=state;
+        if(!state.connected){
+          gdriveState.folderId='';
+          gdriveState.files=[];
+        }
         gdSyncHeaderBadge();
         if($('#gdrivem')?.classList.contains('open'))renderGDriveModal();
         if($('#settingm')?.classList.contains('open'))renderSettingsModal();
         if($('#notifm')?.classList.contains('open'))renderNotifModal();
       }
     );
+    void gdHandleOAuthReturn();
   }
   const modal=$('#gdrivem');
   if(modal){
@@ -5017,12 +5314,12 @@ function gdInit(){
       const prefs=loadGDrivePrefs();
       if(e.target.id==='gdriveAutoCheck'){
         saveGDrivePrefs({autoUpload:e.target.checked});
-        if(e.target.checked&&gdriveState.auth?.hasToken)gdScheduleAutoBackup();
+        if(e.target.checked&&gdIsConnected())gdScheduleAutoBackup();
         renderGDriveModal();
         if($('#settingm')?.classList.contains('open'))renderSettingsModal();
       }else if(e.target.id==='gdriveAutoFreq'){
         saveGDrivePrefs({freq:e.target.value});
-        if(prefs.autoUpload&&gdriveState.auth?.hasToken)gdScheduleAutoBackup();
+        if(prefs.autoUpload&&gdIsConnected())gdScheduleAutoBackup();
         renderGDriveModal();
       }
     });
@@ -5268,11 +5565,14 @@ async function collectStorageDiagnostics(){
   }
   if(!alerts.length){
     const nextDt=nextScheduledDate(plan);
+    const notifActions=[{label:'Tải file .json ngay',a:'notifDownloadBackup'}];
+    if(gdHasCloudServer())notifActions.push({label:'☁ Sao lưu Google Drive',a:'openGDriveBackup'});
+    notifActions.push({label:'Điểm khôi phục ('+snapshots.length+')',a:'notifOpenBackupMgr'},{label:'Cài đặt lịch sao lưu',a:'notifOpenSettings'});
     alerts.push({
       level:'ok',
       title:'Lưu trữ ổn định & lịch sao lưu đúng hạn',
       body:`${idbActive?'IndexedDB đang hoạt động':'Dùng localStorage ('+formatBytes(lsBytes)+' / 5 MB)'}. Kế hoạch hiện tại: ${planScheduleSummary(plan)}${plan.lastDownloadAt?` · tải .json gần nhất ${recoveryDate(plan.lastDownloadAt)}`:''}${nextDt?` · kỳ tới ${nextDt.toLocaleDateString('vi-VN')}`:''}.`,
-      actions:[{label:'Tải file .json ngay',a:'notifDownloadBackup'},{label:'☁ Sao lưu Google Drive',a:'openGDriveBackup'},{label:'Điểm khôi phục ('+snapshots.length+')',a:'notifOpenBackupMgr'},{label:'Cài đặt lịch sao lưu',a:'notifOpenSettings'}]
+      actions:notifActions
     });
   }
   return {lsBytes,lsRatio,idbActive,persisted,estimate,plan,due,stale,fp,snapshots,snapshotBytes,auxBytes,alerts};
@@ -5499,10 +5799,10 @@ function renderSettingsModal(){
         <label class="settings-check"><input type="checkbox" id="settingAbOn" ${ab.on?'checked':''}> Tự sao lưu ngầm khi có thay đổi</label>
       </div>
       <div class="settings-inline-note">Tải .json gần nhất: <b>${esc(lastDlText)}</b> · Điểm khôi phục gần nhất: <b>${esc(lastSnapText)}</b>${nextDt?` · Kỳ tới: <b>${esc(nextDt.toLocaleDateString('vi-VN'))}</b>`:''}</div>
-      <div class="settings-inline-note" style="margin-top:4px">Google Drive: <b>${gdriveState.auth?.hasToken?esc('Đã kết nối ('+(gdriveState.auth.user?.email||'')+')'):(loadGDrivePrefs().autoUpload?'Chờ kết nối phiên này':'Chưa kết nối')}</b>${loadGDrivePrefs().lastBackupAt?` · Gửi Drive gần nhất: <b>${esc(recoveryDate(loadGDrivePrefs().lastBackupAt))}</b>`:''}</div>
+      ${gdHasCloudServer()?`<div class="settings-inline-note" style="margin-top:4px">Google Drive: <b>${esc(gdStatusBadgeInfo().label)}${gdIsConnected()&&loadGDrivePrefs().accountEmail?' ('+loadGDrivePrefs().accountEmail+')':''}</b>${loadGDrivePrefs().lastBackupAt?` · Gửi Drive gần nhất: <b>${esc(recoveryDate(loadGDrivePrefs().lastBackupAt))}</b>`:''}</div>`:''}
       <div class="btns" style="margin-top:10px">
         <button type="button" class="pri" data-a="notifDownloadBackup">Tải file .json ngay</button>
-        <button type="button" class="pri" data-a="openGDriveBackup">☁ Sao lưu Google Drive…</button>
+        ${gdHasCloudServer()?'<button type="button" class="pri" data-a="openGDriveBackup">☁ Sao lưu Google Drive…</button>':''}
         <button type="button" data-a="notifCreateSnapshot">Tạo điểm khôi phục</button>
         <button type="button" data-a="notifOpenBackupMgr">Điểm khôi phục…</button>
         ${navigator.storage?.persist?`<button type="button" data-a="notifPersist">${ttdS.persisted?'Đã lưu bền':'Yêu cầu lưu bền'}</button>`:''}
@@ -7947,7 +8247,7 @@ async function makeShareFile(lineId=cur){
   const seedData={[peopleKey]:people,[linesKey]:[line],[colorsKey]:GC,[foldsKey]:{[line.id]:sharedFolds},[peerFoldsKey]:{[line.id]:sharedPeerFolds},[lastKey]:line.id};
   const seedPayload=encodeURIComponent(JSON.stringify(seedData)),seedOpen='<scr'+'ipt>',seedClose='</scr'+'ipt>';
   const seed=seedOpen+'(function(){var d=JSON.parse(decodeURIComponent("'+seedPayload+'"));window.__TRUYENTHUA_SHARE_DATA__=d;window.__TRUYENTHUA_SHARE_LINE_ID__=d["'+lastKey+'"]||null;try{Object.keys(d).forEach(function(k){if(localStorage.getItem(k)===null)localStorage.setItem(k,k==="'+lastKey+'"?String(d[k]):JSON.stringify(d[k]))})}catch(e){}})();'+seedClose;
-  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList','#refMainMemorialBox','#refCompareMemorialBox'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox')el.hidden=true}});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
+  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList','#gdriveStatus','#refMainMemorialBox','#refCompareMemorialBox'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox')el.hidden=true}});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
   let html='<!DOCTYPE html>\n'+page.outerHTML;
   html=html.replace("const KEY='truyenthua-v1'",`const KEY='${peopleKey}'`);
   html=html.replace("const LK='truyenthua-lines'",`const LK='${linesKey}'`);
@@ -9700,11 +10000,13 @@ else if(a==='pickMemberImportFile')$('#memberImportFile')?.click()
 else if(a==='clearMemberImport')clearMemberImportModal()
 else if(a==='applyMemberImport')runMemberImportAutoFill()
 else if(a==='closeMemberImportConfirm')closeMemberImportConfirmModal()
-else if(a==='bk'){if(cur)save();$('#bt').value=JSON.stringify({version:2,exportNotes:JSON_EXPORT_NOTES,lineages:LN,people:ALL},null,1);$('#bm').textContent='';$('#md').classList.add('open')}
+else if(a==='bk'){if(cur)save();$('#bt').value=JSON.stringify({version:2,exportNotes:JSON_EXPORT_NOTES,lineages:LN,people:ALL},null,1);$('#bm').textContent='';gdSyncHeaderBadge();$('#md').classList.add('open')}
 else if(a==='openGDriveBackup'){openGDriveBackupModal()}
 else if(a==='closeGDriveBackup'){closeGDriveModal()}
 else if(a==='gdriveSignIn'){gdSignIn()}
 else if(a==='gdriveSignOut'){gdSignOut()}
+else if(a==='gdriveCopyLink'){gdCopyAppLink()}
+else if(a==='shareBackupJson'){shareBackupJsonFile()}
 else if(a==='gdriveUploadNow'){gdUploadBackup({kind:'manual',silent:false})}
 else if(a==='gdriveRefresh'){gdListBackupFiles(false)}
 else if(a==='gdriveRestoreFile'){gdRequestRestoreFile(b.dataset.id)}

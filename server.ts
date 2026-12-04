@@ -5,6 +5,12 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { APP_VERSION_META } from './src/version.ts';
 
+import { handleDriveStart } from './api/drive/start.ts';
+import { handleDriveCallback } from './api/drive/callback.ts';
+import { handleDriveToken } from './api/drive/token.ts';
+import { handleDriveDisconnect } from './api/drive/disconnect.ts';
+import { handleDriveStatus } from './api/drive/status.ts';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const port = Number(process.env.PORT) || 3000;
@@ -28,6 +34,12 @@ if (isProd && fs.existsSync(path.join(__dirname, 'dist'))) {
 }
 
 app.use(express.static(path.join(__dirname, 'public'), { index: false }));
+
+app.all('/api/drive/start', (req, res) => handleDriveStart(req, res));
+app.all('/api/drive/callback', (req, res) => { void handleDriveCallback(req, res); });
+app.all('/api/drive/token', (req, res) => { void handleDriveToken(req, res); });
+app.all('/api/drive/disconnect', (req, res) => { void handleDriveDisconnect(req, res); });
+app.all('/api/drive/status', (req, res) => handleDriveStatus(req, res));
 
 app.get('/', (_req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

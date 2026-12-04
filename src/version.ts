@@ -11,9 +11,16 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.11',
+  version: '1.3.12',
   updatedAt: '2026-12-03',
   changelog: [
+    {
+      version: '1.3.12',
+      updatedAt: '2026-12-03',
+      changes: [
+        'Sao lưu Google Drive: kết nối một lần, không cần popup.',
+      ],
+    },
     {
       version: '1.3.11',
       updatedAt: '2026-12-03',
