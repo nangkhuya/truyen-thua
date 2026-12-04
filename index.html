@@ -533,26 +533,89 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
 .tree-left-sidebar .zoom-controls{flex:1 1 0;min-width:0;width:auto;justify-content:space-between;gap:1px;padding:2px 3px}
 .tree-left-sidebar .zoom-controls button{flex:1 1 0;min-width:24px;padding:0 4px}
 .tree-left-sidebar .zoom-controls .zoom-ind{flex:0 0 38px;min-width:38px;font-size:11.5px}
-.tree-left-sidebar .tool-groups{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:5px 6px;width:100%}
-.tree-left-sidebar .tool-menu{width:100%;border-radius:8px;transition:background-color .18s ease}
-.tree-left-sidebar .tool-menu+.tool-menu{border-top:1px dashed color-mix(in srgb,var(--line) 85%,transparent);margin-top:3px;padding-top:4px}
-.tree-left-sidebar .tool-menu>summary{width:100%;justify-content:space-between;height:34px;padding:0 10px;transition:background-color .16s ease,border-color .16s ease}
-.tool-menu-summary-label{display:inline-flex;align-items:center;gap:6px;min-width:0}
-.tool-menu-icon{flex:none;color:var(--moss)}
-.tree-left-sidebar .tool-menu[open]>summary{border-color:color-mix(in srgb,var(--moss) 38%,var(--line));background:color-mix(in srgb,var(--moss) 12%,var(--card));color:var(--ink)}
-.tree-left-sidebar .tool-menu-panel{position:static;min-width:0;width:100%;margin:5px 0 3px;padding:6px 6px 6px 8px;border:1px solid color-mix(in srgb,var(--moss) 22%,var(--line));border-left:3px solid color-mix(in srgb,var(--moss) 58%,var(--line));border-radius:7px;background:color-mix(in srgb,var(--soft) 58%,var(--card));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--card) 55%,transparent)}
-.tree-left-sidebar .tool-menu[open]>.tool-menu-panel,.tree-left-sidebar .tool-submenu[open]>.tool-submenu-panel{animation:sidebarAccordionIn .16s ease-out}
-@keyframes sidebarAccordionIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
-.tree-left-sidebar .tool-menu-panel button:hover:not(:disabled),.tree-left-sidebar .tool-menu-panel a.tool-menu-link:hover{background:color-mix(in srgb,var(--card) 82%,var(--soft))}
-.tree-left-sidebar .tool-menu-panel button[aria-pressed="true"]{background:color-mix(in srgb,var(--moss) 16%,var(--card));color:var(--moss)}
-.tree-left-sidebar .tool-menu-panel select{background:var(--card)}
-.tree-left-sidebar .tool-submenu>summary{padding:7px 8px;transition:background-color .16s ease}
-.tree-left-sidebar .tool-submenu[open]>summary{background:color-mix(in srgb,var(--moss) 14%,var(--card));color:var(--ink);font-weight:600}
-.tree-left-sidebar .tool-submenu>summary:after{content:"⌄";font-size:11px}
-.tree-left-sidebar .tool-submenu[open]>summary:after{transform:rotate(180deg)}
-.tree-left-sidebar .tool-submenu-panel{position:static;min-width:0;margin:4px 0 4px 6px;padding:4px 4px 4px 8px;border:1px solid color-mix(in srgb,var(--moss) 20%,var(--line));border-left:2.5px solid color-mix(in srgb,var(--moss) 64%,var(--line));border-radius:6px;background:color-mix(in srgb,var(--soft) 85%,var(--card));box-shadow:none}
-.tree-left-sidebar .tool-submenu-panel::before{display:none}
-@media (prefers-reduced-motion:reduce){.tree-left-sidebar .tool-menu[open]>.tool-menu-panel,.tree-left-sidebar .tool-submenu[open]>.tool-submenu-panel{animation:none}}
+.tree-left-sidebar{width:278px}
+#treeLeftSidebar .sb-groups{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-width:0}
+#treeLeftSidebar .sb-pair{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0}
+#treeLeftSidebar .sb-seg-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--soft) 68%,var(--bg))}
+#treeLeftSidebar .sb-pair-data .sb-seg-tabs{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+#treeLeftSidebar button.sb-seg-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1 1 0;min-width:0;width:100%;height:32px;padding:0 7px;margin:0;border:1px solid transparent;border-radius:7px;background:transparent;box-shadow:none;color:var(--mute);font-size:12px;font-weight:600;line-height:1.15;letter-spacing:-0.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;touch-action:manipulation;transition:background-color .16s ease,color .16s ease,box-shadow .16s ease,border-color .16s ease}
+#treeLeftSidebar button.sb-seg-tab:hover:not(:disabled){color:var(--ink);background:color-mix(in srgb,var(--card) 52%,transparent);border-color:transparent;box-shadow:none}
+#treeLeftSidebar button.sb-seg-tab.is-active{background:var(--card);color:var(--ink);border-color:color-mix(in srgb,var(--line) 45%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.09),0 1px 1px rgba(0,0,0,.04)}
+#treeLeftSidebar .sb-pair.is-collapsed button.sb-seg-tab{background:transparent;color:var(--ink);border-color:transparent;box-shadow:none}
+#treeLeftSidebar .sb-pair.is-collapsed button.sb-seg-tab:hover:not(:disabled){color:var(--ink);background:color-mix(in srgb,var(--card) 78%,transparent);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+#treeLeftSidebar button.sb-seg-tab:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#treeLeftSidebar .sb-tab-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#treeLeftSidebar .sb-seg-tab .sidebar-recent-count{flex:none;min-width:17px;height:17px;padding:0 4.5px;font-size:10px;line-height:17px;font-variant-numeric:tabular-nums}
+#treeLeftSidebar .sb-seg-tab .sidebar-recent-count[hidden]{display:none!important}
+#treeLeftSidebar .sb-seg-card{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.04);overflow:hidden;animation:sidebarAccordionIn .16s ease-out}
+#treeLeftSidebar .sb-seg-card[hidden]{display:none!important}
+#treeLeftSidebar .sb-seg-panel{position:static;min-width:0;width:100%;box-sizing:border-box;margin:0;padding:5px;border:0;border-radius:0;background:transparent;box-shadow:none;display:grid;gap:2px;animation:sidebarAccordionIn .14s ease-out}
+#treeLeftSidebar .sb-seg-panel[hidden]{display:none!important}
+#treeLeftSidebar .sb-seg-panel button:not(.sidebar-recent-link):not(.sidebar-recent-clear),
+#treeLeftSidebar .sb-seg-panel a.tool-menu-link{display:flex;align-items:center;justify-content:flex-start;gap:7px;width:100%;min-width:0;min-height:32px;padding:6.5px 10px;margin:0;border:0;border-radius:8px;background:transparent;box-shadow:none;color:var(--ink);font:inherit;font-size:12.5px;font-weight:500;line-height:1.3;text-align:left;text-decoration:none;cursor:pointer;box-sizing:border-box;transition:background-color .14s ease,color .14s ease}
+#treeLeftSidebar .sb-seg-panel button[hidden]{display:none!important}
+#treeLeftSidebar .sb-seg-panel button:not(.sidebar-recent-link):not(.sidebar-recent-clear):hover:not(:disabled),
+#treeLeftSidebar .sb-seg-panel a.tool-menu-link:hover{background:color-mix(in srgb,var(--soft) 82%,var(--card));border-color:transparent;box-shadow:none;color:var(--ink)}
+#treeLeftSidebar .sb-seg-panel button:not(.sidebar-recent-link):not(.sidebar-recent-clear):focus-visible,
+#treeLeftSidebar .sb-seg-panel a.tool-menu-link:focus-visible{outline:2px solid var(--gold);outline-offset:-1px}
+#treeLeftSidebar .sb-seg-panel button[aria-pressed="true"]{background:color-mix(in srgb,var(--moss) 13%,var(--card));color:var(--moss);font-weight:600}
+#treeLeftSidebar .sb-item-trail,
+#treeLeftSidebar .sb-seg-panel a.tool-menu-link .tool-menu-ext{margin-left:auto;flex:none;font-size:11px;color:var(--mute);line-height:1}
+#treeLeftSidebar .sb-seg-panel .tool-menu-divider{border:0;height:0;border-top:1px solid color-mix(in srgb,var(--line) 72%,transparent);margin:3px 6px}
+#treeLeftSidebar .sb-seg-panel .tool-menu-divider.is-dashed{border-top:1px dashed color-mix(in srgb,var(--ink) 18%,transparent);margin:3px 6px}
+#treeLeftSidebar .sb-recent-panel{padding:8px 9px;gap:6px}
+#treeLeftSidebar .tool-submenu{width:100%;min-width:0}
+#treeLeftSidebar .tool-submenu>summary{min-height:32px;padding:6.5px 10px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--ink);transition:background-color .14s ease}
+#treeLeftSidebar .tool-submenu>summary:hover{background:color-mix(in srgb,var(--soft) 82%,var(--card))}
+#treeLeftSidebar .tool-submenu[open]>summary{background:color-mix(in srgb,var(--moss) 11%,var(--card));color:var(--ink);font-weight:600}
+#treeLeftSidebar .tool-submenu>summary:after{content:"⌄";font-size:11px}
+#treeLeftSidebar .tool-submenu[open]>summary:after{transform:rotate(180deg)}
+#treeLeftSidebar .tool-submenu-panel{position:static;min-width:0;width:auto;margin:4px 2px 3px 8px;padding:4px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-left:2.5px solid color-mix(in srgb,var(--moss) 52%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--soft) 64%,var(--card));box-shadow:none;display:grid;gap:1px}
+#treeLeftSidebar .tool-submenu[open]>.tool-submenu-panel{animation:sidebarAccordionIn .14s ease-out}
+#treeLeftSidebar .tool-submenu-panel::before{display:none}
+#treeLeftSidebar .tool-submenu-panel button{min-height:30px;padding:5.5px 8px;font-size:12px;border-radius:6px}
+@keyframes sidebarAccordionIn{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body:not(.old-mode):not(.mint-mode):not(.clean-mode) #treeLeftSidebar .sb-seg-tabs{background:color-mix(in srgb,var(--bg) 78%,var(--card));border-color:var(--line)}
+  :root:not([data-theme="light"]) body:not(.old-mode):not(.mint-mode):not(.clean-mode) #treeLeftSidebar button.sb-seg-tab.is-active{background:color-mix(in srgb,var(--soft) 52%,var(--card));border-color:color-mix(in srgb,var(--line) 90%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.38)}
+  :root:not([data-theme="light"]) body:not(.old-mode):not(.mint-mode):not(.clean-mode) #treeLeftSidebar .sb-seg-card{background:color-mix(in srgb,var(--card) 92%,var(--soft));box-shadow:0 2px 8px rgba(0,0,0,.22)}
+}
+:root[data-theme="dark"] body:not(.old-mode):not(.mint-mode):not(.clean-mode) #treeLeftSidebar .sb-seg-tabs{background:color-mix(in srgb,var(--bg) 78%,var(--card));border-color:var(--line)}
+:root[data-theme="dark"] body:not(.old-mode):not(.mint-mode):not(.clean-mode) #treeLeftSidebar button.sb-seg-tab.is-active{background:color-mix(in srgb,var(--soft) 52%,var(--card));border-color:color-mix(in srgb,var(--line) 90%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.38)}
+:root[data-theme="dark"] body:not(.old-mode):not(.mint-mode):not(.clean-mode) #treeLeftSidebar .sb-seg-card{background:color-mix(in srgb,var(--card) 92%,var(--soft));box-shadow:0 2px 8px rgba(0,0,0,.22)}
+body.clean-mode #treeLeftSidebar .sb-seg-tabs{border-radius:999px;padding:3px;background:#F3F3F6;border-color:var(--line)}
+body.clean-mode #treeLeftSidebar button.sb-seg-tab{border-radius:999px;color:var(--mute)}
+body.clean-mode #treeLeftSidebar .sb-pair.is-collapsed button.sb-seg-tab{color:#161619;background:transparent;box-shadow:none}
+body.clean-mode #treeLeftSidebar .sb-pair.is-collapsed button.sb-seg-tab:hover:not(:disabled){background:rgba(255,255,255,.8);box-shadow:0 1px 3px rgba(17,17,22,.06)}
+body.clean-mode #treeLeftSidebar button.sb-seg-tab.is-active{background:#FFFFFF;color:#161619;border-color:transparent;box-shadow:0 1px 5px rgba(17,17,22,.10),0 1px 1px rgba(17,17,22,.04)}
+body.clean-mode #treeLeftSidebar .sb-seg-card{border-radius:16px;background:#FFFFFF;border-color:var(--line);box-shadow:0 4px 16px rgba(17,17,22,.05),0 1px 2px rgba(17,17,22,.03)}
+body.clean-mode #treeLeftSidebar .sb-seg-panel{padding:6px}
+body.clean-mode #treeLeftSidebar .sb-recent-panel{padding:9px 10px}
+body.clean-mode #treeLeftSidebar .sb-seg-panel button:not(.sidebar-recent-link):not(.sidebar-recent-clear),
+body.clean-mode #treeLeftSidebar .sb-seg-panel a.tool-menu-link,
+body.clean-mode #treeLeftSidebar .tool-submenu>summary{border-radius:10px}
+body.clean-mode #treeLeftSidebar .sb-seg-panel button:not(.sidebar-recent-link):not(.sidebar-recent-clear):hover:not(:disabled),
+body.clean-mode #treeLeftSidebar .sb-seg-panel a.tool-menu-link:hover,
+body.clean-mode #treeLeftSidebar .tool-submenu>summary:hover{background:var(--clean-hover)}
+body.clean-mode #treeLeftSidebar .sb-seg-panel button[aria-pressed="true"],
+body.clean-mode #treeLeftSidebar .tool-submenu[open]>summary{background:var(--clean-hover);color:#161619;font-weight:600}
+body.clean-mode #treeLeftSidebar .tool-submenu-panel{border-radius:12px;border-left-width:1px;border-color:var(--line);background:var(--clean-panel)}
+body.old-mode #treeLeftSidebar .sb-seg-tabs{border-radius:999px;background:var(--old-cream);border-color:var(--line)}
+body.old-mode #treeLeftSidebar button.sb-seg-tab{border-radius:999px}
+body.old-mode #treeLeftSidebar button.sb-seg-tab.is-active{background:#FDFBF8;color:var(--ink);box-shadow:var(--old-shadow-sm)}
+body.old-mode #treeLeftSidebar .sb-seg-card{border-radius:14px;background:var(--card);border-color:var(--line);box-shadow:var(--old-shadow-sm)}
+body.old-mode #treeLeftSidebar .tool-submenu-panel{border-radius:10px;border-left-color:var(--gold);background:color-mix(in srgb,var(--old-cream) 65%,var(--card))}
+body.mint-mode #treeLeftSidebar .sb-seg-tabs{border-radius:999px;background:#E9EFE7;border-color:var(--line)}
+body.mint-mode #treeLeftSidebar button.sb-seg-tab{border-radius:999px}
+body.mint-mode #treeLeftSidebar button.sb-seg-tab.is-active{background:#FFFFFF;color:#162B22;box-shadow:0 1px 4px rgba(22,43,34,.09)}
+body.mint-mode #treeLeftSidebar .sb-seg-card{border-radius:16px;background:var(--card);border-color:var(--line);box-shadow:0 3px 12px rgba(22,43,34,.05)}
+body.mint-mode #treeLeftSidebar .tool-submenu-panel{border-radius:12px;border-left-color:var(--moss);background:#F4F6F0}
+@media (prefers-reduced-motion:reduce){#treeLeftSidebar .sb-seg-card,#treeLeftSidebar .sb-seg-panel,#treeLeftSidebar .tool-submenu[open]>.tool-submenu-panel{animation:none}}
+@media(min-width:761px) and (max-width:1024px){
+  .tree-left-sidebar{width:266px;padding:10px}
+  #treeLeftSidebar .sb-groups{gap:10px}
+  #treeLeftSidebar button.sb-seg-tab{height:31px;font-size:11.6px;padding:0 6px}
+}
 .tree-left-sidebar .header-context{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;width:100%;flex:0 0 auto;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .tree-left-sidebar .header-context button{flex:1 1 auto;min-width:0;width:auto;height:34px;padding:0 9px;font-size:12px;font-weight:500;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tree-left-sidebar .header-tail{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;width:100%;flex:0 0 auto}
@@ -598,19 +661,29 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
 .tree-sidebar-backdrop[hidden],body.home #treeSidebarBackdrop,body.presentation-mode #treeSidebarBackdrop{display:none!important}
 @media(min-width:761px){.tree-sidebar-backdrop{display:none!important}}
 @media(max-width:760px){
-  .tree-left-sidebar{position:fixed;left:0;top:0;bottom:0;width:min(296px,86vw);z-index:35;box-shadow:8px 0 32px #0004}
+  .tree-left-sidebar{position:fixed;left:0;top:0;bottom:0;width:min(308px,88vw);padding:12px 11px calc(16px + env(safe-area-inset-bottom,0px));z-index:35;box-shadow:8px 0 32px #0004}
   .tree-left-sidebar .sidebar-quick-bar{height:38px;gap:3px;padding:3px 4px}
   .tree-left-sidebar .sidebar-icon-btn,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus{height:30px}
   .tree-left-sidebar .sidebar-icon-btn svg,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle svg,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus svg{width:16px;height:16px}
   .tree-left-sidebar .sidebar-notif-dot{top:5px;right:calc(50% - 11px)}
+  #treeLeftSidebar .sb-groups{gap:11px}
+  #treeLeftSidebar button.sb-seg-tab{height:35px;font-size:12.2px;padding:0 8px}
+  #treeLeftSidebar .sb-seg-panel button:not(.sidebar-recent-link):not(.sidebar-recent-clear),
+  #treeLeftSidebar .sb-seg-panel a.tool-menu-link,
+  #treeLeftSidebar .tool-submenu>summary{min-height:36px;padding:8px 10px;font-size:13px}
+  #treeLeftSidebar .tool-submenu-panel button{min-height:34px;padding:7px 9px;font-size:12.5px}
   .sidebar-recent-body{max-height:min(210px,36vh)}
   .sidebar-recent-item{padding:7px 8px;font-size:12px}
   .sidebar-recent-link{padding:1px 0}
 }
 @media(max-width:360px){
+  .tree-left-sidebar{width:min(300px,92vw);padding:10px 9px calc(14px + env(safe-area-inset-bottom,0px))}
   .tree-left-sidebar .sidebar-quick-bar{gap:2px;padding:3px}
   .tree-left-sidebar .sidebar-icon-btn svg,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle svg,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus svg{width:14px;height:14px}
   .tree-left-sidebar .sidebar-notif-dot{top:5px;right:calc(50% - 9px)}
+  #treeLeftSidebar .sb-pair-data .sb-seg-tabs{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+  #treeLeftSidebar button.sb-seg-tab{height:33px;font-size:11.2px;padding:0 5px;gap:3px}
+  #treeLeftSidebar .sb-seg-tab .sidebar-recent-count{min-width:15px;height:15px;padding:0 3.5px;font-size:9.5px;line-height:15px}
 }
 .tree-bottom-bar{flex:none;position:relative;z-index:4;border-top:1.5px solid color-mix(in srgb,var(--moss) 36%,var(--line));background:color-mix(in srgb,var(--soft) 88%,var(--bg));box-shadow:0 -4px 18px #00000018}
 .tree-bottom-bar[hidden],body.home #treeBottomBar,body.presentation-mode #treeBottomBar{display:none!important}
@@ -3844,30 +3917,83 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
     </button>
     <div class="zoom-controls" aria-label="Thu phóng cây"><button data-a="zf" title="Vừa khung">Fit</button><button data-a="zi" aria-label="Phóng to">+</button><span class="zoom-ind" id="zi">100%</span><button data-a="zo" aria-label="Thu nhỏ">−</button></div>
   </div>
-  <nav class="tool-groups ln" aria-label="Nhóm tính năng">
-    <details class="tool-menu"><summary><span class="tool-menu-summary-label"><svg class="tool-menu-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.8 2.6H4.2A1.4 1.4 0 0 0 2.8 4v8a1.4 1.4 0 0 0 1.4 1.4h7.6A1.4 1.4 0 0 0 13.2 12V6.4"/><path d="M11.6 2.2a1.2 1.2 0 0 1 1.7 1.7L8.4 8.8l-2.3.6.6-2.3 4.9-4.9z"/></svg><span>Ghi chú</span></span></summary><div class="tool-menu-panel"><button data-a="info">Thông tin</button><button data-a="notes">Ghi chú</button><a class="tool-menu-link" href="https://tdch.giaplinh.com/" target="_blank" rel="noopener noreferrer" title="Mở từ điển Hán Việt trong tab mới"><span>Hán Việt</span><span class="tool-menu-ext" aria-hidden="true">↗</span></a></div></details>
-    <details class="tool-menu"><summary>Tra cứu</summary><div class="tool-menu-panel"><button data-a="advanced">Lọc nâng cao</button><button data-a="relation">Tra quan hệ hai vị</button><button data-a="audit">Kiểm tra hồ sơ</button><hr class="tool-menu-divider is-dashed" aria-hidden="true"><button data-a="timeline">Niên biểu</button><button data-a="anniversaries">Ngày giỗ &amp; sinh nhật</button><button data-a="reminders">Nhắc</button><button data-a="openReference"><span aria-hidden="true">☯</span> Tham khảo</button><hr class="tool-menu-divider is-dashed" aria-hidden="true"><button data-a="toggleProgress" aria-pressed="false" title="Đang ẩn tiến độ · nhấn để hiện tiến độ hoàn thành hồ sơ">Ẩn/hiện tiến độ</button><button data-a="toggleEvidence" aria-pressed="false" title="Ẩn hoặc hiện dẫn chứng đã gắn cho thông tin">Ẩn/hiện nguồn</button></div></details>
-    <details class="tool-menu"><summary>Sơ đồ cây</summary><div class="tool-menu-panel"><button data-a="foldSubtree" title="Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn">Thu gọn nhánh</button><button data-a="manageFolds">Thu gọn đời</button></div></details>
-    <details class="tool-menu"><summary>Trực quan hóa</summary><div class="tool-menu-panel"><details class="tool-submenu"><summary>Dạng cây</summary><div class="tool-submenu-panel"><button data-a="vizMode" data-mode="tree">Cây đứng</button><button data-a="vizMode" data-mode="horizontal">Cây ngang</button><button data-a="vizMode" data-mode="timeline">Dải thời gian</button><button data-a="vizMode" data-mode="map">Bản đồ lan tỏa</button></div></details><hr class="tool-menu-divider" aria-hidden="true"><button data-a="vizMode" data-mode="graph3d">3D</button><hr class="tool-menu-divider" aria-hidden="true"><details class="tool-submenu"><summary>Danh mục</summary><div class="tool-submenu-panel"><button data-a="vizMode" data-mode="table">Bảng thành viên</button><button data-a="vizMode" data-mode="temple">🏛️ Danh mục Chùa</button><button data-a="vizMode" data-mode="hermitage">🪷 Danh mục Tịnh thất / Niệm Phật Đường</button><button data-a="vizMode" data-mode="hometown">📍 Danh mục Quê Quán</button><button data-a="vizMode" data-mode="temple-history">📜 Danh sách cộng trú</button><button data-a="vizMode" data-mode="temple-abbots">👑 Danh sách trụ trì</button></div></details><hr class="tool-menu-divider" aria-hidden="true"><button data-a="startPresentation" title="Trình chiếu sơ đồ cây">▶ Trình chiếu</button></div></details>
-    <details class="tool-menu"><summary>Dữ liệu</summary><div class="tool-menu-panel"><button data-a="ex">Xuất cây <span aria-hidden="true">↓</span></button><hr class="tool-menu-divider" aria-hidden="true"><button data-a="invite">Mời tham gia</button><hr class="tool-menu-divider" aria-hidden="true"><button data-a="share">Chia sẻ dòng</button><button data-a="duplicateLine" title="Tạo bản sao của dòng đang mở">Nhân đôi dòng</button><button data-a="bk">Sao lưu / Nạp</button><button id="sidebarGDriveBtn" data-a="openGDriveBackup"><span aria-hidden="true">☁</span> Sao lưu Google Drive</button><button data-a="diffJson">So sánh / Gộp JSON</button><button data-a="importLine" title="Nhập JSON và thêm thành dòng mới; dữ liệu đang có được giữ nguyên">Nhập dòng JSON</button></div></details>
-  </nav>
-  <div class="header-context ln" aria-label="Thao tác với vị đang chọn"><button data-a="routeToggle" aria-pressed="false" title="Chọn một vị trên cây để làm nổi mạch truyền">Mạch truyền</button><button data-a="foldPeers" title="Chọn một vị để thu gọn các thành viên cùng đời">Thu gọn cùng đời</button></div>
-  <section id="sidebarRecentSection" class="sidebar-recent-section" aria-label="Chỉnh sửa lần trước">
-    <hr class="sidebar-section-divider" aria-hidden="true">
-    <button type="button" id="recentEditsToggle" class="sidebar-recent-toggle" data-a="toggleRecentEdits" aria-expanded="false" aria-controls="recentEditsPanel" title="Chỉnh sửa lần trước">
-      <svg class="sidebar-recent-clock" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.8V8l2.2 1.4"/></svg>
-      <span class="sidebar-recent-title">Chỉnh sửa lần trước</span>
-      <span id="recentEditsCount" class="sidebar-recent-count" hidden>0</span>
-      <span class="sidebar-recent-caret" aria-hidden="true">⌄</span>
-    </button>
-    <div id="recentEditsPanel" class="sidebar-recent-panel" hidden>
-      <div class="sidebar-recent-head">
-        <span>Thao tác gần nhất</span>
-        <button type="button" id="recentEditsClear" class="sidebar-recent-clear" data-a="clearRecentEdits" hidden>Xóa</button>
+  <nav class="tool-groups sb-groups ln" aria-label="Nhóm tính năng">
+    <section class="sb-pair is-collapsed" data-sb-group="notesLookup" data-sb-tab="notes" aria-label="Ghi chú và Tra cứu">
+      <div class="sb-seg-tabs" role="tablist" aria-label="Ghi chú và Tra cứu">
+        <button type="button" role="tab" id="sbTabNotes" class="sb-seg-tab" aria-selected="false" aria-expanded="false" aria-controls="sbPaneNotes" data-a="sbTab" data-sb-group="notesLookup" data-sb-tab="notes"><span class="sb-tab-text">Ghi chú</span></button>
+        <button type="button" role="tab" id="sbTabLookup" class="sb-seg-tab" aria-selected="false" aria-expanded="false" aria-controls="sbPaneLookup" data-a="sbTab" data-sb-group="notesLookup" data-sb-tab="lookup"><span class="sb-tab-text">Tra cứu</span></button>
       </div>
-      <div id="recentEditsBody" class="sidebar-recent-body"></div>
-    </div>
-  </section>
+      <div class="sb-seg-card" hidden>
+        <div id="sbPaneNotes" class="sb-seg-panel tool-menu-panel" role="tabpanel" aria-labelledby="sbTabNotes" data-sb-pane="notes" hidden>
+          <button type="button" data-a="info">Thông tin</button>
+          <button type="button" data-a="notes">Ghi chú</button>
+          <a class="tool-menu-link" href="https://tdch.giaplinh.com/" target="_blank" rel="noopener noreferrer" title="Mở từ điển Hán Việt trong tab mới"><span>Hán Việt</span><span class="tool-menu-ext" aria-hidden="true">↗</span></a>
+        </div>
+        <div id="sbPaneLookup" class="sb-seg-panel tool-menu-panel" role="tabpanel" aria-labelledby="sbTabLookup" data-sb-pane="lookup" hidden>
+          <button type="button" data-a="advanced">Lọc nâng cao</button>
+          <button type="button" data-a="relation">Tra quan hệ hai vị</button>
+          <button type="button" data-a="audit">Kiểm tra hồ sơ</button>
+          <hr class="tool-menu-divider is-dashed" aria-hidden="true">
+          <button type="button" data-a="timeline">Niên biểu</button>
+          <button type="button" data-a="anniversaries">Ngày giỗ &amp; sinh nhật</button>
+          <button type="button" data-a="reminders">Nhắc</button>
+          <button type="button" data-a="openReference"><span aria-hidden="true">☯</span><span>Tham khảo</span></button>
+          <hr class="tool-menu-divider is-dashed" aria-hidden="true">
+          <button type="button" data-a="toggleProgress" aria-pressed="false" title="Đang ẩn tiến độ · nhấn để hiện tiến độ hoàn thành hồ sơ">Ẩn/hiện tiến độ</button>
+          <button type="button" data-a="toggleEvidence" aria-pressed="false" title="Ẩn hoặc hiện dẫn chứng đã gắn cho thông tin">Ẩn/hiện nguồn</button>
+        </div>
+      </div>
+    </section>
+    <section class="sb-pair is-collapsed" data-sb-group="treeViz" data-sb-tab="tree" aria-label="Sơ đồ và Trực quan">
+      <div class="sb-seg-tabs" role="tablist" aria-label="Sơ đồ và Trực quan">
+        <button type="button" role="tab" id="sbTabTree" class="sb-seg-tab" aria-selected="false" aria-expanded="false" aria-controls="sbPaneTree" data-a="sbTab" data-sb-group="treeViz" data-sb-tab="tree"><span class="sb-tab-text">Sơ đồ</span></button>
+        <button type="button" role="tab" id="sbTabViz" class="sb-seg-tab" aria-selected="false" aria-expanded="false" aria-controls="sbPaneViz" data-a="sbTab" data-sb-group="treeViz" data-sb-tab="viz"><span class="sb-tab-text">Trực quan</span></button>
+      </div>
+      <div class="sb-seg-card" hidden>
+        <div id="sbPaneTree" class="sb-seg-panel tool-menu-panel" role="tabpanel" aria-labelledby="sbTabTree" data-sb-pane="tree" hidden>
+          <button type="button" data-a="foldSubtree" title="Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn">Thu gọn nhánh</button>
+          <button type="button" data-a="manageFolds">Thu gọn đời</button>
+        </div>
+        <div id="sbPaneViz" class="sb-seg-panel tool-menu-panel" role="tabpanel" aria-labelledby="sbTabViz" data-sb-pane="viz" hidden>
+          <details class="tool-submenu"><summary>Dạng cây</summary><div class="tool-submenu-panel"><button type="button" data-a="vizMode" data-mode="tree">Cây đứng</button><button type="button" data-a="vizMode" data-mode="horizontal">Cây ngang</button><button type="button" data-a="vizMode" data-mode="timeline">Dải thời gian</button><button type="button" data-a="vizMode" data-mode="map">Bản đồ lan tỏa</button></div></details>
+          <hr class="tool-menu-divider" aria-hidden="true">
+          <button type="button" data-a="vizMode" data-mode="graph3d">3D</button>
+          <hr class="tool-menu-divider" aria-hidden="true">
+          <details class="tool-submenu"><summary>Danh mục</summary><div class="tool-submenu-panel"><button type="button" data-a="vizMode" data-mode="table">Bảng thành viên</button><button type="button" data-a="vizMode" data-mode="temple">🏛️ Danh mục Chùa</button><button type="button" data-a="vizMode" data-mode="hermitage">🪷 Danh mục Tịnh thất / Niệm Phật Đường</button><button type="button" data-a="vizMode" data-mode="hometown">📍 Danh mục Quê Quán</button><button type="button" data-a="vizMode" data-mode="temple-history">📜 Danh sách cộng trú</button><button type="button" data-a="vizMode" data-mode="temple-abbots">👑 Danh sách trụ trì</button></div></details>
+          <hr class="tool-menu-divider" aria-hidden="true">
+          <button type="button" data-a="startPresentation" title="Trình chiếu sơ đồ cây">▶ Trình chiếu</button>
+        </div>
+      </div>
+    </section>
+    <section id="sidebarRecentSection" class="sb-pair sb-pair-data is-collapsed" data-sb-group="dataRecent" data-sb-tab="data" aria-label="Dữ liệu và Vừa chỉnh sửa">
+      <div class="sb-seg-tabs" role="tablist" aria-label="Dữ liệu và Vừa chỉnh sửa">
+        <button type="button" role="tab" id="sbTabData" class="sb-seg-tab" aria-selected="false" aria-expanded="false" aria-controls="sbPaneData" data-a="sbTab" data-sb-group="dataRecent" data-sb-tab="data"><span class="sb-tab-text">Dữ liệu</span></button>
+        <button type="button" role="tab" id="recentEditsToggle" class="sb-seg-tab" aria-selected="false" aria-expanded="false" aria-controls="recentEditsPanel" data-a="sbTab" data-sb-group="dataRecent" data-sb-tab="recent" title="Vừa chỉnh sửa"><span class="sb-tab-text">Vừa chỉnh sửa</span><span id="recentEditsCount" class="sidebar-recent-count" hidden>0</span></button>
+      </div>
+      <div class="sb-seg-card" hidden>
+        <div id="sbPaneData" class="sb-seg-panel tool-menu-panel" role="tabpanel" aria-labelledby="sbTabData" data-sb-pane="data" hidden>
+          <button type="button" data-a="ex"><span>Xuất cây</span><span class="sb-item-trail" aria-hidden="true">↓</span></button>
+          <hr class="tool-menu-divider" aria-hidden="true">
+          <button type="button" data-a="invite">Mời tham gia</button>
+          <hr class="tool-menu-divider" aria-hidden="true">
+          <button type="button" data-a="share">Chia sẻ dòng</button>
+          <button type="button" data-a="duplicateLine" title="Tạo bản sao của dòng đang mở">Nhân đôi dòng</button>
+          <button type="button" data-a="bk">Sao lưu / Nạp</button>
+          <button type="button" id="sidebarGDriveBtn" data-a="openGDriveBackup"><span aria-hidden="true">☁</span><span>Sao lưu Google Drive</span></button>
+          <button type="button" data-a="diffJson">So sánh / Gộp JSON</button>
+          <button type="button" data-a="importLine" title="Nhập JSON và thêm thành dòng mới; dữ liệu đang có được giữ nguyên">Nhập dòng JSON</button>
+        </div>
+        <div id="recentEditsPanel" class="sb-seg-panel sb-recent-panel" role="tabpanel" aria-labelledby="recentEditsToggle" data-sb-pane="recent" hidden>
+          <div class="sidebar-recent-head">
+            <span>Thao tác gần nhất</span>
+            <button type="button" id="recentEditsClear" class="sidebar-recent-clear" data-a="clearRecentEdits" hidden>Xóa</button>
+          </div>
+          <div id="recentEditsBody" class="sidebar-recent-body"></div>
+        </div>
+      </div>
+    </section>
+  </nav>
+  <div class="header-context ln" aria-label="Thao tác với vị đang chọn"><button type="button" data-a="routeToggle" aria-pressed="false" title="Chọn một vị trên cây để làm nổi mạch truyền">Mạch truyền</button><button type="button" data-a="foldPeers" title="Chọn một vị để thu gọn các thành viên cùng đời">Thu gọn cùng đời</button></div>
 </div></aside><div id="hm"></div><section id="visualizationPanel" class="visualization-panel" hidden aria-live="polite"></section><div id="cv" title="Kéo nền để di chuyển · Ctrl/⌘ + cuộn để thu phóng · cảm ứng: kéo hoặc chụm"></div><aside id="pn"></aside><div id="navMap" hidden><div class="nav-head"><div class="nav-title">Toàn cảnh · kéo để di chuyển</div><div class="nav-actions"><button type="button" data-a="miniMapCollapse" aria-expanded="true" aria-controls="navMapContents" title="Thu gọn mini map">−</button><button type="button" data-a="miniMapHide" aria-label="Ẩn mini map" title="Ẩn mini map">×</button></div></div><div id="navMapContents"><svg id="navSvg" preserveAspectRatio="none" aria-label="Bản đồ thu nhỏ của cây"></svg></div></div><button type="button" id="miniMapRestore" class="mini-map-restore edge-peek-tab edge-peek-right" data-a="toggleMiniMap" aria-label="Hiện mini map" title="Hiện mini map" hidden><span class="edge-tab-arrow" aria-hidden="true">‹</span><span class="edge-tab-label">Mini map</span><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="2.5" width="12.4" height="11" rx="1.6"/><rect x="3.8" y="4.5" width="4.4" height="3.2" rx=".6" fill="currentColor" fill-opacity=".22"/><path d="M6 7.7v2.4M4.5 10.1h5.8M9.8 10.1v1.4"/></svg></button><section id="treeLegend" class="tree-legend" aria-label="Chú giải ký hiệu sơ đồ" hidden><div class="tree-legend-head"><strong>Chú giải sơ đồ</strong><div><button type="button" data-a="legendCollapse" aria-expanded="true" aria-controls="treeLegendItems" title="Thu gọn chú giải">−</button><button type="button" data-a="legendHide" aria-label="Ẩn chú giải" title="Ẩn chú giải">×</button></div></div><div id="treeLegendItems" class="tree-legend-items"><div class="tree-legend-row"><span class="legend-gender tang" aria-hidden="true"></span><span><b>Tăng</b> · nền đậm, viền liền</span></div><div class="tree-legend-row"><span class="legend-gender ni" aria-hidden="true"></span><span><b>Ni</b> · nền nhạt, viền đứt</span></div><div class="tree-legend-row"><span class="legend-badge lead" aria-hidden="true">1</span><span>Đại đệ tử</span></div><div class="tree-legend-row"><span class="legend-badge successor" aria-hidden="true">🏆</span><span>Đệ tử kế thế</span></div><div class="tree-legend-row"><span id="legendExpansionIcon" class="legend-badge expansion" aria-hidden="true"></span><span>Mở rộng Pháp mạch</span></div><div class="tree-legend-row"><span class="legend-line yishi" aria-hidden="true"></span><span>Nét đứt · quan hệ Y Chỉ Sư</span></div><div class="tree-legend-row"><span class="legend-line gap" aria-hidden="true"></span><span>Đứt quãng · đời hoặc nhánh bị ẩn</span></div><div class="tree-legend-row"><span class="legend-badge" aria-hidden="true">DL</span><span><b>DL</b> · Dương Lịch &nbsp; <b>ÂL</b> · Âm Lịch</span></div></div></section><button type="button" id="legendRestore" class="legend-restore edge-peek-tab edge-peek-left" data-a="toggleLegend" aria-label="Hiện chú giải" title="Hiện chú giải" hidden><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="4" height="3" rx=".8"/><path d="M8 4h6"/><rect x="2" y="7" width="4" height="3" rx=".8" stroke-dasharray="1.5 1"/><path d="M8 8.5h6"/><circle cx="4" cy="13" r="1.4"/><path d="M8 13h6"/></svg><span class="edge-tab-label">Chú giải</span><span class="edge-tab-arrow" aria-hidden="true">›</span></button></main>
 <footer id="homeBottomBar" class="home-bottom-bar hm" aria-label="Góp ý và giới thiệu ứng dụng">
   <div class="home-feedback">
@@ -4198,7 +4324,7 @@ syncSearchPlacement();
 window.addEventListener('resize',syncSearchPlacement,{passive:true});
 function setQuickCreateOpen(open,immediate=false){const active=!!cur&&!document.body.classList.contains('home')&&!presentationMode,next=!!(open&&active);quickCreateOpen=next;if(quickCreateCloseTimer){clearTimeout(quickCreateCloseTimer);quickCreateCloseTimer=null}const btn=$('#quickCreateBtn'),menu=$('#quickCreateMenu');if(btn){btn.setAttribute('aria-expanded',String(next));const label=next?'Đóng menu tạo mới':'Tạo mới nhanh';btn.title=label;btn.setAttribute('aria-label',label)}if(!menu){if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync();return}if(next){if(searchOpen)setSearchOpen(false);menu.hidden=false;if(immediate){menu.classList.add('is-open');if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync()}else{void menu.offsetWidth;requestAnimationFrame(()=>{if(quickCreateOpen)menu.classList.add('is-open');if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync()});if(typeof azTourState!=='undefined'&&azTourState.active)setTimeout(scheduleAZTourSync,230)}}else{menu.classList.remove('is-open');if(immediate){menu.hidden=true;if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync()}else{quickCreateCloseTimer=setTimeout(()=>{if(!quickCreateOpen)menu.hidden=true;quickCreateCloseTimer=null;if(typeof azTourState!=='undefined'&&azTourState.active)scheduleAZTourSync()},220)}}}
 function toggleQuickCreate(){setQuickCreateOpen(!quickCreateOpen)}
-function closeAllToolMenus(){document.querySelectorAll('.tool-menu[open],.tool-submenu[open]').forEach(el=>el.open=false)}
+function closeAllToolMenus(){document.querySelectorAll('.tool-menu[open],.tool-submenu[open]').forEach(el=>el.open=false);if(typeof collapseAllSidebarTabGroups==='function')collapseAllSidebarTabGroups()}
 let generationWindow={from:'',to:''},branchWindowId='';
 const TREE_BOTTOM_BAR_KEY='truyenthua-bottom-bar-open';let treeBottomBarOpen=false;try{const bottomBarSetting=localStorage.getItem(TREE_BOTTOM_BAR_KEY);if(bottomBarSetting!==null)treeBottomBarOpen=bottomBarSetting==='1'}catch(e){}
 function syncTreeBottomBarState(){const bar=$('#treeBottomBar'),body=$('#treeBottomBarBody'),toggle=$('#treeBottomBarToggle');if(bar)bar.classList.toggle('is-collapsed',!treeBottomBarOpen);if(body){body.setAttribute('aria-hidden',String(!treeBottomBarOpen));if('inert' in body)body.inert=!treeBottomBarOpen}if(toggle){toggle.setAttribute('aria-expanded',String(treeBottomBarOpen));const label=treeBottomBarOpen?'Thu gọn bộ lọc và thống kê':'Mở rộng bộ lọc và thống kê';toggle.setAttribute('aria-label',label);toggle.title=label;const hasFilter=!!(generationWindow.from||generationWindow.to||branchWindowId);toggle.classList.toggle('has-active-filter',hasFilter)}syncTreeBottomBarMetrics();requestAnimationFrame(syncTreeBottomBarMetrics)}
@@ -6386,7 +6512,7 @@ const GUIDE_SECTIONS=[
       {title:'Kiểm tra hồ sơ & cảnh báo logic',desc:'Rà soát hồ sơ thiếu năm sinh, thiếu nguồn, có thể trùng hoặc lệch niên đại thầy–trò.',go:'audit',keys:'kiem tra ho so logic trung lap'},
       {title:'Niên biểu dòng truyền thừa',desc:'Xem toàn bộ mốc sinh, xuất gia, thọ giới, trụ trì, khai sơn và viên tịch xếp theo năm.',go:'timeline',keys:'nien bieu nam su kien'},
       {title:'Ngày giỗ, Sinh nhật & Nhắc chu kỳ 5 năm',desc:'Tính ngày giỗ Âm/Dương lịch theo giờ Việt Nam và thống kê các mốc kỷ niệm chẵn 5 năm.',go:'anniversaries',keys:'ngay gio sinh nhat am lich nhac 5 nam'},
-      {title:'Chỉnh sửa lần trước',desc:'Mở danh sách tóm tắt các thao tác vừa làm ở cuối thanh trái để nhảy thẳng tới vị hoặc chùa đang dở.',go:'openRecentEdits',keys:'chinh sua lan truoc lich su thao tac'}
+      {title:'Vừa chỉnh sửa',desc:'Mở danh sách tóm tắt các thao tác vừa làm ở thanh trái để nhảy thẳng tới vị hoặc chùa đang dở.',go:'openRecentEdits',keys:'vua chinh sua chinh sua lan truoc lich su thao tac'}
     ]
   },
   {
@@ -7199,8 +7325,15 @@ function recordRecentEdit(entry){const lineId=String(entry?.lineId||cur||'');if(
 function clearRecentEdits(){if(!cur)return;const map=loadRecentEditsMap();delete map[cur];saveRecentEditsMap(map);syncRecentEditsUI();toast('Đã xóa tóm tắt chỉnh sửa gần đây')}
 function recentEntityBtn(type,id,name){return `<button type="button" class="sidebar-recent-link" data-recent-jump="1" data-entity-type="${esc(type)}" data-entity-id="${esc(id||'')}" data-entity-name="${esc(name||'')}" title="Đi tới ${esc(name)}">${esc(name)}</button>`}
 function renderRecentEditsSummary(){const body=$('#recentEditsBody'),countEl=$('#recentEditsCount'),clearEl=$('#recentEditsClear');if(!body)return;const items=cur?(loadRecentEditsMap()[cur]||[]):[];if(countEl){countEl.textContent=String(items.length);countEl.hidden=!items.length}if(clearEl)clearEl.hidden=!items.length;if(!items.length){body.innerHTML='<div class="sidebar-recent-empty">Chưa có chỉnh sửa gần đây. Mọi thao tác thêm hoặc sửa sẽ được tóm tắt tại đây.</div>';return}const top=items.slice(0,6);body.innerHTML=`<ul class="sidebar-recent-list">${top.map(item=>{const deleted=item.action==='delete',entityHtml=(deleted||!item.entityType)?`<span class="sidebar-recent-plain">${esc(item.entityName)}</span>`:recentEntityBtn(item.entityType,item.entityId,item.entityName),metaParts=[];if(item.detail)metaParts.push(`<span>${esc(item.detail)}</span>`);if(item.placeName)metaParts.push(recentEntityBtn(item.placeType||'temple',item.placeId,item.placeName));return `<li class="sidebar-recent-item"><div class="sidebar-recent-row"><span class="sidebar-recent-verb" data-kind="${esc(item.action)}">${esc(item.verb)}</span><span class="sidebar-recent-entity-wrap">${entityHtml}</span><span class="sidebar-recent-time">${esc(formatRecentAge(item.ts))}</span></div>${metaParts.length?`<div class="sidebar-recent-meta">${metaParts.join('<span>·</span>')}</div>`:''}</li>`}).join('')}</ul>`}
-function syncRecentEditsUI(forceOpen){if(typeof forceOpen==='boolean')recentEditsOpen=forceOpen;const toggle=$('#recentEditsToggle'),panel=$('#recentEditsPanel');renderRecentEditsSummary();if(toggle)toggle.setAttribute('aria-expanded',String(!!recentEditsOpen));if(panel)panel.hidden=!recentEditsOpen}
-function toggleRecentEdits(){recentEditsOpen=!recentEditsOpen;syncRecentEditsUI()}
+const SB_TAB_SPEC={notesLookup:['notes','lookup'],treeViz:['tree','viz'],dataRecent:['data','recent']};
+function createDefaultSidebarTabsState(){const out={};Object.entries(SB_TAB_SPEC).forEach(([g,tabs])=>{out[g]={tab:tabs[0],collapsed:true}});return out}
+let sbTabsState=createDefaultSidebarTabsState();
+function collapseAllSidebarTabGroups(){Object.keys(SB_TAB_SPEC).forEach(g=>{if(sbTabsState[g])sbTabsState[g].collapsed=true});syncSidebarTabGroups()}
+function syncSidebarTabGroups(){document.querySelectorAll('#treeLeftSidebar .sb-pair[data-sb-group]').forEach(sec=>{const g=sec.dataset.sbGroup,st=sbTabsState[g];if(!st)return;const open=!st.collapsed;sec.dataset.sbTab=st.tab;sec.classList.toggle('is-collapsed',!open);const card=sec.querySelector('.sb-seg-card');if(card)card.hidden=!open;sec.querySelectorAll('.sb-seg-tab[data-sb-tab]').forEach(btn=>{const isTab=btn.dataset.sbTab===st.tab,act=open&&isTab;btn.classList.toggle('is-active',act);btn.setAttribute('aria-selected',String(act));btn.setAttribute('aria-expanded',String(act));btn.tabIndex=isTab?0:-1});sec.querySelectorAll('.sb-seg-panel[data-sb-pane]').forEach(p=>{p.hidden=!open||p.dataset.sbPane!==st.tab})});recentEditsOpen=!!(sbTabsState.dataRecent&&sbTabsState.dataRecent.tab==='recent'&&!sbTabsState.dataRecent.collapsed)}
+function setSidebarGroupTab(group,tab,opts={}){const allowed=SB_TAB_SPEC[group];if(!allowed||!allowed.includes(tab))return;const prev=sbTabsState[group]||{tab:allowed[0],collapsed:true};if(opts.toggle&&!prev.collapsed&&prev.tab===tab)sbTabsState[group]={tab,collapsed:true};else sbTabsState[group]={tab,collapsed:typeof opts.collapsed==='boolean'?opts.collapsed:false};syncSidebarTabGroups();if(group==='dataRecent'&&sbTabsState.dataRecent.tab==='recent'&&!sbTabsState.dataRecent.collapsed)renderRecentEditsSummary()}
+function syncRecentEditsUI(forceOpen){renderRecentEditsSummary();if(forceOpen===true){setSidebarGroupTab('dataRecent','recent',{collapsed:false});return}if(forceOpen===false){if(sbTabsState.dataRecent)sbTabsState.dataRecent.collapsed=true;syncSidebarTabGroups();return}syncSidebarTabGroups()}
+function toggleRecentEdits(){setSidebarGroupTab('dataRecent','recent',{toggle:true})}
+syncSidebarTabGroups();
 function openRecentEditTarget(btn){const type=btn.dataset.entityType||'',id=btn.dataset.entityId||'',name=btn.dataset.entityName||'';if(!cur)return;document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#guidem,#notifm,#settingm,#integritym,#sgm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));const sr=$('#searchResults');if(sr)sr.hidden=true;if(window.innerWidth<=760)setTreeSidebarOpen(false);if(type==='member'){const person=(id&&by(id))||(name&&P.find(x=>String(x.name||'').trim()===name));if(!person){toast('Không tìm thấy thành viên này trong dữ liệu hiện tại','err');return}if(['temple','hermitage','hometown','temple-history','temple-abbots'].includes(visualizationMode))setVisualizationMode('tree');if(['tree','horizontal','fan','graph3d'].includes(visualizationMode))showSearchPerson(person.id);else open(person.id);const pn=$('#pn');if(pn)pn.classList.add('open');return}if(type==='temple'||type==='hermitage'||type==='place'){const place=(id&&findTempleByIdOrName(id))||(name&&findTempleByIdOrName(name));if(place){selectedTempleId=place.id;setVisualizationMode('temple-history');return}if(type==='place'){openRecentHometownTarget(name);return}toast('Không tìm thấy địa điểm này trong danh mục','err');return}if(type==='hometown'){openRecentHometownTarget(name);return}if(type==='note'){openNotes();if(id&&lineNotes().some(n=>String(n.id)===String(id)))selectNote(id);return}if(type==='info'){openInfo()}}
 function openRecentHometownTarget(name){setVisualizationMode('hometown');requestAnimationFrame(()=>{const cards=[...document.querySelectorAll('#visualizationPanel .hometown-card')],target=cards.find(card=>{const label=card.dataset.hometownName||card.querySelector('h3')?.textContent||'';return label===name||(typeof hometownAddressEquivalent==='function'&&hometownAddressEquivalent(label,name))});if(!target){const input=$('#hometownSearch');if(input&&name){input.value=name;input.dispatchEvent(new Event('input',{bubbles:true}))}return}const box=target.closest('.province-directory-cards');if(box&&box.hidden){box.hidden=false;const btn=box.closest('.province-directory-group')?.querySelector('[data-a="toggleProvinceCards"]');if(btn){btn.setAttribute('aria-expanded','true');btn.textContent='Ẩn '+box.querySelectorAll('.temple-entity-card').length+' mục'}}target.classList.add('is-recent-target');target.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>target.classList.remove('is-recent-target'),2400)})}
 const FK='truyenthua-folds';let FC=readStoredJSON(FK,{});
@@ -11503,6 +11636,7 @@ if(Date.now()<carouselSuppressClickUntil&&e.target.closest&&e.target.closest('#h
 const b=e.target.closest&&e.target.closest('[data-a]');
 if(b){const a=b.dataset.a;
 if(a==='toggleTreeSidebar')toggleTreeSidebar();
+else if(a==='sbTab')setSidebarGroupTab(b.dataset.sbGroup,b.dataset.sbTab,{toggle:true});
 else if(a==='toggleRecentEdits')toggleRecentEdits();
 else if(a==='clearRecentEdits')clearRecentEdits();
 else if(a==='toggleSearch')toggleSearch();
@@ -12900,7 +13034,7 @@ if(aux&&aux.items)for(var k in aux.items){try{if(localStorage.getItem(k)===null)
 setTimeout(go,3000);hydrate().catch(function(){T.db=null}).then(go)})();
 </script>
 <script>
-(()=>{const menus=()=>[...document.querySelectorAll('.tool-menu')],submenus=(root=document)=>[...root.querySelectorAll('.tool-submenu')],inSidebar=el=>!!(el&&el.closest('#treeLeftSidebar')),closeSub=(root,except)=>submenus(root).forEach(s=>{if(s!==except)s.open=false}),close=except=>menus().forEach(m=>{if(m!==except){m.open=false;closeSub(m)}}),mouseHover=window.matchMedia('(hover: hover) and (pointer: fine)'),canFlyout=el=>!inSidebar(el)&&mouseHover.matches&&window.innerWidth>=720,timers=new WeakMap();menus().forEach(menu=>{menu.addEventListener('pointerenter',e=>{if(inSidebar(menu)||!mouseHover.matches||e.pointerType==='touch')return;clearTimeout(timers.get(menu));close(menu);menu.open=true});menu.addEventListener('pointerleave',e=>{if(inSidebar(menu)||!mouseHover.matches||e.pointerType==='touch')return;clearTimeout(timers.get(menu));timers.set(menu,setTimeout(()=>{if(!menu.matches(':hover')){menu.open=false;closeSub(menu)}},160))})});submenus().forEach(sub=>{sub.addEventListener('pointerenter',e=>{if(!canFlyout(sub)||e.pointerType==='touch')return;clearTimeout(timers.get(sub));const parent=sub.closest('.tool-menu');if(parent)closeSub(parent,sub);sub.open=true});sub.addEventListener('pointerleave',e=>{if(!canFlyout(sub)||e.pointerType==='touch')return;clearTimeout(timers.get(sub));timers.set(sub,setTimeout(()=>{if(!sub.matches(':hover'))sub.open=false},160))})});document.addEventListener('click',e=>{const subSummary=e.target.closest&&e.target.closest('.tool-submenu>summary');if(subSummary){const sub=subSummary.parentElement,parent=sub.closest('.tool-menu');setTimeout(()=>{if(parent)closeSub(parent,sub);if(canFlyout(sub)&&sub.matches(':hover'))sub.open=true},0);return}const summary=e.target.closest&&e.target.closest('.tool-menu>summary');if(summary){const current=summary.parentElement;setTimeout(()=>{close(current);if(!inSidebar(current)&&mouseHover.matches&&current.matches(':hover'))current.open=true},0);return}const action=e.target.closest&&e.target.closest('.tool-menu-panel [data-a],.tool-menu-panel a.tool-menu-link');if(action){const fromSidebar=inSidebar(action),act=action.dataset.a||'';setTimeout(()=>{const menu=action.closest('.tool-menu');if(menu){menu.open=false;closeSub(menu)}if(fromSidebar&&window.innerWidth<=760&&!['zf','zi','zo','toggleAppTheme'].includes(act)){const sb=document.getElementById('treeLeftSidebar'),bd=document.getElementById('treeSidebarBackdrop'),tg=document.getElementById('treeSidebarToggle');if(sb&&!sb.hidden){const closeBtn=document.querySelector('[data-a="closeTreeSidebar"]');if(closeBtn)closeBtn.click();else if(tg)tg.click();else{sb.hidden=true;if(bd)bd.hidden=true}}} },0);return}if(!(e.target.closest&&e.target.closest('.tool-menu')))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const openSub=submenus().find(s=>s.open);if(openSub){openSub.open=false;openSub.querySelector('summary').focus();return}const open=menus().find(m=>m.open);if(open){open.open=false;open.querySelector('summary').focus()}}})})();
+(()=>{const menus=()=>[...document.querySelectorAll('.tool-menu')],submenus=(root=document)=>[...root.querySelectorAll('.tool-submenu')],inSidebar=el=>!!(el&&el.closest('#treeLeftSidebar')),closeSub=(root,except)=>submenus(root).forEach(s=>{if(s!==except)s.open=false}),close=except=>menus().forEach(m=>{if(m!==except){m.open=false;closeSub(m)}}),mouseHover=window.matchMedia('(hover: hover) and (pointer: fine)'),canFlyout=el=>!inSidebar(el)&&mouseHover.matches&&window.innerWidth>=720,timers=new WeakMap();menus().forEach(menu=>{menu.addEventListener('pointerenter',e=>{if(inSidebar(menu)||!mouseHover.matches||e.pointerType==='touch')return;clearTimeout(timers.get(menu));close(menu);menu.open=true});menu.addEventListener('pointerleave',e=>{if(inSidebar(menu)||!mouseHover.matches||e.pointerType==='touch')return;clearTimeout(timers.get(menu));timers.set(menu,setTimeout(()=>{if(!menu.matches(':hover')){menu.open=false;closeSub(menu)}},160))})});submenus().forEach(sub=>{sub.addEventListener('pointerenter',e=>{if(!canFlyout(sub)||e.pointerType==='touch')return;clearTimeout(timers.get(sub));const parent=sub.closest('.tool-menu,.sb-seg-panel');if(parent)closeSub(parent,sub);sub.open=true});sub.addEventListener('pointerleave',e=>{if(!canFlyout(sub)||e.pointerType==='touch')return;clearTimeout(timers.get(sub));timers.set(sub,setTimeout(()=>{if(!sub.matches(':hover'))sub.open=false},160))})});document.addEventListener('click',e=>{const subSummary=e.target.closest&&e.target.closest('.tool-submenu>summary');if(subSummary){const sub=subSummary.parentElement,parent=sub.closest('.tool-menu,.sb-seg-panel');setTimeout(()=>{if(parent)closeSub(parent,sub);if(canFlyout(sub)&&sub.matches(':hover'))sub.open=true},0);return}const summary=e.target.closest&&e.target.closest('.tool-menu>summary');if(summary){const current=summary.parentElement;setTimeout(()=>{close(current);if(!inSidebar(current)&&mouseHover.matches&&current.matches(':hover'))current.open=true},0);return}const action=e.target.closest&&e.target.closest('.tool-menu-panel [data-a],.tool-menu-panel a.tool-menu-link');if(action){const fromSidebar=inSidebar(action),act=action.dataset.a||'';setTimeout(()=>{const menu=action.closest('.tool-menu');if(menu){menu.open=false;closeSub(menu)}if(fromSidebar&&window.innerWidth<=760&&!['zf','zi','zo','toggleAppTheme','sbTab','clearRecentEdits'].includes(act)){const sb=document.getElementById('treeLeftSidebar'),bd=document.getElementById('treeSidebarBackdrop'),tg=document.getElementById('treeSidebarToggle');if(sb&&!sb.hidden){const closeBtn=document.querySelector('[data-a="closeTreeSidebar"]');if(closeBtn)closeBtn.click();else if(tg)tg.click();else{sb.hidden=true;if(bd)bd.hidden=true}}} },0);return}if(!(e.target.closest&&e.target.closest('.tool-menu')))close()});document.addEventListener('keydown',e=>{const tabBtn=e.target.closest&&e.target.closest('#treeLeftSidebar .sb-seg-tab[role="tab"]');if(tabBtn&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){const list=[...tabBtn.parentElement.querySelectorAll('.sb-seg-tab[role="tab"]')];if(list.length>1){e.preventDefault();const idx=list.indexOf(tabBtn);const nextIdx=e.key==='Home'?0:e.key==='End'?list.length-1:(idx+(e.key==='ArrowRight'?1:-1)+list.length)%list.length;const target=list[nextIdx];target.focus();if(target.getAttribute('aria-selected')!=='true')target.click()}return}if(e.key==='Escape'){const openSub=submenus().find(s=>s.open);if(openSub){openSub.open=false;openSub.querySelector('summary').focus();return}const open=menus().find(m=>m.open);if(open){open.open=false;open.querySelector('summary').focus()}}})})();
 </script>
 </body>
 </html>
