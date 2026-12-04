@@ -27,7 +27,7 @@
   "image": "https://truyen-thua.vercel.app/dharmawheel.png"
 }
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Noto+Serif:wght@500;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script src="/gdrive-auth.js" defer></script>
 <!--APP_META-->
@@ -329,26 +329,93 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 #em .egrid button{padding:12px 8px;font-size:13px}
 #md textarea{height:260px;font:12px monospace}
 body.home .ln,body.home #treeLeftSidebar,body.home #treeSidebarBackdrop,body.home #treeBottomBar,body.home #cv,body.home aside,body.home #visualizationPanel,body.home #navMap,body.home #miniMapRestore,body.home #treeLegend,body.home #legendRestore,body.home #viewOnlyStatus,body.home #headerGDriveBtn{display:none!important}
-body.home .app-header{padding:9px clamp(10px,2vw,22px)}
-body.home .header-main{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
+body.home .app-header{padding:10px clamp(14px,2.4vw,26px)}
+body.home .header-main{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px}
 body.home .header-identity{display:flex;align-items:center;flex:1 1 auto;min-width:0}
-body.home .header-title-wrap{min-width:0;flex:1 1 auto}
-body.home .header-identity h1{max-width:none;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,3.15vw,20px);line-height:1.25}
+body.home .header-title-wrap{min-width:0;flex:1 1 auto;display:flex;align-items:center}
+body.home .header-identity h1{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;max-width:100%;margin:0;white-space:normal;overflow:visible;line-height:1;letter-spacing:0}
+body.home .home-ttl-sub{display:block;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:300;font-size:clamp(11px,1.08vw,13.5px);line-height:1.22;letter-spacing:.015em;color:#0b2a66;white-space:nowrap;margin-left:1px}
+body.home .home-ttl-main{display:block;font-family:"Anton","Impact","Arial Narrow","Be Vietnam Pro",sans-serif;font-weight:400;font-size:clamp(24px,2.45vw,32px);line-height:1.05;letter-spacing:.012em;text-transform:uppercase;color:#398be5;text-shadow:0 1.5px 3px rgba(11,42,102,.12);white-space:nowrap;padding:4px 1px 1px 0;margin-top:-2px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body.home:not(.old-mode):not(.mint-mode):not(.clean-mode) .home-ttl-sub{color:#c6dcf8}
+  :root:not([data-theme="light"]) body.home:not(.old-mode):not(.mint-mode):not(.clean-mode) .home-ttl-main{color:#63aef9;text-shadow:0 2px 6px rgba(0,0,0,.38)}
+}
+:root[data-theme="dark"] body.home:not(.old-mode):not(.mint-mode):not(.clean-mode) .home-ttl-sub{color:#c6dcf8}
+:root[data-theme="dark"] body.home:not(.old-mode):not(.mint-mode):not(.clean-mode) .home-ttl-main{color:#63aef9;text-shadow:0 2px 6px rgba(0,0,0,.38)}
 body.home .header-tail{display:inline-flex;align-items:center;gap:6px;flex:none;margin-left:auto}
-body.home .header-tail .sidebar-quick-bar{width:auto;flex:none;height:34px;padding:2px 4px;gap:4px}
-body.home .header-tail .sidebar-quick-bar>button,body.home .header-tail .sidebar-quick-bar #appThemeToggle{width:40px;min-width:40px;height:28px;padding:0;flex:none}
+.home-tools-wrap{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;z-index:46}
+body.home .header-tail button.home-tools-btn{position:relative;flex:none;width:38px;height:38px;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #00000010;transition:border-color .18s ease,background-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+body.home .header-tail button.home-tools-btn:hover:not(:disabled){border-color:var(--moss);background:var(--soft);color:var(--moss)}
+body.home .header-tail button.home-tools-btn[aria-expanded="true"]{border-color:var(--moss);background:var(--soft);color:var(--moss)}
+body.home .header-tail button.home-tools-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.home-tools-icon{display:block;width:16px;height:16px;flex:none;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+body.home .header-tail button.home-tools-btn[aria-expanded="true"] .home-tools-icon{transform:scale(.94)}
+.home-tools-dot{position:absolute;top:1px;right:1px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--card);pointer-events:none}
+.home-tools-dot.is-danger{background:#c63b2d}
+.home-tools-dot[hidden]{display:none!important}
+.home-tools-popover{position:absolute;top:calc(100% + 8px);right:0;z-index:48;min-width:214px;max-width:min(260px,calc(100vw - 24px));padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 14px 34px rgba(17,24,28,.16),0 2px 8px rgba(17,24,28,.08);transform-origin:top right;opacity:0;transform:translateY(-6px) scale(.96);pointer-events:none;transition:opacity .16s ease,transform .2s cubic-bezier(.22,1,.36,1)}
+.home-tools-popover.is-open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.home-tools-popover[hidden]{display:none!important}
+body.home .home-tools-popover .sidebar-quick-bar,
+body.home.old-mode .home-tools-popover .sidebar-quick-bar,
+body.home.mint-mode .home-tools-popover .sidebar-quick-bar,
+body.home.clean-mode .home-tools-popover .sidebar-quick-bar{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+body.home .home-tools-popover .sidebar-quick-bar>button,
+body.home .home-tools-popover .sidebar-quick-bar #appThemeToggle,
+body.home.old-mode .home-tools-popover .sidebar-quick-bar>button,
+body.home.old-mode .home-tools-popover .sidebar-quick-bar #appThemeToggle,
+body.home.mint-mode .home-tools-popover .sidebar-quick-bar>button,
+body.home.mint-mode .home-tools-popover .sidebar-quick-bar #appThemeToggle,
+body.home.clean-mode .home-tools-popover .sidebar-quick-bar>button,
+body.home.clean-mode .home-tools-popover .sidebar-quick-bar #appThemeToggle{width:100%;min-width:0;height:38px;padding:0 11px;gap:10px;justify-content:flex-start;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);font-size:13px;font-weight:500;box-shadow:none;text-align:left;flex:none}
+body.home .home-tools-popover .sidebar-quick-bar>button:hover,
+body.home .home-tools-popover .sidebar-quick-bar #appThemeToggle:hover{background:var(--soft);border-color:color-mix(in srgb,var(--moss) 32%,var(--line));color:var(--moss)}
+body.home.old-mode .home-tools-popover{border-color:var(--line);box-shadow:var(--old-shadow)}
+body.home.old-mode .home-tools-popover .sidebar-quick-bar>button:hover,
+body.home.old-mode .home-tools-popover .sidebar-quick-bar #appThemeToggle:hover{background:#EFE7DA;border-color:var(--line);color:var(--gold)}
+body.home.mint-mode .home-tools-popover{border-color:#D0DDD1;box-shadow:var(--mint-shadow),var(--mint-inset)}
+body.home.mint-mode .home-tools-popover .sidebar-quick-bar>button:hover,
+body.home.mint-mode .home-tools-popover .sidebar-quick-bar #appThemeToggle:hover{background:#E9EEE6;border-color:#CFDCD1;color:var(--mint-deep);box-shadow:none}
+body.home.clean-mode .home-tools-popover{border-color:var(--line);box-shadow:var(--clean-shadow)}
+body.home.clean-mode .home-tools-popover .sidebar-quick-bar>button:hover,
+body.home.clean-mode .home-tools-popover .sidebar-quick-bar #appThemeToggle:hover{background:var(--clean-hover);border-color:transparent;color:#161619;box-shadow:none}
+body.home .home-tools-popover .quick-bar-lbl{display:inline;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+body.home .home-tools-popover .sidebar-quick-bar #appThemeToggle #appThemeLabel{display:inline-flex;align-items:center;flex:none;font-size:11px;font-weight:500;color:var(--mute);padding:2px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);background:color-mix(in srgb,var(--bg) 72%,var(--card));line-height:1.25}
+body.home .home-tools-popover .sidebar-notif-dot{position:static;margin-left:auto;width:8px;height:8px;flex:none;box-shadow:none}
+body.home .home-tools-popover .sidebar-quick-bar svg,
+body.home .home-tools-popover .sidebar-quick-bar #appThemeToggle svg{width:16px;height:16px;flex:none}
 @media(max-width:760px){
-  body.home .header-tail .sidebar-quick-bar{height:34px;padding:2px 3px;gap:2px}
-  body.home .header-tail .sidebar-quick-bar>button,body.home .header-tail .sidebar-quick-bar #appThemeToggle{width:34px;min-width:34px;height:28px}
+  body.home .app-header{padding:9px 14px}
+  body.home .home-ttl-sub{font-size:clamp(10px,2.5vw,12px)}
+  body.home .home-ttl-main{font-size:clamp(20px,5.6vw,27px)}
+}
+@media(max-width:639px){
+  body.home .header-tail button.home-tools-btn{width:34px;height:34px}
+  .home-tools-icon{width:14.5px;height:14.5px}
+  .home-tools-dot{top:0;right:0;width:7.5px;height:7.5px}
 }
 @media(max-width:480px){
-  body.home .app-header{padding:8px 10px}
-  body.home .header-main{gap:6px}
-  body.home .header-identity h1{font-size:clamp(10.5px,3.1vw,14px);letter-spacing:-0.015em}
-  body.home .header-tail .sidebar-quick-bar{height:32px;padding:2px 3px;gap:2px}
-  body.home .header-tail .sidebar-quick-bar>button,body.home .header-tail .sidebar-quick-bar #appThemeToggle{width:30px;min-width:30px;height:26px}
-  body.home .header-tail .sidebar-quick-bar svg,body.home .header-tail .sidebar-quick-bar #appThemeToggle svg{width:14px;height:14px}
-  body.home .header-tail .sidebar-notif-dot{top:3px;right:calc(50% - 9px)}
+  body.home .app-header{padding:8px 12px}
+  body.home .header-main{gap:8px}
+  body.home .home-ttl-sub{font-size:clamp(9.5px,2.65vw,11px)}
+  body.home .home-ttl-main{font-size:clamp(17.5px,5.6vw,23px);letter-spacing:.008em}
+  .home-tools-popover{min-width:202px;top:calc(100% + 7px)}
+  body.home .home-tools-popover .sidebar-quick-bar>button,
+  body.home .home-tools-popover .sidebar-quick-bar #appThemeToggle,
+  body.home.old-mode .home-tools-popover .sidebar-quick-bar>button,
+  body.home.old-mode .home-tools-popover .sidebar-quick-bar #appThemeToggle,
+  body.home.mint-mode .home-tools-popover .sidebar-quick-bar>button,
+  body.home.mint-mode .home-tools-popover .sidebar-quick-bar #appThemeToggle,
+  body.home.clean-mode .home-tools-popover .sidebar-quick-bar>button,
+  body.home.clean-mode .home-tools-popover .sidebar-quick-bar #appThemeToggle{height:40px;padding:0 12px;font-size:13.5px}
+}
+@media(max-width:360px){
+  body.home .app-header{padding:7px 10px}
+  body.home .home-ttl-sub{font-size:9px}
+  body.home .home-ttl-main{font-size:16.5px;letter-spacing:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .home-tools-popover,.home-tools-icon,body.home .header-tail button.home-tools-btn{transition:none!important}
 }
 body:not(.home):not(.presentation-mode) .app-header{padding:7px clamp(10px,2vw,22px)}
 body:not(.home):not(.presentation-mode) .header-main{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px}
@@ -414,7 +481,7 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
 .sidebar-quick-bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;gap:4px;height:34px;padding:2px 4px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:8px;background:color-mix(in srgb,var(--bg) 58%,var(--card));width:100%;min-width:0;box-sizing:border-box}
 .sidebar-icon-btn,.sidebar-quick-bar #appThemeToggle,.sidebar-quick-bar #viewOnlyStatus{position:relative;width:100%;min-width:0;height:28px;padding:0;gap:0;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 .sidebar-quick-bar #viewOnlyStatus[hidden]{display:none!important}
-.sidebar-quick-bar #appThemeToggle #appThemeLabel{display:none}
+.sidebar-quick-bar #appThemeToggle #appThemeLabel,.quick-bar-lbl{display:none}
 .sidebar-icon-btn:hover,.sidebar-quick-bar #appThemeToggle:hover{border-color:var(--moss);background:var(--soft);color:var(--moss)}
 .sidebar-icon-btn:focus-visible,.sidebar-quick-bar #appThemeToggle:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .sidebar-icon-btn svg,.sidebar-quick-bar #appThemeToggle svg,.sidebar-quick-bar #viewOnlyStatus svg{display:block;flex:none;width:15px;height:15px}
@@ -1728,11 +1795,18 @@ body.old-mode #hometownSearch{
 body.old-mode .header-primary button.header-export-btn,
 body.old-mode .header-primary button.header-reference-btn,
 body.old-mode .header-identity>[data-a="home"],
-body.old-mode .tree-sidebar-toggle{
+body.old-mode .tree-sidebar-toggle,
+body.old-mode.home .header-tail button.home-tools-btn{
   border-radius:999px;
   background:var(--card);
   border-color:color-mix(in srgb,var(--old-latte) 62%,var(--line));
   box-shadow:var(--old-shadow-sm);
+}
+body.old-mode.home .header-tail button.home-tools-btn:hover:not(:disabled),
+body.old-mode.home .header-tail button.home-tools-btn[aria-expanded="true"]{
+  background:var(--old-cream);
+  border-color:var(--gold);
+  color:var(--gold);
 }
 body.old-mode .header-primary button.quick-create-btn{
   border-color:var(--gold);
@@ -2214,11 +2288,18 @@ body.mint-mode #hometownSearch{
 body.mint-mode .header-primary button.header-export-btn,
 body.mint-mode .header-primary button.header-reference-btn,
 body.mint-mode .header-identity>[data-a="home"],
-body.mint-mode .tree-sidebar-toggle{
+body.mint-mode .tree-sidebar-toggle,
+body.mint-mode.home .header-tail button.home-tools-btn{
   border-radius:999px;
   background:var(--card);
   border-color:#D0DDD1;
   box-shadow:var(--mint-shadow-sm),var(--mint-inset);
+}
+body.mint-mode.home .header-tail button.home-tools-btn:hover:not(:disabled),
+body.mint-mode.home .header-tail button.home-tools-btn[aria-expanded="true"]{
+  background:var(--mint-pill);
+  border-color:var(--moss);
+  color:var(--mint-deep);
 }
 body.mint-mode .header-primary button.quick-create-btn{
   border-color:var(--moss);
@@ -2708,6 +2789,7 @@ body.clean-mode .header-primary .search-wrap:not(.is-open),
 body.clean-mode .header-primary button.header-export-btn,
 body.clean-mode .header-identity>[data-a="home"],
 body.clean-mode .tree-sidebar-toggle,
+body.clean-mode.home .header-tail button.home-tools-btn,
 body.clean-mode .hm-nav-btn,
 body.clean-mode .note-row-delete{
   border-radius:999px;
@@ -2720,10 +2802,12 @@ body.clean-mode .header-primary .search-wrap:not(.is-open):hover,
 body.clean-mode .header-primary button.header-export-btn:hover:not(:disabled),
 body.clean-mode .header-identity>[data-a="home"]:hover,
 body.clean-mode .tree-sidebar-toggle:hover,
+body.clean-mode.home .header-tail button.home-tools-btn:hover:not(:disabled),
 body.clean-mode .hm-nav-btn:hover:not(:disabled){
   background:#FFFFFF;
   background-image:none;
   border-color:#BFC0CA;
+  color:#161619;
   box-shadow:0 3px 10px rgba(17,17,22,.08);
 }
 body.clean-mode .header-primary button.quick-create-btn{
@@ -3108,6 +3192,7 @@ body:not(.home):not(.presentation-mode) .header-primary button.header-reference-
 .header-primary button.header-reference-btn,
 .hm-nav-btn,
 .note-row-delete,
+body.home .header-tail button.home-tools-btn,
 body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
 body.old-mode .tree-sidebar-toggle,
 body.mint-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
@@ -3152,6 +3237,8 @@ body:not(.home):not(.presentation-mode) .header-primary button.header-reference-
 body button.header-reference-btn.header-reference-btn:hover:not(:disabled),
 body button.hm-nav-btn:hover:not(:disabled),
 body button.note-row-delete:hover:not(:disabled),
+body.home .header-tail button.home-tools-btn:hover:not(:disabled),
+body.home .header-tail button.home-tools-btn[aria-expanded="true"],
 body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
 body.old-mode .tree-sidebar-toggle:hover,
 body.mint-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
@@ -3163,6 +3250,14 @@ body.clean-mode .tree-sidebar-toggle:hover{
     inset 0 1px 0 var(--btn-c-edge),
     inset 0 0 0 2.5px var(--btn-c-bezel),
     inset 0 0 0 3.7px color-mix(in srgb,var(--moss) 58%,var(--line)),
+    var(--btn-c-shadow-hv);
+}
+body.old-mode.home .header-tail button.home-tools-btn:hover:not(:disabled),
+body.old-mode.home .header-tail button.home-tools-btn[aria-expanded="true"]{
+  box-shadow:
+    inset 0 1px 0 var(--btn-c-edge),
+    inset 0 0 0 2.5px var(--btn-c-bezel),
+    inset 0 0 0 3.7px color-mix(in srgb,var(--gold) 64%,var(--line)),
     var(--btn-c-shadow-hv);
 }
 /* Nút + tạo mới nhanh: giữ đúng màu xanh lá đậm / gold (old) / moss (mint) & trạng thái mở */
@@ -3239,6 +3334,7 @@ body button.note-row-delete:hover:not(:disabled){
 .hm-nav-btn:active:not(:disabled),
 body:not(.home):not(.presentation-mode) .header-primary button.header-export-btn:active:not(:disabled),
 body:not(.home):not(.presentation-mode) .header-primary button.header-reference-btn:active:not(:disabled),
+body.home .header-tail button.home-tools-btn:active:not(:disabled),
 .note-row-delete:active:not(:disabled),
 body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:active:not(:disabled),
 body.old-mode .tree-sidebar-toggle:active:not(:disabled),
@@ -3261,6 +3357,7 @@ body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn:
   body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn,
   body:not(.home):not(.presentation-mode) .header-primary button.header-export-btn,
   body:not(.home):not(.presentation-mode) .header-primary button.header-reference-btn,
+  body.home .header-tail button.home-tools-btn,
   body.old-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
   body.old-mode .tree-sidebar-toggle,
   body.mint-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
@@ -3270,6 +3367,22 @@ body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn:
       inset 0 0 0 1.8px var(--btn-c-bezel),
       inset 0 0 0 2.9px var(--btn-c-ring),
       var(--btn-c-shadow);
+  }
+  body.home .header-tail button.home-tools-btn:hover:not(:disabled),
+  body.home .header-tail button.home-tools-btn[aria-expanded="true"]{
+    box-shadow:
+      inset 0 1px 0 var(--btn-c-edge),
+      inset 0 0 0 1.8px var(--btn-c-bezel),
+      inset 0 0 0 2.9px color-mix(in srgb,var(--moss) 58%,var(--line)),
+      var(--btn-c-shadow-hv);
+  }
+  body.old-mode.home .header-tail button.home-tools-btn:hover:not(:disabled),
+  body.old-mode.home .header-tail button.home-tools-btn[aria-expanded="true"]{
+    box-shadow:
+      inset 0 1px 0 var(--btn-c-edge),
+      inset 0 0 0 1.8px var(--btn-c-bezel),
+      inset 0 0 0 2.9px color-mix(in srgb,var(--gold) 64%,var(--line)),
+      var(--btn-c-shadow-hv);
   }
   body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn[aria-expanded="true"],
   body.old-mode .header-primary button.quick-create-btn[aria-expanded="true"],
@@ -3452,7 +3565,8 @@ body.clean-mode .header-primary button.header-export-btn,
 body.clean-mode .hm-nav-btn,
 body.clean-mode .note-row-delete,
 body.clean-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"],
-body.clean-mode .tree-sidebar-toggle{
+body.clean-mode .tree-sidebar-toggle,
+body.clean-mode.home .header-tail button.home-tools-btn{
   background:var(--card);
   background-image:none;
   border:1px solid var(--line);
@@ -3463,11 +3577,25 @@ body.clean-mode .header-primary button.header-export-btn:hover:not(:disabled),
 body.clean-mode .hm-nav-btn:hover:not(:disabled),
 body.clean-mode:not(.home):not(.presentation-mode) .header-identity>[data-a="home"]:hover,
 body.clean-mode .tree-sidebar-toggle:hover,
-body.clean-mode .tree-sidebar-toggle[aria-expanded="true"]{
+body.clean-mode .tree-sidebar-toggle[aria-expanded="true"],
+body.clean-mode.home .header-tail button.home-tools-btn:hover:not(:disabled){
   background:#FFFFFF;
   background-image:none;
   border-color:#BFC0CA;
+  color:#161619;
   box-shadow:0 3px 10px rgba(17,17,22,.08);
+}
+body.clean-mode.home .header-tail button.home-tools-btn[aria-expanded="true"]{
+  background:var(--clean-pill);
+  background-image:none;
+  border-color:var(--clean-pill);
+  color:#FFFFFF;
+  box-shadow:0 4px 14px rgba(17,17,22,.18);
+}
+body.clean-mode.home .header-tail button.home-tools-btn:active:not(:disabled){
+  transform:translateY(1px);
+  background-image:none;
+  box-shadow:var(--clean-shadow-sm);
 }
 body.clean-mode .header-primary button.quick-create-btn,
 body.clean-mode:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn{
@@ -3545,7 +3673,7 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 8H3.8M7.6 4.2L3.8 8l3.8 3.8"/></svg>
     </button>
     <div class="header-title-wrap">
-      <h1 id="ttl">Công cụ biên tập Truyền thừa Tông môn</h1>
+      <h1 id="ttl"><span class="home-ttl-sub">Công cụ biên tập</span><span class="home-ttl-main">TRUYỀN THỪA TÔNG MÔN</span></h1>
       <div class="header-meta-group ln">
         <span class="stat" id="st"></span>
       </div>
@@ -3600,22 +3728,34 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
     </div>
   </div>
   <div class="header-tail">
-    <div id="sidebarQuickBar" class="sidebar-quick-bar" role="toolbar" aria-label="Tiện ích nhanh">
-      <button type="button" id="guideQuickBtn" class="sidebar-icon-btn" data-a="openGuide" title="Hướng dẫn sử dụng" aria-label="Hướng dẫn sử dụng">
-        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.3v3.5"/><circle cx="8" cy="4.9" r=".7" fill="currentColor" stroke="none"/></svg>
+    <div id="homeToolsWrap" class="home-tools-wrap">
+      <button type="button" id="homeToolsBtn" class="home-tools-btn" data-a="toggleHomeTools" aria-expanded="false" aria-haspopup="true" aria-controls="homeToolsPopover" title="Tiện ích nhanh" aria-label="Mở tiện ích nhanh">
+        <svg class="home-tools-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1"/><rect x="9.2" y="9.2" width="4.6" height="4.6" rx="1"/></svg>
+        <span id="homeToolsNotifDot" class="home-tools-dot" hidden aria-hidden="true"></span>
       </button>
-      <button type="button" id="appThemeToggle" class="theme-picker-btn" data-a="toggleAppTheme" title="Đổi giao diện (Mặc định / old / mint / clean)" aria-label="Đổi giao diện">
-        <svg class="theme-picker-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12h1.2a1.6 1.6 0 0 0 1.6-1.6c0-.4-.16-.8-.42-1.08a1.5 1.5 0 0 1 1.12-2.52H12A2 2 0 0 0 14 6.8 4.8 4.8 0 0 0 8 2Z"/><circle cx="5.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="8" cy="5.2" r=".8" fill="currentColor" stroke="none"/><circle cx="10.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="5.2" cy="9.4" r=".8" fill="currentColor" stroke="none"/></svg>
-        <span id="appThemeLabel">Mặc định</span>
-      </button>
-      <button type="button" id="viewOnlyStatus" class="view-only-status" data-a="setLinePassword" hidden></button>
-      <button type="button" id="notifQuickBtn" class="sidebar-icon-btn" data-a="openNotifs" title="Thông báo lưu trữ &amp; sao lưu" aria-label="Thông báo lưu trữ và sao lưu">
-        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 6.6a3.7 3.7 0 0 1 7.4 0c0 3 1.2 4.3 1.7 4.9H2.6c.5-.6 1.7-1.9 1.7-4.9Z"/><path d="M6.6 13.2a1.5 1.5 0 0 0 2.8 0"/></svg>
-        <span id="notifAlertDot" class="sidebar-notif-dot" hidden aria-hidden="true"></span>
-      </button>
-      <button type="button" id="settingsQuickBtn" class="sidebar-icon-btn" data-a="openSettings" title="Cài đặt &amp; lịch sao lưu" aria-label="Cài đặt và lịch sao lưu">
-        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M12.9 9.7a1.1 1.1 0 0 0 .22 1.21l.04.04a1.33 1.33 0 1 1-1.88 1.88l-.04-.04a1.1 1.1 0 0 0-1.21-.22 1.1 1.1 0 0 0-.67 1.01v.12a1.33 1.33 0 1 1-2.66 0v-.06a1.1 1.1 0 0 0-.72-1.01 1.1 1.1 0 0 0-1.21.22l-.04.04a1.33 1.33 0 1 1-1.88-1.88l.04-.04a1.1 1.1 0 0 0 .22-1.21 1.1 1.1 0 0 0-1.01-.67h-.12a1.33 1.33 0 1 1 0-2.66h.06a1.1 1.1 0 0 0 1.01-.72 1.1 1.1 0 0 0-.22-1.21l-.04-.04a1.33 1.33 0 1 1 1.88-1.88l.04.04a1.1 1.1 0 0 0 1.21.22h.05a1.1 1.1 0 0 0 .67-1.01v-.12a1.33 1.33 0 1 1 2.66 0v.06a1.1 1.1 0 0 0 .67 1.01 1.1 1.1 0 0 0 1.21-.22l.04-.04a1.33 1.33 0 1 1 1.88 1.88l-.04.04a1.1 1.1 0 0 0-.22 1.21v.05a1.1 1.1 0 0 0 1.01.67h.12a1.33 1.33 0 1 1 0 2.66h-.06a1.1 1.1 0 0 0-1.01.67Z"/></svg>
-      </button>
+      <div id="homeToolsPopover" class="home-tools-popover" role="region" aria-label="Tiện ích nhanh" hidden>
+        <div id="sidebarQuickBar" class="sidebar-quick-bar" role="toolbar" aria-label="Tiện ích nhanh">
+          <button type="button" id="guideQuickBtn" class="sidebar-icon-btn" data-a="openGuide" title="Hướng dẫn sử dụng" aria-label="Hướng dẫn sử dụng">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.3v3.5"/><circle cx="8" cy="4.9" r=".7" fill="currentColor" stroke="none"/></svg>
+            <span class="quick-bar-lbl">Hướng dẫn</span>
+          </button>
+          <button type="button" id="appThemeToggle" class="theme-picker-btn" data-a="toggleAppTheme" title="Đổi giao diện (Mặc định / old / mint / clean)" aria-label="Đổi giao diện">
+            <svg class="theme-picker-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12h1.2a1.6 1.6 0 0 0 1.6-1.6c0-.4-.16-.8-.42-1.08a1.5 1.5 0 0 1 1.12-2.52H12A2 2 0 0 0 14 6.8 4.8 4.8 0 0 0 8 2Z"/><circle cx="5.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="8" cy="5.2" r=".8" fill="currentColor" stroke="none"/><circle cx="10.4" cy="6.6" r=".8" fill="currentColor" stroke="none"/><circle cx="5.2" cy="9.4" r=".8" fill="currentColor" stroke="none"/></svg>
+            <span class="quick-bar-lbl">Giao diện</span>
+            <span id="appThemeLabel">Mặc định</span>
+          </button>
+          <button type="button" id="viewOnlyStatus" class="view-only-status" data-a="setLinePassword" hidden></button>
+          <button type="button" id="notifQuickBtn" class="sidebar-icon-btn" data-a="openNotifs" title="Thông báo lưu trữ &amp; sao lưu" aria-label="Thông báo lưu trữ và sao lưu">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 6.6a3.7 3.7 0 0 1 7.4 0c0 3 1.2 4.3 1.7 4.9H2.6c.5-.6 1.7-1.9 1.7-4.9Z"/><path d="M6.6 13.2a1.5 1.5 0 0 0 2.8 0"/></svg>
+            <span class="quick-bar-lbl">Thông báo</span>
+            <span id="notifAlertDot" class="sidebar-notif-dot" hidden aria-hidden="true"></span>
+          </button>
+          <button type="button" id="settingsQuickBtn" class="sidebar-icon-btn" data-a="openSettings" title="Cài đặt &amp; lịch sao lưu" aria-label="Cài đặt và lịch sao lưu">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M12.9 9.7a1.1 1.1 0 0 0 .22 1.21l.04.04a1.33 1.33 0 1 1-1.88 1.88l-.04-.04a1.1 1.1 0 0 0-1.21-.22 1.1 1.1 0 0 0-.67 1.01v.12a1.33 1.33 0 1 1-2.66 0v-.06a1.1 1.1 0 0 0-.72-1.01 1.1 1.1 0 0 0-1.21.22l-.04.04a1.33 1.33 0 1 1-1.88-1.88l.04-.04a1.1 1.1 0 0 0 .22-1.21 1.1 1.1 0 0 0-1.01-.67h-.12a1.33 1.33 0 1 1 0-2.66h.06a1.1 1.1 0 0 0 1.01-.72 1.1 1.1 0 0 0-.22-1.21l-.04-.04a1.33 1.33 0 1 1 1.88-1.88l.04.04a1.1 1.1 0 0 0 1.21.22h.05a1.1 1.1 0 0 0 .67-1.01v-.12a1.33 1.33 0 1 1 2.66 0v.06a1.1 1.1 0 0 0 .67 1.01 1.1 1.1 0 0 0 1.21-.22l.04-.04a1.33 1.33 0 1 1 1.88 1.88l-.04.04a1.1 1.1 0 0 0-.22 1.21v.05a1.1 1.1 0 0 0 1.01.67h.12a1.33 1.33 0 1 1 0 2.66h-.06a1.1 1.1 0 0 0-1.01.67Z"/></svg>
+            <span class="quick-bar-lbl">Cài đặt</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -3995,7 +4135,11 @@ function toggleTreeBottomBar(){treeBottomBarOpen=!treeBottomBarOpen;try{localSto
 function syncTreeBottomBarMetrics(){const bar=$('#treeBottomBar'),barActive=!!bar&&!bar.hidden&&!document.body.classList.contains('home')&&!document.body.classList.contains('presentation-mode'),bh=barActive?Math.ceil(bar.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--tree-bottom-bar-h',bh+'px');const sb=$('#treeLeftSidebar'),sbDocked=!!sb&&!sb.hidden&&window.innerWidth>760&&!document.body.classList.contains('home')&&!document.body.classList.contains('presentation-mode'),sw=sbDocked?Math.ceil(sb.getBoundingClientRect().width):0;document.documentElement.style.setProperty('--tree-left-sidebar-w',sw+'px');const pn=$('#pn'),pnDocked=!!pn&&pn.classList.contains('open')&&window.innerWidth>=760&&!document.body.classList.contains('home')&&!document.body.classList.contains('presentation-mode'),rw=pnDocked?Math.ceil(pn.getBoundingClientRect().width):0;document.documentElement.style.setProperty('--tree-right-panel-w',rw+'px')}
 function setTreeSidebarOpen(open){const active=!!cur&&!document.body.classList.contains('home')&&!presentationMode;treeSidebarOpen=!!(open&&active);const sidebar=$('#treeLeftSidebar'),backdrop=$('#treeSidebarBackdrop'),toggle=$('#treeSidebarToggle');if(sidebar)sidebar.hidden=!treeSidebarOpen;if(backdrop)backdrop.hidden=!treeSidebarOpen;if(toggle){toggle.setAttribute('aria-expanded',String(treeSidebarOpen));toggle.title=treeSidebarOpen?'Đóng thanh công cụ bên trái':'Mở thanh công cụ bên trái'}syncTreeBottomBarMetrics();requestAnimationFrame(syncTreeBottomBarMetrics)}
 function toggleTreeSidebar(){setTreeSidebarOpen(!treeSidebarOpen)}
-function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),sidebarToggle=$('#treeSidebarToggle'),bottomBar=$('#treeBottomBar'),headerMain=$('.header-main'),sidebarBody=$('#treeSidebarBody'),headerTail=$('.header-tail'),quickBar=$('#sidebarQuickBar')||$('.sidebar-quick-bar'),guideBtn=$('#guideQuickBtn'),notifBtn=$('#notifQuickBtn'),canvasTools=$('.header-canvas-tools'),zoomControls=canvasTools?.querySelector('.zoom-controls'),gdriveBtn=$('#headerGDriveBtn'),themeBtn=$('#appThemeToggle'),lockBtn=$('#viewOnlyStatus');if(sidebarToggle)sidebarToggle.hidden=!active;if(bottomBar)bottomBar.hidden=!active;if(quickBar){const anchor=notifBtn&&notifBtn.parentElement===quickBar?notifBtn:null;if(themeBtn&&(themeBtn.parentElement!==quickBar||themeBtn.previousElementSibling!==guideBtn))quickBar.insertBefore(themeBtn,anchor);if(lockBtn&&(lockBtn.parentElement!==quickBar||lockBtn.previousElementSibling!==themeBtn))quickBar.insertBefore(lockBtn,anchor)}if(gdriveBtn&&canvasTools&&zoomControls&&gdriveBtn.parentElement!==canvasTools)canvasTools.insertBefore(gdriveBtn,zoomControls);if(active){if(sidebarBody&&quickBar&&quickBar.parentElement!==sidebarBody)sidebarBody.insertBefore(quickBar,sidebarBody.firstChild);if(headerTail)headerTail.hidden=true;const color=$('#treeColorMode'),size=$('#cardSizeMode'),thresh=$('#siblingGroupThreshold');if(color)color.value=treeColorMode;if(size)size.value=cardSizeMode;if(thresh)thresh.value=String(siblingGroupThreshold);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI()}else{closeAllToolMenus();setQuickCreateOpen(false,true);setSearchOpen(false);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI(false);if(lockBtn)lockBtn.hidden=true;if(headerTail){headerTail.hidden=false;if(quickBar&&quickBar.parentElement!==headerTail)headerTail.appendChild(quickBar);if(headerMain&&headerTail.parentElement!==headerMain)headerMain.appendChild(headerTail)}}if(!active)treeSidebarOpen=false;setTreeSidebarOpen(active&&treeSidebarOpen);syncTreeBottomBarState()}
+let homeToolsOpen=false,homeToolsCloseTimer=null;
+function setHomeHeading(){const el=$('#ttl');if(el)el.innerHTML='<span class="home-ttl-sub">Công cụ biên tập</span><span class="home-ttl-main">TRUYỀN THỪA TÔNG MÔN</span>'}
+function setHomeToolsOpen(open,immediate=false){const active=document.body.classList.contains('home')&&!presentationMode,next=!!(open&&active);homeToolsOpen=next;if(homeToolsCloseTimer){clearTimeout(homeToolsCloseTimer);homeToolsCloseTimer=null}const btn=$('#homeToolsBtn'),pop=$('#homeToolsPopover');if(btn){btn.setAttribute('aria-expanded',String(next));const label=next?'Đóng tiện ích nhanh':'Mở tiện ích nhanh';btn.setAttribute('aria-label',label)}if(!pop)return;if(next){pop.hidden=false;if(immediate){pop.classList.add('is-open')}else{void pop.offsetWidth;requestAnimationFrame(()=>{if(homeToolsOpen)pop.classList.add('is-open')})}}else{pop.classList.remove('is-open');if(immediate){pop.hidden=true}else{homeToolsCloseTimer=setTimeout(()=>{if(!homeToolsOpen)pop.hidden=true;homeToolsCloseTimer=null},200)}}}
+function toggleHomeTools(){setHomeToolsOpen(!homeToolsOpen)}
+function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),sidebarToggle=$('#treeSidebarToggle'),bottomBar=$('#treeBottomBar'),headerMain=$('.header-main'),sidebarBody=$('#treeSidebarBody'),headerTail=$('.header-tail'),homeToolsPop=$('#homeToolsPopover'),quickBar=$('#sidebarQuickBar')||$('.sidebar-quick-bar'),guideBtn=$('#guideQuickBtn'),notifBtn=$('#notifQuickBtn'),canvasTools=$('.header-canvas-tools'),zoomControls=canvasTools?.querySelector('.zoom-controls'),gdriveBtn=$('#headerGDriveBtn'),themeBtn=$('#appThemeToggle'),lockBtn=$('#viewOnlyStatus');if(sidebarToggle)sidebarToggle.hidden=!active;if(bottomBar)bottomBar.hidden=!active;if(quickBar){const anchor=notifBtn&&notifBtn.parentElement===quickBar?notifBtn:null;if(themeBtn&&(themeBtn.parentElement!==quickBar||themeBtn.previousElementSibling!==guideBtn))quickBar.insertBefore(themeBtn,anchor);if(lockBtn&&(lockBtn.parentElement!==quickBar||lockBtn.previousElementSibling!==themeBtn))quickBar.insertBefore(lockBtn,anchor)}if(gdriveBtn&&canvasTools&&zoomControls&&gdriveBtn.parentElement!==canvasTools)canvasTools.insertBefore(gdriveBtn,zoomControls);if(active){setHomeToolsOpen(false,true);if(sidebarBody&&quickBar&&quickBar.parentElement!==sidebarBody)sidebarBody.insertBefore(quickBar,sidebarBody.firstChild);if(headerTail)headerTail.hidden=true;const color=$('#treeColorMode'),size=$('#cardSizeMode'),thresh=$('#siblingGroupThreshold');if(color)color.value=treeColorMode;if(size)size.value=cardSizeMode;if(thresh)thresh.value=String(siblingGroupThreshold);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI()}else{closeAllToolMenus();setQuickCreateOpen(false,true);setSearchOpen(false);setHomeToolsOpen(false,true);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI(false);if(lockBtn)lockBtn.hidden=true;if(headerTail){headerTail.hidden=false;const quickHost=homeToolsPop||headerTail;if(quickBar&&quickBar.parentElement!==quickHost)quickHost.appendChild(quickBar);if(headerMain&&headerTail.parentElement!==headerMain)headerMain.appendChild(headerTail)}}if(!active)treeSidebarOpen=false;setTreeSidebarOpen(active&&treeSidebarOpen);syncTreeBottomBarState()}
 syncTreeBottomBarState();
 if(window.ResizeObserver){const chromeRo=new ResizeObserver(()=>syncTreeBottomBarMetrics());if($('#treeBottomBar'))chromeRo.observe($('#treeBottomBar'));if($('#treeLeftSidebar'))chromeRo.observe($('#treeLeftSidebar'));if($('#pn'))chromeRo.observe($('#pn'))}
 window.addEventListener('resize',syncTreeBottomBarMetrics);
@@ -5842,6 +5986,9 @@ async function refreshNotifBadge(){
     dot.hidden=!actionable.length;
     dot.classList.toggle('is-danger',hasDanger);
     btn.title=actionable.length?`Thông báo lưu trữ & sao lưu (${actionable.length} mục cần chú ý)`:'Thông báo lưu trữ & sao lưu (ổn định)';
+    const hDot=$('#homeToolsNotifDot'),hBtn=$('#homeToolsBtn');
+    if(hDot){hDot.hidden=!actionable.length;hDot.classList.toggle('is-danger',hasDanger)}
+    if(hBtn){hBtn.title=actionable.length?`Tiện ích nhanh (${actionable.length} thông báo cần chú ý)`:'Tiện ích nhanh'}
   }catch(e){}
 }
 function bindNotifStorageHover(root){
@@ -9976,16 +10123,16 @@ else if(a==='chooseGroupedChild'){const parentId=b.dataset.parent,childId=b.data
 else if(a==='collapseGroupedChild'){delete expandedGroupedChild[b.dataset.parent];closeSiblingGroup();draw();toast('Đã thu gọn nhánh đã chọn')}
 else if(a==='info'){setQuickCreateOpen(false);openInfo()}
 else if(a==='toggleAppTheme'){const nextTheme=APP_THEMES[(APP_THEMES.indexOf(appTheme)+1)%APP_THEMES.length];setAppTheme(nextTheme);b.blur()}
-else if(a==='openGuide'){openGuideModal()}
+else if(a==='openGuide'){setHomeToolsOpen(false);openGuideModal()}
 else if(a==='closeGuide'){$('#guidem')?.classList.remove('open');scheduleAZTourSync()}
 else if(a==='startAZTour'||a==='startAZTourFromSettings'){startAZTour(0,{auto:false})}
 else if(a==='azTourPrev'){if(azTourState.step>0)startAZTour(azTourState.step-1,{auto:azTourState.auto})}
 else if(a==='azTourNext'){if(azTourState.step<AZ_TOUR_STEPS.length-1)startAZTour(azTourState.step+1,{auto:azTourState.auto});else stopAZTour(true)}
 else if(a==='azTourToggleCollapse'){azTourState.collapsed=!azTourState.collapsed;scheduleAZTourSync()}
 else if(a==='azTourClose'){stopAZTour(true)}
-else if(a==='openNotifs'){openNotifModal()}
+else if(a==='openNotifs'){setHomeToolsOpen(false);openNotifModal()}
 else if(a==='closeNotifs'){$('#notifm')?.classList.remove('open');scheduleAZTourSync()}
-else if(a==='openSettings'){openSettingsModal()}
+else if(a==='openSettings'){setHomeToolsOpen(false);openSettingsModal()}
 else if(a==='closeSettings'){$('#settingm')?.classList.remove('open');scheduleAZTourSync()}
 else if(a==='notifDownloadBackup'){if(cur)save();downloadJSON()}
 else if(a==='notifCreateSnapshot'){createRecoveryPoint('Bản sao lưu thủ công').then(()=>{toast('Đã tạo điểm khôi phục');if($('#notifm')?.classList.contains('open'))renderNotifModal();if($('#settingm')?.classList.contains('open'))renderSettingsModal()}).catch(err=>toast('Không tạo được điểm khôi phục: '+err.message,'err'))}
@@ -10922,8 +11069,8 @@ function homeDraw(){
 }
 window.addEventListener('resize',syncHomeCarouselNav,{passive:true});
 document.addEventListener('input',e=>{if(e.target?.id==='hmLineSearch')applyHomeLineFilter(e.target.value,false)});
-function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;cancelHomeMiniQueue();setQuickCreateOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter={generation:'',site:'',liveness:'',reliability:'',rank:'',degree:'',country:'',admin:'',branch:''};pathMode=false;q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
-function goHome(){setQuickCreateOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));$('#ttl').textContent='Công cụ biên tập Truyền thừa Tông môn';homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
+function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;cancelHomeMiniQueue();setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter={generation:'',site:'',liveness:'',reliability:'',rank:'',degree:'',country:'',admin:'',branch:''};pathMode=false;q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
+function goHome(){setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#fm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
 let ldArm=null,le=null;
 function duplicateLine(id,openCopy){
   const source=LN.find(l=>l.id===id);if(!source){toast('Không tìm thấy dòng cần nhân đôi','err');return}if(!requireLineUnlocked(id))return
@@ -10950,6 +11097,7 @@ else if(a==='toggleSearch')toggleSearch();
 else if(a==='clearSearch')clearSearchQuery(true);
 else if(a==='closeSearch')closeSearchAndReset();
 else if(a==='toggleQuickCreate'){toggleQuickCreate();scheduleAZTourSync()}
+else if(a==='toggleHomeTools'){toggleHomeTools()}
 else if(a==='toggleTreeBottomBar')toggleTreeBottomBar();
 else if(a==='closeTreeSidebar')setTreeSidebarOpen(false);
 else if(a==='openChangelog')openChangelogModal();
@@ -11061,6 +11209,7 @@ document.addEventListener('click',e=>{
   if(searchBox&&!searchBox.hidden&&!e.target.closest('#searchResults,#searchWrap,#headerSearchRow,#pn')&&!MODAL_CLOSE_SPECS.some(([id])=>$('#'+id)?.classList.contains('open'))){searchBox.hidden=true}
   if(searchOpen&&!e.target.closest('#searchWrap,#headerSearchRow,#searchResults'))setSearchOpen(false);
   if(quickCreateOpen&&!e.target.closest('#quickCreateWrap'))setQuickCreateOpen(false);
+  if(homeToolsOpen&&!e.target.closest('#homeToolsWrap'))setHomeToolsOpen(false);
   const templeMenu=$('#vizTempleMenu'),templeList=$('#vizTempleMenuList');
   if(templeMenu&&templeList&&!templeList.hidden&&!e.target.closest('#vizTempleMenu')){templeList.hidden=true;templeMenu.classList.remove('is-open');templeMenu.querySelector('[data-a="toggleTempleMenu"]')?.setAttribute('aria-expanded','false')}
   const pCardMenu=$('#personCardExportMenu');
@@ -11087,6 +11236,7 @@ document.addEventListener('keydown',e=>{
   const templeList=$('#vizTempleMenuList');
   if(templeList&&!templeList.hidden){e.preventDefault();templeList.hidden=true;$('#vizTempleMenu')?.classList.remove('is-open');const btn=$('#vizTempleMenu [data-a="toggleTempleMenu"]');if(btn){btn.setAttribute('aria-expanded','false');btn.focus()}return}
   if(quickCreateOpen){e.preventDefault();setQuickCreateOpen(false);$('#quickCreateBtn')?.focus();scheduleAZTourSync();return}
+  if(homeToolsOpen){e.preventDefault();setHomeToolsOpen(false);$('#homeToolsBtn')?.focus();return}
   const searchBox=$('#searchResults');
   if(searchBox&&!searchBox.hidden){searchBox.hidden=true;return}
   if(searchOpen){e.preventDefault();setSearchOpen(false);$('#searchToggleBtn')?.focus();return}
