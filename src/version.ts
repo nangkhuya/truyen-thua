@@ -23,7 +23,9 @@ export const APP_VERSION_META: AppVersionMeta = {
         'Nút thêm cơ sở: Cập nhật nhãn các nút thêm thành “+ Chùa”, “+ Thất/ Đường” và “+ Quê”.',
         'Hiển thị băng chuyền cơ sở: Các thẻ Chùa, Tịnh thất / Niệm Phật Đường và Quê quán hiển thị dạng băng chuyền cuộn ngang kèm nút điều hướng và tối ưu kích thước trên từng thiết bị.',
         'Thanh lọc đáy: Tối ưu bố cục lưới đa thiết bị để mục Từ nhánh và các ô chọn luôn hiển thị rõ ràng trên di động; cho phép lọc trực tiếp trên mọi trang (kể cả Không gian 3D, bảng, niên biểu, bản đồ và cơ sở) mà không cần quay lại màn hình chính.',
-        'Trang chủ: Đổi nút tạo dòng mới thành “Tạo mới”, bổ sung nút “Upload JSON” có biểu tượng nằm cùng hàng và dòng gợi ý hướng dẫn phía trên.',
+        'Trang chủ: Đổi nút tạo dòng mới thành “Tạo mới”, bổ sung nút “Upload JSON” có biểu tượng nằm cùng hàng và dòng gợi ý “Tạo dòng truyền thừa mới / tại đây”.',
+        'Tìm kiếm & hộp thoại: Căn giữa biểu tượng kính lúp trong nút tròn, chỉ giữ một nút đóng (×) ở cuối thanh tìm kiếm và tối ưu hộp thoại Tra quan hệ giữa hai vị trên mọi kích thước thiết bị.',
+        'Hiển thị giới phẩm & học vị: Tách rõ nơi dùng chữ viết tắt và nơi hiển thị đầy đủ (ví dụ Đại đức, Cử nhân), không lặp lại cùng lúc dạng viết tắt và đầy đủ trên cùng một chỗ.',
       ],
     },
     {
