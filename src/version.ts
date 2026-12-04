@@ -22,8 +22,8 @@ export const APP_VERSION_META: AppVersionMeta = {
         'Quản lý cơ sở: Thêm trường Diện tích nằm trước và cùng dòng với Vĩ độ, Kinh độ khi sửa cơ sở Chùa / Tổ đình và Tịnh thất / Niệm Phật Đường; hiển thị và xuất kèm thông tin diện tích.',
         'Nút thêm cơ sở: Cập nhật nhãn các nút thêm thành “+ Chùa”, “+ Thất/ Đường” và “+ Quê”.',
         'Hiển thị băng chuyền cơ sở: Các thẻ Chùa, Tịnh thất / Niệm Phật Đường và Quê quán hiển thị dạng băng chuyền cuộn ngang kèm nút điều hướng và tối ưu kích thước trên từng thiết bị.',
-        'Thanh lọc đáy: Tối ưu bố cục lưới đa thiết bị để mục Từ nhánh và các ô chọn luôn hiển thị rõ ràng, không bị chìm hay cắt chữ trên di động.',
-        'Trang chủ: Đổi nút tạo dòng mới thành “Tạo mới” và bổ sung nút “Upload JSON” có biểu tượng nằm cùng hàng.',
+        'Thanh lọc đáy: Tối ưu bố cục lưới đa thiết bị để mục Từ nhánh và các ô chọn luôn hiển thị rõ ràng trên di động; cho phép lọc trực tiếp trên mọi trang (kể cả Không gian 3D, bảng, niên biểu, bản đồ và cơ sở) mà không cần quay lại màn hình chính.',
+        'Trang chủ: Đổi nút tạo dòng mới thành “Tạo mới”, bổ sung nút “Upload JSON” có biểu tượng nằm cùng hàng và dòng gợi ý hướng dẫn phía trên.',
       ],
     },
     {
