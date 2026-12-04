@@ -549,7 +549,6 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
 #treeLeftSidebar .sb-groups{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-width:0}
 #treeLeftSidebar .sb-pair{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0}
 #treeLeftSidebar .sb-seg-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--soft) 68%,var(--bg))}
-#treeLeftSidebar .sb-pair-data .sb-seg-tabs{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
 #treeLeftSidebar button.sb-seg-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1 1 0;min-width:0;width:100%;height:32px;padding:0 7px;margin:0;border:1px solid transparent;border-radius:7px;background:transparent;box-shadow:none;color:var(--mute);font-size:12px;font-weight:600;line-height:1.15;letter-spacing:-0.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;touch-action:manipulation;transition:background-color .16s ease,color .16s ease,box-shadow .16s ease,border-color .16s ease}
 #treeLeftSidebar button.sb-seg-tab:hover:not(:disabled){color:var(--ink);background:color-mix(in srgb,var(--card) 52%,transparent);border-color:transparent;box-shadow:none}
 #treeLeftSidebar button.sb-seg-tab.is-active{background:var(--card);color:var(--ink);border-color:color-mix(in srgb,var(--line) 45%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.09),0 1px 1px rgba(0,0,0,.04)}
@@ -693,7 +692,6 @@ body.mint-mode #treeLeftSidebar .tool-submenu-panel{border-radius:12px;border-le
   .tree-left-sidebar .sidebar-quick-bar{gap:2px;padding:3px}
   .tree-left-sidebar .sidebar-icon-btn svg,.tree-left-sidebar .sidebar-quick-bar #appThemeToggle svg,.tree-left-sidebar .sidebar-quick-bar #viewOnlyStatus svg{width:14px;height:14px}
   .tree-left-sidebar .sidebar-notif-dot{top:5px;right:calc(50% - 9px)}
-  #treeLeftSidebar .sb-pair-data .sb-seg-tabs{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
   #treeLeftSidebar button.sb-seg-tab{height:33px;font-size:11.2px;padding:0 5px;gap:3px}
   #treeLeftSidebar .sb-seg-tab .sidebar-recent-count{min-width:15px;height:15px;padding:0 3.5px;font-size:9.5px;line-height:15px}
 }
@@ -3978,10 +3976,10 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
         </div>
       </div>
     </section>
-    <section id="sidebarRecentSection" class="sb-pair sb-pair-data is-collapsed" data-sb-group="dataRecent" data-sb-tab="data" aria-label="Dữ liệu và Vừa chỉnh sửa">
-      <div class="sb-seg-tabs" role="tablist" aria-label="Dữ liệu và Vừa chỉnh sửa">
+    <section id="sidebarRecentSection" class="sb-pair sb-pair-data is-collapsed" data-sb-group="dataRecent" data-sb-tab="data" aria-label="Dữ liệu và Vừa sửa">
+      <div class="sb-seg-tabs" role="tablist" aria-label="Dữ liệu và Vừa sửa">
         <button type="button" role="tab" id="sbTabData" class="sb-seg-tab" aria-selected="false" aria-expanded="false" aria-controls="sbPaneData" data-a="sbTab" data-sb-group="dataRecent" data-sb-tab="data"><span class="sb-tab-text">Dữ liệu</span></button>
-        <button type="button" role="tab" id="recentEditsToggle" class="sb-seg-tab" aria-selected="false" aria-expanded="false" aria-controls="recentEditsPanel" data-a="sbTab" data-sb-group="dataRecent" data-sb-tab="recent" title="Vừa chỉnh sửa"><span class="sb-tab-text">Vừa chỉnh sửa</span><span id="recentEditsCount" class="sidebar-recent-count" hidden>0</span></button>
+        <button type="button" role="tab" id="recentEditsToggle" class="sb-seg-tab" aria-selected="false" aria-expanded="false" aria-controls="recentEditsPanel" data-a="sbTab" data-sb-group="dataRecent" data-sb-tab="recent" title="Vừa sửa"><span class="sb-tab-text">Vừa sửa</span><span id="recentEditsCount" class="sidebar-recent-count" hidden>0</span></button>
       </div>
       <div class="sb-seg-card" hidden>
         <div id="sbPaneData" class="sb-seg-panel tool-menu-panel" role="tabpanel" aria-labelledby="sbTabData" data-sb-pane="data" hidden>
@@ -6526,7 +6524,7 @@ const GUIDE_SECTIONS=[
       {title:'Kiểm tra hồ sơ & cảnh báo logic',desc:'Rà soát hồ sơ thiếu năm sinh, thiếu nguồn, có thể trùng hoặc lệch niên đại thầy–trò.',go:'audit',keys:'kiem tra ho so logic trung lap'},
       {title:'Niên biểu dòng truyền thừa',desc:'Xem toàn bộ mốc sinh, xuất gia, thọ giới, trụ trì, khai sơn và viên tịch xếp theo năm.',go:'timeline',keys:'nien bieu nam su kien'},
       {title:'Ngày giỗ, Sinh nhật & Nhắc chu kỳ 5 năm',desc:'Tính ngày giỗ Âm/Dương lịch theo giờ Việt Nam và thống kê các mốc kỷ niệm chẵn 5 năm.',go:'anniversaries',keys:'ngay gio sinh nhat am lich nhac 5 nam'},
-      {title:'Vừa chỉnh sửa',desc:'Mở danh sách tóm tắt các thao tác vừa làm ở thanh trái để nhảy thẳng tới vị hoặc chùa đang dở.',go:'openRecentEdits',keys:'vua chinh sua chinh sua lan truoc lich su thao tac'}
+      {title:'Vừa sửa',desc:'Mở danh sách tóm tắt các thao tác vừa làm ở thanh trái để nhảy thẳng tới vị hoặc chùa đang dở.',go:'openRecentEdits',keys:'vua sua vua chinh sua chinh sua lan truoc lich su thao tac'}
     ]
   },
   {
