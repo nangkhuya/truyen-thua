@@ -1691,7 +1691,7 @@ body.az-tour-mobile-avoid #lm.open>div{max-height:calc(100dvh - var(--az-tour-re
 .pcard-tag.is-alive{background:#E8EFE9;color:#35563E;border-color:#C6D6C9}
 .pcard-tag.is-deceased{background:#EFEAE6;color:#5B4A47;border-color:#D8CCC8}
 .pcard-tag.is-role{background:#F6EDD9;color:#7C5315;border-color:#DFC89B}
-.pcard-split-meta{width:100%;max-width:100%;min-width:0;margin-top:14px;background:rgba(246,242,233,.92);border:1px solid #E7DFD0;border-radius:11px;padding:10px 12px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pcard-split-meta{width:100%;max-width:100%;min-width:0;margin-top:14px;background:transparent;border:0;border-radius:0;padding:4px 0 0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .pcard-meta-row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;min-width:0;padding-bottom:7px;border-bottom:1px solid #E7DFD0}
 .pcard-meta-row>*{min-width:0}
 .pcard-meta-row:last-child{padding-bottom:0;border-bottom:0}
@@ -1712,6 +1712,7 @@ body.az-tour-mobile-avoid #lm.open>div{max-height:calc(100dvh - var(--az-tour-re
 .pcard-split-bio{margin:0;font-size:12.8px;line-height:1.65;color:#443D35;overflow-wrap:anywhere}
 .pcard-split-subhead{margin:2px 0 0;font-size:16.5px;font-weight:700;color:#2B251E}
 .pcard-split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1}
+.pcard-split-grid.is-single{grid-template-columns:minmax(0,1fr)}
 .pcard-tile{min-width:0;border-radius:11px;padding:12px 14px;border:1px solid transparent;display:flex;flex-direction:column;gap:5px}
 .pcard-tile.is-warm{background:rgba(251,243,228,.88);border-color:#EAD9BA}
 .pcard-tile.is-sage{background:rgba(239,243,238,.88);border-color:#D6DFD4}
@@ -1746,6 +1747,7 @@ body.az-tour-mobile-avoid #lm.open>div{max-height:calc(100dvh - var(--az-tour-re
 .pcard-ed-hero-sub{margin-top:4px;font-size:12.5px;color:#625649;font-weight:500;overflow-wrap:anywhere}
 .pcard-ed-bio{margin:0;font-size:12.6px;line-height:1.62;color:#3E4540;overflow-wrap:anywhere}
 .pcard-ed-cols{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;margin-top:2px}
+.pcard-ed-cols.is-single{grid-template-columns:minmax(0,1fr)}
 .pcard-ed-sec{display:flex;flex-direction:column;gap:6px;min-width:0}
 .pcard-ed-sec-title{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#27312B;border-bottom:1.5px solid #C8B594;padding-bottom:3px;display:inline-block}
 .pcard-ed-kv{display:grid;gap:4px;font-size:11.8px;color:#3A352F;min-width:0;overflow-wrap:anywhere}
@@ -1797,7 +1799,7 @@ body.az-tour-mobile-avoid #lm.open>div{max-height:calc(100dvh - var(--az-tour-re
   .pcard-doc.pcard-split:not(.is-export){padding:10px;gap:10px}
   .pcard-doc:not(.is-export) .pcard-split-side{padding:14px 12px 12px}
   .pcard-doc:not(.is-export) .pcard-split-main{padding:13px 12px}
-  .pcard-doc:not(.is-export) .pcard-split-meta{padding:8px 10px}
+  .pcard-doc:not(.is-export) .pcard-split-meta{padding:2px 0 0}
   .pcard-doc.pcard-editorial:not(.is-export){padding:11px;gap:12px}
   .pcard-doc:not(.is-export) .pcard-ed-badge{min-width:46px;padding:5px 7px}
 }
@@ -8878,7 +8880,7 @@ function dateMetadataEditor(key,person){
   const monthVal=hasParts&&parsed.month!==null&&parsed.month!==undefined?String(parsed.month):'';
   const yearVal=hasParts&&parsed.year!==null&&parsed.year!==undefined?String(parsed.year):'';
   const calVal=meta.calendar||'unknown',isLunar=calVal==='lunar',leapChecked=isLunar&&!!(meta.leap||parsed.leap);
-  return `<div class="date-meta" data-date-key="${key}" data-cal="${esc(calVal)}"><div class="date-meta-dmy wide"><div><label>Ngày</label><input type="number" min="1" max="${isLunar?30:31}" inputmode="numeric" data-date-field="day" value="${esc(dayVal)}" placeholder="Ngày"></div><div><label>Tháng</label><input type="number" min="1" max="12" inputmode="numeric" data-date-field="month" value="${esc(monthVal)}" placeholder="1–12"></div><div><label>Năm</label><input type="number" min="1" max="9999" inputmode="numeric" data-date-field="year" value="${esc(yearVal)}" placeholder="VD: 1991"></div></div><div class="date-meta-cal-row wide"><div><label>Lịch</label><select data-date-field="calendar">${DATE_CALENDARS.map(([v,t])=>`<option value="${v}" ${calVal===v?'selected':''}>${t}</option>`).join('')}</select></div><label class="date-leap-label ${isLunar?'':'is-disabled'}${leapChecked?' is-active':''}" data-date-leap-wrap title="Đánh dấu tháng nhuận (chỉ áp dụng khi chọn Âm lịch)"><input type="checkbox" data-date-field="leap" ${leapChecked?'checked':''} ${isLunar?'':'disabled'}><span>Tháng nhuận</span></label></div><div class="date-meta-validation wide" data-date-validation aria-live="polite" hidden></div><div><label>Độ chắc chắn</label><select data-date-field="certainty">${DATE_CERTAINTIES.map(([v,t])=>`<option value="${v}" ${(meta.certainty||'unknown')===v?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Nguồn trong thư viện</label><select data-date-field="sourceId"><option value="">— Chưa gắn tư liệu —</option>${sources.map(x=>`<option value="${esc(x.id)}" ${String(meta.sourceId||'')===String(x.id)?'selected':''}>${esc(x.title||'Tư liệu')}</option>`).join('')}</select></div><div class="date-range-end wide ${meta.certainty==='range'?'':'event-extra'}" ${meta.certainty==='range'?'':'hidden'}><label>Đến ngày / năm</label><input data-date-field="end" value="${esc(meta.end||'')}" placeholder="Ví dụ: 1946"></div><div class="wide"><label>Ghi chú nguồn / trích dẫn</label><input data-date-field="sourceNote" value="${esc(meta.sourceNote||'')}" placeholder="Trang, bia, trích đoạn…"></div></div>`;
+  return `<div class="date-meta" data-date-key="${key}" data-cal="${esc(calVal)}"><div class="date-meta-dmy wide"><div><label>Ngày</label><input type="number" min="1" max="${isLunar?30:31}" inputmode="numeric" data-date-field="day" value="${esc(dayVal)}" placeholder="${isLunar?'1–30':'1–31'}"></div><div><label>Tháng</label><input type="number" min="1" max="12" inputmode="numeric" data-date-field="month" value="${esc(monthVal)}" placeholder="1–12"></div><div><label>Năm</label><input type="number" min="1" max="9999" inputmode="numeric" data-date-field="year" value="${esc(yearVal)}" placeholder="VD: 1991"></div></div><div class="date-meta-cal-row wide"><div><label>Lịch</label><select data-date-field="calendar">${DATE_CALENDARS.map(([v,t])=>`<option value="${v}" ${calVal===v?'selected':''}>${t}</option>`).join('')}</select></div><label class="date-leap-label ${isLunar?'':'is-disabled'}${leapChecked?' is-active':''}" data-date-leap-wrap title="Đánh dấu tháng nhuận (chỉ áp dụng khi chọn Âm lịch)"><input type="checkbox" data-date-field="leap" ${leapChecked?'checked':''} ${isLunar?'':'disabled'}><span>Tháng nhuận</span></label></div><div class="date-meta-validation wide" data-date-validation aria-live="polite" hidden></div><div><label>Độ chắc chắn</label><select data-date-field="certainty">${DATE_CERTAINTIES.map(([v,t])=>`<option value="${v}" ${(meta.certainty||'unknown')===v?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Nguồn trong thư viện</label><select data-date-field="sourceId"><option value="">— Chưa gắn tư liệu —</option>${sources.map(x=>`<option value="${esc(x.id)}" ${String(meta.sourceId||'')===String(x.id)?'selected':''}>${esc(x.title||'Tư liệu')}</option>`).join('')}</select></div><div class="date-range-end wide ${meta.certainty==='range'?'':'event-extra'}" ${meta.certainty==='range'?'':'hidden'}><label>Đến ngày / năm</label><input data-date-field="end" value="${esc(meta.end||'')}" placeholder="Ví dụ: 1946"></div><div class="wide"><label>Ghi chú nguồn / trích dẫn</label><input data-date-field="sourceNote" value="${esc(meta.sourceNote||'')}" placeholder="Trang, bia, trích đoạn…"></div></div>`;
 }
 function validateDateMetaBox(box){
   if(!box)return {valid:true,message:'',firstBadEl:null};
@@ -8886,39 +8888,41 @@ function validateDateMetaBox(box){
   const calEl=box.querySelector('[data-date-field="calendar"]'),leapEl=box.querySelector('[data-date-field="leap"]'),leapWrap=box.querySelector('[data-date-leap-wrap]'),valBox=box.querySelector('[data-date-validation]');
   const cal=calEl?.value||'unknown',isLunar=cal==='lunar';
   box.dataset.cal=cal;
-  if(dayEl)dayEl.max=isLunar?'30':'31';
+  if(dayEl){dayEl.min='1';dayEl.max=isLunar?'30':'31';dayEl.placeholder=isLunar?'1–30':'1–31'}
+  if(monthEl){monthEl.min='1';monthEl.max='12'}
+  if(yearEl){yearEl.min='1';yearEl.max='9999'}
   if(leapEl){if(!isLunar)leapEl.checked=false;leapEl.disabled=!isLunar}
   const leap=isLunar&&!!leapEl?.checked;
   if(leapWrap){leapWrap.classList.toggle('is-disabled',!isLunar);leapWrap.classList.toggle('is-active',leap)}
   [dayEl,monthEl,yearEl,leapWrap].forEach(el=>{el?.classList.remove('is-date-invalid');el?.removeAttribute('aria-invalid');if(el&&typeof el.setCustomValidity==='function')el.setCustomValidity('')});
-  const parseIntStrict=raw=>{const s=String(raw??'').trim();if(!s)return {empty:true,val:null,ok:true};if(!/^\d+$/.test(s))return {empty:false,val:NaN,ok:false};return {empty:false,val:Number(s),ok:true}};
-  const dP=parseIntStrict(dayEl?.value),mP=parseIntStrict(monthEl?.value),yP=parseIntStrict(yearEl?.value);
-  let errMsg='',infoMsg='';const badEls=[];
-  const fail=(msg,...els)=>{errMsg=msg;els.filter(Boolean).forEach(el=>badEls.push(el))};
-  if(!dP.ok)fail('Ngày phải là số nguyên dương.',dayEl);
-  else if(!mP.ok)fail('Tháng phải là số nguyên dương.',monthEl);
-  else if(!yP.ok)fail('Năm phải là số nguyên dương.',yearEl);
-  else{
-    const d=dP.val,m=mP.val,y=yP.val;
-    if(m!==null&&(m<1||m>12))fail(isLunar?'Tháng Âm lịch phải từ 1 đến 12.':'Tháng phải từ 1 đến 12.',monthEl);
-    else if(d!==null&&(d<1||d>(isLunar?30:31)))fail(isLunar?'Ngày Âm lịch chỉ từ 1 đến 30 (tối đa 30 ngày).':'Ngày Dương lịch phải từ 1 đến 31.',dayEl);
-    else if(y!==null&&(y<1||y>9999))fail('Năm hợp lệ trong khoảng 1–9999.',yearEl);
-    else if(d!==null&&m===null)fail('Đã nhập Ngày nên cần nhập thêm Tháng.',monthEl);
-    else if(leap&&m===null)fail('Vui lòng nhập Tháng (1–12) khi đánh dấu Tháng nhuận.',monthEl);
+  const parseIntStrict=(raw,el)=>{if(el?.validity?.badInput)return {empty:false,val:NaN,ok:false};const s=String(raw??'').trim();if(!s)return {empty:true,val:null,ok:true};if(!/^\d+$/.test(s))return {empty:false,val:NaN,ok:false};return {empty:false,val:Number(s),ok:true}};
+  const dP=parseIntStrict(dayEl?.value,dayEl),mP=parseIntStrict(monthEl?.value,monthEl),yP=parseIntStrict(yearEl?.value,yearEl);
+  let infoMsg='';const errs=[];const badEls=[];const badReasons=new Map();
+  const addErr=(msg,...els)=>{if(msg)errs.push(msg);els.filter(Boolean).forEach(el=>{if(!badEls.includes(el))badEls.push(el);if(msg&&!badReasons.has(el))badReasons.set(el,msg)})};
+  const d=dP.ok?dP.val:null,m=mP.ok?mP.val:null,y=yP.ok?yP.val:null;
+  if(!dP.ok)addErr('Ngày phải là số nguyên dương.',dayEl);
+  else if(d!==null&&(d<1||d>(isLunar?30:31)))addErr(isLunar?'Ngày Âm lịch chỉ từ 1 đến 30 (tối đa 30 ngày).':'Ngày Dương lịch phải từ 1 đến 31.',dayEl);
+  if(!mP.ok)addErr('Tháng phải là số nguyên dương.',monthEl);
+  else if(m!==null&&(m<1||m>12))addErr(isLunar?'Tháng Âm lịch phải từ 1 đến 12.':'Tháng phải từ 1 đến 12.',monthEl);
+  if(!yP.ok)addErr('Năm phải là số nguyên dương.',yearEl);
+  else if(y!==null&&(y<1||y>9999))addErr(isLunar?'Năm Âm lịch hợp lệ trong khoảng 1–9999.':'Năm hợp lệ trong khoảng 1–9999.',yearEl);
+  if(!errs.length){
+    if(d!==null&&m===null)addErr(isLunar?'Đã nhập Ngày Âm lịch nên cần nhập thêm Tháng (1–12).':'Đã nhập Ngày nên cần nhập thêm Tháng.',monthEl);
+    else if(leap&&m===null)addErr('Vui lòng nhập Tháng (1–12) khi đánh dấu Tháng nhuận.',monthEl);
     else if(isLunar){
       if(y!==null&&y>=1900&&y<=2100){
         let actualLeapMonth=null;
         for(let cm=1;cm<=12;cm++){if(lunarToSolar(1,cm,y,true)){actualLeapMonth=cm;break}}
         if(m!==null&&leap){
           if(!lunarToSolar(1,m,y,true)){
-            if(actualLeapMonth)fail(`Năm ${y} Âm lịch chỉ có tháng ${actualLeapMonth} nhuận, không có tháng ${m} nhuận.`,monthEl,leapWrap);
-            else fail(`Năm ${y} Âm lịch không có tháng nhuận.`,leapWrap);
+            if(actualLeapMonth)addErr(`Năm ${y} Âm lịch chỉ có tháng ${actualLeapMonth} nhuận, không có tháng ${m} nhuận.`,monthEl,leapWrap);
+            else addErr(`Năm ${y} Âm lịch không có tháng nhuận.`,leapWrap);
           }else if(d!==null&&!lunarToSolar(d,m,y,true)){
-            fail(`Tháng ${m} nhuận năm ${y} Âm lịch chỉ có 29 ngày, không có ngày ${d}.`,dayEl);
+            addErr(`Tháng ${m} nhuận năm ${y} Âm lịch chỉ có 29 ngày, không có ngày ${d}.`,dayEl);
           }
         }else if(m!==null&&!leap){
           if(d!==null&&!lunarToSolar(d,m,y,false)){
-            fail(`Tháng ${m} năm ${y} Âm lịch chỉ có 29 ngày (tháng thiếu), không có ngày ${d}.`,dayEl);
+            addErr(`Tháng ${m} năm ${y} Âm lịch chỉ có 29 ngày (tháng thiếu), không có ngày ${d}.`,dayEl);
           }else if(actualLeapMonth&&actualLeapMonth===m){
             infoMsg=`Năm ${y} Âm lịch có hai tháng ${m} (thường và nhuận) — tích “Tháng nhuận” nếu đây là tháng ${m} nhuận.`;
           }
@@ -8929,15 +8933,17 @@ function validateDateMetaBox(box){
       }
     }else if(cal==='solar'){
       if(d!==null&&m!==null&&y!==null&&!kdIsValidSolar(d,m,y)){
-        fail(`Ngày ${kdPad2(d)}/${kdPad2(m)}/${y} không tồn tại trong Dương lịch.`,dayEl);
+        addErr(`Ngày ${kdPad2(d)}/${kdPad2(m)}/${y} không tồn tại trong Dương lịch.`,dayEl);
       }else if(d!==null&&m!==null&&y===null){
         const maxDays=[31,29,31,30,31,30,31,31,30,31,30,31][m-1];
-        if(d>maxDays)fail(`Tháng ${m} Dương lịch tối đa ${maxDays} ngày.`,dayEl);
+        if(d>maxDays)addErr(`Tháng ${m} Dương lịch tối đa ${maxDays} ngày.`,dayEl);
       }
     }
   }
+  const errMsg=errs.join(' ');
+  box.classList.toggle('has-date-error',!!errMsg);
   if(errMsg){
-    badEls.forEach(el=>{el.classList.add('is-date-invalid');el.setAttribute('aria-invalid','true');if(typeof el.setCustomValidity==='function')el.setCustomValidity(errMsg)});
+    badEls.forEach(el=>{el.classList.add('is-date-invalid');el.setAttribute('aria-invalid','true');if(typeof el.setCustomValidity==='function')el.setCustomValidity(badReasons.get(el)||errMsg)});
     if(valBox){valBox.textContent=errMsg;valBox.className='date-meta-validation wide is-err';valBox.hidden=false}
     return {valid:false,message:errMsg,firstBadEl:badEls[0]||null};
   }
@@ -9960,7 +9966,7 @@ function personCardCardCSS(){
     '.pcard-tag.is-alive{background:#E8EFE9;color:#35563E;border-color:#C6D6C9}',
     '.pcard-tag.is-deceased{background:#EFEAE6;color:#5B4A47;border-color:#D8CCC8}',
     '.pcard-tag.is-role{background:#F6EDD9;color:#7C5315;border-color:#DFC89B}',
-    '.pcard-split-meta{width:100%;max-width:100%;min-width:0;margin-top:14px;background:transparent;border:0;border-top:1px solid #E7DFD0;border-radius:0;padding:12px 2px 0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}',
+    '.pcard-split-meta{width:100%;max-width:100%;min-width:0;margin-top:14px;background:transparent;border:0;border-radius:0;padding:4px 0 0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}',
     '.pcard-meta-row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;min-width:0;padding-bottom:7px;border-bottom:1px solid #E7DFD0}',
     '.pcard-meta-row>*{min-width:0}',
     '.pcard-meta-row:last-child{padding-bottom:0;border-bottom:0}',
@@ -11559,17 +11565,16 @@ document.addEventListener('change',e=>{if(e.target.id==='evidenceField'&&ed){con
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.evidenceIndex!==undefined){const index=Number(e.target.dataset.evidenceIndex),item=ed&&ed.d.evidence&&ed.d.evidence[index];if(item)item[e.target.dataset.evidenceProp]=e.target.value}});
 document.addEventListener('input',e=>{
   if(e.target.closest('#referencem')){renderReferenceModal();return}
-  if(!ed)return;
-  const datePart=e.target.closest('.date-meta [data-date-field="day"],.date-meta [data-date-field="month"],.date-meta [data-date-field="year"]');
+  const datePart=e.target.closest('#pn .date-meta [data-date-field="day"],#pn .date-meta [data-date-field="month"],#pn .date-meta [data-date-field="year"]');
   if(datePart){
     const dateBox=datePart.closest('.date-meta');
     syncDateMetaToMainInput(dateBox);
     validateDateMetaBox(dateBox);
-    const p={...ed.d};document.querySelectorAll('[data-f]').forEach(i=>p[i.dataset.f]=i.value);
-    const hint=$('#chronologyEstimate');if(hint)hint.textContent=chronologySummary(p);
+    if(ed){const p={...ed.d};document.querySelectorAll('[data-f]').forEach(i=>p[i.dataset.f]=i.value);const hint=$('#chronologyEstimate');if(hint)hint.textContent=chronologySummary(p)}
     refreshMemberQuickDates();
     return;
   }
+  if(!ed)return;
   const fKey=e.target.dataset&&e.target.dataset.f;
   if(['born','died','founding'].includes(fKey)){
     syncDateMetaFromMainInput(fKey);
