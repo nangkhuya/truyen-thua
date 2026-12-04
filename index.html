@@ -10367,11 +10367,11 @@ function pnDateSortScore(raw,meta){
 }
 function pnChronologyData(person){
   if(!person)return {items:[],bornYear:null,diedYear:null,ordainedYear:null,halaYears:null,lifeYears:null,templeCount:0};
-  const bornYear=yearFromEntry(person.born),diedYear=yearFromEntry(person.died);
+  const ageDetails=computePersonAgeDetails(person);
+  const bornYear=ageDetails?.bornSolarYear||yearFromEntry(person.born),diedYear=yearFromEntry(person.died);
   const ordainedYear=monasticEventYear(person,'Thọ cụ túc')||null;
   const halaYears=estimatedHala(person);
-  const endYear=diedYear||(hasRecordedDeath(person)?null:new Date().getFullYear());
-  const lifeYears=bornYear&&endYear!==null&&endYear>=bornYear?endYear-bornYear:null;
+  const lifeYears=ageDetails?ageDetails.yearAge:null;
   const items=[],seenKeys=new Set();
   const pushItem=entry=>{
     const key=[entry.kind,entry.title,entry.dateRaw||''].map(v=>String(v||'').trim().toLocaleLowerCase('vi')).join('|');
@@ -10381,7 +10381,9 @@ function pnChronologyData(person){
     let ageNote='';
     if(sc.year&&entry.kind!=='birth'){
       const parts=[];
-      if(bornYear&&sc.year>=bornYear)parts.push((sc.year-bornYear)+' tuổi');
+      const itemAge=entry.dateRaw?computePersonAgeDetails(person,{endEntry:{raw:entry.dateRaw,meta:entry.meta}}):null;
+      if(itemAge!==null)parts.push(itemAge.yearAge+' tuổi');
+      else if(bornYear&&sc.year>=bornYear)parts.push((sc.year-bornYear)+' tuổi');
       if(ordainedYear&&sc.year>=ordainedYear&&entry.kind!=='ordain')parts.push((sc.year-ordainedYear)+' hạ');
       ageNote=parts.join(' · ');
     }
@@ -10875,8 +10877,83 @@ function monasticEventSummary(person,includeSources=showEvidence){const events=n
 function monasticEvidenceValue(person,type){return normalizedMonasticEvents(person).filter(event=>event.type===type).map(event=>monasticEventSummaryItem(event)).join(' · ')}
 function monasticEventSummaryItem(event,includeSource=showEvidence,person=null){const source=lineSources().find(item=>String(item.id)===String(event.sourceId||'')),citation=[source?.title,event.sourceNote].filter(Boolean).join(' · '),tenures=person?normalizedMonasticEvents(person).filter(item=>item.type==='Trụ trì').length:0,roleLabel=event.type==='Trụ trì'&&tenures===1&&/trụ trì/i.test(person?.role||'')?person.role.trim():monasticEventLabel(event),date=monasticEventDate(event);return (date?date+': ':'')+roleLabel+(event.temple?' · '+event.temple:'')+(includeSource&&citation?' · Nguồn: '+citation:'')}
 function monasticEventYear(person,type){const event=normalizedMonasticEvents(person).find(x=>x.type===type&&yearFromEntry(x.from));return event?yearFromEntry(event.from):null}
-function estimatedHala(person){const years=normalizedMonasticEvents(person).filter(event=>event.type==='Thọ cụ túc').map(event=>yearFromEntry(event.from)).filter(Boolean);if(!years.length)return null;const ordained=Math.min(...years),end=yearFromEntry(person.died)||new Date().getFullYear();return end>=ordained?end-ordained:null}
-function bioAgeSummary(person,displayedBornText){const bornYear=yearFromEntry(person?.born);if(!bornYear)return '';const deathYear=yearFromEntry(person?.died),endYear=deathYear||new Date().getFullYear();let age=endYear-bornYear;const parseParts=value=>{const raw=String(value||'').trim(),dmy=raw.match(/^(\d{1,2})[\/. -](\d{1,2})[\/. -](\d{4})/),ymd=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(dmy)return {year:+dmy[3],month:+dmy[2],day:+dmy[1]};if(ymd)return {year:+ymd[1],month:+ymd[2],day:+ymd[3]};return null};const bornDate=parseParts(person.born),endDate=deathYear?parseParts(person.died):{year:new Date().getFullYear(),month:new Date().getMonth()+1,day:new Date().getDate()};if(bornDate&&endDate&&(endDate.month<bornDate.month||(endDate.month===bornDate.month&&endDate.day<bornDate.day)))age--;if(age<0)return '';const stems=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'],branches=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'],canChi=stems[(bornYear+6)%10]+' '+branches[(bornYear+8)%12],nominal=endYear-bornYear+1;const bornShown=displayedBornText!==undefined?String(displayedBornText||''):structuredDateText(person?.born,person?.dateDetails?.born);const hasCanChiAlready=!!(canChi&&nz(bornShown).includes(nz(canChi)));return hasCanChiAlready?`${age} tuổi (${nominal} tuổi mụ)`:`${age} tuổi (${canChi} - ${nominal} tuổi mụ)`}
+function estimatedHala(person){
+  const years=normalizedMonasticEvents(person).filter(event=>event.type==='Thọ cụ túc').map(event=>yearFromEntry(event.from)).filter(Boolean);
+  if(!years.length)return null;
+  const ordained=Math.min(...years),diedYear=yearFromEntry(person?.died);
+  if(hasRecordedDeath(person)&&!diedYear)return null;
+  const end=diedYear||new Date().getFullYear();
+  return end>=ordained?end-ordained:null;
+}
+function computePersonAgeDetails(person,opts={}){
+  if(!person)return null;
+  const todayDate=opts.todayDate||new Date();
+  const customEnd=opts.endEntry||null;
+  const deceased=!customEnd&&hasRecordedDeath(person);
+  const bornRaw=String(person.born||'').trim();
+  const bornMeta=person.dateDetails?.born||{};
+  const bornFallbackYear=yearFromEntry(bornRaw);
+  const bornEntry=typeof kdAnalyzeRawEntry==='function'?kdAnalyzeRawEntry(bornRaw,bornMeta,{todayDate,includeTodayAge:false}):null;
+  const bornValid=!!bornEntry?.analysis?.valid;
+  const bornSolar=bornValid?(bornEntry.analysis.solar||null):null;
+  const bornLunar=bornValid?(bornEntry.analysis.lunar||null):null;
+  const bornInputIsLunar=bornEntry?.parsed?.calendar==='lunar';
+  const bornLunarYear=(bornValid?bornEntry.analysis.lunarYear:null)||(bornInputIsLunar&&bornValid?bornEntry.analysis.inputYear:null)||bornFallbackYear;
+  const bornSolarYear=bornSolar?.year||(!bornInputIsLunar&&bornValid?bornEntry.analysis.inputYear:null)||bornLunarYear||bornFallbackYear;
+  if(!bornSolarYear&&!bornLunarYear)return null;
+  let endSolar=null,endSolarYear=null,endLunarYear=null;
+  if(customEnd){
+    const endRaw=String(customEnd.raw||'').trim();
+    const endFallbackYear=yearFromEntry(endRaw);
+    const endParsedEntry=typeof kdAnalyzeRawEntry==='function'?kdAnalyzeRawEntry(endRaw,customEnd.meta||{},{todayDate,includeTodayAge:false}):null;
+    const endValid=!!endParsedEntry?.analysis?.valid;
+    endSolar=endValid?(endParsedEntry.analysis.solar||null):null;
+    const endIsLunar=endParsedEntry?.parsed?.calendar==='lunar';
+    endLunarYear=(endValid?endParsedEntry.analysis.lunarYear:null)||(endIsLunar&&endValid?endParsedEntry.analysis.inputYear:null)||endFallbackYear;
+    endSolarYear=endSolar?.year||(!endIsLunar&&endValid?endParsedEntry.analysis.inputYear:null)||endLunarYear||endFallbackYear;
+  }else if(deceased){
+    const diedRaw=String(person.died||'').trim();
+    const diedMeta=person.dateDetails?.died||{};
+    const diedFallbackYear=yearFromEntry(diedRaw);
+    const diedEntry=typeof kdAnalyzeRawEntry==='function'?kdAnalyzeRawEntry(diedRaw,diedMeta,{todayDate,includeTodayAge:false}):null;
+    const diedValid=!!diedEntry?.analysis?.valid;
+    if(!diedValid&&!diedFallbackYear)return null;
+    endSolar=diedValid?(diedEntry.analysis.solar||null):null;
+    const diedIsLunar=diedEntry?.parsed?.calendar==='lunar';
+    endLunarYear=(diedValid?diedEntry.analysis.lunarYear:null)||(diedIsLunar&&diedValid?diedEntry.analysis.inputYear:null)||diedFallbackYear;
+    endSolarYear=endSolar?.year||(!diedIsLunar&&endValidYear(diedEntry)?diedEntry.analysis.inputYear:null)||endLunarYear||diedFallbackYear;
+  }else{
+    endSolar={day:todayDate.getDate(),month:todayDate.getMonth()+1,year:todayDate.getFullYear()};
+    endSolarYear=endSolar.year;
+    endLunarYear=typeof solarToLunar==='function'?solarToLunar(endSolar.day,endSolar.month,endSolar.year).year:endSolar.year;
+  }
+  function endValidYear(entry){return !!entry?.analysis?.valid}
+  if(!bornSolarYear||!endSolarYear||endSolarYear<bornSolarYear)return null;
+  const yearAge=endSolarYear-bornSolarYear;
+  const exactAge=(bornSolar&&endSolar&&typeof kdSolarAge==='function')?kdSolarAge(bornSolar,endSolar):null;
+  if(exactAge===null&&bornSolar&&endSolar&&endSolarYear===bornSolarYear){
+    if(endSolar.month<bornSolar.month||(endSolar.month===bornSolar.month&&endSolar.day<bornSolar.day))return null;
+  }
+  const nominalRaw=(bornLunarYear&&endLunarYear&&endLunarYear>=bornLunarYear)?(endLunarYear-bornLunarYear+1):(yearAge+1);
+  const nominalAge=nominalRaw>=1?nominalRaw:null;
+  const canChi=bornLunarYear&&typeof kdYearCanChi==='function'?kdYearCanChi(bornLunarYear):'';
+  const shiftedSolarYear=!!(bornSolar&&bornLunarYear&&bornSolar.year!==bornLunarYear);
+  return {deceased,yearAge,exactAge,nominalAge,canChi,bornSolar,bornLunar,bornInputIsLunar,bornSolarYear,bornLunarYear,endSolar,endSolarYear,endLunarYear,shiftedSolarYear};
+}
+function bioAgeSummary(person,displayedBornText){
+  const info=computePersonAgeDetails(person);
+  if(!info)return '';
+  const bornShown=displayedBornText!==undefined?String(displayedBornText||''):structuredDateText(person?.born,person?.dateDetails?.born);
+  const hasCanChiAlready=!!(info.canChi&&nz(bornShown).includes(nz(info.canChi)));
+  const noteParts=[];
+  if(info.shiftedSolarYear&&info.bornInputIsLunar&&info.bornSolar)noteParts.push(`sinh ${kdFormatDMY(info.bornSolar.day,info.bornSolar.month,info.bornSolar.year)} DL`);
+  if(info.exactAge!==null&&info.exactAge<info.yearAge)noteParts.push(`${info.exactAge} tuổi tròn`);
+  const ageTail=[];
+  if(info.canChi&&!hasCanChiAlready)ageTail.push(info.canChi);
+  if(info.nominalAge!==null)ageTail.push(`${info.nominalAge} tuổi mụ`);
+  if(ageTail.length)noteParts.push(ageTail.join(' - '));
+  return noteParts.length?`${info.yearAge} tuổi (${noteParts.join(' · ')})`:`${info.yearAge} tuổi`;
+}
 function monasticSourceOptions(selected=''){return '<option value="">— Chưa gắn tư liệu —</option>'+lineSources().map(x=>`<option value="${esc(x.id)}" ${String(x.id)===String(selected)?'selected':''}>${esc(x.title||'Tư liệu')}</option>`).join('')}
 function monasticEventRow(event={},index=0){const type=MONASTIC_EVENT_TYPES.includes(event.type)?event.type:'Xuất gia',rank=event.rank||'',needsRank=type==='Tấn phong',needsTemple=type==='Trụ trì';return `<div class="monastic-event-entry" data-event-row><div class="monastic-event-title"><b>Sự kiện ${index+1}</b><button type="button" class="dng" data-a="monasticEventRemove">Xóa</button></div><div><label>Loại sự kiện</label><select data-event-field="type">${MONASTIC_EVENT_TYPES.map(x=>`<option ${x===type?'selected':''}>${x}</option>`).join('')}</select></div><div class="event-extra event-rank" ${needsRank?'':'hidden'}><label>Tấn phong</label><select data-event-field="rank"><option value="">— Chọn —</option>${['TT','HT','CM'].map(x=>`<option ${x===rank?'selected':''}>${x}</option>`).join('')}</select></div><div class="event-extra event-temple wide" ${needsTemple?'':'hidden'}><label>Chùa / nơi trụ trì</label><input data-event-field="temple" value="${esc(event.temple||'')}" placeholder="Tên chùa"></div><div><label>Từ ngày / năm</label><input data-event-field="from" value="${esc(event.from||'')}" placeholder="Ví dụ: 1970"></div><div><label>Đến ngày / năm (nếu có)</label><input data-event-field="to" value="${esc(event.to||'')}" placeholder="Để trống nếu chưa rõ / còn tiếp tục"></div><div><label>Lịch</label><select data-event-field="calendar">${DATE_CALENDARS.map(([v,t])=>`<option value="${v}" ${(event.calendar||'unknown')===v?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Độ chắc chắn</label><select data-event-field="certainty">${DATE_CERTAINTIES.map(([v,t])=>`<option value="${v}" ${(event.certainty||'unknown')===v?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Nguồn trong thư viện</label><select data-event-field="sourceId">${monasticSourceOptions(event.sourceId||'')}</select></div><div class="wide"><label>Ghi chú nguồn / tư liệu</label><input data-event-field="sourceNote" value="${esc(event.sourceNote||'')}" placeholder="Trang, bia, trích đoạn…"></div></div>`}
 function monasticEventEditor(person){const events=normalizedMonasticEvents(person);return `<section class="monastic-event-panel"><div class="monastic-event-head"><b>Sự kiện đời tu &amp; nhiệm kỳ</b><button type="button" data-a="monasticEventAdd">＋ Thêm sự kiện</button></div><p class="note">Các mốc cũ xuất gia, thọ giới, tấn phong được chuyển vào danh sách khi lưu hồ sơ.</p><div id="monasticEventList" class="monastic-event-list">${events.map((event,i)=>monasticEventRow(event,i)).join('')||'<div class="monastic-event-empty">Chưa có sự kiện đời tu.</div>'}</div></section>`}
@@ -10895,7 +10972,23 @@ const rankTxt=p=>{if(!p.rank)return '';const list=RK[p.gender]||Object.values(RK
 const degTxt=p=>{if(!p.degree)return '';const x=DEG.find(a=>a[0]===p.degree);return x?x[1]:p.degree};
 const fi=(a,p)=>a.map(([k,l])=>{if(k==='born'||k==='died'||k==='founding')return renderStructuredDateField(k,l,p);if(k==='sect'){const showHint=!ed?.id&&ed?.inheritedSectFrom&&String(p.sect||'').trim()&&String(p.sect||'').trim()===String(ed.inheritedSect||'').trim();const sectChoices=[...new Set(P.map(x=>String(x.sect||'').trim()).filter(Boolean))];return `<label>${l}</label><input data-f="sect" list="sectSuggestions" value="${esc(p.sect)}"><datalist id="sectSuggestions">${sectChoices.map(v=>`<option value="${esc(v)}">`).join('')}</datalist><div id="sectInheritNote" class="note sect-inherit-note"${showHint?'':' hidden'}>${showHint?`Hiển thị sẵn từ ${esc(ed.inheritedSectFrom)} (có thể chỉnh sửa).`:''}</div>`}const ph=['xg','tg','tp','founding'].includes(k)?' placeholder="Ví dụ: 1970"':'';return `<label>${l}</label><input data-f="${k}" value="${esc(p[k])}"${ph}>`}).join('');
 function yearFromEntry(value){const m=String(value||'').match(/(?:^|[^\d])(1[0-9]{3}|20[0-9]{2})(?:$|[^\d])/);if(!m)return null;const y=Number(m[1]);return y<=new Date().getFullYear()+1?y:null}
-function chronologySummary(p){const now=new Date().getFullYear(),born=yearFromEntry(p.born),died=yearFromEntry(p.died),ordination=monasticEventYear(p,'Thọ cụ túc')||monasticEventYear(p,'Thọ Sa di')||yearFromEntry(p.tg),end=died??(!String(p.died||'').trim()?now:null),parts=[];if(born&&end!==null&&end>=born)parts.push((died?'Tuổi thọ':'Tuổi hiện tại')+' ước tính khoảng '+(end-born)+' năm');if(ordination&&end!==null&&end>=ordination)parts.push('Hạ lạp ước tính khoảng '+(end-ordination)+' năm (tính từ năm thọ giới)');return parts.length?parts.join(' · '):'Có thể nhập ngày/năm tự do, kể cả ghi chú Âm lịch. Tuổi và hạ lạp chỉ ước tính khi tìm được năm rõ ràng.'}
+function chronologySummary(p){
+  const ageInfo=computePersonAgeDetails(p);
+  const deceased=hasRecordedDeath(p);
+  const diedYear=yearFromEntry(p?.died);
+  const ordination=monasticEventYear(p,'Thọ cụ túc')||monasticEventYear(p,'Thọ Sa di')||yearFromEntry(p?.tg);
+  const end=diedYear??(!deceased?new Date().getFullYear():null);
+  const parts=[];
+  if(ageInfo){
+    const prefix=deceased?'Tuổi thọ':'Tuổi hiện tại';
+    const extras=[];
+    if(ageInfo.exactAge!==null&&ageInfo.exactAge<ageInfo.yearAge)extras.push(`${ageInfo.exactAge} tuổi tròn`);
+    if(ageInfo.nominalAge!==null)extras.push(`${ageInfo.nominalAge} tuổi mụ`);
+    parts.push(`${prefix}: ${ageInfo.yearAge} tuổi${extras.length?` (${extras.join(' · ')})`:''}`);
+  }
+  if(ordination&&end!==null&&end>=ordination)parts.push('Hạ lạp ước tính khoảng '+(end-ordination)+' năm (tính từ năm thọ giới)');
+  return parts.length?parts.join(' · '):'Có thể nhập ngày/năm tự do, kể cả ghi chú Âm lịch. Tuổi và hạ lạp chỉ ước tính khi tìm được năm rõ ràng.';
+}
 const ADMIN_API='https://api.openadmindata.org/api/v1';
 function resolveAdminUnitItemName(item,countryCode=''){if(!item)return '';const code=String(countryCode||'').toLowerCase(),raw=String(item.name||item.name_local||item.name_en||'').trim();if(!code)return raw?fixAdministrativeDisplay(raw,''):'';const cat=countryAdminCatalog(code);if(item.id!==undefined&&item.id!==null&&cat.byId.has(String(item.id)))return cat.byId.get(String(item.id));return formatAdminSegment(raw,code)}
 function adminPathLabel(path,countryCode=''){return Array.isArray(path)?path.slice().reverse().map(x=>resolveAdminUnitItemName(x,countryCode)).filter(Boolean).join(' · '):''}
