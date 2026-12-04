@@ -4207,7 +4207,30 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
   box-shadow:var(--clean-shadow-sm);
 }
 @media(prefers-reduced-motion:reduce){
-  .modal-close-x,.az-coach-collapse,.az-coach-close,.viz-back-btn,.reminder-export-menu>summary,.ics-export-menu>summary,.person-card-rail-btn,.person-card-export-menu>summary,.pce-btn.is-icon-only,.pce-mini-btn[data-a="pceClearStyle"],.pce-mini-btn[data-a="pceSizeStep"],.nav-actions button,.tree-legend-head button,.notes-reminder button[data-a="noteReminderClear"],.hm-nav-btn,.note-row-delete{transition:none!important;transform:none!important}
+  .modal-close-x,.az-coach-collapse,.az-coach-close,.viz-back-btn,.reminder-export-menu>summary,.ics-export-menu>summary,.person-card-rail-btn,.person-card-export-menu>summary,.pce-btn.is-icon-only,.pce-mini-btn[data-a="pceClearStyle"],.pce-mini-btn[data-a="pceSizeStep"],.nav-actions button,.tree-legend-head button,.notes-reminder button[data-a="noteReminderClear"],.hm-nav-btn,.note-row-delete,.viz-table-gen-filter{transition:none!important;transform:none!important}
+}
+#visualizationPanel .viz-table-search-controls{display:flex;align-items:center;gap:8px 10px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+#visualizationPanel .viz-table-search-box{flex:1 1 240px;max-width:400px}
+#visualizationPanel .viz-table-gen-filter{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 6px 0 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);flex:0 1 auto;min-width:0;max-width:100%;box-shadow:none;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+#visualizationPanel .viz-table-gen-filter:focus-within{border-color:var(--moss);box-shadow:0 0 0 2px color-mix(in srgb,var(--moss) 18%,transparent)}
+#visualizationPanel .viz-table-gen-filter.is-active{border-color:color-mix(in srgb,var(--moss) 74%,var(--line));background:color-mix(in srgb,var(--moss) 7%,var(--card))}
+#visualizationPanel .viz-table-gen-label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--mute);white-space:nowrap;flex:none;margin-right:2px;user-select:none}
+#visualizationPanel .viz-table-gen-filter.is-active .viz-table-gen-label{color:var(--moss);font-weight:600}
+#visualizationPanel .viz-table-gen-select{width:auto;min-width:82px;max-width:142px;height:26px;margin:0;padding:0 4px 0 6px;border:0;border-radius:6px;background:transparent;color:var(--ink);font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;box-shadow:none;cursor:pointer;line-height:1.2}
+#visualizationPanel .viz-table-gen-select.is-empty{color:var(--mute);font-weight:400}
+#visualizationPanel .viz-table-gen-select:hover:not(:disabled){background:color-mix(in srgb,var(--soft) 72%,transparent)}
+#visualizationPanel .viz-table-gen-select:focus,#visualizationPanel .viz-table-gen-select:focus-visible{outline:none;background:color-mix(in srgb,var(--soft) 85%,transparent);box-shadow:none;border:0}
+#visualizationPanel .viz-table-gen-select:disabled{opacity:.48;cursor:not-allowed}
+#visualizationPanel .viz-table-gen-select option{background:var(--card);color:var(--ink);font-weight:400}
+#visualizationPanel .viz-table-gen-sep{color:var(--mute);font-size:12px;line-height:1;flex:none;user-select:none;padding:0 1px}
+#visualizationPanel button.viz-table-gen-clear{width:24px;height:24px;padding:0;margin-left:1px;border:0;border-radius:6px;background:transparent;color:var(--mute);font-size:12.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;box-shadow:none}
+#visualizationPanel button.viz-table-gen-clear:hover{background:var(--soft);color:var(--ink)}
+#visualizationPanel button.viz-table-gen-clear[hidden]{display:none!important}
+@media(max-width:639px){
+  #visualizationPanel .viz-table-search-controls{width:100%;gap:6px}
+  #visualizationPanel .viz-table-search-box{flex:1 1 100%;max-width:none}
+  #visualizationPanel .viz-table-gen-filter{flex:1 1 100%;width:100%;padding:0 6px 0 9px}
+  #visualizationPanel .viz-table-gen-select{flex:1 1 0;min-width:0;max-width:none;font-size:12.5px}
 }
 </style>
 </head>
@@ -4831,7 +4854,7 @@ const ADV_CRITERIA_KEYS=['keyword','generation','genTo','gender','liveness','ran
 function createEmptyAdvFilter(){return {keyword:'',generation:'',genTo:'',gender:'',liveness:'',rank:'',degree:'',country:'',site:'',admin:'',branch:'',roleType:'',eventType:'',reliability:'',completeness:'',media:'',bornFrom:'',bornTo:'',diedFrom:'',diedTo:'',matchMode:'and',invert:false,contextMode:'ancestors'}}
 const SHOW_PROGRESS_KEY='truyenthua-show-progress';let showEvidence=false,showProgress=false,fresh=false,ALL=[],LN=[],cur=null,P=[],sel=null,ed=null,pendingYishiSave=null,zoom=1,col=new Set(),q='',pos={},photo=null,adminCountries=null,adminCountryData={},anniversaryKind='death',advFilter=createEmptyAdvFilter(),advMatchIndex=0,pathMode=false,diffBaseData=null,diffEditData=null,pendingJsonMerge=null,selectedTempleId=null;try{if(localStorage.getItem(SHOW_PROGRESS_KEY)==='1')showProgress=true}catch(e){}
 ALL=load();
-const VISUALIZATION_KEY='truyenthua-visualization-mode',TREE_COLOR_KEY='truyenthua-tree-color-mode',TREE_EDGE_STYLE_KEY='truyenthua-tree-edge-style',CARD_SIZE_KEY='truyenthua-card-size-mode',VIZ_SORT_STORAGE_KEY='truyenthua-viz-table-sort',VIZ_SORT_KEYS=['name','generation','teacher','life','place','role'];let visualizationMode='tree',treeColorMode='branch',treeEdgeStyle='ortho',cardSizeMode='detail',activeCardDensity='detail',vizSortKey='generation',vizSortDirection=1,vizTableQuery='',leafletMap=null,leafletPromise=null,mapRenderSequence=0,lineageMapYear=new Date().getFullYear();try{visualizationMode=localStorage.getItem(VISUALIZATION_KEY)||'tree';if(!['tree','horizontal','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode))visualizationMode='tree';treeColorMode=localStorage.getItem(TREE_COLOR_KEY)||'branch';if(!['generation','branch','temple'].includes(treeColorMode))treeColorMode='branch';const savedEdgeStyle=localStorage.getItem(TREE_EDGE_STYLE_KEY);if(savedEdgeStyle==='ortho'||savedEdgeStyle==='curve')treeEdgeStyle=savedEdgeStyle;cardSizeMode=localStorage.getItem(CARD_SIZE_KEY)||'detail';if(!['auto','compact','photo','detail'].includes(cardSizeMode))cardSizeMode='detail';const savedSort=JSON.parse(localStorage.getItem(VIZ_SORT_STORAGE_KEY)||'null');if(savedSort&&VIZ_SORT_KEYS.includes(savedSort.key)){vizSortKey=savedSort.key;vizSortDirection=savedSort.dir===-1?-1:1}}catch(e){}
+const VISUALIZATION_KEY='truyenthua-visualization-mode',TREE_COLOR_KEY='truyenthua-tree-color-mode',TREE_EDGE_STYLE_KEY='truyenthua-tree-edge-style',CARD_SIZE_KEY='truyenthua-card-size-mode',VIZ_SORT_STORAGE_KEY='truyenthua-viz-table-sort',VIZ_SORT_KEYS=['name','generation','teacher','life','place','role'];let visualizationMode='tree',treeColorMode='branch',treeEdgeStyle='ortho',cardSizeMode='detail',activeCardDensity='detail',vizSortKey='generation',vizSortDirection=1,vizTableQuery='',vizTableGenFrom='',vizTableGenTo='',leafletMap=null,leafletPromise=null,mapRenderSequence=0,lineageMapYear=new Date().getFullYear();try{visualizationMode=localStorage.getItem(VISUALIZATION_KEY)||'tree';if(!['tree','horizontal','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode))visualizationMode='tree';treeColorMode=localStorage.getItem(TREE_COLOR_KEY)||'branch';if(!['generation','branch','temple'].includes(treeColorMode))treeColorMode='branch';const savedEdgeStyle=localStorage.getItem(TREE_EDGE_STYLE_KEY);if(savedEdgeStyle==='ortho'||savedEdgeStyle==='curve')treeEdgeStyle=savedEdgeStyle;cardSizeMode=localStorage.getItem(CARD_SIZE_KEY)||'detail';if(!['auto','compact','photo','detail'].includes(cardSizeMode))cardSizeMode='detail';const savedSort=JSON.parse(localStorage.getItem(VIZ_SORT_STORAGE_KEY)||'null');if(savedSort&&VIZ_SORT_KEYS.includes(savedSort.key)){vizSortKey=savedSort.key;vizSortDirection=savedSort.dir===-1?-1:1}}catch(e){}
 function saveVizSortState(){try{localStorage.setItem(VIZ_SORT_STORAGE_KEY,JSON.stringify({key:vizSortKey,dir:vizSortDirection}))}catch(e){}}
 const APP_THEME_KEY='truyenthua-app-theme';const APP_THEMES=['default','old','mint','clean'];const APP_THEME_LABELS={default:'Mặc định',old:'old',mint:'mint',clean:'clean'};let appTheme='default',presentationMode=false,presentationPeople=[],presentationIndex=0,presentationSession=null;
 try{localStorage.removeItem('truyenthua-paper-ink-theme');const storedTheme=localStorage.getItem(APP_THEME_KEY);if(APP_THEMES.includes(storedTheme))appTheme=storedTheme;else if(storedTheme==='paper')localStorage.setItem(APP_THEME_KEY,'default')}catch(e){}
@@ -9985,6 +10008,80 @@ function sortVizRows(people){
 }
 function renderBackToTreeButton(){return `<button type="button" class="viz-back-btn" data-a="vizMode" data-mode="tree" title="Về sơ đồ cây" aria-label="Về sơ đồ cây"><svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.4 8 2.6l5.5 4.8"/><path d="M4.2 6.2v6.6a.7.7 0 0 0 .7.7h6.2a.7.7 0 0 0 .7-.7V6.2"/><path d="M6.6 13.5V9.8h2.8v3.7"/></svg></button>`}
 const VIZ_TABLE_COLUMNS=[['name','Thành viên'],['generation','Đời'],['teacher','Bổn sư'],['life','Sinh – viên tịch'],['place','Chùa / nơi cư trú'],['role','Chức vụ']];
+function parseVizTableGenValue(raw){
+  const text=String(raw??'').trim();
+  if(!text)return '';
+  const n=Number.parseInt(text,10);
+  return Number.isFinite(n)&&n>=1?String(n):'';
+}
+function normalizeVizTableGenRange(fromRaw,toRaw,changedId=''){
+  let from=parseVizTableGenValue(fromRaw),to=parseVizTableGenValue(toRaw);
+  if(from&&to&&Number(from)>Number(to)){
+    if(changedId==='vizTableGenFrom')to=from;
+    else if(changedId==='vizTableGenTo')from=to;
+    else [from,to]=[to,from];
+  }
+  return {from,to};
+}
+function vizPersonMatchesTableGenRange(p,fromRaw,toRaw){
+  const from=parseVizTableGenValue(fromRaw),to=parseVizTableGenValue(toRaw);
+  if(!from&&!to)return true;
+  const life=gen(p)+1;
+  if(from&&life<Number(from))return false;
+  if(to&&life>Number(to))return false;
+  return true;
+}
+function formatVizTableGenRangeLabel(fromRaw,toRaw){
+  const {from,to}=normalizeVizTableGenRange(fromRaw,toRaw);
+  if(from&&to)return from===to?`Đời ${from}`:`Đời ${from}–${to}`;
+  if(from)return `Từ đời ${from}`;
+  if(to)return `Đến đời ${to}`;
+  return '';
+}
+function syncVizTableGenControls(basePeople){
+  const wrap=$('#vizTableGenFilter'),fromEl=$('#vizTableGenFrom'),toEl=$('#vizTableGenTo'),clearEl=$('#vizTableGenClear');
+  if(!fromEl||!toEl)return;
+  const norm=normalizeVizTableGenRange(vizTableGenFrom,vizTableGenTo);
+  vizTableGenFrom=norm.from;vizTableGenTo=norm.to;
+  const counts=new Map();
+  let minGen=Infinity,maxGen=0;
+  for(let i=0;i<basePeople.length;i++){
+    const life=gen(basePeople[i])+1;
+    counts.set(life,(counts.get(life)||0)+1);
+    if(life<minGen)minGen=life;
+    if(life>maxGen)maxGen=life;
+  }
+  const genSet=new Set();
+  if(maxGen>=minGen){for(let g=minGen;g<=maxGen;g++)genSet.add(g)}
+  if(vizTableGenFrom)genSet.add(Number(vizTableGenFrom));
+  if(vizTableGenTo)genSet.add(Number(vizTableGenTo));
+  const gens=[...genSet].sort((a,b)=>a-b);
+  const sig=gens.map(g=>`${g}:${counts.get(g)||0}`).join(',');
+  if(fromEl.dataset.optSig!==sig){
+    const opts=gens.map(g=>`<option value="${g}">Đời ${g} (${counts.get(g)||0})</option>`).join('');
+    fromEl.innerHTML='<option value="">Từ đời</option>'+opts;
+    toEl.innerHTML='<option value="">Đến đời</option>'+opts;
+    fromEl.dataset.optSig=sig;
+    toEl.dataset.optSig=sig;
+  }
+  fromEl.value=vizTableGenFrom;
+  toEl.value=vizTableGenTo;
+  fromEl.disabled=!gens.length;
+  toEl.disabled=!gens.length;
+  fromEl.classList.toggle('is-empty',!vizTableGenFrom);
+  toEl.classList.toggle('is-empty',!vizTableGenTo);
+  const hasGen=!!(vizTableGenFrom||vizTableGenTo);
+  if(wrap)wrap.classList.toggle('is-active',hasGen);
+  if(clearEl)clearEl.hidden=!hasGen;
+}
+function setVizTableGenRange(changedId=''){
+  const fromEl=$('#vizTableGenFrom'),toEl=$('#vizTableGenTo');
+  if(!fromEl||!toEl)return;
+  const norm=normalizeVizTableGenRange(fromEl.value,toEl.value,changedId);
+  vizTableGenFrom=norm.from;
+  vizTableGenTo=norm.to;
+  updateMemberTableContent();
+}
 function vizPersonMatchesTableQuery(p,terms){
   if(!terms.length)return true;
   const hay=dn([
@@ -10001,18 +10098,22 @@ function vizPersonMatchesTableQuery(p,terms){
 function updateMemberTableContent(){
   const panel=$('#visualizationPanel');if(!panel)return;
   const basePeople=filteredVizPeople();
+  syncVizTableGenControls(basePeople);
   const terms=dn(vizTableQuery).replace(/\s+/g,' ').trim().split(/\s+/).filter(Boolean);
-  const matched=terms.length?basePeople.filter(p=>vizPersonMatchesTableQuery(p,terms)):basePeople;
+  const genLabel=formatVizTableGenRangeLabel(vizTableGenFrom,vizTableGenTo);
+  const hasGen=!!genLabel,hasFilter=terms.length>0||hasGen;
+  const matched=hasFilter?basePeople.filter(p=>(!hasGen||vizPersonMatchesTableGenRange(p,vizTableGenFrom,vizTableGenTo))&&vizPersonMatchesTableQuery(p,terms)):basePeople;
   const people=sortVizRows(matched.slice());
   const title=$('#vizTableTitle'),meta=$('#vizTableSearchMeta'),clearBtn=$('#vizTableSearchClear'),head=$('#vizTableHead'),body=$('#vizTableBody');
   const activeCol=VIZ_TABLE_COLUMNS.find(([k])=>k===vizSortKey)||VIZ_TABLE_COLUMNS[1];
-  if(title)title.textContent=`Bảng thành viên · ${terms.length?`${people.length}/${basePeople.length}`:people.length} vị`;
+  if(title)title.textContent=`Bảng thành viên · ${hasFilter?`${people.length}/${basePeople.length}`:people.length} vị`;
   if(clearBtn)clearBtn.hidden=!vizTableQuery.trim();
   if(meta){
     const dirText=vizSortDirection>0?'tăng dần':'giảm dần';
-    meta.textContent=terms.length
-      ?`Khớp ${people.length} / ${basePeople.length} vị`
-      :`${basePeople.length} vị · xếp theo ${activeCol[1]} (${dirText})`;
+    if(terms.length&&hasGen)meta.textContent=`${genLabel} · khớp ${people.length} / ${basePeople.length} vị`;
+    else if(hasGen)meta.textContent=`${genLabel} · ${people.length} / ${basePeople.length} vị · xếp theo ${activeCol[1]} (${dirText})`;
+    else if(terms.length)meta.textContent=`Khớp ${people.length} / ${basePeople.length} vị`;
+    else meta.textContent=`${basePeople.length} vị · xếp theo ${activeCol[1]} (${dirText})`;
   }
   if(head){
     head.innerHTML=`<tr><th>STT</th>${VIZ_TABLE_COLUMNS.map(([key,colTitle])=>{
@@ -10024,7 +10125,11 @@ function updateMemberTableContent(){
   }
   if(body){
     if(!people.length){
-      body.innerHTML=`<tr><td colspan="${VIZ_TABLE_COLUMNS.length+1}" class="viz-table-empty">${terms.length?`Không tìm thấy thành viên nào khớp “${esc(vizTableQuery.trim())}”. <button type="button" data-a="vizTableClear">Xóa lọc</button>`:'Chưa có thành viên nào trong phạm vi hiện tại.'}</td></tr>`;
+      let emptyMsg='Chưa có thành viên nào trong phạm vi hiện tại.';
+      if(terms.length&&hasGen)emptyMsg=`Không tìm thấy thành viên nào thuộc ${esc(genLabel)} khớp “${esc(vizTableQuery.trim())}”. <button type="button" data-a="vizTableClearAll">Xóa lọc</button>`;
+      else if(hasGen)emptyMsg=`Không có thành viên nào thuộc ${esc(genLabel)}. <button type="button" data-a="vizTableGenClear">Xóa lọc đời</button>`;
+      else if(terms.length)emptyMsg=`Không tìm thấy thành viên nào khớp “${esc(vizTableQuery.trim())}”. <button type="button" data-a="vizTableClear">Xóa lọc</button>`;
+      body.innerHTML=`<tr><td colspan="${VIZ_TABLE_COLUMNS.length+1}" class="viz-table-empty">${emptyMsg}</td></tr>`;
     }else{
       body.innerHTML=people.map((p,i)=>`<tr data-a="vizOpen" data-id="${esc(p.id)}" class="${sel===p.id?'selected':''}"><td>${i+1}</td><td><button type="button" data-a="vizOpen" data-id="${esc(p.id)}" aria-current="${sel===p.id?'true':'false'}">${esc(vizDisplayName(p))}</button></td><td>Đời ${gen(p)+1}</td><td>${esc(vizTeacherLabel(p)||'—')}</td><td>${formatDateCalSupHtml(full(p)||'—')}</td><td>${esc(vizPlaceLabel(p)||'—')}</td><td>${esc(p.role||'—')}</td></tr>`).join('');
     }
@@ -10033,9 +10138,9 @@ function updateMemberTableContent(){
 function renderMemberTable(){
   const panel=$('#visualizationPanel');if(!panel)return;
   panel.classList.add('is-table-view');
-  const existingInput=$('#vizTableSearchInput'),existingBody=$('#vizTableBody');
-  if(!existingInput||!existingBody||!panel.contains(existingInput)||!panel.contains(existingBody)){
-    panel.innerHTML=`<div class="viz-toolbar"><h2 id="vizTableTitle">Bảng thành viên</h2>${renderBackToTreeButton()}</div><div class="viz-table-search-bar"><div class="viz-table-search-box"><span class="viz-table-search-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.1 3.1"/></svg></span><input id="vizTableSearchInput" class="viz-table-search-input" type="search" value="${esc(vizTableQuery)}" placeholder="Lọc nhanh theo tên, đời, bổn sư, năm, chùa, chức vụ…" aria-label="Lọc bảng thành viên" autocomplete="off" spellcheck="false"><button type="button" id="vizTableSearchClear" class="viz-table-search-clear" data-a="vizTableClear" aria-label="Xóa từ khóa lọc bảng" title="Xóa lọc"${vizTableQuery.trim()?'':' hidden'}>✕</button></div><span id="vizTableSearchMeta" class="viz-table-search-meta" aria-live="polite"></span></div><div class="viz-table-wrap"><table class="viz-table"><thead id="vizTableHead"></thead><tbody id="vizTableBody"></tbody></table></div>`;
+  const existingInput=$('#vizTableSearchInput'),existingGenFrom=$('#vizTableGenFrom'),existingGenTo=$('#vizTableGenTo'),existingBody=$('#vizTableBody');
+  if(!existingInput||!existingGenFrom||!existingGenTo||!existingBody||!panel.contains(existingInput)||!panel.contains(existingGenFrom)||!panel.contains(existingBody)){
+    panel.innerHTML=`<div class="viz-toolbar"><h2 id="vizTableTitle">Bảng thành viên</h2>${renderBackToTreeButton()}</div><div class="viz-table-search-bar"><div class="viz-table-search-controls"><div class="viz-table-search-box"><span class="viz-table-search-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.1 3.1"/></svg></span><input id="vizTableSearchInput" class="viz-table-search-input" type="search" value="${esc(vizTableQuery)}" placeholder="Lọc nhanh theo tên, đời, bổn sư, năm, chùa, chức vụ…" aria-label="Lọc bảng thành viên" autocomplete="off" spellcheck="false"><button type="button" id="vizTableSearchClear" class="viz-table-search-clear" data-a="vizTableClear" aria-label="Xóa từ khóa lọc bảng" title="Xóa từ khóa"${vizTableQuery.trim()?'':' hidden'}>✕</button></div><div id="vizTableGenFilter" class="viz-table-gen-filter" role="group" aria-label="Lọc thành viên theo khoảng đời"><span class="viz-table-gen-label"><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"/></svg><span>Đời</span></span><select id="vizTableGenFrom" class="viz-table-gen-select is-empty" aria-label="Lọc từ đời"><option value="">Từ đời</option></select><span class="viz-table-gen-sep" aria-hidden="true">→</span><select id="vizTableGenTo" class="viz-table-gen-select is-empty" aria-label="Lọc đến đời"><option value="">Đến đời</option></select><button type="button" id="vizTableGenClear" class="viz-table-gen-clear" data-a="vizTableGenClear" aria-label="Xóa lọc theo đời" title="Xóa lọc theo đời" hidden>✕</button></div></div><span id="vizTableSearchMeta" class="viz-table-search-meta" aria-live="polite"></span></div><div class="viz-table-wrap"><table class="viz-table"><thead id="vizTableHead"></thead><tbody id="vizTableBody"></tbody></table></div>`;
   }else if(document.activeElement!==existingInput&&existingInput.value!==vizTableQuery){
     existingInput.value=vizTableQuery;
   }
@@ -10212,8 +10317,8 @@ function renderGraph3D(){const panel=$('#visualizationPanel');if(!panel)return;c
 function renderVisualizationPanel(){if(visualizationMode==='table')renderMemberTable();else if(visualizationMode==='temple')renderTempleDirectoryView('temple');else if(visualizationMode==='hermitage')renderTempleDirectoryView('hermitage');else if(visualizationMode==='hometown')renderHometownDirectoryView();else if(visualizationMode==='temple-history')renderTempleHistoryView();else if(visualizationMode==='temple-abbots')renderTempleAbbotsView();else if(visualizationMode==='timeline')renderLifespanTimeline();else if(visualizationMode==='map')renderLineageMap();else if(visualizationMode==='graph3d')renderGraph3D()}
 function closeProfileSheetOnMobile(allowWhenEditing=false){if(window.innerWidth>760)return;if(ed&&!allowWhenEditing)return;const profile=$('#pn');if(!sel&&!ed&&(!profile||!profile.classList.contains('open')))return;if(allowWhenEditing)ed=null;sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(node=>node.classList.remove('sel'));if(profile){profile.className='';profile.innerHTML=''}syncTreeBottomBarMetrics()}
 function setVisualizationMode(mode){if(!['tree','horizontal','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(mode))return;visualizationMode=mode;try{localStorage.setItem(VISUALIZATION_KEY,mode)}catch(e){}const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;document.querySelectorAll('[data-a="vizMode"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));if(mode!=='map'&&leafletMap){leafletMap.remove();leafletMap=null;mapRenderSequence++}if(mode!=='graph3d')destroyGraph3D();closeProfileSheetOnMobile(true);draw();updateSearchHighlights()}
-document.addEventListener('input',e=>{if(e.target.id==='vizTableSearchInput'){vizTableQuery=e.target.value;updateMemberTableContent();return}if(e.target.id==='hometownSearch'){const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.hometown-card').forEach(card=>card.hidden=!!q&&!card.dataset.search.includes(q));return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);const label=$('#vizMapYearLabel');if(label)label.value=String(lineageMapYear)}});document.addEventListener('keydown',e=>{if(e.target?.id==='vizTableSearchInput'&&e.key==='Escape'){e.preventDefault();e.stopPropagation();if(vizTableQuery){vizTableQuery='';e.target.value='';updateMemberTableContent()}}});document.addEventListener('change',e=>{if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);renderLineageMap()}});
-document.addEventListener('click',e=>{const button=e.target.closest&&e.target.closest('[data-a=vizMode],[data-a=vizOpen],[data-a=vizSort],[data-a=vizTableClear]');if(!button)return;const action=button.dataset.a;if(action==='vizMode'){e.preventDefault();e.stopPropagation();setVisualizationMode(button.dataset.mode);return}if(action==='vizTableClear'){e.preventDefault();e.stopPropagation();vizTableQuery='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizOpen'){e.preventDefault();e.stopPropagation();open(button.dataset.id);const profile=$('#pn');if(profile)profile.classList.add('open');document.querySelectorAll('.viz-table tr.selected').forEach(row=>row.classList.remove('selected'));const row=button.closest('.viz-table tr');if(row)row.classList.add('selected');document.querySelectorAll('.viz-table [aria-current="true"]').forEach(item=>item.setAttribute('aria-current','false'));const memberButton=document.querySelector(`.viz-table button[data-id="${CSS.escape(String(button.dataset.id))}"]`);if(memberButton)memberButton.setAttribute('aria-current','true');return}if(action==='vizSort'){e.preventDefault();e.stopPropagation();const key=button.dataset.key;if(!VIZ_SORT_KEYS.includes(key))return;if(vizSortKey===key)vizSortDirection*=-1;else{vizSortKey=key;vizSortDirection=1}saveVizSortState();renderMemberTable()}});
+document.addEventListener('input',e=>{if(e.target.id==='vizTableSearchInput'){vizTableQuery=e.target.value;updateMemberTableContent();return}if(e.target.id==='hometownSearch'){const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.hometown-card').forEach(card=>card.hidden=!!q&&!card.dataset.search.includes(q));return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);const label=$('#vizMapYearLabel');if(label)label.value=String(lineageMapYear)}});document.addEventListener('keydown',e=>{if(e.target?.id==='vizTableSearchInput'&&e.key==='Escape'){e.preventDefault();e.stopPropagation();if(vizTableQuery){vizTableQuery='';e.target.value='';updateMemberTableContent()}}else if((e.target?.id==='vizTableGenFrom'||e.target?.id==='vizTableGenTo')&&e.key==='Escape'){if(vizTableGenFrom||vizTableGenTo){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent()}}});document.addEventListener('change',e=>{if(e.target.id==='vizTableGenFrom'||e.target.id==='vizTableGenTo'){setVizTableGenRange(e.target.id);return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);renderLineageMap()}});
+document.addEventListener('click',e=>{const button=e.target.closest&&e.target.closest('[data-a=vizMode],[data-a=vizOpen],[data-a=vizSort],[data-a=vizTableClear],[data-a=vizTableGenClear],[data-a=vizTableClearAll]');if(!button)return;const action=button.dataset.a;if(action==='vizMode'){e.preventDefault();e.stopPropagation();setVisualizationMode(button.dataset.mode);return}if(action==='vizTableClear'){e.preventDefault();e.stopPropagation();vizTableQuery='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizTableGenClear'){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent();$('#vizTableGenFrom')?.focus();return}if(action==='vizTableClearAll'){e.preventDefault();e.stopPropagation();vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizOpen'){e.preventDefault();e.stopPropagation();open(button.dataset.id);const profile=$('#pn');if(profile)profile.classList.add('open');document.querySelectorAll('.viz-table tr.selected').forEach(row=>row.classList.remove('selected'));const row=button.closest('.viz-table tr');if(row)row.classList.add('selected');document.querySelectorAll('.viz-table [aria-current="true"]').forEach(item=>item.setAttribute('aria-current','false'));const memberButton=document.querySelector(`.viz-table button[data-id="${CSS.escape(String(button.dataset.id))}"]`);if(memberButton)memberButton.setAttribute('aria-current','true');return}if(action==='vizSort'){e.preventDefault();e.stopPropagation();const key=button.dataset.key;if(!VIZ_SORT_KEYS.includes(key))return;if(vizSortKey===key)vizSortDirection*=-1;else{vizSortKey=key;vizSortDirection=1}saveVizSortState();renderMemberTable()}});
 function buildTreeEdgePath(x1,y1,x2,y2,yBus,style=treeEdgeStyle){
   if(Math.abs(x2-x1)<1.5)return `M${x1} ${y1} L${x2} ${y2}`;
   if(style==='ortho'&&y2>y1+24){
@@ -15031,8 +15136,8 @@ function homeDraw(){
 }
 window.addEventListener('resize',()=>{syncHomeCarouselNav();syncAllDirectoryCarouselNavs()},{passive:true});
 document.addEventListener('input',e=>{if(e.target?.id==='hmLineSearch')applyHomeLineFilter(e.target.value,false)});
-function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;cancelHomeMiniQueue();setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter=createEmptyAdvFilter();advMatchIndex=0;pathMode=false;vizTableQuery='';q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
-function goHome(){setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';vizTableQuery='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
+function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;cancelHomeMiniQueue();setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter=createEmptyAdvFilter();advMatchIndex=0;pathMode=false;vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
+function goHome(){setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
 let ldArm=null,le=null;
 function duplicateLine(id,openCopy){
   const source=LN.find(l=>l.id===id);if(!source){toast('Không tìm thấy dòng cần nhân đôi','err');return}if(!requireLineUnlocked(id))return
