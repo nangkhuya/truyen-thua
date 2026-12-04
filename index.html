@@ -53,7 +53,7 @@ input,select,textarea{background:var(--bg);border:1px solid var(--line);border-r
 #q{width:190px}
 .zoom-ind{color:var(--mute);font-size:12px;min-width:42px;text-align:center;user-select:none}
 main{flex:1;display:flex;min-height:0;overflow:hidden}
-#cv{flex:1;overflow:auto;position:relative;overscroll-behavior:contain;touch-action:none;cursor:grab;contain:layout style}
+#cv{flex:1;overflow:auto;position:relative;overscroll-behavior:contain;touch-action:none;cursor:grab;contain:layout style;background-image:radial-gradient(color-mix(in srgb,var(--line) 46%,transparent) 1px,transparent 1px);background-size:24px 24px}
 #cv.panning{cursor:grabbing}
 #cv.panning svg{pointer-events:none}
 #cv.is-interacting .fl,#cv.is-interacting .gw,#cv.is-interacting .fold-row,#cv.is-interacting .tg.is-folded,#cv.is-interacting .node.hit .in,#cv.is-interacting .backflow-edge,#cv.is-dense-tree .fl,#cv.is-dense-tree .gw,#cv.is-dense-tree .fold-row,#cv.is-dense-tree .tg.is-folded,#cv.is-dense-tree .backflow-edge{animation-play-state:paused!important}
@@ -70,11 +70,15 @@ label{display:block;font-size:12px;color:var(--mute);margin:10px 0 3px}
 .dc{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.dc.drg{cursor:grabbing;border-color:var(--gold);box-shadow:0 2px 8px #0004}.lead-slot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:38px;margin:5px 0 8px;padding:7px 9px;border:1px dashed var(--gold);border-radius:8px;background:color-mix(in srgb,var(--gold) 5%,var(--card));color:var(--ink)}.lead-slot.drag-over{border-style:solid;border-width:2px;background:color-mix(in srgb,var(--gold) 16%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 20%,transparent)}.lead-slot-label{display:inline-flex;align-items:center;gap:6px;font-weight:600}.role-slot-icon{width:18px;height:18px;flex:none;color:var(--moss);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.lead-slot[data-slot-kind="expansion"] .role-slot-icon{color:#3977a8}.lead-slot button{padding:2px 8px;font-size:12px}.lead-badge,.role-badge{pointer-events:none}.lead-badge circle{fill:var(--gold);stroke:var(--card);stroke-width:2}.lead-badge text{fill:#fff;font:700 10px system-ui,sans-serif;text-anchor:middle}.role-badge circle{stroke:var(--card);stroke-width:2}.role-badge[data-kind="successor"] circle{fill:var(--moss)}.role-badge[data-kind="expansion"] circle{fill:#3977a8}.role-badge .role-icon{color:#fff;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .lrow{display:flex;gap:6px;margin-bottom:6px}
-.node rect{fill:var(--card);stroke:var(--moss);stroke-width:1.2}
+.node rect{fill:var(--card);stroke:var(--moss);stroke-width:1.3;transition:stroke-color .16s ease,fill .16s ease}
+#cv:not(.is-dense-tree):not(.is-interacting) .node rect{filter:drop-shadow(0 1.5px 4px color-mix(in srgb,var(--ink) 7%,transparent))}
+.node:hover rect{stroke-width:2}
+.node .node-crest-ring{fill:none;stroke:color-mix(in srgb,var(--nc,var(--gold)) 34%,var(--line));stroke-width:.9;pointer-events:none}
+.node .node-accent-bar{stroke:color-mix(in srgb,var(--nc,var(--gold)) 82%,var(--ink));stroke-width:2.4;stroke-linecap:round;pointer-events:none}
 .node.legend rect{stroke-dasharray:5 3;stroke:var(--mute)}
-.node[data-c] rect{stroke:var(--nc);stroke-width:2;fill:color-mix(in srgb,var(--nc) 13%,var(--card))}.node[data-c] .av{fill:color-mix(in srgb,var(--nc) 30%,var(--card))}.node[data-c] .avt{fill:var(--nc)}.node[data-g="tang"] rect{stroke-width:2.5;fill:color-mix(in srgb,var(--nc,var(--moss)) 24%,var(--card))}.node[data-g="ni"] rect{stroke-width:2;stroke-dasharray:5 2;fill:color-mix(in srgb,var(--nc,var(--moss)) 8%,var(--card))}.node[data-g="tang"] .av{fill:color-mix(in srgb,var(--nc,var(--moss)) 48%,var(--card))}.node[data-g="ni"] .av{fill:color-mix(in srgb,var(--nc,var(--moss)) 22%,var(--card))}
+.node[data-c] rect{stroke:color-mix(in srgb,var(--nc) 84%,var(--ink));stroke-width:1.75;fill:color-mix(in srgb,var(--nc) 9%,var(--card))}.node[data-c] .av{fill:color-mix(in srgb,var(--nc) 24%,var(--card))}.node[data-c] .avt{fill:color-mix(in srgb,var(--nc) 82%,var(--ink))}.node[data-g="tang"] rect{stroke-width:2;fill:color-mix(in srgb,var(--nc,var(--moss)) 13%,var(--card))}.node[data-g="ni"] rect{stroke-width:1.75;stroke-dasharray:5 2.5;fill:color-mix(in srgb,var(--nc,var(--moss)) 5%,var(--card))}.node[data-g="tang"] .av{fill:color-mix(in srgb,var(--nc,var(--moss)) 30%,var(--card))}.node[data-g="ni"] .av{fill:color-mix(in srgb,var(--nc,var(--moss)) 15%,var(--card))}
 .node.sel rect{stroke:var(--gold);stroke-width:2.5}
-.node.hit{opacity:1!important;filter:none!important}.node.hit rect{fill:color-mix(in srgb,var(--gold) 18%,var(--card))!important;stroke:var(--gold)!important;stroke-width:3;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--gold) 65%,transparent))}.node.hit .in{animation:wob .8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.3deg) translateY(-1px)}75%{transform:rotate(1.3deg) translateY(1px)}}@media (prefers-reduced-motion:reduce){.node.hit .in{animation:none}}
+.node.hit{opacity:1!important;filter:none!important}.node.hit rect{fill:color-mix(in srgb,var(--gold) 18%,var(--card))!important;stroke:var(--gold)!important;stroke-width:3;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--gold) 65%,transparent))}.node.hit .in{animation:wob .8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.3deg) translateY(-1px)}75%{transform:rotate(1.3deg) translateY(1px)}}@media (prefers-reduced-motion:reduce){.node.hit .in{animation:none}.node rect,.tg circle{transition:none!important}}
 .node{cursor:pointer}.node text{fill:var(--ink)}.node .sub{fill:var(--mute);font-size:11px}
 .node .nm{font:700 13px "Noto Serif",serif}
 .node .node-prog-track{stroke:color-mix(in srgb,var(--line) 82%,var(--card));stroke-linecap:round;fill:none}
@@ -85,9 +89,9 @@ label{display:block;font-size:12px;color:var(--mute);margin:10px 0 3px}
 .node .node-prog-txt{fill:var(--mute);font:600 10px/1 "Be Vietnam Pro",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .node.is-compact .node-prog-txt{font-size:9.5px}
 .av{fill:var(--soft)}.avt{fill:var(--moss);font:700 15px "Noto Serif",serif}
-.tg circle{fill:var(--card);stroke:var(--moss)}.tg text{fill:var(--moss);font-size:10px}
-.edge{fill:none;stroke:var(--moss);stroke-width:1.3}.edge.gap{stroke-dasharray:6 5}.edge.yishi-edge{stroke-dasharray:4 4}.xl{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-dasharray:4 4}.xl.phap{stroke:#3977a8}.xl.an-kha{stroke:#8b5e9f;stroke-dasharray:2 3}.xl.khai-son{stroke:#b96a36;stroke-dasharray:8 3}.rel-label{pointer-events:none}.rel-label rect{fill:var(--card);stroke:var(--line);stroke-width:1}.rel-label text{fill:var(--ink);font-size:9px;text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:2px;stroke-linejoin:round}.rel-label .rel-role{font-weight:700}.rel-label .rel-distance{fill:var(--mute);font-size:8px}.backflow-edge{fill:none;stroke:var(--gold);stroke-width:2.1;stroke-dasharray:5 5;marker-end:url(#backwardArrow);pointer-events:none;animation:relationFlow 1s linear infinite}.xl.backflow-edge{animation:none}@keyframes relationFlow{to{stroke-dashoffset:-20}}@media(prefers-reduced-motion:reduce){.backflow-edge{animation:none}}
-.gl{fill:var(--mute);font-size:11px}.fold-row{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;animation:foldGlow 3.2s ease-in-out infinite}.fold-marker,.peer-marker{fill:var(--ink);font-size:11px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;cursor:pointer;text-decoration:underline;text-decoration-style:dotted}.peer-marker{text-anchor:end}.tg.is-folded{animation:foldGlow 3.2s ease-in-out infinite}@keyframes foldGlow{0%,100%{opacity:.78}50%{opacity:1}}.fl{fill:#f6b21b;transform-box:fill-box;transform-origin:50% 100%;animation:fk 1.5s ease-in-out infinite}.gw{fill:#f6b21b;opacity:.2;animation:gp 2.4s ease-in-out infinite}@keyframes fk{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(.88,1.12) rotate(-4deg)}65%{transform:scale(1.06,.94) rotate(3deg)}}@keyframes gp{0%,100%{opacity:.14}50%{opacity:.34}}@media (prefers-reduced-motion:reduce){.fl,.gw,.fold-row,.tg.is-folded{animation:none;filter:none}}.gline{stroke:var(--line);stroke-dasharray:2 5}.fan-guide{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 5;opacity:.55;vector-effect:non-scaling-stroke}
+.tg circle{fill:var(--card);stroke:var(--nc,var(--moss));stroke-width:1.35;transition:fill .14s ease,stroke-color .14s ease}.tg text{fill:var(--nc,var(--moss));font:600 10px/1 "Be Vietnam Pro",system-ui,sans-serif;font-variant-numeric:tabular-nums}.tg:hover circle{fill:var(--soft);stroke:var(--gold)}
+.edge{fill:none;stroke:var(--moss);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.edge.gap{stroke-dasharray:6 5}.edge.yishi-edge{stroke-dasharray:4 4}.edge-junction{fill:var(--nc,var(--moss));stroke:var(--bg);stroke-width:1.1;pointer-events:none}.edge-junction.dim{opacity:.14}.xl{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-dasharray:4 4}.xl.phap{stroke:#3977a8}.xl.an-kha{stroke:#8b5e9f;stroke-dasharray:2 3}.xl.khai-son{stroke:#b96a36;stroke-dasharray:8 3}.rel-label{pointer-events:none}.rel-label rect{fill:var(--card);stroke:var(--line);stroke-width:1}.rel-label text{fill:var(--ink);font-size:9px;text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:2px;stroke-linejoin:round}.rel-label .rel-role{font-weight:700}.rel-label .rel-distance{fill:var(--mute);font-size:8px}.backflow-edge{fill:none;stroke:var(--gold);stroke-width:2.1;stroke-dasharray:5 5;marker-end:url(#backwardArrow);pointer-events:none;animation:relationFlow 1s linear infinite}.xl.backflow-edge{animation:none}@keyframes relationFlow{to{stroke-dashoffset:-20}}@media(prefers-reduced-motion:reduce){.backflow-edge{animation:none}}
+.gl{fill:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}.fold-row{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;animation:foldGlow 3.2s ease-in-out infinite}.fold-marker,.peer-marker{fill:var(--ink);font-size:11px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;cursor:pointer;text-decoration:underline;text-decoration-style:dotted}.peer-marker{text-anchor:end}.tg.is-folded{animation:foldGlow 3.2s ease-in-out infinite}@keyframes foldGlow{0%,100%{opacity:.78}50%{opacity:1}}.fl{fill:#f6b21b;transform-box:fill-box;transform-origin:50% 100%;animation:fk 1.5s ease-in-out infinite}.gw{fill:#f6b21b;opacity:.2;animation:gp 2.4s ease-in-out infinite}@keyframes fk{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(.88,1.12) rotate(-4deg)}65%{transform:scale(1.06,.94) rotate(3deg)}}@keyframes gp{0%,100%{opacity:.14}50%{opacity:.34}}@media (prefers-reduced-motion:reduce){.fl,.gw,.fold-row,.tg.is-folded{animation:none;filter:none}}.gband{fill:color-mix(in srgb,var(--soft) 34%,transparent);pointer-events:none}.gline{stroke:color-mix(in srgb,var(--line) 76%,transparent);stroke-dasharray:2 5}.fan-guide{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 5;opacity:.55;vector-effect:non-scaling-stroke}
 
 #searchResults{position:fixed;z-index:22;left:calc(14px + var(--tree-left-sidebar-w,0px));width:min(430px,calc(100vw - 28px - var(--tree-left-sidebar-w,0px)));max-height:min(66vh,620px);overflow:auto;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 38px #0008}#searchResults[hidden]{display:none}.search-results-head{position:sticky;top:-12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0 9px;background:var(--card);z-index:1}.search-results-head strong{font-size:14px}.search-results-list{display:grid;gap:8px}.search-results-divider{display:flex;align-items:center;gap:9px;margin:11px 0 6px;color:var(--mute);font-size:11px;font-weight:600}.search-results-divider:before,.search-results-divider:after{content:"";height:1px;flex:1;background:var(--line)}.search-result-reason{color:var(--gold);font-weight:600}.search-related-group{border-top:1px solid var(--line);padding:7px 0}.search-related-group:last-child{border-bottom:1px solid var(--line)}.search-related-group>summary{cursor:pointer;list-style:none;font-weight:600;color:var(--ink);padding:4px 2px}.search-related-group>summary::-webkit-details-marker{display:none}.search-related-group>summary:after{content:"＋";float:right;color:var(--mute)}.search-related-group[open]>summary:after{content:"−"}.search-related-content{padding-top:7px}.search-related-section{padding-bottom:7px}.search-result{padding:10px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--bg) 55%,var(--card));min-width:0}.search-result-title{font-weight:700;line-height:1.35}.search-result-meta{margin-top:3px;color:var(--mute);font-size:12px;line-height:1.45;overflow-wrap:anywhere}.search-result-actions{display:flex;gap:7px;margin-top:8px}.search-result-actions button{font-size:12px;padding:5px 9px}.search-result-actions .pri{background:var(--moss);color:#fff}.search-results-empty{padding:12px 5px;color:var(--mute)}@media(max-width:760px){#searchResults{left:10px;width:calc(100vw - 20px);max-height:52vh}.search-result{padding:8px}}
 #generationRail{position:fixed;z-index:4;pointer-events:none;overflow:hidden;contain:layout style}
@@ -2428,18 +2432,19 @@ body.old-mode #toast.err{
 body.old-mode .node rect{
   fill:#FDFBF8;
   stroke:#C5A47E;
-  stroke-width:1.4;
+  stroke-width:1.35;
 }
-body.old-mode .node[data-c] rect{fill:color-mix(in srgb,var(--nc) 12%,#FDFBF8)}
-body.old-mode .node[data-g="tang"] rect{fill:color-mix(in srgb,var(--nc,#4A3528) 18%,#FDFBF8)}
+body.old-mode .node[data-c] rect{stroke:color-mix(in srgb,var(--nc) 80%,#4A3528);fill:color-mix(in srgb,var(--nc) 9%,#FDFBF8)}
+body.old-mode .node[data-g="tang"] rect{fill:color-mix(in srgb,var(--nc,#4A3528) 13%,#FDFBF8)}
+body.old-mode .node[data-g="ni"] rect{fill:color-mix(in srgb,var(--nc,#4A3528) 5%,#FDFBF8)}
 body.old-mode .node .av{fill:#E6D6C0}
 body.old-mode .node .avt{fill:#4A3528}
 body.old-mode .node.sel rect{stroke:#9E6327;stroke-width:2.5}
 body.old-mode .node.hit rect{fill:color-mix(in srgb,#9E6327 16%,#FDFBF8)!important;stroke:#9E6327!important;stroke-width:3;filter:drop-shadow(0 0 6px rgba(158,99,39,.48))}
 body.old-mode .edge{stroke:#5B4333}
 body.old-mode .xl{stroke:#9E6327}
-body.old-mode .tg circle{fill:#FDFBF8;stroke:#C5A47E}
-body.old-mode .tg text{fill:#4A3528}
+body.old-mode .tg circle{fill:#FDFBF8;stroke:var(--nc,#C5A47E)}
+body.old-mode .tg text{fill:var(--nc,#4A3528)}
 body.old-mode .visualization-panel.is-graph3d:not([data-g3d-bg="theme"]){background-color:#0b0916}
 body.old-mode .graph3d-stage.is-theme-bg{background:radial-gradient(ellipse at 50% 38%,#FDFBF8 0%,#F6F1EA 70%,#EDE4D7 100%)}
 body.old-mode .graph3d-stage.is-theme-bg .graph3d-chip-btn,
@@ -2939,18 +2944,19 @@ body.mint-mode #toast.err{
 body.mint-mode .node rect{
   fill:#FAFBF6;
   stroke:#8DB095;
-  stroke-width:1.4;
+  stroke-width:1.35;
 }
-body.mint-mode .node[data-c] rect{fill:color-mix(in srgb,var(--nc) 12%,#FAFBF6)}
-body.mint-mode .node[data-g="tang"] rect{fill:color-mix(in srgb,var(--nc,#4E7459) 17%,#FAFBF6)}
+body.mint-mode .node[data-c] rect{stroke:color-mix(in srgb,var(--nc) 80%,#162B22);fill:color-mix(in srgb,var(--nc) 9%,#FAFBF6)}
+body.mint-mode .node[data-g="tang"] rect{fill:color-mix(in srgb,var(--nc,#4E7459) 13%,#FAFBF6)}
+body.mint-mode .node[data-g="ni"] rect{fill:color-mix(in srgb,var(--nc,#4E7459) 5%,#FAFBF6)}
 body.mint-mode .node .av{fill:#DCE6DC}
 body.mint-mode .node .avt{fill:#162B22}
 body.mint-mode .node.sel rect{stroke:var(--gold);stroke-width:2.5}
 body.mint-mode .node.hit rect{fill:color-mix(in srgb,var(--gold) 16%,#FAFBF6)!important;stroke:var(--gold)!important;stroke-width:3;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--gold) 55%,transparent))}
 body.mint-mode .edge{stroke:#4E7459}
 body.mint-mode .xl{stroke:#9A7434}
-body.mint-mode .tg circle{fill:#FAFBF6;stroke:#9DBAA2}
-body.mint-mode .tg text{fill:#162B22}
+body.mint-mode .tg circle{fill:#FAFBF6;stroke:var(--nc,#9DBAA2)}
+body.mint-mode .tg text{fill:var(--nc,#162B22)}
 body.mint-mode .visualization-panel.is-graph3d:not([data-g3d-bg="theme"]){background-color:#0b0916}
 body.mint-mode .graph3d-stage.is-theme-bg{background:radial-gradient(ellipse at 50% 38%,#FAFBF6 0%,#F2F2EB 68%,#E4EBE3 100%)}
 body.mint-mode .graph3d-stage.is-theme-bg .graph3d-chip-btn,
@@ -3493,16 +3499,17 @@ body.clean-mode .node rect{
   stroke:#D4D4DC;
   stroke-width:1.25;
 }
-body.clean-mode .node[data-c] rect{fill:color-mix(in srgb,var(--nc) 9%,#FFFFFF)}
-body.clean-mode .node[data-g="tang"] rect{fill:color-mix(in srgb,var(--nc,#18181B) 13%,#FFFFFF)}
+body.clean-mode .node[data-c] rect{stroke:color-mix(in srgb,var(--nc) 82%,#161619);fill:color-mix(in srgb,var(--nc) 8%,#FFFFFF)}
+body.clean-mode .node[data-g="tang"] rect{fill:color-mix(in srgb,var(--nc,#18181B) 12%,#FFFFFF)}
+body.clean-mode .node[data-g="ni"] rect{fill:color-mix(in srgb,var(--nc,#18181B) 4%,#FFFFFF)}
 body.clean-mode .node .av{fill:#EAEAEF}
 body.clean-mode .node .avt{fill:#161619}
 body.clean-mode .node.sel rect{stroke:#161619;stroke-width:2.3}
 body.clean-mode .node.hit rect{fill:#EEF0F9!important;stroke:var(--gold)!important;stroke-width:2.6}
 body.clean-mode .edge{stroke:#52525B}
 body.clean-mode .xl{stroke:var(--gold)}
-body.clean-mode .tg circle{fill:#FFFFFF;stroke:#CFCFD8}
-body.clean-mode .tg text{fill:#161619}
+body.clean-mode .tg circle{fill:#FFFFFF;stroke:var(--nc,#CFCFD8)}
+body.clean-mode .tg text{fill:var(--nc,#161619)}
 body.clean-mode .visualization-panel.is-graph3d:not([data-g3d-bg="theme"]){background-color:#0b0916}
 body.clean-mode .graph3d-stage.is-theme-bg{background:#F3F3F6}
 body.clean-mode .graph3d-stage.is-theme-bg .graph3d-chip-btn,
@@ -4213,6 +4220,7 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
         <div id="sbPaneTree" class="sb-seg-panel tool-menu-panel" role="tabpanel" aria-labelledby="sbTabTree" data-sb-pane="tree" hidden>
           <button type="button" data-a="foldSubtree" title="Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn">Thu gọn nhánh</button>
           <button type="button" data-a="manageFolds">Thu gọn đời</button>
+          <button type="button" data-a="expandAllTree" title="Mở toàn bộ các nhánh và khoảng đời đang thu gọn">Mở tất cả nhánh</button>
           <hr class="tool-menu-divider" aria-hidden="true">
           <div class="sb-color-field">
             <label for="treeColorMode">Tô màu cây theo</label>
@@ -4220,6 +4228,13 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
               <option value="branch">Nhánh (tự động)</option>
               <option value="generation">Đời</option>
               <option value="temple">Chùa</option>
+            </select>
+          </div>
+          <div class="sb-color-field">
+            <label for="treeEdgeStyle">Kiểu nối nhánh</label>
+            <select id="treeEdgeStyle" aria-label="Kiểu nối nhánh">
+              <option value="ortho">Vuông bo góc</option>
+              <option value="curve">Cong mềm</option>
             </select>
           </div>
           <button type="button" data-a="autoClassifyBranches" title="Phân tích cấu trúc cây theo thuật toán DFS (từ trên xuống) để nhận diện các nhánh độc lập và tự động gán màu">Tự động phân loại nhánh</button>
@@ -4680,7 +4695,7 @@ const ADV_CRITERIA_KEYS=['keyword','generation','genTo','gender','liveness','ran
 function createEmptyAdvFilter(){return {keyword:'',generation:'',genTo:'',gender:'',liveness:'',rank:'',degree:'',country:'',site:'',admin:'',branch:'',roleType:'',eventType:'',reliability:'',completeness:'',media:'',bornFrom:'',bornTo:'',diedFrom:'',diedTo:'',matchMode:'and',invert:false,contextMode:'ancestors'}}
 const SHOW_PROGRESS_KEY='truyenthua-show-progress';let showEvidence=false,showProgress=false,fresh=false,ALL=[],LN=[],cur=null,P=[],sel=null,ed=null,pendingYishiSave=null,zoom=1,col=new Set(),q='',pos={},photo=null,adminCountries=null,adminCountryData={},anniversaryKind='death',advFilter=createEmptyAdvFilter(),advMatchIndex=0,pathMode=false,diffBaseData=null,diffEditData=null,pendingJsonMerge=null,selectedTempleId=null;try{if(localStorage.getItem(SHOW_PROGRESS_KEY)==='1')showProgress=true}catch(e){}
 ALL=load();
-const VISUALIZATION_KEY='truyenthua-visualization-mode',TREE_COLOR_KEY='truyenthua-tree-color-mode',CARD_SIZE_KEY='truyenthua-card-size-mode',VIZ_SORT_STORAGE_KEY='truyenthua-viz-table-sort',VIZ_SORT_KEYS=['name','generation','teacher','life','place','role'];let visualizationMode='tree',treeColorMode='branch',cardSizeMode='detail',activeCardDensity='detail',vizSortKey='generation',vizSortDirection=1,vizTableQuery='',leafletMap=null,leafletPromise=null,mapRenderSequence=0,lineageMapYear=new Date().getFullYear();try{visualizationMode=localStorage.getItem(VISUALIZATION_KEY)||'tree';if(!['tree','horizontal','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode))visualizationMode='tree';treeColorMode=localStorage.getItem(TREE_COLOR_KEY)||'branch';if(!['generation','branch','temple'].includes(treeColorMode))treeColorMode='branch';cardSizeMode=localStorage.getItem(CARD_SIZE_KEY)||'detail';if(!['auto','compact','photo','detail'].includes(cardSizeMode))cardSizeMode='detail';const savedSort=JSON.parse(localStorage.getItem(VIZ_SORT_STORAGE_KEY)||'null');if(savedSort&&VIZ_SORT_KEYS.includes(savedSort.key)){vizSortKey=savedSort.key;vizSortDirection=savedSort.dir===-1?-1:1}}catch(e){}
+const VISUALIZATION_KEY='truyenthua-visualization-mode',TREE_COLOR_KEY='truyenthua-tree-color-mode',TREE_EDGE_STYLE_KEY='truyenthua-tree-edge-style',CARD_SIZE_KEY='truyenthua-card-size-mode',VIZ_SORT_STORAGE_KEY='truyenthua-viz-table-sort',VIZ_SORT_KEYS=['name','generation','teacher','life','place','role'];let visualizationMode='tree',treeColorMode='branch',treeEdgeStyle='ortho',cardSizeMode='detail',activeCardDensity='detail',vizSortKey='generation',vizSortDirection=1,vizTableQuery='',leafletMap=null,leafletPromise=null,mapRenderSequence=0,lineageMapYear=new Date().getFullYear();try{visualizationMode=localStorage.getItem(VISUALIZATION_KEY)||'tree';if(!['tree','horizontal','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode))visualizationMode='tree';treeColorMode=localStorage.getItem(TREE_COLOR_KEY)||'branch';if(!['generation','branch','temple'].includes(treeColorMode))treeColorMode='branch';const savedEdgeStyle=localStorage.getItem(TREE_EDGE_STYLE_KEY);if(savedEdgeStyle==='ortho'||savedEdgeStyle==='curve')treeEdgeStyle=savedEdgeStyle;cardSizeMode=localStorage.getItem(CARD_SIZE_KEY)||'detail';if(!['auto','compact','photo','detail'].includes(cardSizeMode))cardSizeMode='detail';const savedSort=JSON.parse(localStorage.getItem(VIZ_SORT_STORAGE_KEY)||'null');if(savedSort&&VIZ_SORT_KEYS.includes(savedSort.key)){vizSortKey=savedSort.key;vizSortDirection=savedSort.dir===-1?-1:1}}catch(e){}
 function saveVizSortState(){try{localStorage.setItem(VIZ_SORT_STORAGE_KEY,JSON.stringify({key:vizSortKey,dir:vizSortDirection}))}catch(e){}}
 const APP_THEME_KEY='truyenthua-app-theme';const APP_THEMES=['default','old','mint','clean'];const APP_THEME_LABELS={default:'Mặc định',old:'old',mint:'mint',clean:'clean'};let appTheme='default',presentationMode=false,presentationPeople=[],presentationIndex=0,presentationSession=null;
 try{localStorage.removeItem('truyenthua-paper-ink-theme');const storedTheme=localStorage.getItem(APP_THEME_KEY);if(APP_THEMES.includes(storedTheme))appTheme=storedTheme;else if(storedTheme==='paper')localStorage.setItem(APP_THEME_KEY,'default')}catch(e){}
@@ -4689,7 +4704,7 @@ function setAppTheme(nextTheme){appTheme=APP_THEMES.includes(nextTheme)?nextThem
 syncAppTheme();
 function presentationLifeText(person){return [person.born?String(person.born).replace(/\s*\([^)]*\)/g,''):'',person.died?String(person.died).replace(/\s*\([^)]*\)/g,''):'nay'].filter(Boolean).join(' – ')}
 function renderPresentationControls(){const person=presentationPeople[presentationIndex];if(!person)return;const events=normalizedMonasticEvents(person).slice().sort((a,b)=>(yearFromEntry(a.from)||99999)-(yearFromEntry(b.from)||99999)).slice(0,3).map(event=>{const year=yearFromEntry(event.from);return `${year?year+': ':''}${event.type||'Sự kiện'}`}),teacher=by(person.teacher)?.name,meta=[`Đời ${gen(person)+1}`,presentationLifeText(person),teacher?`Bổn sư: ${teacher}`:'',events.length?events.join(' · '):''].filter(Boolean).join(' · ');$('#presentationName').textContent=(person.rank?person.rank+' ':'')+(person.name||'');$('#presentationMeta').textContent=meta;$('#presentationCounter').textContent=`${presentationIndex+1} / ${presentationPeople.length}`;const previous=$('[data-a="presentPrev"]'),next=$('[data-a="presentNext"]');if(previous)previous.disabled=presentationIndex<=0;if(next)next.disabled=presentationIndex>=presentationPeople.length-1}
-function focusPresentationPerson(){const person=presentationPeople[presentationIndex];if(!person)return;requestAnimationFrame(()=>{const cv=$('#cv'),node=cv?.querySelector(`.node[data-id="${CSS.escape(String(person.id))}"]`);if(node)node.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});else{const c=pos[person.id];if(cv&&c)cv.scrollTo({left:(L+c.cx)*zoom-cv.clientWidth/2,top:(20+c.d*(H+GY))*zoom-cv.clientHeight/3,behavior:'smooth'})}})}
+function focusPresentationPerson(){const person=presentationPeople[presentationIndex];if(!person)return;requestAnimationFrame(()=>{const cv=$('#cv'),node=cv?.querySelector(`.node[data-id="${CSS.escape(String(person.id))}"]`);if(node)node.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});else{const c=pos[person.id];if(cv&&c){const ri=rowOfGen.get(c.d)??c.d;cv.scrollTo({left:(L+c.cx)*zoom-cv.clientWidth/2,top:(20+ri*(H+GY))*zoom-cv.clientHeight/3,behavior:'smooth'})}}})}
 function presentAt(index){if(!presentationMode||!presentationPeople.length)return;presentationIndex=Math.max(0,Math.min(presentationPeople.length-1,index));sel=presentationPeople[presentationIndex].id;draw();renderPresentationControls();focusPresentationPerson()}
 function startPresentation(){if(!cur){toast('Mở một dòng truyền thừa trước khi trình chiếu','err');return}if(ed){toast('Hãy lưu hoặc hủy phần đang sửa trước khi trình chiếu','err');return}const people=orderExportPeople(visualizationPeople());if(!people.length){toast('Không có thành viên trong phạm vi đang chọn để trình chiếu','err');return}setQuickCreateOpen(false,true);setSearchOpen(false);presentationSession={visualizationMode,selected:sel,foldRanges:foldRanges.map(range=>range.slice()),peerFolds:{...peerFolds},collapsed:[...col],forceShowAllSiblings};presentationPeople=people;presentationIndex=Math.max(0,people.findIndex(person=>person.id===sel));if(presentationIndex<0)presentationIndex=0;foldRanges=[];peerFolds={};col.clear();forceShowAllSiblings=true;presentationMode=true;document.body.classList.add('presentation-mode');syncTreeBottomBarMetrics();$('#presentationControls').hidden=false;if(visualizationMode!=='tree')setVisualizationMode('tree');else draw();presentAt(presentationIndex);toast('Trình chiếu · dùng ← / → để chuyển thành viên')}
 function exitPresentation(){if(!presentationMode)return;presentationMode=false;document.body.classList.remove('presentation-mode');$('#presentationControls').hidden=true;const session=presentationSession;presentationSession=null;presentationPeople=[];presentationIndex=0;if(session){foldRanges=session.foldRanges;peerFolds=session.peerFolds;col.clear();session.collapsed.forEach(id=>col.add(id));forceShowAllSiblings=session.forceShowAllSiblings;sel=session.selected;visualizationMode=session.visualizationMode;try{localStorage.setItem(VISUALIZATION_KEY,visualizationMode)}catch(e){}}syncTreeBottomBarMetrics();draw();panel();updatePathButton();updateNavMap()}
@@ -4732,7 +4747,7 @@ let homeToolsOpen=false,homeToolsCloseTimer=null;
 function setHomeHeading(){const el=$('#ttl');if(el)el.innerHTML='<span class="home-ttl-sub">Công cụ biên tập</span><span class="home-ttl-main">TRUYỀN THỪA TÔNG MÔN</span>'}
 function setHomeToolsOpen(open,immediate=false){const active=document.body.classList.contains('home')&&!presentationMode,next=!!(open&&active);homeToolsOpen=next;if(homeToolsCloseTimer){clearTimeout(homeToolsCloseTimer);homeToolsCloseTimer=null}const btn=$('#homeToolsBtn'),pop=$('#homeToolsPopover');if(btn){btn.setAttribute('aria-expanded',String(next));const label=next?'Đóng tiện ích nhanh':'Mở tiện ích nhanh';btn.setAttribute('aria-label',label)}if(!pop)return;if(next){pop.hidden=false;if(immediate){pop.classList.add('is-open')}else{void pop.offsetWidth;requestAnimationFrame(()=>{if(homeToolsOpen)pop.classList.add('is-open')})}}else{pop.classList.remove('is-open');if(immediate){pop.hidden=true}else{homeToolsCloseTimer=setTimeout(()=>{if(!homeToolsOpen)pop.hidden=true;homeToolsCloseTimer=null},200)}}}
 function toggleHomeTools(){setHomeToolsOpen(!homeToolsOpen)}
-function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),sidebarToggle=$('#treeSidebarToggle'),bottomDock=$('#treeBottomDock'),headerMain=$('.header-main'),sidebarBody=$('#treeSidebarBody'),headerTail=$('.header-tail'),homeToolsPop=$('#homeToolsPopover'),quickBar=$('#sidebarQuickBar')||$('.sidebar-quick-bar'),guideBtn=$('#guideQuickBtn'),notifBtn=$('#notifQuickBtn'),canvasTools=$('.header-canvas-tools'),zoomControls=canvasTools?.querySelector('.zoom-controls'),gdriveBtn=$('#headerGDriveBtn'),themeBtn=$('#appThemeToggle'),lockBtn=$('#viewOnlyStatus');if(sidebarToggle)sidebarToggle.hidden=!active;if(bottomDock)bottomDock.hidden=!active;if(quickBar){const anchor=notifBtn&&notifBtn.parentElement===quickBar?notifBtn:null;if(themeBtn&&(themeBtn.parentElement!==quickBar||themeBtn.previousElementSibling!==guideBtn))quickBar.insertBefore(themeBtn,anchor);if(lockBtn&&(lockBtn.parentElement!==quickBar||lockBtn.previousElementSibling!==themeBtn))quickBar.insertBefore(lockBtn,anchor)}if(gdriveBtn&&canvasTools&&zoomControls&&gdriveBtn.parentElement!==canvasTools)canvasTools.insertBefore(gdriveBtn,zoomControls);if(active){setHomeToolsOpen(false,true);if(sidebarBody&&quickBar&&quickBar.parentElement!==sidebarBody)sidebarBody.insertBefore(quickBar,sidebarBody.firstChild);if(headerTail)headerTail.hidden=true;const color=$('#treeColorMode'),size=$('#cardSizeMode'),thresh=$('#siblingGroupThreshold');if(color)color.value=treeColorMode;if(size)size.value=cardSizeMode;if(thresh)thresh.value=String(siblingGroupThreshold);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI()}else{closeAllToolMenus();setQuickCreateOpen(false,true);setSearchOpen(false);setHomeToolsOpen(false,true);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI(false);if(lockBtn)lockBtn.hidden=true;if(headerTail){headerTail.hidden=false;const quickHost=homeToolsPop||headerTail;if(quickBar&&quickBar.parentElement!==quickHost)quickHost.appendChild(quickBar);if(headerMain&&headerTail.parentElement!==headerMain)headerMain.appendChild(headerTail)}}if(!active)treeSidebarOpen=false;setTreeSidebarOpen(active&&treeSidebarOpen);if(active&&advBottomBarOpen&&typeof syncAdvancedFilterControls==='function')syncAdvancedFilterControls(true);syncTreeBottomBarState()}
+function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),sidebarToggle=$('#treeSidebarToggle'),bottomDock=$('#treeBottomDock'),headerMain=$('.header-main'),sidebarBody=$('#treeSidebarBody'),headerTail=$('.header-tail'),homeToolsPop=$('#homeToolsPopover'),quickBar=$('#sidebarQuickBar')||$('.sidebar-quick-bar'),guideBtn=$('#guideQuickBtn'),notifBtn=$('#notifQuickBtn'),canvasTools=$('.header-canvas-tools'),zoomControls=canvasTools?.querySelector('.zoom-controls'),gdriveBtn=$('#headerGDriveBtn'),themeBtn=$('#appThemeToggle'),lockBtn=$('#viewOnlyStatus');if(sidebarToggle)sidebarToggle.hidden=!active;if(bottomDock)bottomDock.hidden=!active;if(quickBar){const anchor=notifBtn&&notifBtn.parentElement===quickBar?notifBtn:null;if(themeBtn&&(themeBtn.parentElement!==quickBar||themeBtn.previousElementSibling!==guideBtn))quickBar.insertBefore(themeBtn,anchor);if(lockBtn&&(lockBtn.parentElement!==quickBar||lockBtn.previousElementSibling!==themeBtn))quickBar.insertBefore(lockBtn,anchor)}if(gdriveBtn&&canvasTools&&zoomControls&&gdriveBtn.parentElement!==canvasTools)canvasTools.insertBefore(gdriveBtn,zoomControls);if(active){setHomeToolsOpen(false,true);if(sidebarBody&&quickBar&&quickBar.parentElement!==sidebarBody)sidebarBody.insertBefore(quickBar,sidebarBody.firstChild);if(headerTail)headerTail.hidden=true;const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode'),thresh=$('#siblingGroupThreshold');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;if(thresh)thresh.value=String(siblingGroupThreshold);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI()}else{closeAllToolMenus();setQuickCreateOpen(false,true);setSearchOpen(false);setHomeToolsOpen(false,true);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI(false);if(lockBtn)lockBtn.hidden=true;if(headerTail){headerTail.hidden=false;const quickHost=homeToolsPop||headerTail;if(quickBar&&quickBar.parentElement!==quickHost)quickHost.appendChild(quickBar);if(headerMain&&headerTail.parentElement!==headerMain)headerMain.appendChild(headerTail)}}if(!active)treeSidebarOpen=false;setTreeSidebarOpen(active&&treeSidebarOpen);if(active&&advBottomBarOpen&&typeof syncAdvancedFilterControls==='function')syncAdvancedFilterControls(true);syncTreeBottomBarState()}
 syncTreeBottomBarState();
 if(window.ResizeObserver){const chromeRo=new ResizeObserver(()=>syncTreeBottomBarMetrics());if($('#treeBottomDock'))chromeRo.observe($('#treeBottomDock'));if($('#treeBottomBar'))chromeRo.observe($('#treeBottomBar'));if($('#advBottomBar'))chromeRo.observe($('#advBottomBar'));if($('#treeLeftSidebar'))chromeRo.observe($('#treeLeftSidebar'));if($('#pn'))chromeRo.observe($('#pn'))}
 window.addEventListener('resize',syncTreeBottomBarMetrics);
@@ -6860,6 +6875,12 @@ function renderSettingsModal(){
             <option value="branch" ${treeColorMode==='branch'?'selected':''}>Nhánh (mặc định)</option>
             <option value="generation" ${treeColorMode==='generation'?'selected':''}>Đời</option>
             <option value="temple" ${treeColorMode==='temple'?'selected':''}>Chùa</option>
+          </select>
+        </label>
+        <label>Kiểu nối nhánh sơ đồ
+          <select id="settingTreeEdgeStyle">
+            <option value="ortho" ${treeEdgeStyle==='ortho'?'selected':''}>Vuông bo góc</option>
+            <option value="curve" ${treeEdgeStyle==='curve'?'selected':''}>Cong mềm</option>
           </select>
         </label>
         <label>Kích thước thẻ thành viên
@@ -9031,13 +9052,44 @@ function nodeResidence(p){
   if(p.id)idx.residenceCache.set(p.id,out);
   return out;
 }
-let H=94;const GX=22,GY=64,L=74;
+let H=94,L=76;const GX=24,GX_ROOT=44,GY=70;
 const mc=document.createElement('canvas').getContext('2d');
 const tw=(t,f)=>{mc.font=f;return mc.measureText(t).width};
+function fitSvgText(text,font,maxW){
+  const str=String(text||'');
+  if(!str||!(maxW>0)||tw(str,font)<=maxW)return str;
+  const ell='…';
+  if(tw(ell,font)>maxW)return '';
+  let lo=0,hi=str.length;
+  while(lo<hi){const mid=(lo+hi+1)>>1;if(tw(str.slice(0,mid)+ell,font)<=maxW)lo=mid;else hi=mid-1}
+  return str.slice(0,lo).trimEnd()+ell;
+}
 const rankPrefix=p=>p.rank&&p.rank!=='ts'?p.rank+'. ':'';
-function nw(p){if(_widthCache.has(p.id))return _widthCache.get(p.id);const res=activeCardDensity==='detail'?nodeResidence(p):'',a=tw(vizDisplayName(p),'700 13px "Noto Serif",Georgia,serif'),b=tw(yrs(p)||'','11px "Be Vietnam Pro",system-ui,sans-serif'),c=res?tw(res,'11px "Be Vietnam Pro",system-ui,sans-serif'):0,w=Math.max(activeCardDensity==='compact'?140:166,Math.ceil(Math.max(a,b,c))+(activeCardDensity==='compact'?56:76)+(p.died?(activeCardDensity==='compact'?24:30):0));_widthCache.set(p.id,w);return w}
+function nw(p){
+  if(_widthCache.has(p.id))return _widthCache.get(p.id);
+  const res=activeCardDensity==='detail'?nodeResidence(p):'';
+  const a=tw(vizDisplayName(p),'700 13px "Noto Serif",Georgia,serif');
+  const b=tw(yrs(p)||'','11px "Be Vietnam Pro",system-ui,sans-serif');
+  const c=res?tw(res,'11px "Be Vietnam Pro",system-ui,sans-serif'):0;
+  const minW=activeCardDensity==='compact'?148:activeCardDensity==='photo'?172:186;
+  const maxW=activeCardDensity==='compact'?224:activeCardDensity==='photo'?256:286;
+  const pad=(activeCardDensity==='compact'?58:78)+(p.died?(activeCardDensity==='compact'?24:32):0);
+  const w=Math.min(maxW,Math.max(minW,Math.ceil(Math.max(a,b,c))+pad));
+  _widthCache.set(p.id,w);
+  return w;
+}
 /* === TREE LAYOUT: thế hệ, nhóm nhánh và tọa độ thành viên === */
 let shownPeople=[],visualKidsMap=new Map(),visualParentMap=new Map(),displayRows=[],rowOfGen=new Map(),displayGenerationOffset=0;
+function rowIdxOfGen(d){
+  const direct=rowOfGen.get(d);
+  if(direct!==undefined)return direct;
+  let best=0,bestDiff=Infinity;
+  for(let i=0;i<displayRows.length;i++){
+    const r=displayRows[i],mid=(r.from+r.to)/2,diff=Math.abs(d-mid);
+    if(diff<bestDiff){bestDiff=diff;best=i}
+  }
+  return best;
+}
 function buildDisplayRows(people=P,startLife=1,endLife=Infinity){
   let maxPersonGen=0;const occupied=new Set(),genCounts=new Map();
   for(let i=0;i<people.length;i++){const g=gen(people[i]);if(g>maxPersonGen)maxPersonGen=g;occupied.add(g);genCounts.set(g,(genCounts.get(g)||0)+1)}
@@ -9056,9 +9108,13 @@ function buildDisplayRows(people=P,startLife=1,endLife=Infinity){
   return {rows,rowMap};
 }
 function layout(){
-  pos={};let x=0;const hasAdv=hasAdvancedFilter(),advVisible=hasAdv?advancedVisibleIds():null,bounds=generationWindowBounds(),branchIds=branchWindowIds(),visiblePeople=[];
+  pos={};const hasAdv=hasAdvancedFilter(),advVisible=hasAdv?advancedVisibleIds():null,bounds=generationWindowBounds(),branchIds=branchWindowIds(),visiblePeople=[];
   for(let i=0;i<P.length;i++){const p=P[i];if((!advVisible||advVisible.has(p.id))&&gen(p)+1>=bounds.from&&gen(p)+1<=bounds.to&&(!branchIds||branchIds.has(p.id)))visiblePeople.push(p)}
   const built=buildDisplayRows(visiblePeople,bounds.from,bounds.to);displayRows=built.rows;rowOfGen=built.rowMap;
+  let maxRowLabelW=0;const labelFont='600 11px "Be Vietnam Pro",system-ui,sans-serif';
+  for(let i=0;i<displayRows.length;i++){const r=displayRows[i],w=tw(r.label+(r.folded||r.peerHidden?' ⊕':''),labelFont);if(w>maxRowLabelW)maxRowLabelW=w}
+  const hasPeerMarkers=displayRows.some(r=>r.peerHidden>0);
+  L=Math.max(hasPeerMarkers?104:76,Math.min(180,Math.ceil(maxRowLabelW)+28));
   const peerRules=Object.entries(peerFolds).map(([life,id])=>({life:Number(life),id,desc:descSet(id)})).filter(r=>by(r.id)&&gen(by(r.id))+1===r.life);
   const baseShown=[],baseIds=new Set(),childrenByParent=new Map();
   for(let i=0;i<visiblePeople.length;i++){
@@ -9110,26 +9166,95 @@ function layout(){
   }
   visualKidsMap.forEach((children,parentId)=>sortDiscipleOrder(children,by(parentId)));
   aggregateGroups=[];aggregateGroupById=new Map();aggregateGroupsByParent=new Map();
-  aggregatePlans.forEach(plan=>{if(!visibleIds.has(plan.parentId))return;['Tăng','Ni'].forEach(gender=>{const children=plan.hidden.filter(child=>String(child.gender||'').trim()===gender),selected=plan.selectedId&&by(plan.selectedId),selectedInGroup=selected&&String(selected.gender||'').trim()===gender;if(!children.length&&!selectedInGroup)return;const group={id:'__sibling_group__'+plan.parentId+'_'+gender,parentId:plan.parentId,gender,children,selectedId:selectedInGroup?selected.id:'',d:gen(by(plan.parentId))+1,w:200,isAggregate:true};aggregateGroups.push(group);aggregateGroupById.set(group.id,group);if(!aggregateGroupsByParent.has(group.parentId))aggregateGroupsByParent.set(group.parentId,[]);aggregateGroupsByParent.get(group.parentId).push(group)})});
+  aggregatePlans.forEach(plan=>{if(!visibleIds.has(plan.parentId))return;['Tăng','Ni'].forEach(gender=>{const children=plan.hidden.filter(child=>String(child.gender||'').trim()===gender),selected=plan.selectedId&&by(plan.selectedId),selectedInGroup=selected&&String(selected.gender||'').trim()===gender;if(!children.length&&!selectedInGroup)return;const fallbackGen=gen(by(plan.parentId))+1,groupGen=(children.length&&rowOfGen.get(fallbackGen)===undefined)?gen(children[0]):fallbackGen;const group={id:'__sibling_group__'+plan.parentId+'_'+gender,parentId:plan.parentId,gender,children,selectedId:selectedInGroup?selected.id:'',d:groupGen,w:200,isAggregate:true};aggregateGroups.push(group);aggregateGroupById.set(group.id,group);if(!aggregateGroupsByParent.has(group.parentId))aggregateGroupsByParent.set(group.parentId,[]);aggregateGroupsByParent.get(group.parentId).push(group)})});
   const visualKids=id=>visualKidsMap.get(id)||EMPTY_ARRAY;
   const treeKids=id=>{const vk=visualKids(id),ag=aggregateGroupsByParent.get(id);return ag?vk.concat(ag):vk};
   const walked=new Set();
-  const sh=(id,dx,shifted=new Set())=>{if(!pos[id]||shifted.has(id))return;shifted.add(id);pos[id].cx+=dx;if(!col.has(id)){const tk=treeKids(id);for(let i=0;i<tk.length;i++)sh(tk[i].id,dx,shifted)}};
-  function walk(id){
-    if(walked.has(id))return;walked.add(id);
-    const pseudo=aggregateGroupById.get(id),person=pseudo||by(id);if(!person)return;
-    const c=pseudo?EMPTY_ARRAY:treeKids(id),w=person.isAggregate?person.w:nw(person),st=x,d=person.isAggregate?person.d:gen(person);
-    if(person.isAggregate||col.has(id)||!c.length){pos[id]={cx:x+w/2,w,d};x+=w+GX;return}
-    let minCx=Infinity,maxCx=-Infinity,hasChildPos=false;
-    for(let i=0;i<c.length;i++){walk(c[i].id);const kc=pos[c[i].id]?.cx;if(Number.isFinite(kc)){hasChildPos=true;if(kc<minCx)minCx=kc;if(kc>maxCx)maxCx=kc}}
-    if(!hasChildPos){pos[id]={cx:x+w/2,w,d};x+=w+GX;return}
-    let cx=(minCx+maxCx)/2;
-    if(cx-w/2<st){const dx=st-(cx-w/2);for(let i=0;i<c.length;i++)sh(c[i].id,dx);cx+=dx;x+=dx}
-    pos[id]={cx,w,d};x=Math.max(x,cx+w/2+GX);
+  function buildSubtree(id){
+    if(walked.has(id))return null;
+    walked.add(id);
+    const pseudo=aggregateGroupById.get(id),person=pseudo||by(id);if(!person)return null;
+    const kids=pseudo?EMPTY_ARRAY:treeKids(id),w=person.isAggregate?person.w:nw(person),d=person.isAggregate?person.d:gen(person),ri=rowIdxOfGen(d);
+    const childSubs=[];
+    if(!person.isAggregate&&!col.has(id)&&kids.length){
+      for(let i=0;i<kids.length;i++){const sub=buildSubtree(kids[i].id);if(sub)childSubs.push(sub)}
+    }
+    const left=new Map(),right=new Map();
+    if(!childSubs.length){
+      left.set(ri,-w/2);right.set(ri,w/2);
+      return {id,w,d,ri,relX:0,children:EMPTY_ARRAY,left,right,minX:-w/2,maxX:w/2};
+    }
+    const shifts=new Array(childSubs.length).fill(0),placedRight=new Map(childSubs[0].right);
+    for(let i=1;i<childSubs.length;i++){
+      const sub=childSubs[i];let shift=-Infinity;
+      sub.left.forEach((lVal,r)=>{if(placedRight.has(r)){const req=placedRight.get(r)+GX-lVal;if(req>shift)shift=req}});
+      if(!Number.isFinite(shift))shift=shifts[i-1]+Math.max(childSubs[i-1].w/2,childSubs[i-1].maxX)+GX-Math.min(-sub.w/2,sub.minX);
+      const minCenterShift=shifts[i-1]+(childSubs[i-1].w+sub.w)/2+GX*0.65;
+      if(shift<minCenterShift)shift=minCenterShift;
+      shifts[i]=shift;
+      sub.right.forEach((rVal,r)=>{const sR=rVal+shift;if(!placedRight.has(r)||sR>placedRight.get(r))placedRight.set(r,sR)});
+    }
+    if(childSubs.length>=3){
+      const rightBoundLeft=new Map();
+      childSubs[childSubs.length-1].left.forEach((lVal,r)=>rightBoundLeft.set(r,lVal+shifts[childSubs.length-1]));
+      for(let i=childSubs.length-2;i>=1;i--){
+        const sub=childSubs[i];let maxAllowed=Infinity;
+        sub.right.forEach((rVal,r)=>{if(rightBoundLeft.has(r)){const allow=rightBoundLeft.get(r)-GX-rVal;if(allow<maxAllowed)maxAllowed=allow}});
+        const maxCenter=shifts[i+1]-(childSubs[i+1].w+sub.w)/2-GX*0.65;
+        if(maxCenter<maxAllowed)maxAllowed=maxCenter;
+        if(Number.isFinite(maxAllowed)&&maxAllowed>shifts[i]){
+          const idealEven=(shifts[0]+shifts[childSubs.length-1])*(i/(childSubs.length-1));
+          shifts[i]=Math.max(shifts[i],Math.min(maxAllowed,idealEven));
+        }
+        sub.left.forEach((lVal,r)=>{const sL=lVal+shifts[i];if(!rightBoundLeft.has(r)||sL<rightBoundLeft.get(r))rightBoundLeft.set(r,sL)});
+      }
+    }
+    const parentShift=(shifts[0]+shifts[childSubs.length-1])/2;
+    let minX=-w/2,maxX=w/2;
+    left.set(ri,-w/2);right.set(ri,w/2);
+    for(let i=0;i<childSubs.length;i++){
+      const sub=childSubs[i],rel=shifts[i]-parentShift;
+      sub.relX=rel;
+      if(sub.minX+rel<minX)minX=sub.minX+rel;
+      if(sub.maxX+rel>maxX)maxX=sub.maxX+rel;
+      sub.left.forEach((lVal,r)=>{const v=lVal+rel;if(!left.has(r)||v<left.get(r))left.set(r,v)});
+      sub.right.forEach((rVal,r)=>{const v=rVal+rel;if(!right.has(r)||v>right.get(r))right.set(r,v)});
+    }
+    return {id,w,d,ri,relX:0,children:childSubs,left,right,minX,maxX};
   }
-  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i];if(!visualParentMap.get(p.id))walk(p.id)}
-  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i];if(!walked.has(p.id))walk(p.id)}
-  return x;
+  const roots=[];
+  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i];if(!visualParentMap.get(p.id)&&!walked.has(p.id)){const sub=buildSubtree(p.id);if(sub)roots.push(sub)}}
+  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i];if(!walked.has(p.id)){const sub=buildSubtree(p.id);if(sub)roots.push(sub)}}
+  let totalW=0;
+  if(roots.length){
+    const forestShifts=new Array(roots.length).fill(0),forestRight=new Map(roots[0].right);
+    let forestMaxX=roots[0].maxX;
+    for(let i=1;i<roots.length;i++){
+      const sub=roots[i];let shift=-Infinity;
+      sub.left.forEach((lVal,r)=>{if(forestRight.has(r)){const req=forestRight.get(r)+GX_ROOT-lVal;if(req>shift)shift=req}});
+      if(!Number.isFinite(shift))shift=forestMaxX+GX_ROOT-sub.minX;
+      const minRootOrder=forestShifts[i-1]+(roots[i-1].w+sub.w)/2+GX_ROOT;
+      if(shift<minRootOrder)shift=minRootOrder;
+      forestShifts[i]=shift;
+      if(sub.maxX+shift>forestMaxX)forestMaxX=sub.maxX+shift;
+      sub.right.forEach((rVal,r)=>{const sR=rVal+shift;if(!forestRight.has(r)||sR>forestRight.get(r))forestRight.set(r,sR)});
+    }
+    let globalMinX=Infinity,globalMaxX=-Infinity;
+    for(let i=0;i<roots.length;i++){
+      const s=forestShifts[i];
+      if(roots[i].minX+s<globalMinX)globalMinX=roots[i].minX+s;
+      if(roots[i].maxX+s>globalMaxX)globalMaxX=roots[i].maxX+s;
+    }
+    const offset=-globalMinX,placed=new Set();
+    const assignPos=(sub,absCx)=>{
+      if(placed.has(sub.id))return;placed.add(sub.id);
+      pos[sub.id]={cx:absCx,w:sub.w,d:sub.d};
+      for(let i=0;i<sub.children.length;i++)assignPos(sub.children[i],absCx+sub.children[i].relX);
+    };
+    for(let i=0;i<roots.length;i++)assignPos(roots[i],roots[i].relX+forestShifts[i]+offset);
+    totalW=Math.max(0,globalMaxX-globalMinX+GX);
+  }
+  return totalW;
 }
 function updateSiblingGroupThresholdControl(){const input=$('#siblingGroupThreshold');if(input)input.value=String(siblingGroupThreshold)}
 function closeSiblingGroup(){const modal=$('#sgm');if(modal)modal.classList.remove('open');siblingGroupModalParent='';siblingGroupModalGender=''}
@@ -9495,16 +9620,36 @@ function visualNodeColor(person,generation){
 function visualizationPeople(){const bounds=generationWindowBounds(),branches=branchWindowIds(),adv=hasAdvancedFilter();return P.filter(p=>gen(p)+1>=bounds.from&&gen(p)+1<=bounds.to&&(!branches||branches.has(p.id))&&(!adv||matchesAdvanced(p)))}
 function vizDisplayName(p){return rankPrefix(p)+(p.name||'Chưa rõ pháp danh')}
 function renderVizNode(p,c,x,y,w=c.w,h=H,ctx={}){
-  const density=activeCardDensity,color=visualNodeColor(p,c.d),teacher=p.teacher?by(p.teacher):null,lead=!!(teacher&&teacher.leadDisciple===p.id),successor=!!(teacher&&teacher.successorDisciple===p.id),expansion=!!(teacher&&Array.isArray(teacher.dharmaExpansionDisciples)&&teacher.dharmaExpansionDisciples.includes(p.id)),badges=(successor?roleBadge('successor','Đệ tử kế thế',29):'')+(expansion?roleBadge('expansion','Đệ tử mở rộng Pháp mạch',48):''),res=density==='detail'?nodeResidence(p):'',textX=density==='compact'?42:56,nameY=density==='compact'?(showProgress?21:27):(showProgress?33:(res?34:42)),subY=density==='compact'?(showProgress?47:44):(showProgress?61:(res?54:61)),activeFilter=ctx.activeFilter!==undefined?ctx.activeFilter:hasAdvancedFilter(),near=(ctx.relationFocus||selectedRelationContext(sel)).ids.has(p.id),hasQuery=ctx.hasQuery!==undefined?ctx.hasQuery:!!q.trim(),hit=!!(hasQuery&&(ctx.hitIds?ctx.hitIds.has(String(p.id)):match(p))),searchDim=!!(hasQuery&&!hit&&String(sel||'')!==String(p.id)),filterMatch=!!ctx.filterMatches?.has(p.id),filterContext=activeFilter&&!filterMatch,route=!!ctx.routeIds?.has(p.id),dim=!!sel&&!activeFilter&&!near&&!route,classes=`node${density==='compact'?' is-compact':''}${lead?' lead':''}${p.status==='legend'?' legend':''}${sel===p.id?' sel':''}${near?' near':''}${dim?' dim':''}${hit?' hit':''}${searchDim?' search-dim':''}${route?' route':''}${filterMatch?' filter-match':''}${filterContext?' filter-context':''}${ctx.extraClass?' '+ctx.extraClass:''}`;
-  let s=`<g class="${classes}" data-id="${esc(p.id)}"${p.gender==='Tăng'?' data-g="tang"':p.gender==='Ni'?' data-g="ni"':''}${color?` data-c="1" style="--nc:${color}"`:''} transform="translate(${x},${y})"><g class="in"><rect width="${w}" height="${h}" rx="10"/>`;
-  if(density!=='compact'&&p.photo)s+=`<image href="${esc(p.photo)}" x="11" y="27" width="38" height="38" clip-path="url(#tt-av-clip)" preserveAspectRatio="xMidYMid slice"/>`;
-  else if(density!=='compact')s+=`<circle class="av" cx="30" cy="46" r="19"/><text class="avt" x="30" y="52" text-anchor="middle">${esc((p.name||'?').trim().split(' ').pop()[0]||'?')}</text>`;
-  else s+=`<circle class="av" cx="20" cy="${h/2}" r="13"/><text class="avt" x="20" y="${h/2+4}" text-anchor="middle" style="font-size:11px">${esc((p.name||'?').trim().split(' ').pop()[0]||'?')}</text>`;
-  s+=`<text class="nm" x="${textX}" y="${nameY}">${esc(vizDisplayName(p))}</text>`;
-  if(showProgress){const comp=profileCompletion(p),barY=density==='compact'?28.5:41.5,barH=density==='compact'?3.2:4,barR=barH/2,rightPad=density==='compact'?(p.died?38:12):(p.died?44:16),labelReserve=density==='compact'?31:36,barW=Math.max(24,w-textX-rightPad-labelReserve),barX1=textX+barR,barX2=Math.max(barX1,textX+barW-barR),fillX2=barX1+Math.max(0,barX2-barX1)*(comp.pct/100),pctX=textX+barW+(density==='compact'?5:6),pctY=density==='compact'?31.5:44.5;s+=`<g class="node-prog" data-tier="${comp.tier}"><title>${esc(comp.title)}</title><line class="node-prog-track" x1="${barX1}" y1="${barY}" x2="${barX2}" y2="${barY}" stroke-width="${barH}"/>${comp.pct>0?`<line class="node-prog-fill" x1="${barX1}" y1="${barY}" x2="${fillX2.toFixed(1)}" y2="${barY}" stroke-width="${barH}"/>`:''}<text class="node-prog-txt" x="${pctX}" y="${pctY}">${comp.pct}%</text></g>`;}
-  s+=`<text class="sub" x="${textX}" y="${subY}">${esc(yrs(p)||'')}</text>`;
-  if(res)s+=`<text class="sub node-residence" x="${textX}" y="${showProgress?79:72}">${esc(res)}</text>`;
-  if(lead)s+='<g class="lead-badge" transform="translate(10,10)"><circle r="9"/><text y="3.5">1</text><title>Đại đệ tử</title></g>';
+  const density=activeCardDensity,isCompact=density==='compact',color=visualNodeColor(p,c.d),teacher=p.teacher?by(p.teacher):null,lead=!!(teacher&&teacher.leadDisciple===p.id),successor=!!(teacher&&teacher.successorDisciple===p.id),expansion=!!(teacher&&Array.isArray(teacher.dharmaExpansionDisciples)&&teacher.dharmaExpansionDisciples.includes(p.id));
+  const isRootPatriarch=!visualParentMap.get(p.id),isBranchHead=treeColorMode==='branch'&&computeBranchAssignment().branchByKey.has(String(p.id));
+  const badgeItems=[];
+  if(lead)badgeItems.push('<g class="lead-badge" transform="__POS__"><circle r="9"/><text y="3.5">1</text><title>Đại đệ tử</title></g>');
+  if(successor)badgeItems.push(roleBadge('successor','Đệ tử kế thế',29).replace('transform="translate(29,10)"','transform="__POS__"'));
+  if(expansion)badgeItems.push(roleBadge('expansion','Đệ tử mở rộng Pháp mạch',48).replace('transform="translate(48,10)"','transform="__POS__"'));
+  const badges=badgeItems.map((tpl,idx)=>isCompact?tpl.replace('__POS__',`translate(${10+idx*14},8.5) scale(.76)`):tpl.replace('__POS__',`translate(${10+idx*19},10)`)).join('');
+  const fullName=vizDisplayName(p),fullDates=yrs(p)||'',fullRes=density==='detail'?nodeResidence(p):'';
+  const textX=isCompact?(badgeItems.length>=3?48:badgeItems.length===2?43:40):56;
+  const rightPad=p.died?(isCompact?28:36):12,maxTextW=Math.max(40,w-textX-rightPad);
+  const shownName=fitSvgText(fullName,'700 13px "Noto Serif",Georgia,serif',maxTextW);
+  const shownDates=fitSvgText(fullDates,'11px "Be Vietnam Pro",system-ui,sans-serif',maxTextW);
+  const shownRes=fullRes?fitSvgText(fullRes,'11px "Be Vietnam Pro",system-ui,sans-serif',maxTextW):'';
+  const nameY=isCompact?(showProgress?21:27):(showProgress?33:(shownRes?34:42));
+  const subY=isCompact?(showProgress?47:44):(showProgress?61:(shownRes?54:61));
+  const activeFilter=ctx.activeFilter!==undefined?ctx.activeFilter:hasAdvancedFilter(),near=(ctx.relationFocus||selectedRelationContext(sel)).ids.has(p.id),hasQuery=ctx.hasQuery!==undefined?ctx.hasQuery:!!q.trim(),hit=!!(hasQuery&&(ctx.hitIds?ctx.hitIds.has(String(p.id)):match(p))),searchDim=!!(hasQuery&&!hit&&String(sel||'')!==String(p.id)),filterMatch=!!ctx.filterMatches?.has(p.id),filterContext=activeFilter&&!filterMatch,route=!!ctx.routeIds?.has(p.id),dim=!!sel&&!activeFilter&&!near&&!route;
+  const classes=`node${isCompact?' is-compact':''}${isRootPatriarch?' is-root':''}${isBranchHead?' is-branch-head':''}${lead?' lead':''}${p.status==='legend'?' legend':''}${sel===p.id?' sel':''}${near?' near':''}${dim?' dim':''}${hit?' hit':''}${searchDim?' search-dim':''}${route?' route':''}${filterMatch?' filter-match':''}${filterContext?' filter-context':''}${ctx.extraClass?' '+ctx.extraClass:''}`;
+  const tipText=[fullName,fullDates,fullRes].filter(Boolean).join(' · ');
+  let s=`<g class="${classes}" data-id="${esc(p.id)}"${p.gender==='Tăng'?' data-g="tang"':p.gender==='Ni'?' data-g="ni"':''}${color?` data-c="1" style="--nc:${color}"`:''} transform="translate(${x},${y})"><g class="in"><rect width="${w}" height="${h}" rx="11"/>${tipText?`<title>${esc(tipText)}</title>`:''}`;
+  if(isRootPatriarch||isBranchHead){
+    if(isRootPatriarch)s+=`<rect class="node-crest-ring" x="3.5" y="3.5" width="${w-7}" height="${h-7}" rx="7.5"/>`;
+    s+=`<line class="node-accent-bar" x1="14" y1="1.3" x2="${w-14}" y2="1.3"/>`;
+  }
+  if(!isCompact&&p.photo)s+=`<image href="${esc(p.photo)}" x="11" y="27" width="38" height="38" clip-path="url(#tt-av-clip)" preserveAspectRatio="xMidYMid slice"/>`;
+  else if(!isCompact)s+=`<circle class="av" cx="30" cy="46" r="19"/><text class="avt" x="30" y="52" text-anchor="middle">${esc((p.name||'?').trim().split(' ').pop()[0]||'?')}</text>`;
+  else s+=`<circle class="av" cx="20" cy="${h/2+3}" r="12"/><text class="avt" x="20" y="${h/2+6.5}" text-anchor="middle" style="font-size:10.5px">${esc((p.name||'?').trim().split(' ').pop()[0]||'?')}</text>`;
+  s+=`<text class="nm" x="${textX}" y="${nameY}">${esc(shownName)}</text>`;
+  if(showProgress){const comp=profileCompletion(p),barY=isCompact?28.5:41.5,barH=isCompact?3.2:4,barR=barH/2,progRightPad=isCompact?(p.died?38:12):(p.died?44:16),labelReserve=isCompact?31:36,barW=Math.max(24,w-textX-progRightPad-labelReserve),barX1=textX+barR,barX2=Math.max(barX1,textX+barW-barR),fillX2=barX1+Math.max(0,barX2-barX1)*(comp.pct/100),pctX=textX+barW+(isCompact?5:6),pctY=isCompact?31.5:44.5;s+=`<g class="node-prog" data-tier="${comp.tier}"><title>${esc(comp.title)}</title><line class="node-prog-track" x1="${barX1}" y1="${barY}" x2="${barX2}" y2="${barY}" stroke-width="${barH}"/>${comp.pct>0?`<line class="node-prog-fill" x1="${barX1}" y1="${barY}" x2="${fillX2.toFixed(1)}" y2="${barY}" stroke-width="${barH}"/>`:''}<text class="node-prog-txt" x="${pctX}" y="${pctY}">${comp.pct}%</text></g>`;}
+  s+=`<text class="sub" x="${textX}" y="${subY}">${esc(shownDates)}</text>`;
+  if(shownRes)s+=`<text class="sub node-residence" x="${textX}" y="${showProgress?79:72}">${esc(shownRes)}</text>`;
   s+=badges+(p.died?LOTUS(w):'')+'</g></g>';return s;
 }
 function filteredVizPeople(){return visualizationPeople().slice()}
@@ -9773,37 +9918,129 @@ function syncGraph3DHighlight(){if(visualizationMode!=='graph3d'||!graph3dState.
 function renderGraph3D(){const panel=$('#visualizationPanel');if(!panel)return;const people=filteredVizPeople();panel.classList.add('is-graph3d');panel.setAttribute('data-g3d-bg',graph3dState.bgMode);const sig=[cur||'',people.map(p=>`${p.id}:${p.teacher||''}:${p.yishiPlacementTargetId||''}:${(p.links||[]).map(l=>l.t+'>'+l.to).join(';')}`).join('|')].join('::');const existingCanvas=$('#graph3dCanvas'),existingStage=panel.querySelector('.graph3d-stage');if(existingCanvas&&existingStage&&graph3dState.stage===existingStage&&graph3dState.sig===sig){refreshGraph3DStyles(true);startGraph3DLoop();return}destroyGraph3D();panel.classList.add('is-graph3d');panel.setAttribute('data-g3d-bg',graph3dState.bgMode);const model=buildGraph3DModel(people);graph3dState.nodes=model.nodes;graph3dState.edges=model.edges;graph3dState.orbits=model.orbits;graph3dState.roots=model.roots;graph3dState.meanDepth=model.meanDepth;graph3dState.childrenMap=model.childrenMap;graph3dState.nodeMap=model.nodeMap;graph3dState.adj=model.adj;graph3dState.sig=sig;const isNewLine=graph3dState.lineId!==cur;graph3dState.lineId=cur;graph3dState.stratifyMix=graph3dState.stratify?1:0;updateGraph3DSolarPositions(0,false);panel.innerHTML=`<div class="graph3d-stage${graph3dState.bgMode==='theme'?' is-theme-bg':''}"><canvas id="graph3dCanvas" class="graph3d-canvas" aria-label="Sơ đồ không gian 3D truyền thừa mô hình hệ mặt trời"></canvas><div class="graph3d-topbar"><div class="graph3d-title-block"><h2>Không gian 3D</h2><span class="graph3d-stats" id="graph3dStats"></span></div><div class="graph3d-top-actions"><button type="button" class="graph3d-chip-btn" data-g3d="fit" title="Căn vừa khung hình">Vừa khung</button>${renderBackToTreeButton()}</div></div><div id="graph3dHud" class="graph3d-hud" hidden></div>${people.length?'':`<div class="graph3d-empty">Chưa có thành viên trong phạm vi hiển thị để dựng không gian 3D.</div>`}<div class="graph3d-dock${graph3dState.dockCollapsed?' is-collapsed':''}"><div class="graph3d-dock-head"><span class="graph3d-dock-hint">Hệ mặt trời 3D · Kéo nền xoay · Cuộn thu phóng · Kéo nút di chuyển · Nhấp chấm màu để đổi</span><button type="button" class="graph3d-dock-toggle" data-g3d="dock" aria-expanded="${!graph3dState.dockCollapsed}" aria-controls="g3dDockBody" aria-label="${graph3dState.dockCollapsed?'Tùy chỉnh 3D':'Thu gọn tùy chỉnh 3D'}">${g3dDockToggleMarkup(graph3dState.dockCollapsed)}</button></div><div id="g3dDockBody" class="graph3d-dock-body"${graph3dState.dockCollapsed?' hidden':''}><div class="graph3d-controls"><label class="graph3d-select-wrap">Màu<select id="g3dColorMode" aria-label="Tô màu nút 3D"><option value="branch">Nhánh</option><option value="generation">Đời</option><option value="temple">Chùa</option></select></label><label class="graph3d-select-wrap">Cỡ nút<select id="g3dSizeMode" aria-label="Kích thước nút 3D"><option value="generation">Thế hệ</option><option value="degree">Kết nối</option><option value="descendants">Hậu duệ</option></select></label><button type="button" class="graph3d-toggle-btn" data-g3d="orbits" aria-pressed="${graph3dState.showOrbits}">Quỹ đạo</button><button type="button" class="graph3d-toggle-btn" data-g3d="primaryLinks" aria-pressed="${graph3dState.showPrimaryLinks}">Đường nối</button><button type="button" class="graph3d-toggle-btn" data-g3d="links" aria-pressed="${graph3dState.showLinks}">Liên kết phụ</button><button type="button" class="graph3d-toggle-btn" data-g3d="stratify" aria-pressed="${graph3dState.stratify}">Phân tầng đời</button><button type="button" class="graph3d-toggle-btn" data-g3d="labels" aria-pressed="${graph3dState.showLabels}">Nhãn tên</button><button type="button" class="graph3d-toggle-btn" data-g3d="rotate" aria-pressed="${graph3dState.autoRotate}">Tự xoay</button><button type="button" class="graph3d-toggle-btn" data-g3d="bg" aria-pressed="${graph3dState.bgMode==='theme'}">${graph3dState.bgMode==='theme'?'Nền sáng':'Nền tối'}</button></div><div id="g3dLegendStrip" class="graph3d-legend-strip"></div></div></div></div>`;const stage=panel.querySelector('.graph3d-stage'),canvas=$('#graph3dCanvas');graph3dState.stage=stage;graph3dState.canvas=canvas;bindGraph3DEvents(stage,canvas);if(window.ResizeObserver){graph3dState.ro=new ResizeObserver(()=>{graph3dState.needsDraw=true});graph3dState.ro.observe(stage)}updateGraph3DLegendAndControls();updateGraph3DHud();if(isNewLine){fitGraph3D(true,false)}else{fitGraph3D(false,false);graph3dState.needsDraw=true}startGraph3DLoop()}
 function renderVisualizationPanel(){if(visualizationMode==='table')renderMemberTable();else if(visualizationMode==='temple')renderTempleDirectoryView('temple');else if(visualizationMode==='hermitage')renderTempleDirectoryView('hermitage');else if(visualizationMode==='hometown')renderHometownDirectoryView();else if(visualizationMode==='temple-history')renderTempleHistoryView();else if(visualizationMode==='temple-abbots')renderTempleAbbotsView();else if(visualizationMode==='timeline')renderLifespanTimeline();else if(visualizationMode==='map')renderLineageMap();else if(visualizationMode==='graph3d')renderGraph3D()}
 function closeProfileSheetOnMobile(allowWhenEditing=false){if(window.innerWidth>760)return;if(ed&&!allowWhenEditing)return;const profile=$('#pn');if(!sel&&!ed&&(!profile||!profile.classList.contains('open')))return;if(allowWhenEditing)ed=null;sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(node=>node.classList.remove('sel'));if(profile){profile.className='';profile.innerHTML=''}syncTreeBottomBarMetrics()}
-function setVisualizationMode(mode){if(!['tree','horizontal','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(mode))return;visualizationMode=mode;try{localStorage.setItem(VISUALIZATION_KEY,mode)}catch(e){}const color=$('#treeColorMode'),size=$('#cardSizeMode');if(color)color.value=treeColorMode;if(size)size.value=cardSizeMode;document.querySelectorAll('[data-a="vizMode"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));if(mode!=='map'&&leafletMap){leafletMap.remove();leafletMap=null;mapRenderSequence++}if(mode!=='graph3d')destroyGraph3D();closeProfileSheetOnMobile(true);draw();updateSearchHighlights()}
+function setVisualizationMode(mode){if(!['tree','horizontal','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(mode))return;visualizationMode=mode;try{localStorage.setItem(VISUALIZATION_KEY,mode)}catch(e){}const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;document.querySelectorAll('[data-a="vizMode"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));if(mode!=='map'&&leafletMap){leafletMap.remove();leafletMap=null;mapRenderSequence++}if(mode!=='graph3d')destroyGraph3D();closeProfileSheetOnMobile(true);draw();updateSearchHighlights()}
 document.addEventListener('input',e=>{if(e.target.id==='vizTableSearchInput'){vizTableQuery=e.target.value;updateMemberTableContent();return}if(e.target.id==='hometownSearch'){const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.hometown-card').forEach(card=>card.hidden=!!q&&!card.dataset.search.includes(q));return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);const label=$('#vizMapYearLabel');if(label)label.value=String(lineageMapYear)}});document.addEventListener('keydown',e=>{if(e.target?.id==='vizTableSearchInput'&&e.key==='Escape'){e.preventDefault();e.stopPropagation();if(vizTableQuery){vizTableQuery='';e.target.value='';updateMemberTableContent()}}});document.addEventListener('change',e=>{if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);renderLineageMap()}});
 document.addEventListener('click',e=>{const button=e.target.closest&&e.target.closest('[data-a=vizMode],[data-a=vizOpen],[data-a=vizSort],[data-a=vizTableClear]');if(!button)return;const action=button.dataset.a;if(action==='vizMode'){e.preventDefault();e.stopPropagation();setVisualizationMode(button.dataset.mode);return}if(action==='vizTableClear'){e.preventDefault();e.stopPropagation();vizTableQuery='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizOpen'){e.preventDefault();e.stopPropagation();open(button.dataset.id);const profile=$('#pn');if(profile)profile.classList.add('open');document.querySelectorAll('.viz-table tr.selected').forEach(row=>row.classList.remove('selected'));const row=button.closest('.viz-table tr');if(row)row.classList.add('selected');document.querySelectorAll('.viz-table [aria-current="true"]').forEach(item=>item.setAttribute('aria-current','false'));const memberButton=document.querySelector(`.viz-table button[data-id="${CSS.escape(String(button.dataset.id))}"]`);if(memberButton)memberButton.setAttribute('aria-current','true');return}if(action==='vizSort'){e.preventDefault();e.stopPropagation();const key=button.dataset.key;if(!VIZ_SORT_KEYS.includes(key))return;if(vizSortKey===key)vizSortDirection*=-1;else{vizSortKey=key;vizSortDirection=1}saveVizSortState();renderMemberTable()}});
+function buildTreeEdgePath(x1,y1,x2,y2,yBus,style=treeEdgeStyle){
+  if(Math.abs(x2-x1)<1.5)return `M${x1} ${y1} L${x2} ${y2}`;
+  if(style==='ortho'&&y2>y1+24){
+    const dirX=x2>x1?1:-1,r=Math.min(10,Math.abs(x2-x1)/2,Math.max(0,Math.abs(yBus-y1)/2),Math.max(0,Math.abs(y2-yBus)/2));
+    if(r<1.5)return `M${x1} ${y1} L${x1} ${yBus} L${x2} ${yBus} L${x2} ${y2}`;
+    return `M${x1} ${y1} L${x1} ${yBus-r} Q${x1} ${yBus},${x1+dirX*r} ${yBus} L${x2-dirX*r} ${yBus} Q${x2} ${yBus},${x2} ${yBus+r} L${x2} ${y2}`;
+  }
+  const m=(y1+y2)/2;
+  return `M${x1} ${y1} C${x1} ${m},${x2} ${m},${x2} ${y2}`;
+}
+function buildHorizontalEdgePath(x1,y1,x2,y2,xBus,style=treeEdgeStyle){
+  if(Math.abs(y2-y1)<1.5&&x2>x1)return `M${x1} ${y1} L${x2} ${y2}`;
+  if(style==='ortho'&&x2>x1+14){
+    const dirY=y2>y1?1:-1,r=Math.min(10,Math.abs(y2-y1)/2,Math.max(0,Math.abs(xBus-x1)/2),Math.max(0,Math.abs(x2-xBus)/2));
+    if(r<1.5)return `M${x1} ${y1} L${xBus} ${y1} L${xBus} ${y2} L${x2} ${y2}`;
+    return `M${x1} ${y1} L${xBus-r} ${y1} Q${xBus} ${y1},${xBus} ${y1+dirY*r} L${xBus} ${y2-dirY*r} Q${xBus} ${y2},${xBus+r} ${y2} L${x2} ${y2}`;
+  }
+  const dx=Math.max(28,(x2-x1)/2);
+  return `M${x1} ${y1} C${x1+dx} ${y1},${x2-dx} ${y2},${x2} ${y2}`;
+}
 function renderAlternateTree(n){
   const rows=displayRows,routeIds=pathMode&&sel?lineageRoute(sel):EMPTY_SET,relationFocus=selectedRelationContext(sel),activeFilter=hasAdvancedFilter(),filterMatches=activeFilter?new Set(P.filter(matchesAdvanced).map(p=>p.id)):EMPTY_SET,hasQuery=!!q.trim(),hitIds=hasQuery?new Set(P.filter(match).map(p=>String(p.id))):EMPTY_SET,vizCtx={routeIds,relationFocus,filterMatches,activeFilter,hitIds,hasQuery};
   let maxWidth=180;
   for(let i=0;i<shownPeople.length;i++){const w=pos[shownPeople[i].id]?.w||0;if(w>maxWidth)maxWidth=w}
   for(let i=0;i<aggregateGroups.length;i++){const w=aggregateGroups[i].w||0;if(w>maxWidth)maxWidth=w}
   const horizontal=visualizationMode==='horizontal',fan=visualizationMode==='fan',geometry=new Map(),ringRadii=new Map();
-  let svgW,svgH,fanCX=0,fanCY=0,fanR=0;const backflowIds=sel?lineageRoute(sel):EMPTY_SET,relationLabelLanes=new Map();
+  let svgW=320,svgH=240,fanCX=0,fanCY=0,fanR=0;const backflowIds=sel?lineageRoute(sel):EMPTY_SET,relationLabelLanes=new Map();
+  const colGap=84,colW=rows.map(()=>160),colX=[];
   if(horizontal){
-    const gap=maxWidth+90,topPad=40;svgW=50+rows.length*gap;
-    let minY=Infinity,maxY=-Infinity;
-    for(let i=0;i<shownPeople.length;i++){const id=shownPeople[i].id,c=pos[id],ri=rowOfGen.get(c.d)||0,x=30+ri*gap,y=topPad+c.cx-H/2,cy=y+H/2;if(y<minY)minY=y;if(y+H>maxY)maxY=y+H;geometry.set(id,{x,y,w:c.w,h:H,cx:x+c.w/2,cy})}
-    for(let i=0;i<aggregateGroups.length;i++){const id=aggregateGroups[i].id,c=pos[id],ri=rowOfGen.get(c.d)||0,x=30+ri*gap,y=topPad+c.cx-H/2,cy=y+H/2;if(y<minY)minY=y;if(y+H>maxY)maxY=y+H;geometry.set(id,{x,y,w:c.w,h:H,cx:x+c.w/2,cy})}
-    if(Number.isFinite(minY)&&minY<38){const dy=38-minY;geometry.forEach(g=>{g.y+=dy;g.cy+=dy});maxY+=dy}
-    svgH=Math.max(220,Number.isFinite(maxY)?maxY+40:80+Math.max(n,1)+L);
+    const bumpCol=item=>{const c=pos[item.id];if(!c)return;const ri=rowIdxOfGen(c.d);if(c.w>colW[ri])colW[ri]=c.w};
+    for(let i=0;i<shownPeople.length;i++)bumpCol(shownPeople[i]);
+    for(let i=0;i<aggregateGroups.length;i++)bumpCol(aggregateGroups[i]);
+    let cxCursor=30;for(let i=0;i<rows.length;i++){colX.push(cxCursor);cxCursor+=colW[i]+colGap}
+    svgW=Math.max(320,cxCursor-colGap+40);
+    const topPad=42;let minY=Infinity,maxY=-Infinity;
+    const placeH=item=>{const id=item.id,c=pos[id];if(!c)return;const ri=rowIdxOfGen(c.d),x=colX[ri]??30,y=topPad+c.cx-H/2,cy=y+H/2;if(y<minY)minY=y;if(y+H>maxY)maxY=y+H;geometry.set(id,{x,y,w:c.w,h:H,cx:x+c.w/2,cy,ri})};
+    for(let i=0;i<shownPeople.length;i++)placeH(shownPeople[i]);
+    for(let i=0;i<aggregateGroups.length;i++)placeH(aggregateGroups[i]);
+    if(Number.isFinite(minY)&&minY<42){const dy=42-minY;geometry.forEach(g=>{g.y+=dy;g.cy+=dy});maxY+=dy}
+    svgH=Math.max(240,Number.isFinite(maxY)?maxY+42:80+Math.max(n,1)+L);
   }else if(fan){
-    const byRing=new Map(),pushRing=item=>{const c=pos[item.id],ri=rowOfGen.get(c.d)||0;let list=byRing.get(ri);if(!list){list=[];byRing.set(ri,list)}list.push(item)};
+    const kidsOf=id=>{const vk=visualKidsMap.get(id)||EMPTY_ARRAY,ag=aggregateGroupsByParent.get(id);return ag?vk.concat(ag):vk};
+    const weightCache=new Map(),weightOf=(id,visiting=new Set())=>{
+      if(weightCache.has(id))return weightCache.get(id);
+      if(visiting.has(id))return 1;
+      visiting.add(id);
+      const pseudo=aggregateGroupById.get(id),kids=(pseudo||col.has(id))?EMPTY_ARRAY:kidsOf(id);
+      let sum=0;for(let i=0;i<kids.length;i++)sum+=weightOf(kids[i].id,visiting);
+      const w=Math.max((pos[id]?.w||160)/160,sum||0,1);
+      weightCache.set(id,w);return w;
+    };
+    const angleById=new Map(),assigned=new Set();
+    const assignAngle=(id,a0,a1)=>{
+      if(assigned.has(id))return;assigned.add(id);
+      angleById.set(id,(a0+a1)/2);
+      const pseudo=aggregateGroupById.get(id),kids=(pseudo||col.has(id))?EMPTY_ARRAY:kidsOf(id);
+      if(!kids.length)return;
+      let total=0;for(let i=0;i<kids.length;i++)total+=weightOf(kids[i].id);
+      let curA=a0;
+      for(let i=0;i<kids.length;i++){const span=(a1-a0)*(weightOf(kids[i].id)/Math.max(1,total));assignAngle(kids[i].id,curA,curA+span);curA+=span}
+    };
+    const fanRoots=[];
+    for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i];if(!visualParentMap.get(p.id))fanRoots.push(p)}
+    for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i];if(!fanRoots.includes(p)&&!visualParentMap.get(p.id))fanRoots.push(p)}
+    let totalRootW=0;for(let i=0;i<fanRoots.length;i++)totalRootW+=weightOf(fanRoots[i].id);
+    let curRootA=-Math.PI/2;
+    for(let i=0;i<fanRoots.length;i++){const span=Math.PI*2*(weightOf(fanRoots[i].id)/Math.max(1,totalRootW));assignAngle(fanRoots[i].id,curRootA,curRootA+span);curRootA+=span}
+    for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i];if(!assigned.has(p.id))assignAngle(p.id,-Math.PI/2,Math.PI*1.5)}
+    const byRing=new Map(),pushRing=item=>{const c=pos[item.id];if(!c)return;const ri=rowIdxOfGen(c.d);let list=byRing.get(ri);if(!list){list=[];byRing.set(ri,list)}list.push(item)};
     for(let i=0;i<shownPeople.length;i++)pushRing(shownPeople[i]);
     for(let i=0;i<aggregateGroups.length;i++)pushRing(aggregateGroups[i]);
     let previousRadius=0;ringRadii.clear();
-    rows.forEach((row,ri)=>{const members=(byRing.get(ri)||EMPTY_ARRAY).slice().sort((a,b)=>(pos[a.id]?.cx||0)-(pos[b.id]?.cx||0)),needed=members.length*(maxWidth+48)/(2*Math.PI),radius=Math.max(previousRadius+Math.max(H+92,150),needed);ringRadii.set(ri,radius);previousRadius=radius;members.forEach((item,index)=>{const c=pos[item.id],angle=-Math.PI/2+(index/Math.max(1,members.length))*Math.PI*2,x=radius*Math.cos(angle),y=radius*Math.sin(angle);geometry.set(item.id,{x,y,w:c.w,h:H,cx:x,cy:y,ringR:radius,angle,ring:ri})})});
-    fanR=previousRadius;const margin=maxWidth/2+70;fanCX=fanR+margin;fanCY=fanR+margin;svgW=fanCX*2;svgH=fanCY*2;
+    rows.forEach((row,ri)=>{
+      const members=(byRing.get(ri)||EMPTY_ARRAY).slice().sort((a,b)=>(angleById.get(a.id)??(pos[a.id]?.cx||0))-(angleById.get(b.id)??(pos[b.id]?.cx||0)));
+      if(ri===0&&members.length===1){
+        const item=members[0],c=pos[item.id];
+        ringRadii.set(ri,0);previousRadius=0;
+        geometry.set(item.id,{x:0,y:0,w:c.w,h:H,cx:0,cy:0,ringR:0,angle:-Math.PI/2,ring:ri});
+        return;
+      }
+      let radius=Math.max(previousRadius+Math.max(H+88,150),members.length*(maxWidth+44)/(2*Math.PI));
+      if(members.length>=2){
+        for(let i=0;i<members.length;i++){
+          const aItem=members[i],bItem=members[(i+1)%members.length];
+          const aAng=angleById.get(aItem.id)??0,bAng=angleById.get(bItem.id)??0;
+          let dA=bAng-aAng;if(i===members.length-1)dA+=Math.PI*2;
+          const reqSpan=(pos[aItem.id]?.w||160)/2+(pos[bItem.id]?.w||160)/2+26;
+          if(dA>0.02&&dA<Math.PI){const needR=reqSpan/(2*Math.sin(dA/2));if(needR>radius)radius=needR}
+        }
+      }
+      ringRadii.set(ri,radius);previousRadius=radius;
+      members.forEach(item=>{
+        const c=pos[item.id],angle=angleById.get(item.id)??-Math.PI/2,x=radius*Math.cos(angle),y=radius*Math.sin(angle);
+        geometry.set(item.id,{x,y,w:c.w,h:H,cx:x,cy:y,ringR:radius,angle,ring:ri});
+      });
+    });
+    fanR=previousRadius;const margin=maxWidth/2+76;fanCX=fanR+margin;fanCY=fanR+margin;svgW=Math.max(360,fanCX*2);svgH=Math.max(360,fanCY*2);
     geometry.forEach(g=>{g.x+=fanCX-g.w/2;g.y+=fanCY-H/2;g.cx+=fanCX;g.cy+=fanCY});
   }
-  const nodeGeom=id=>geometry.get(id),edge=(from,to,classes='',title='',attrs='')=>{const a=nodeGeom(from),b=nodeGeom(to);if(!a||!b)return '';let d;if(horizontal){if(Math.abs(a.x-b.x)<1){const rx=Math.max(a.x+a.w,b.x+b.w);d=`M${a.x+a.w} ${a.cy} Q${rx+44} ${(a.cy+b.cy)/2},${b.x+b.w} ${b.cy}`}else if(b.x<a.x){const dx=Math.max(28,(a.x-(b.x+b.w))/2);d=`M${a.x} ${a.cy} C${a.x-dx} ${a.cy},${b.x+b.w+dx} ${b.cy},${b.x+b.w} ${b.cy}`}else{const dx=Math.max(28,(b.x-(a.x+a.w))/2);d=`M${a.x+a.w} ${a.cy} C${a.x+a.w+dx} ${a.cy},${b.x-dx} ${b.cy},${b.x} ${b.cy}`}}else{const angleA=a.angle??Math.atan2(a.cy-fanCY,a.cx-fanCX),angleB=b.angle??Math.atan2(b.cy-fanCY,b.cx-fanCX),delta=Math.atan2(Math.sin(angleB-angleA),Math.cos(angleB-angleA)),midAngle=angleA+delta/2,midR=((a.ringR||0)+(b.ringR||0))/2,controlX=fanCX+midR*Math.cos(midAngle),controlY=fanCY+midR*Math.sin(midAngle);d=`M${a.cx} ${a.cy} Q${controlX} ${controlY},${b.cx} ${b.cy}`}const target=by(to),stroke=target&&visualNodeColor(target,gen(target));return `<path class="edge ${classes}"${attrs?' '+attrs:''}${classes.includes('backflow-edge')?' marker-end="url(#backwardArrow)"':''}${stroke?` style="stroke:${stroke}"`:''} d="${d}">${title?`<title>${esc(title)}</title>`:''}</path>`};
+  const nodeGeom=id=>geometry.get(id),edge=(from,to,classes='',title='',attrs='')=>{
+    const a=nodeGeom(from),b=nodeGeom(to);if(!a||!b)return '';let d;
+    if(horizontal){
+      if(Math.abs(a.x-b.x)<1){const rx=Math.max(a.x+a.w,b.x+b.w);d=`M${a.x+a.w} ${a.cy} Q${rx+44} ${(a.cy+b.cy)/2},${b.x+b.w} ${b.cy}`}
+      else if(b.x<a.x){const dx=Math.max(28,(a.x-(b.x+b.w))/2);d=`M${a.x} ${a.cy} C${a.x-dx} ${a.cy},${b.x+b.w+dx} ${b.cy},${b.x+b.w} ${b.cy}`}
+      else{const xBus=(colX[a.ri]??a.x)+(colW[a.ri]??a.w)+colGap*0.45;d=buildHorizontalEdgePath(a.x+a.w,a.cy,b.x,b.cy,xBus)}
+    }else{
+      if((a.ringR||0)===0){d=`M${a.cx} ${a.cy} L${b.cx} ${b.cy}`}
+      else{
+        const angleA=a.angle??Math.atan2(a.cy-fanCY,a.cx-fanCX),angleB=b.angle??Math.atan2(b.cy-fanCY,b.cx-fanCX),delta=Math.atan2(Math.sin(angleB-angleA),Math.cos(angleB-angleA)),midAngle=angleA+delta/2,midR=((a.ringR||0)+(b.ringR||0))/2,controlX=fanCX+midR*Math.cos(midAngle),controlY=fanCY+midR*Math.sin(midAngle);
+        d=`M${a.cx} ${a.cy} Q${controlX} ${controlY},${b.cx} ${b.cy}`;
+      }
+    }
+    const target=by(to),stroke=target&&visualNodeColor(target,gen(target));
+    return `<path class="edge ${classes}"${attrs?' '+attrs:''}${classes.includes('backflow-edge')?' marker-end="url(#backwardArrow)"':''}${stroke?` style="stroke:${stroke}"`:''} d="${d}">${title?`<title>${esc(title)}</title>`:''}</path>`;
+  };
   const parts=[`<svg width="${svgW*zoom}" height="${svgH*zoom}" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="${horizontal?'Cây ngang':'Cây tỏa tròn'}"><defs><clipPath id="tt-av-clip"><circle cx="30" cy="46" r="19"/></clipPath><marker id="backwardArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--gold)"/></marker></defs>`];
-  if(horizontal){rows.forEach((row,i)=>{const x=30+i*(maxWidth+90),labelColor=treeColorMode==='generation'?GC[row.from]:'';parts.push(`<line class="gline" x1="${x-12}" x2="${x-12}" y1="20" y2="${svgH-20}"/><text class="gl" x="${x}" y="16"${labelColor?` style="fill:${labelColor}"`:''}>${esc(row.label)}</text>`)})}
-  else rows.forEach((row,i)=>{const r=ringRadii.get(i);if(!r)return;const color=(treeColorMode==='generation'?GC[row.from]:'')||'var(--line)';parts.push(`<circle class="fan-guide" cx="${fanCX}" cy="${fanCY}" r="${r}" style="stroke:${color}"/><text class="gl" text-anchor="middle" x="${fanCX}" y="${fanCY-r-9}" style="fill:${color};font-weight:600">${esc(row.label)}</text>`)});
-  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i],parentId=visualParentMap.get(p.id),parent=parentId&&by(parentId),actual=by(displayParentId(p)),gap=!!(parent&&((gen(p)-gen(parent)>1)||actual?.id!==parent.id||isYishiTreePlacement(p))),route=routeIds.has(p.id)&&routeIds.has(parentId),backflow=backflowIds.has(p.id)&&backflowIds.has(parentId),focus=relationFocus.primaryEdges.has(p.id)||backflow,dim=!!sel&&!activeFilter&&!focus&&!route,searchMatch=hasQuery&&hitIds.has(String(parentId||''))&&hitIds.has(String(p.id)),searchDim=hasQuery&&!searchMatch;parts.push(edge(parentId,p.id,`${gap?'gap':''} ${isYishiTreePlacement(p)?'yishi-edge':''} ${route?'route':''} ${focus?'relation-focus':''} ${filterMatches.has(p.id)?'filter-match':''} ${searchMatch?'search-match':''} ${searchDim?'search-dim':''} ${dim?'dim':''}`,gap?`Quan hệ hiển thị có khoảng đời bị ẩn hoặc theo Y Chỉ Sư`:'',`data-parent-id="${esc(parentId||'')}" data-child-id="${esc(p.id)}"`));if(backflow)parts.push(edge(p.id,parentId,'backflow-edge',`Hướng ngược về đời ${gen(parent)+1}`))}
+  if(horizontal){rows.forEach((row,i)=>{const x=colX[i]??30,labelColor=treeColorMode==='generation'?GC[row.from]:'';if(i%2===1)parts.push(`<rect class="gband" x="${x-14}" y="22" width="${colW[i]+28}" height="${svgH-40}" rx="8"/>`);parts.push(`<line class="gline" x1="${x-14}" x2="${x-14}" y1="22" y2="${svgH-20}"/><text class="gl" x="${x}" y="17"${labelColor?` style="fill:${labelColor};font-weight:600"`:''}>${esc(row.label)}</text>`)})}
+  else rows.forEach((row,i)=>{const r=ringRadii.get(i);if(r===undefined)return;const color=(treeColorMode==='generation'?GC[row.from]:'')||'var(--line)';if(r===0){parts.push(`<text class="gl" text-anchor="middle" x="${fanCX}" y="${fanCY-H/2-11}" style="fill:${color};font-weight:600">${esc(row.label)}</text>`);return}parts.push(`<circle class="fan-guide" cx="${fanCX}" cy="${fanCY}" r="${r}" style="stroke:${color}"/><text class="gl" text-anchor="middle" x="${fanCX}" y="${fanCY-r-9}" style="fill:${color};font-weight:600">${esc(row.label)}</text>`)});
+  const hJunctionDone=new Set();
+  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i],parentId=visualParentMap.get(p.id),parent=parentId&&by(parentId),actual=by(displayParentId(p)),gap=!!(parent&&((gen(p)-gen(parent)>1)||actual?.id!==parent.id||isYishiTreePlacement(p))),route=routeIds.has(p.id)&&routeIds.has(parentId),backflow=backflowIds.has(p.id)&&backflowIds.has(parentId),focus=relationFocus.primaryEdges.has(p.id)||backflow,dim=!!sel&&!activeFilter&&!focus&&!route,searchMatch=hasQuery&&hitIds.has(String(parentId||''))&&hitIds.has(String(p.id)),searchDim=hasQuery&&!searchMatch;parts.push(edge(parentId,p.id,`${gap?'gap':''} ${isYishiTreePlacement(p)?'yishi-edge':''} ${route?'route':''} ${focus?'relation-focus':''} ${filterMatches.has(p.id)?'filter-match':''} ${searchMatch?'search-match':''} ${searchDim?'search-dim':''} ${dim?'dim':''}`,gap?`Quan hệ hiển thị có khoảng đời bị ẩn hoặc theo Y Chỉ Sư`:'',`data-parent-id="${esc(parentId||'')}" data-child-id="${esc(p.id)}"`));if(horizontal&&treeEdgeStyle==='ortho'&&parentId&&!hJunctionDone.has(parentId)){const a=nodeGeom(parentId),b=nodeGeom(p.id),outCnt=(visualKidsMap.get(parentId)?.length||0)+(aggregateGroupsByParent.get(parentId)?.length||0);if(a&&b&&b.x>a.x+14&&outCnt>=2){hJunctionDone.add(parentId);const xBus=(colX[a.ri]??a.x)+(colW[a.ri]??a.w)+colGap*0.45,jc=visualNodeColor(parent,gen(parent));parts.push(`<circle class="edge-junction${dim?' dim':''}" cx="${xBus}" cy="${a.cy}" r="2.6"${jc?` style="fill:${jc}"`:''}/>`)}}if(backflow)parts.push(edge(p.id,parentId,'backflow-edge',`Hướng ngược về đời ${gen(parent)+1}`))}
   for(let i=0;i<aggregateGroups.length;i++){const g=aggregateGroups[i],rep=(g.selectedId&&by(g.selectedId))||by(g.parentId)||g.children[0],gc=rep?visualNodeColor(rep,g.d):'';parts.push(edge(g.parentId,g.id,`sibling-group-edge ${hasQuery?'search-dim':''}`,'',gc?`style="stroke:${gc}"`:''))}
   for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i],links=p.links;if(!Array.isArray(links))continue;for(let j=0;j<links.length;j++){const link=links[j];if(link.t==='Y Chỉ Sư'&&isPrimaryTreeYishiLink(p,link))continue;const target=by(link.to),a=nodeGeom(p.id),b=nodeGeom(link.to);if(!target||!a||!b)continue;const special=['Truyền pháp','Ấn khả','Khai sơn nhánh','Y Chỉ Sư'].includes(link.t),focus=relationFocus.secondaryEdges.has(p.id+'>'+link.to),dim=!!sel&&!activeFilter&&!focus,searchMatch=hasQuery&&hitIds.has(String(p.id))&&hitIds.has(String(link.to)),searchDim=hasQuery&&!searchMatch,fromLife=gen(p)+1,toLife=gen(target)+1,pairKey=Math.min(fromLife,toLife)+':'+Math.max(fromLife,toLife),lane=relationLabelLanes.get(pairKey)||0;relationLabelLanes.set(pairKey,lane+1);const sign=lane%2===0?1:-1,step=Math.floor(lane/2),labelX=(a.cx+b.cx)/2+sign*Math.min(38,12+step*9),labelY=(a.cy+b.cy)/2+sign*(12+step*18),invLabel=inverseRelationLabel(link.t,p,target),shownRole=String(sel)===String(target.id)?invLabel:link.t,labelWidth=Math.min(190,Math.max(82,Math.max(String(shownRole).length,`Đời ${fromLife} → Đời ${toLife}`.length)*5.4+14)),kind=link.t==='Truyền pháp'?'phap':link.t==='Ấn khả'?'an-kha':link.t==='Khai sơn nhánh'?'khai-son':'',movingBack=toLife<fromLife;parts.push(edge(p.id,link.to,`xl ${kind} ${focus?'relation-focus':''} ${searchMatch?'search-match':''} ${searchDim?'search-dim':''} ${dim?'dim':''} ${movingBack?'backflow-edge':''}`,`${target.name} là ${link.t} của ${p.name} (${p.name} là ${invLabel} của ${target.name}) · Đời ${fromLife} → Đời ${toLife}`,`data-rel-from="${esc(p.id)}" data-rel-to="${esc(link.to)}"`));if(special&&(focus||pathMode))parts.push(`<g class="rel-label ${dim?'dim':''} ${searchDim?'search-dim':''}"><rect x="${labelX-labelWidth/2}" y="${labelY-13}" width="${labelWidth}" height="27" rx="4"/><text x="${labelX}" y="${labelY-2}"><tspan class="rel-role">${esc(shownRole)}</tspan><tspan class="rel-distance" x="${labelX}" dy="10">Đời ${fromLife} → Đời ${toLife}</tspan></text></g>`)}}
   for(let i=0;i<shownPeople.length;i++){
@@ -9811,13 +10048,13 @@ function renderAlternateTree(n){
     if(!g)continue;
     parts.push(renderVizNode(p,c,g.x,g.y,g.w,g.h,vizCtx));
     if(k){
-      const tx=horizontal?g.x+g.w:g.cx,ty=horizontal?g.cy:g.y+g.h,folded=col.has(p.id),dset=folded?displayDescSet(p.id):null;
+      const tx=horizontal?g.x+g.w+1:g.cx,ty=horizontal?g.cy:g.y+g.h+1,folded=col.has(p.id),dset=folded?displayDescSet(p.id):null,tgCol=visualNodeColor(p,c.d);
       let foldHasHit=false;
       if(folded&&hasQuery){for(const cid of dset)if(hitIds.has(String(cid))){foldHasHit=true;break}}
-      parts.push(`<g class="tg ${folded?'is-folded':''} ${foldHasHit?'has-search-hit':''}" data-t="${esc(p.id)}" transform="translate(${tx},${ty})"><circle r="9"/><text text-anchor="middle" y="3.5">${folded?'+'+dset.size:'−'}</text></g>`);
+      parts.push(`<g class="tg ${folded?'is-folded':''} ${foldHasHit?'has-search-hit':''}" data-t="${esc(p.id)}"${tgCol?` style="--nc:${tgCol}"`:''} transform="translate(${tx},${ty})"><circle r="9.5"/><text text-anchor="middle" y="3.5">${folded?'+'+dset.size:'−'}</text></g>`);
     }
   }
-  for(let i=0;i<aggregateGroups.length;i++){const g=aggregateGroups[i],box=nodeGeom(g.id);if(!box)continue;const count=g.children.length,title=count?`+ ${count} đệ tử ${g.gender}`:'Thu gọn nhánh',hint=g.selectedId?'Bấm để đổi vị đang mở':'Bấm để chọn vị mở nhánh',groupHit=hasQuery&&g.children.some(child=>hitIds.has(String(child.id))),groupDim=hasQuery&&!groupHit,rep=(g.selectedId&&by(g.selectedId))||by(g.parentId)||g.children[0],gc=rep?visualNodeColor(rep,g.d):'';parts.push(`<g class="sibling-group ${groupHit?'hit':''} ${groupDim?'search-dim':''}" data-group-parent="${esc(g.parentId)}" data-group-gender="${esc(g.gender)}"${gc?` data-c="1" style="--nc:${gc}"`:''} role="button" tabindex="0" aria-label="${count?`Mở danh sách ${count} đệ tử ${g.gender} đang gom`:'Thu gọn nhánh đã chọn'}" transform="translate(${box.x},${box.y})"><title>${count?`Chọn trong ${count} đệ tử ${g.gender} đang gom`:'Thu gọn nhánh đã chọn'}</title><rect width="${box.w}" height="${box.h}" rx="10"/><text class="group-count" x="${box.w/2}" y="${activeCardDensity==='compact'?26:42}">${esc(title)}</text><text class="group-hint" x="${box.w/2}" y="${activeCardDensity==='compact'?44:62}">${esc(hint)}</text></g>`)}
+  for(let i=0;i<aggregateGroups.length;i++){const g=aggregateGroups[i],box=nodeGeom(g.id);if(!box)continue;const count=g.children.length,title=count?`+ ${count} đệ tử ${g.gender}`:'Thu gọn nhánh',hint=g.selectedId?'Bấm để đổi vị đang mở':'Bấm để chọn vị mở nhánh',groupHit=hasQuery&&g.children.some(child=>hitIds.has(String(child.id))),groupDim=hasQuery&&!groupHit,rep=(g.selectedId&&by(g.selectedId))||by(g.parentId)||g.children[0],gc=rep?visualNodeColor(rep,g.d):'';parts.push(`<g class="sibling-group ${groupHit?'hit':''} ${groupDim?'search-dim':''}" data-group-parent="${esc(g.parentId)}" data-group-gender="${esc(g.gender)}"${gc?` data-c="1" style="--nc:${gc}"`:''} role="button" tabindex="0" aria-label="${count?`Mở danh sách ${count} đệ tử ${g.gender} đang gom`:'Thu gọn nhánh đã chọn'}" transform="translate(${box.x},${box.y})"><title>${count?`Chọn trong ${count} đệ tử ${g.gender} đang gom`:'Thu gọn nhánh đã chọn'}</title><rect width="${box.w}" height="${box.h}" rx="11"/><text class="group-count" x="${box.w/2}" y="${activeCardDensity==='compact'?26:42}">${esc(title)}</text><text class="group-hint" x="${box.w/2}" y="${activeCardDensity==='compact'?44:62}">${esc(hint)}</text></g>`)}
   parts.push('</svg>');
   const cvEl=$('#cv');
   cvEl.classList.toggle('is-dense-tree',shownPeople.length>60);
@@ -9830,25 +10067,34 @@ function draw(){
   if(['table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode)){const cv=$('#cv'),panel=$('#visualizationPanel');if(cv)cv.hidden=true;if(panel){panel.hidden=false;panel.classList.toggle('is-graph3d',visualizationMode==='graph3d');panel.classList.toggle('is-table-view',visualizationMode==='table')}if(visualizationMode!=='graph3d')destroyGraph3D();$('#treeLegend').hidden=true;$('#legendRestore').hidden=true;$('#miniMapRestore').hidden=true;renderVisualizationPanel();updateGenerationRail(rows,true);updateNavMap();updateGenerationWindowControls();if(!(q&&q.trim()&&['temple','hermitage','hometown'].includes(visualizationMode))){const dm=P.length?getIndex().maxGen:0,filtered=hasAdvancedFilter();$('#st').textContent=P.length+' vị · '+(P.length?dm+1:0)+' đời'+(filtered?' · '+P.filter(matchesAdvanced).length+' vị phù hợp':'')}return}else{destroyGraph3D();const cv=$('#cv'),panel=$('#visualizationPanel');if(cv)cv.hidden=false;if(panel){panel.hidden=true;panel.classList.remove('is-table-view','is-graph3d')}}
   if(visualizationMode==='horizontal'||visualizationMode==='fan'){syncTreeLegendUI();$('#miniMapRestore').hidden=true;renderAlternateTree(n);return}else{syncTreeLegendUI();syncMiniMapToggle()}
   const routeIds=pathMode&&sel?lineageRoute(sel):EMPTY_SET,backflowIds=sel?lineageRoute(sel):EMPTY_SET,relationFocus=selectedRelationContext(sel),activeFilter=hasAdvancedFilter(),filterMatches=activeFilter?new Set(P.filter(matchesAdvanced).map(p=>p.id)):EMPTY_SET,hasQuery=!!q.trim(),hitIds=hasQuery?new Set(P.filter(match).map(p=>String(p.id))):EMPTY_SET,vizCtx={routeIds,relationFocus,filterMatches,activeFilter,hitIds,hasQuery};
-  const X=p=>L+p.cx-p.w/2,Y=p=>20+rowOfGen.get(p.d)*(H+GY),w=L+Math.max(n,1)+20,h=40+rows.length*(H+GY);
+  const X=p=>L+p.cx-p.w/2,Y=p=>20+rowIdxOfGen(p.d)*(H+GY),w=L+Math.max(n,1)+28,h=40+rows.length*(H+GY);
   const parts=[`<svg width="${w*zoom}" height="${h*zoom}" viewBox="0 0 ${w} ${h}"><defs><clipPath id="tt-av-clip"><circle cx="30" cy="46" r="19"/></clipPath><marker id="backwardArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--gold)"/></marker></defs>`];
   const peerRowByGen=new Map();
   for(let i=0;i<rows.length;i++){
     const row=rows[i];
     if(row.peerHidden>0)peerRowByGen.set(row.from,row);
-    const y=20+i*(H+GY)+H/2,color=treeColorMode==='generation'?GC[row.from]:'',tag=row.folded?` class="gl fold-row" data-fold-open="${row.from+1}-${row.to+1}" role="button" tabindex="0" aria-label="Mở ${row.label}"`:row.peerHidden?` class="gl fold-row" data-peer-open="${row.peerLife}" role="button" tabindex="0" aria-label="Hiện ${row.peerHidden} thành viên đời ${row.peerLife}"`:' class="gl"';
+    const rowTop=20+i*(H+GY)-GY*0.34,rowH=H+GY*0.68,y=20+i*(H+GY)+H/2,color=treeColorMode==='generation'?GC[row.from]:'',tag=row.folded?` class="gl fold-row" data-fold-open="${row.from+1}-${row.to+1}" role="button" tabindex="0" aria-label="Mở ${row.label}"`:row.peerHidden?` class="gl fold-row" data-peer-open="${row.peerLife}" role="button" tabindex="0" aria-label="Hiện ${row.peerHidden} thành viên đời ${row.peerLife}"`:' class="gl"';
+    if(i%2===1)parts.push(`<rect class="gband" x="${L-14}" y="${rowTop.toFixed(1)}" width="${w-(L-14)-8}" height="${rowH.toFixed(1)}" rx="8"/>`);
     parts.push(`<line class="gline" x1="${L-10}" x2="${w}" y1="${y}" y2="${y}"/>`);
     if(!pinGenerationLabels)parts.push(`<text${tag} ${color?`style="fill:${color};font-weight:600"`:''} x="8" y="${y+4}">${row.label}${row.folded||row.peerHidden?' ⊕':''}${row.folded?`<title>Nhấn để mở lại ${row.label}</title>`:row.peerHidden?`<title>Nhấn để hiện ${row.peerHidden} thành viên cùng đời</title>`:''}</text>`);
   }
-  const relationLabelLanes=new Map();
+  const relationLabelLanes=new Map(),junctionParentsDone=new Set();
   for(let i=0;i<shownPeople.length;i++){
     const p=shownPeople[i],c=pos[p.id],parentId=visualParentMap.get(p.id),t=pos[parentId];
     if(c&&t){
-      const parent=by(parentId),actualParent=by(displayParentId(p)),yishiEdge=isYishiTreePlacement(p),x1=L+t.cx,y1=Y(t)+H,x2=L+c.cx,y2=Y(c),m=(y1+y2)/2,jumped=!!(actualParent&&actualParent.id!==parentId),gap=c.d-t.d>1||jumped||yishiEdge,routeEdge=routeIds.has(parentId)&&routeIds.has(p.id),backflow=backflowIds.has(parentId)&&backflowIds.has(p.id),focusEdge=relationFocus.primaryEdges.has(p.id)||backflow,filterEdge=filterMatches.has(p.id),dimEdge=!!sel&&!activeFilter&&!focusEdge&&!routeEdge,searchMatch=hasQuery&&hitIds.has(String(parentId||''))&&hitIds.has(String(p.id)),searchDim=hasQuery&&!searchMatch,edgeColor=visualNodeColor(p,c.d);
+      const parent=by(parentId),actualParent=by(displayParentId(p)),yishiEdge=isYishiTreePlacement(p),x1=L+t.cx,y1=Y(t)+H,x2=L+c.cx,y2=Y(c),yBus=y1+GY*0.48,m=(y1+y2)/2,jumped=!!(actualParent&&actualParent.id!==parentId),gap=c.d-t.d>1||jumped||yishiEdge,routeEdge=routeIds.has(parentId)&&routeIds.has(p.id),backflow=backflowIds.has(parentId)&&backflowIds.has(p.id),focusEdge=relationFocus.primaryEdges.has(p.id)||backflow,filterEdge=filterMatches.has(p.id),dimEdge=!!sel&&!activeFilter&&!focusEdge&&!routeEdge,searchMatch=hasQuery&&hitIds.has(String(parentId||''))&&hitIds.has(String(p.id)),searchDim=hasQuery&&!searchMatch,edgeColor=visualNodeColor(p,c.d),edgeD=buildTreeEdgePath(x1,y1,x2,y2,yBus);
       let missing='';
       if(gap){const range=c.d-t.d>1?`đời ${t.d+2}–${c.d}`:'';missing=[yishiEdge?'Hiển thị theo nhánh Y Chỉ Sư':jumped?'Đã thu gọn nhánh trung gian':'',range?`đứt quãng ${range}`:''].filter(Boolean).join('; ')}
-      parts.push(`<path class="edge ${gap?'gap':''} ${yishiEdge?'yishi-edge':''} ${routeEdge?'route':''} ${focusEdge?'relation-focus':''} ${filterEdge?'filter-match':''} ${searchMatch?'search-match':''} ${searchDim?'search-dim':''} ${dimEdge?'dim':''}" data-parent-id="${esc(parentId||'')}" data-child-id="${esc(p.id)}" style="${edgeColor?'stroke:'+edgeColor:''}" d="M${x1} ${y1}C${x1} ${m},${x2} ${m},${x2} ${y2}">${missing?`<title>${missing}</title>`:''}</path>${backflow?`<path class="backflow-edge" d="M${x2} ${y2}C${x2} ${m},${x1} ${m},${x1} ${y1}"><title>Hướng ngược về đời ${t.d+1}</title></path>`:''}`);
-      if(c.d-t.d>1){const hiddenRanges=foldRanges.map(([from,to])=>[Math.max(from,t.d+2),Math.min(to,c.d)]).filter(([from,to])=>from<=to);hiddenRanges.forEach(([from,to],idxRange)=>{const offset=(idxRange-(hiddenRanges.length-1)/2)*14;parts.push(`<text class="gl fold-row fold-marker" data-fold-open="${from}-${to}" role="button" tabindex="0" aria-label="Mở các đời ${from} đến ${to}" x="${(x1+x2)/2}" y="${(y1+y2)/2+offset}">(${from}-${to} +)</text>`)})}
+      parts.push(`<path class="edge ${gap?'gap':''} ${yishiEdge?'yishi-edge':''} ${routeEdge?'route':''} ${focusEdge?'relation-focus':''} ${filterEdge?'filter-match':''} ${searchMatch?'search-match':''} ${searchDim?'search-dim':''} ${dimEdge?'dim':''}" data-parent-id="${esc(parentId||'')}" data-child-id="${esc(p.id)}" style="${edgeColor?'stroke:'+edgeColor:''}" d="${edgeD}">${missing?`<title>${missing}</title>`:''}</path>${backflow?`<path class="backflow-edge" d="${buildTreeEdgePath(x2,y2,x1,y1,yBus)}"><title>Hướng ngược về đời ${t.d+1}</title></path>`:''}`);
+      if(treeEdgeStyle==='ortho'&&y2>y1+24&&!junctionParentsDone.has(parentId)){
+        const outCount=(visualKidsMap.get(parentId)?.length||0)+(aggregateGroupsByParent.get(parentId)?.length||0);
+        if(outCount>=2&&!col.has(parentId)){
+          junctionParentsDone.add(parentId);
+          const pColor=visualNodeColor(parent,t.d),jDim=!!sel&&!activeFilter&&!relationFocus.ids.has(parentId)&&!routeIds.has(parentId);
+          parts.push(`<circle class="edge-junction${jDim?' dim':''}" cx="${x1}" cy="${yBus}" r="2.6"${pColor?` style="fill:${pColor}"`:''}/>`);
+        }
+      }
+      if(c.d-t.d>1){const hiddenRanges=foldRanges.map(([from,to])=>[Math.max(from,t.d+2),Math.min(to,c.d)]).filter(([from,to])=>from<=to);hiddenRanges.forEach(([from,to],idxRange)=>{const offset=(idxRange-(hiddenRanges.length-1)/2)*14,fx=treeEdgeStyle==='ortho'?x2:(x1+x2)/2,fy=treeEdgeStyle==='ortho'?(yBus+y2)/2+offset:(y1+y2)/2+offset;parts.push(`<text class="gl fold-row fold-marker" data-fold-open="${from}-${to}" role="button" tabindex="0" aria-label="Mở các đời ${from} đến ${to}" x="${fx}" y="${fy}">(${from}-${to} +)</text>`)})}
     }
     const links=p.links;
     if(Array.isArray(links))for(let j=0;j<links.length;j++){
@@ -9863,17 +10109,17 @@ function draw(){
       }
     }
   }
-  for(let i=0;i<aggregateGroups.length;i++){const group=aggregateGroups[i],c=pos[group.id],t=pos[group.parentId];if(!c||!t)continue;const x1=L+t.cx,y1=Y(t)+H,x2=L+c.cx,y2=Y(c),m=(y1+y2)/2,rep=(group.selectedId&&by(group.selectedId))||by(group.parentId)||group.children[0],gc=rep?visualNodeColor(rep,group.d):'';parts.push(`<path class="edge sibling-group-edge ${hasQuery?'search-dim':''}" style="${gc?'stroke:'+gc:''}" d="M${x1} ${y1}C${x1} ${m},${x2} ${m},${x2} ${y2}"/>`)}
+  for(let i=0;i<aggregateGroups.length;i++){const group=aggregateGroups[i],c=pos[group.id],t=pos[group.parentId];if(!c||!t)continue;const x1=L+t.cx,y1=Y(t)+H,x2=L+c.cx,y2=Y(c),yBus=y1+GY*0.48,rep=(group.selectedId&&by(group.selectedId))||by(group.parentId)||group.children[0],gc=rep?visualNodeColor(rep,group.d):'';parts.push(`<path class="edge sibling-group-edge ${hasQuery?'search-dim':''}" style="${gc?'stroke:'+gc:''}" d="${buildTreeEdgePath(x1,y1,x2,y2,yBus)}"/>`);if(treeEdgeStyle==='ortho'&&y2>y1+24&&!junctionParentsDone.has(group.parentId)){const outCount=(visualKidsMap.get(group.parentId)?.length||0)+(aggregateGroupsByParent.get(group.parentId)?.length||0);if(outCount>=2&&!col.has(group.parentId)){junctionParentsDone.add(group.parentId);const pNode=by(group.parentId),pColor=pNode?visualNodeColor(pNode,t.d):'';parts.push(`<circle class="edge-junction" cx="${x1}" cy="${yBus}" r="2.6"${pColor?` style="fill:${pColor}"`:''}/>`)}}}
   for(let i=0;i<shownPeople.length;i++){
     const p=shownPeople[i],c=pos[p.id];if(!c)continue;
-    const x=X(c),y=Y(c),k=(visualKidsMap.get(p.id)?.length||0)+(aggregateGroupsByParent.get(p.id)?.length||0),candPeer=peerRowByGen.get(c.d),peerRow=candPeer&&peerFolds[candPeer.peerLife]===p.id?candPeer:null,folded=col.has(p.id),dset=folded?displayDescSet(p.id):null;
+    const x=X(c),y=Y(c),k=(visualKidsMap.get(p.id)?.length||0)+(aggregateGroupsByParent.get(p.id)?.length||0),candPeer=peerRowByGen.get(c.d),peerRow=candPeer&&peerFolds[candPeer.peerLife]===p.id?candPeer:null,folded=col.has(p.id),dset=folded?displayDescSet(p.id):null,tgCol=visualNodeColor(p,c.d);
     let foldHasHit=false;
     if(folded&&hasQuery){for(const cid of dset)if(hitIds.has(String(cid))){foldHasHit=true;break}}
     parts.push(renderVizNode(p,c,x,y,c.w,H,vizCtx));
     if(peerRow)parts.push(`<text class="gl fold-row peer-marker" data-peer-open="${peerRow.peerLife}" role="button" tabindex="0" aria-label="Hiện ${peerRow.peerHidden} thành viên cùng đời" x="${x-9}" y="${y+H/2+4}" text-anchor="end">(${peerRow.peerHidden} ẩn +)</text>`);
-    if(k)parts.push(`<g class="tg ${folded?'is-folded':''} ${foldHasHit?'has-search-hit':''}" data-t="${esc(p.id)}" style="cursor:pointer" transform="translate(${x+c.w/2},${y+H})"><circle r="9"/><text text-anchor="middle" y="3.5">${folded?'+'+dset.size:'−'}</text></g>`);
+    if(k)parts.push(`<g class="tg ${folded?'is-folded':''} ${foldHasHit?'has-search-hit':''}" data-t="${esc(p.id)}"${tgCol?` style="--nc:${tgCol}"`:''} style="cursor:pointer" transform="translate(${x+c.w/2},${y+H+1})"><circle r="9.5"/><text text-anchor="middle" y="3.5">${folded?'+'+dset.size:'−'}</text></g>`);
   }
-  for(let i=0;i<aggregateGroups.length;i++){const group=aggregateGroups[i],c=pos[group.id];if(!c)continue;const x=X(c),y=Y(c),count=group.children.length,title=count?`+ ${count} đệ tử ${group.gender}`:'Thu gọn nhánh',hint=group.selectedId?'Bấm để đổi vị đang mở':'Bấm để chọn vị mở nhánh',groupHit=hasQuery&&group.children.some(child=>hitIds.has(String(child.id))),groupDim=hasQuery&&!groupHit,rep=(group.selectedId&&by(group.selectedId))||by(group.parentId)||group.children[0],gc=rep?visualNodeColor(rep,group.d):'';parts.push(`<g class="sibling-group ${groupHit?'hit':''} ${groupDim?'search-dim':''}" data-group-parent="${esc(group.parentId)}" data-group-gender="${esc(group.gender)}"${gc?` data-c="1" style="--nc:${gc}"`:''} role="button" tabindex="0" aria-label="${count?`Mở danh sách ${count} đệ tử ${group.gender} đang gom`:'Thu gọn nhánh đã chọn'}" transform="translate(${x},${y})"><title>${count?`Chọn trong ${count} đệ tử ${group.gender} đang gom`:'Thu gọn nhánh đã chọn'}</title><rect width="${c.w}" height="${H}" rx="10"/><text class="group-count" x="${c.w/2}" y="${activeCardDensity==='compact'?26:42}">${esc(title)}</text><text class="group-hint" x="${c.w/2}" y="${activeCardDensity==='compact'?44:62}">${esc(hint)}</text></g>`)}
+  for(let i=0;i<aggregateGroups.length;i++){const group=aggregateGroups[i],c=pos[group.id];if(!c)continue;const x=X(c),y=Y(c),count=group.children.length,title=count?`+ ${count} đệ tử ${group.gender}`:'Thu gọn nhánh',hint=group.selectedId?'Bấm để đổi vị đang mở':'Bấm để chọn vị mở nhánh',groupHit=hasQuery&&group.children.some(child=>hitIds.has(String(child.id))),groupDim=hasQuery&&!groupHit,rep=(group.selectedId&&by(group.selectedId))||by(group.parentId)||group.children[0],gc=rep?visualNodeColor(rep,group.d):'';parts.push(`<g class="sibling-group ${groupHit?'hit':''} ${groupDim?'search-dim':''}" data-group-parent="${esc(group.parentId)}" data-group-gender="${esc(group.gender)}"${gc?` data-c="1" style="--nc:${gc}"`:''} role="button" tabindex="0" aria-label="${count?`Mở danh sách ${count} đệ tử ${group.gender} đang gom`:'Thu gọn nhánh đã chọn'}" transform="translate(${x},${y})"><title>${count?`Chọn trong ${count} đệ tử ${group.gender} đang gom`:'Thu gọn nhánh đã chọn'}</title><rect width="${c.w}" height="${H}" rx="11"/><text class="group-count" x="${c.w/2}" y="${activeCardDensity==='compact'?26:42}">${esc(title)}</text><text class="group-hint" x="${c.w/2}" y="${activeCardDensity==='compact'?44:62}">${esc(hint)}</text></g>`)}
   parts.push('</svg>');
   const cvEl=$('#cv');
   cvEl.classList.toggle('is-dense-tree',shownPeople.length>60);
@@ -9932,10 +10178,10 @@ function updateNavMap(rebuild=true){
   if(!rebuild&&nav.querySelector('#navViewport')&&old.width===vb.width&&old.height===vb.height){updateNavViewport();return}
   nav.setAttribute('viewBox',`0 0 ${vb.width} ${vb.height}`);
   const hasQuery=!!q.trim(),hitIds=hasQuery?new Set(P.filter(match).map(p=>String(p.id))):EMPTY_SET,out=[];
-  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i],c=pos[p.id],parent=pos[visualParentMap.get(p.id)];if(c&&parent){const ec=visualNodeColor(p,c.d);out.push(`<line class="nav-edge ${isYishiTreePlacement(p)?'yishi':''} ${hasQuery?'search-dim':''}"${ec?` data-c="1" style="--nc:${ec}"`:''} x1="${L+parent.cx}" y1="${20+rowOfGen.get(parent.d)*(H+GY)+H}" x2="${L+c.cx}" y2="${20+rowOfGen.get(c.d)*(H+GY)}"/>`)}}
-  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i],c=pos[p.id];if(!c)continue;const isHit=hasQuery&&hitIds.has(String(p.id)),searchDim=hasQuery&&!isHit&&String(p.id)!==String(sel||''),nc=visualNodeColor(p,c.d);out.push(`<rect class="nav-node ${p.id===sel?'selected':''} ${isHit?'hit':''} ${searchDim?'search-dim':''}" data-id="${esc(p.id)}"${nc?` data-c="1" style="--nc:${nc}"`:''} x="${L+c.cx-c.w/2}" y="${20+rowOfGen.get(c.d)*(H+GY)}" width="${Math.max(3,c.w)}" height="${H}" rx="4"/>`)}
-  for(let i=0;i<aggregateGroups.length;i++){const g=aggregateGroups[i],c=pos[g.id],t=pos[g.parentId];if(c&&t){const rep=(g.selectedId&&by(g.selectedId))||by(g.parentId)||g.children[0],gc=rep?visualNodeColor(rep,g.d):'';out.push(`<line class="nav-edge ${hasQuery?'search-dim':''}"${gc?` data-c="1" style="--nc:${gc}"`:''} x1="${L+t.cx}" y1="${20+rowOfGen.get(t.d)*(H+GY)+H}" x2="${L+c.cx}" y2="${20+rowOfGen.get(g.d)*(H+GY)}"/>`)}}
-  for(let i=0;i<aggregateGroups.length;i++){const g=aggregateGroups[i],c=pos[g.id];if(!c)continue;const groupHit=hasQuery&&g.children.some(child=>hitIds.has(String(child.id))),groupDim=hasQuery&&!groupHit;out.push(`<rect class="nav-group ${groupHit?'hit':''} ${groupDim?'search-dim':''}" data-group-parent="${esc(g.parentId)}" data-group-gender="${esc(g.gender)}" x="${L+c.cx-c.w/2}" y="${20+rowOfGen.get(c.d)*(H+GY)}" width="${Math.max(3,c.w)}" height="${H}" rx="4"/>`)}
+  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i],c=pos[p.id],parent=pos[visualParentMap.get(p.id)];if(c&&parent){const ec=visualNodeColor(p,c.d),pRi=rowIdxOfGen(parent.d),cRi=rowIdxOfGen(c.d);out.push(`<line class="nav-edge ${isYishiTreePlacement(p)?'yishi':''} ${hasQuery?'search-dim':''}"${ec?` data-c="1" style="--nc:${ec}"`:''} x1="${L+parent.cx}" y1="${20+pRi*(H+GY)+H}" x2="${L+c.cx}" y2="${20+cRi*(H+GY)}"/>`)}}
+  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i],c=pos[p.id];if(!c)continue;const isHit=hasQuery&&hitIds.has(String(p.id)),searchDim=hasQuery&&!isHit&&String(p.id)!==String(sel||''),nc=visualNodeColor(p,c.d),cRi=rowIdxOfGen(c.d);out.push(`<rect class="nav-node ${p.id===sel?'selected':''} ${isHit?'hit':''} ${searchDim?'search-dim':''}" data-id="${esc(p.id)}"${nc?` data-c="1" style="--nc:${nc}"`:''} x="${L+c.cx-c.w/2}" y="${20+cRi*(H+GY)}" width="${Math.max(3,c.w)}" height="${H}" rx="4"/>`)}
+  for(let i=0;i<aggregateGroups.length;i++){const g=aggregateGroups[i],c=pos[g.id],t=pos[g.parentId];if(c&&t){const rep=(g.selectedId&&by(g.selectedId))||by(g.parentId)||g.children[0],gc=rep?visualNodeColor(rep,g.d):'',tRi=rowIdxOfGen(t.d),gRi=rowIdxOfGen(g.d);out.push(`<line class="nav-edge ${hasQuery?'search-dim':''}"${gc?` data-c="1" style="--nc:${gc}"`:''} x1="${L+t.cx}" y1="${20+tRi*(H+GY)+H}" x2="${L+c.cx}" y2="${20+gRi*(H+GY)}"/>`)}}
+  for(let i=0;i<aggregateGroups.length;i++){const g=aggregateGroups[i],c=pos[g.id];if(!c)continue;const groupHit=hasQuery&&g.children.some(child=>hitIds.has(String(child.id))),groupDim=hasQuery&&!groupHit,gRi=rowIdxOfGen(g.d);out.push(`<rect class="nav-group ${groupHit?'hit':''} ${groupDim?'search-dim':''}" data-group-parent="${esc(g.parentId)}" data-group-gender="${esc(g.gender)}" x="${L+c.cx-c.w/2}" y="${20+gRi*(H+GY)}" width="${Math.max(3,c.w)}" height="${H}" rx="4"/>`)}
   out.push('<rect id="navViewport" class="nav-window" x="0" y="0" width="1" height="1"/>');
   nav.innerHTML=out.join('');updateNavViewport();
 }
@@ -10307,7 +10553,7 @@ ${fi(F2.filter(([k])=>k!=='place'),p)}
 <section class="evidence-editor" id="evidenceEditor"></section>
 <div class="btns"><button class="pri" data-a="sv">Lưu</button><button data-a="x">Hủy</button></div>`}
 function lr(l,ex){const rawTo=String(l?.to||'').trim(),known=!!rawTo&&P.some(o=>o.id!==(ed&&ed.id)&&String(o.id)===rawTo),preservedOpt=rawTo&&!known?`<option value="${esc(rawTo)}" selected>⚠ Giữ nguyên tham chiếu (${esc(by(rawTo)?.name||('ID: '+rawTo))})</option>`:'';return `<div class="lrow"><select data-lt>${LT.map(t=>`<option ${t===l.t?'selected':''}>${t}</option>`).join('')}</select><select data-lp><option value="">—</option>${preservedOpt}${peopleByGeneration(P.filter(o=>o.id!==(ed&&ed.id))).map(o=>`<option value="${o.id}" ${o.id===l.to?'selected':''}>${esc(o.name)} · đời ${gen(o)+1}</option>`).join('')}</select><button data-a="rl" aria-label="Xóa">×</button></div>`}
-function open(id){sel=id;ed=null;photo=null;if(presentationMode){draw();const i=presentationPeople.findIndex(person=>String(person.id)===String(id));if(i>=0)presentationIndex=i;renderPresentationControls();focusPresentationPerson();return}const isTreeMode=pathMode||['tree','horizontal','fan'].includes(visualizationMode);if(isTreeMode)draw();else if(visualizationMode==='graph3d')syncGraph3DHighlight();else{document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));const node=[...document.querySelectorAll('#cv .node')].find(n=>n.dataset.id===id);if(node)node.classList.add('sel');applyRelationHighlight()}panel();updatePathButton();updateNavMap(!isTreeMode);const c=pos[id];if(c){const cv=$('#cv'),node=cv.querySelector(`.node[data-id="${CSS.escape(String(id))}"]`);if(visualizationMode==='horizontal'||visualizationMode==='fan')node?.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});else if(visualizationMode==='tree')cv.scrollTo({left:(L+c.cx)*zoom-cv.clientWidth/2,top:(20+c.d*(H+GY))*zoom-cv.clientHeight/3,behavior:'smooth'})}}
+function open(id){sel=id;ed=null;photo=null;if(presentationMode){draw();const i=presentationPeople.findIndex(person=>String(person.id)===String(id));if(i>=0)presentationIndex=i;renderPresentationControls();focusPresentationPerson();return}const isTreeMode=pathMode||['tree','horizontal','fan'].includes(visualizationMode);if(isTreeMode)draw();else if(visualizationMode==='graph3d')syncGraph3DHighlight();else{document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));const node=[...document.querySelectorAll('#cv .node')].find(n=>n.dataset.id===id);if(node)node.classList.add('sel');applyRelationHighlight()}panel();updatePathButton();updateNavMap(!isTreeMode);const c=pos[id];if(c){const cv=$('#cv'),node=cv.querySelector(`.node[data-id="${CSS.escape(String(id))}"]`);if(visualizationMode==='horizontal'||visualizationMode==='fan')node?.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});else if(visualizationMode==='tree'){const ri=rowOfGen.get(c.d)??c.d;cv.scrollTo({left:(L+c.cx)*zoom-cv.clientWidth/2,top:(20+ri*(H+GY))*zoom-cv.clientHeight/3,behavior:'smooth'})}}}
 let delArm=false;
 let toastTimer=null;
 function toast(msg,type){const t=$('#toast');t.textContent=msg;t.className='show'+(type==='err'?' err':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className=''},2400)}
@@ -10772,15 +11018,17 @@ function svgForExport(){
         gold=v('--gold','#b97d10'),soft=v('--soft','#dfe5dc');
   const style=`<style>
     text{font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif}
-    .node rect{fill:${card};stroke:${moss};stroke-width:1.2}
+    .node rect{fill:${card};stroke:${moss};stroke-width:1.3}
+    .node .node-crest-ring{fill:none;stroke:color-mix(in srgb,var(--nc,${gold}) 34%,${line});stroke-width:.9}
+    .node .node-accent-bar{stroke:color-mix(in srgb,var(--nc,${gold}) 82%,${ink});stroke-width:2.4;stroke-linecap:round}
     .node.legend rect{stroke-dasharray:5 3;stroke:${mute}}
-    .node[data-c] rect{stroke:var(--nc);stroke-width:2;fill:color-mix(in srgb,var(--nc) 13%,${card})}
-    .node[data-c] .av{fill:color-mix(in srgb,var(--nc) 30%,${card})}
-    .node[data-c] .avt{fill:var(--nc)}
-    .node[data-g="tang"] rect{stroke-width:2.5;fill:color-mix(in srgb,var(--nc,${moss}) 24%,${card})}
-    .node[data-g="ni"] rect{stroke-width:2;stroke-dasharray:5 2;fill:color-mix(in srgb,var(--nc,${moss}) 8%,${card})}
-    .node[data-g="tang"] .av{fill:color-mix(in srgb,var(--nc,${moss}) 48%,${card})}
-    .node[data-g="ni"] .av{fill:color-mix(in srgb,var(--nc,${moss}) 22%,${card})}
+    .node[data-c] rect{stroke:color-mix(in srgb,var(--nc) 84%,${ink});stroke-width:1.75;fill:color-mix(in srgb,var(--nc) 9%,${card})}
+    .node[data-c] .av{fill:color-mix(in srgb,var(--nc) 24%,${card})}
+    .node[data-c] .avt{fill:color-mix(in srgb,var(--nc) 82%,${ink})}
+    .node[data-g="tang"] rect{stroke-width:2;fill:color-mix(in srgb,var(--nc,${moss}) 13%,${card})}
+    .node[data-g="ni"] rect{stroke-width:1.75;stroke-dasharray:5 2.5;fill:color-mix(in srgb,var(--nc,${moss}) 5%,${card})}
+    .node[data-g="tang"] .av{fill:color-mix(in srgb,var(--nc,${moss}) 30%,${card})}
+    .node[data-g="ni"] .av{fill:color-mix(in srgb,var(--nc,${moss}) 15%,${card})}
     .sibling-group rect{fill:color-mix(in srgb,${gold} 12%,${card});stroke:${gold};stroke-width:1.7;stroke-dasharray:6 3}
     .sibling-group[data-c] rect{fill:color-mix(in srgb,var(--nc) 12%,${card});stroke:var(--nc)}
     .sibling-group text{fill:${ink};text-anchor:middle}
@@ -10799,21 +11047,24 @@ function svgForExport(){
     .node .node-prog[data-tier="high"] .node-prog-fill{stroke:${moss}}
     .node .node-prog[data-tier="mid"] .node-prog-fill{stroke:${gold}}
     .node .node-prog[data-tier="low"] .node-prog-fill{stroke:#c62828}
-    .node .node-prog-txt{fill:${mute};font:600 10px/1 "Be Vietnam Pro",system-ui,sans-serif}
+    .node .node-prog-txt{fill:${mute};font:600 10px/1 "Be Vietnam Pro",system-ui,sans-serif;font-variant-numeric:tabular-nums}
     .node.is-compact .node-prog-txt{font-size:9.5px}
     .av{fill:${soft}}
     .avt{fill:${moss};font:700 15px "Noto Serif",Georgia,serif}
-    .tg circle{fill:${card};stroke:${moss}}
-    .tg text{fill:${moss};font-size:10px}
-    .edge{fill:none;stroke:${moss};stroke-width:1.3}
+    .tg circle{fill:${card};stroke:var(--nc,${moss});stroke-width:1.35}
+    .tg text{fill:var(--nc,${moss});font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
+    .edge{fill:none;stroke:${moss};stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
     .edge.gap{stroke-dasharray:6 5}.edge.yishi-edge{stroke-dasharray:4 4}
-    .xl{fill:none;stroke:${gold};stroke-width:1.2;stroke-dasharray:4 4}
+    .edge-junction{fill:var(--nc,${moss});stroke:${bg};stroke-width:1.1}
+    .xl{fill:none;stroke:${gold};stroke-width:1.4;stroke-dasharray:4 4}
     .xl.phap{stroke:#3977a8}.xl.an-kha{stroke:#8b5e9f;stroke-dasharray:2 3}.xl.khai-son{stroke:#b96a36;stroke-dasharray:8 3}
     .rel-label{fill:${ink};font-size:9px;text-anchor:middle;paint-order:stroke;stroke:${bg};stroke-width:3px;stroke-linejoin:round}
-    .gl{fill:${mute};font-size:11px}
+    .gl{fill:${mute};font-size:11px;font-variant-numeric:tabular-nums}
     .fl{fill:#f6b21b}
     .gw{fill:#f6b21b;opacity:.2}
-    .gline{stroke:${line};stroke-dasharray:2 5}
+    .gband{fill:color-mix(in srgb,${soft} 34%,transparent)}
+    .gline{stroke:color-mix(in srgb,${line} 76%,transparent);stroke-dasharray:2 5}
+    .fan-guide{fill:none;stroke:${line};stroke-width:1;stroke-dasharray:3 5;opacity:.55}
     .fold-marker,.peer-marker{fill:${ink};font-size:11px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:${bg};stroke-width:4px;stroke-linejoin:round;cursor:pointer;text-decoration:underline;text-decoration-style:dotted}.peer-marker{text-anchor:end}
   </style>`;
   const vb=svg.viewBox.baseVal;
@@ -12280,6 +12531,7 @@ else if(a==='clearFolds'){setFoldRanges([]);$('#foldRangesInput').value='';$('#g
 else if(a==='closeFolds'){$('#gm').classList.remove('open')}
 else if(a==='foldPeers'){if(ed){toast('Hãy lưu hoặc hủy phần đang sửa trước','err');return}if(!sel){toast('Chọn một vị trên cây trước để thu gọn các vị cùng đời','err');return}const p=by(sel),life=gen(p)+1,count=P.filter(x=>gen(x)===life-1).length;if(count<2){toast('Đời này không có thành viên khác để thu gọn');return}if(peerFolds[life]===p.id)delete peerFolds[life];else peerFolds[life]=p.id;savePeerFoldState();draw();toast(peerFolds[life]?'Đã thu gọn thành viên cùng đời':'Đã hiện lại thành viên cùng đời')}
 else if(a==='foldSubtree'){if(ed){toast('Hãy lưu hoặc hủy phần đang sửa trước','err');return}if(!sel){toast('Chọn một vị trên cây trước','err');return}if(!displayDesc(sel).size){toast('Vị này chưa có hậu duệ','err');return}col.has(sel)?col.delete(sel):col.add(sel);draw()}
+else if(a==='expandAllTree'){if(!cur){toast('Mở một dòng truyền thừa trước','err');return}const hadCollapsed=col.size>0||foldRanges.length>0||Object.keys(peerFolds).length>0||Object.keys(expandedGroupedChild).length>0;col.clear();if(foldRanges.length)setFoldRanges([]);if(Object.keys(peerFolds).length){peerFolds={};savePeerFoldState()}if(Object.keys(expandedGroupedChild).length)expandedGroupedChild={};draw();toast(hadCollapsed?'Đã mở toàn bộ các nhánh và đời đang thu gọn':'Toàn bộ cây hiện đã được mở đầy đủ')}
 else if(a==='importLine'){if(ed){toast('Hãy lưu hoặc hủy phần đang sửa trước khi nhập','err');return}$('#lineFile').click()}
 else if(a==='share'){shareCurrentLine()}
 else if(a==='invite'){if(!cur){toast('Mở một dòng truyền thừa trước khi mời','err');return}$('#im').classList.add('open');$('#inviteEmail').focus()}
@@ -12572,6 +12824,7 @@ document.addEventListener('change',e=>{
   }
   if(t.id==='settingAppTheme'){setAppTheme(t.value);return}
   if(t.id==='settingTreeColorMode'){treeColorMode=t.value;try{localStorage.setItem(TREE_COLOR_KEY,treeColorMode)}catch(x){}if($('#treeColorMode'))$('#treeColorMode').value=treeColorMode;if($('#g3dColorMode'))$('#g3dColorMode').value=treeColorMode;draw();return}
+  if(t.id==='settingTreeEdgeStyle'){treeEdgeStyle=t.value==='curve'?'curve':'ortho';try{localStorage.setItem(TREE_EDGE_STYLE_KEY,treeEdgeStyle)}catch(x){}if($('#treeEdgeStyle'))$('#treeEdgeStyle').value=treeEdgeStyle;draw();return}
   if(t.id==='settingCardSizeMode'){cardSizeMode=t.value;try{localStorage.setItem(CARD_SIZE_KEY,cardSizeMode)}catch(x){}if($('#cardSizeMode'))$('#cardSizeMode').value=cardSizeMode;activeCardDensity='';draw();return}
   if(t.id==='settingSiblingThreshold'){const value=Number(t.value);if([2,3,4,5,6,8,10,15].includes(value)){siblingGroupThreshold=value;try{localStorage.setItem(SIBLING_GROUP_THRESHOLD_KEY,String(value))}catch(x){}if($('#siblingGroupThreshold'))$('#siblingGroupThreshold').value=String(value);draw()}return}
   if(t.id==='settingPinGen'){pinGenerationLabels=t.checked;try{localStorage.setItem(PIN_GENERATIONS_KEY,pinGenerationLabels?'1':'0')}catch(x){}draw();return}
@@ -12581,7 +12834,7 @@ document.addEventListener('change',e=>{
   if(t.id==='settingAdvBottomBar'){setAdvBottomBarOpen(t.checked);return}
   if(t.id==='settingShowEvidence'){showEvidence=t.checked;syncEvidenceToggle();if(sel)panel();if(visualizationMode!=='tree')renderVisualizationPanel();return}
   if(t.id==='settingPhotoEdge'){photoMaxEdge=[128,160,240].includes(Number(t.value))?Number(t.value):160;try{localStorage.setItem(PHOTO_KEY,String(photoMaxEdge))}catch(x){}if($('#photoMaxEdge'))$('#photoMaxEdge').value=String(photoMaxEdge);updateStorageUsage();return}
-  if(e.target.classList?.contains('integrity-item-checkbox')){const key=e.target.dataset.integrityKey;if(key){if(e.target.checked)integritySelectedKeys.add(key);else integritySelectedKeys.delete(key);updateIntegritySelectionUI()}return}if(e.target.classList?.contains('integrity-loop-select')){const key=e.target.dataset.integrityLoopSelect,issue=(dataIntegrityReport.issues||[]).find(item=>item.key===key);if(issue)issue.selectedBreakId=e.target.value;return}if(e.target.id==='templeSelectDropdown'||e.target.dataset.a==='changeTemple'){selectedTempleId=e.target.value;renderVisualizationPanel();return}if(e.target.id==='siblingGroupSort'){siblingGroupSort=e.target.value;if(siblingGroupModalParent)openSiblingGroup(siblingGroupModalParent,siblingGroupModalGender);return}if(e.target.id==='siblingGroupThreshold'){const value=Number(e.target.value);if([2,3,4,5,6,8,10,15].includes(value)){siblingGroupThreshold=value;try{localStorage.setItem(SIBLING_GROUP_THRESHOLD_KEY,String(value))}catch(x){}draw()}return}if(e.target.id==='treeColorMode'){treeColorMode=e.target.value;try{localStorage.setItem(TREE_COLOR_KEY,treeColorMode)}catch(x){}if($('#settingTreeColorMode'))$('#settingTreeColorMode').value=treeColorMode;if($('#g3dColorMode'))$('#g3dColorMode').value=treeColorMode;draw();return}if(e.target.id==='cardSizeMode'){cardSizeMode=e.target.value;try{localStorage.setItem(CARD_SIZE_KEY,cardSizeMode)}catch(x){}activeCardDensity='';draw();return}if(e.target.id==='generationFrom'||e.target.id==='generationTo'){setGenerationWindowFromControls(e.target.id);return}if(['advGeneration','advGenTo','advGender','advSite','advLiveness','advReliability','advRank','advDegree','advCountry','advAdmin','advBranch','advRoleType','advEventType','advCompleteness','advMedia','advBornFrom','advBornTo','advDiedFrom','advDiedTo'].includes(e.target.id)){clearTimeout(_advInputTimer);applyAdvanced({toast:false});return}if(['deathMonth','deathYear','deathCalendar','deathOrder'].includes(e.target.id))updateDeathList();if(e.target.id==='reminderEventType')renderAnnualReminders();if(e.target.id==='milestoneFilterType'||e.target.id==='milestoneOrder')renderMilestones();if(['timelineType','timelineOrder','auditFilter'].includes(e.target.id)){if(e.target.id.startsWith('timeline'))renderTimeline();else renderAudit()}});
+  if(e.target.classList?.contains('integrity-item-checkbox')){const key=e.target.dataset.integrityKey;if(key){if(e.target.checked)integritySelectedKeys.add(key);else integritySelectedKeys.delete(key);updateIntegritySelectionUI()}return}if(e.target.classList?.contains('integrity-loop-select')){const key=e.target.dataset.integrityLoopSelect,issue=(dataIntegrityReport.issues||[]).find(item=>item.key===key);if(issue)issue.selectedBreakId=e.target.value;return}if(e.target.id==='templeSelectDropdown'||e.target.dataset.a==='changeTemple'){selectedTempleId=e.target.value;renderVisualizationPanel();return}if(e.target.id==='siblingGroupSort'){siblingGroupSort=e.target.value;if(siblingGroupModalParent)openSiblingGroup(siblingGroupModalParent,siblingGroupModalGender);return}if(e.target.id==='siblingGroupThreshold'){const value=Number(e.target.value);if([2,3,4,5,6,8,10,15].includes(value)){siblingGroupThreshold=value;try{localStorage.setItem(SIBLING_GROUP_THRESHOLD_KEY,String(value))}catch(x){}draw()}return}if(e.target.id==='treeColorMode'){treeColorMode=e.target.value;try{localStorage.setItem(TREE_COLOR_KEY,treeColorMode)}catch(x){}if($('#settingTreeColorMode'))$('#settingTreeColorMode').value=treeColorMode;if($('#g3dColorMode'))$('#g3dColorMode').value=treeColorMode;draw();return}if(e.target.id==='treeEdgeStyle'){treeEdgeStyle=e.target.value==='curve'?'curve':'ortho';try{localStorage.setItem(TREE_EDGE_STYLE_KEY,treeEdgeStyle)}catch(x){}if($('#settingTreeEdgeStyle'))$('#settingTreeEdgeStyle').value=treeEdgeStyle;draw();return}if(e.target.id==='cardSizeMode'){cardSizeMode=e.target.value;try{localStorage.setItem(CARD_SIZE_KEY,cardSizeMode)}catch(x){}activeCardDensity='';draw();return}if(e.target.id==='generationFrom'||e.target.id==='generationTo'){setGenerationWindowFromControls(e.target.id);return}if(['advGeneration','advGenTo','advGender','advSite','advLiveness','advReliability','advRank','advDegree','advCountry','advAdmin','advBranch','advRoleType','advEventType','advCompleteness','advMedia','advBornFrom','advBornTo','advDiedFrom','advDiedTo'].includes(e.target.id)){clearTimeout(_advInputTimer);applyAdvanced({toast:false});return}if(['deathMonth','deathYear','deathCalendar','deathOrder'].includes(e.target.id))updateDeathList();if(e.target.id==='reminderEventType')renderAnnualReminders();if(e.target.id==='milestoneFilterType'||e.target.id==='milestoneOrder')renderMilestones();if(['timelineType','timelineOrder','auditFilter'].includes(e.target.id)){if(e.target.id.startsWith('timeline'))renderTimeline();else renderAudit()}});
   document.addEventListener('change',e=>{if(e.target.id==='branchWindowSelect')setBranchWindowFromControls()});
 document.addEventListener('input',e=>{if(e.target.id==='guideSearchInput')renderGuideModal(e.target.value);if(e.target.id==='deathYear')updateDeathList();if(e.target.id==='timelineFrom'||e.target.id==='timelineTo'||e.target.id==='timelineSearch')renderTimeline();if(e.target.id==='auditSearch')renderAudit();if(['advKeyword','advBornFrom','advBornTo','advDiedFrom','advDiedTo'].includes(e.target.id))scheduleAdvInputApply();if(azTourState.active&&(e.target.id==='ln1'||e.target.id==='ld'||e.target.closest?.('#pn')))scheduleAZTourSync()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='advKeyword'){e.preventDefault();clearTimeout(_advInputTimer);applyAdvanced({toast:false});focusAdvMatch(0)}else if(e.key==='Enter'&&e.target?.id==='advPresetNameInput'){e.preventDefault();confirmAdvPresetSave()}else if(e.key==='Escape'&&e.target?.id==='advPresetNameInput'){e.preventDefault();const box=$('#advPresetSaveBox');if(box)box.hidden=true;syncTreeBottomBarMetrics()}});
