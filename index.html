@@ -607,8 +607,14 @@ body:not(.home) .hm,body:not(.home) #hm{display:none}
 .hm-hero-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:14px;align-items:stretch}
 .hm-overview-card{background:#1b2023;color:#f4f6f4;border:1px solid #2b3337;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;justify-content:space-between;box-shadow:0 12px 28px rgba(17,22,25,.12)}
 .hm-overview-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hm-overview-top>div{min-width:0;max-width:100%}
 .hm-overview-title{margin:0;font-size:clamp(18px,2.2vw,22px);font-weight:700;line-height:1.25;letter-spacing:-.01em;color:inherit;text-wrap:balance}
-.hm-overview-date{margin-top:3px;font-size:12.5px;line-height:1.4;color:rgba(244,246,244,.72);font-variant-numeric:tabular-nums}
+.hm-overview-date{margin-top:4px;font-size:12.5px;line-height:1.45;color:rgba(244,246,244,.72);font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:2px}
+.hm-overview-date-wrap{overflow-x:hidden;overflow-x:clip;max-width:100%}
+.hm-overview-date-main{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:1px;margin-left:-15px}
+.hm-overview-date-solar,.hm-overview-date-lunar{white-space:nowrap;padding-left:15px;position:relative}
+.hm-overview-date-lunar::before{content:'-';position:absolute;left:0;width:15px;text-align:center;opacity:.75;pointer-events:none}
+.hm-overview-date-canchi{font-size:12px;font-style:italic;opacity:.9}
 .hm-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .hm-stat-cell{background:rgba(255,255,255,.06);border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .hm-stat-val{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:inherit}
@@ -7218,6 +7224,7 @@ function kdFormatDMY(d,m,y,leap=false){const base=`${kdPad2(d)}/${kdPad2(m)}/${y
 function kdYearCanChi(year){if(!Number.isInteger(year))return '';return `${KD_CAN[kdMod(year+6,10)]} ${KD_CHI[kdMod(year+8,12)]}`}
 function kdDayCanChi(day,month,year){if(!Number.isInteger(day)||!Number.isInteger(month)||!Number.isInteger(year))return '';const jdn=lunarJd(day,month,year);return `${KD_CAN[kdMod(jdn+9,10)]} ${KD_CHI[kdMod(jdn+1,12)]}`}
 function kdMonthCanChi(lunarMonth,lunarYear,leap=false){if(!Number.isInteger(lunarMonth)||!Number.isInteger(lunarYear)||lunarMonth<1||lunarMonth>12)return '';const yCan=kdMod(lunarYear+6,10),startCan=((yCan%5)*2+2)%10,mCan=(startCan+lunarMonth-1)%10,mChi=(lunarMonth+1)%12;return `${KD_CAN[mCan]} ${KD_CHI[mChi]}${leap?' (nhuận)':''}`}
+function kdHourCanChi(hour,day,month,year){if(!Number.isInteger(hour)||hour<0||hour>23||!Number.isInteger(day)||!Number.isInteger(month)||!Number.isInteger(year))return '';const jdn=lunarJd(day,month,year)+(hour>=23?1:0),dayCan=kdMod(jdn+9,10),hChi=Math.floor(((hour+1)%24)/2),hCan=((dayCan%5)*2+hChi)%10;return `${KD_CAN[hCan]} ${KD_CHI[hChi]}`}
 function kdNapAm(year){if(!Number.isInteger(year))return null;const idx60=kdMod(year-4,60),napAm=KD_NAP_AM[Math.floor(idx60/2)],hanh=napAm.split(' ').pop();return {napAm,hanh,label:`Mệnh ${hanh} (${napAm})`}}
 function kdCompareElements(hanhA,hanhB){if(!hanhA||!hanhB)return '';if(hanhA===hanhB)return `Tương hòa (cùng hành ${hanhA})`;if(KD_SINH_NEXT[hanhA]===hanhB)return `Tương sinh (${hanhA} sinh ${hanhB})`;if(KD_SINH_NEXT[hanhB]===hanhA)return `Tương sinh (${hanhB} sinh ${hanhA})`;if(KD_KHAC_NEXT[hanhA]===hanhB)return `Tương khắc (${hanhA} khắc ${hanhB})`;if(KD_KHAC_NEXT[hanhB]===hanhA)return `Tương khắc (${hanhB} khắc ${hanhA})`;return ''}
 function kdIsValidSolar(day,month,year){if(!Number.isInteger(day)||!Number.isInteger(month)||!Number.isInteger(year)||month<1||month>12||day<1||day>31||year<1||year>9999)return false;const dt=new Date(0);dt.setUTCFullYear(year,month-1,day);dt.setUTCHours(0,0,0,0);return dt.getUTCFullYear()===year&&dt.getUTCMonth()+1===month&&dt.getUTCDate()===day}
@@ -11148,7 +11155,7 @@ function card(l,psOverride,issuesCount=0,colorSigOverride=''){
 }
 function getHomeDashboardModel(rangeDays=homeAttentionRange){
   const validRange=[7,14,30].includes(Number(rangeDays))?Number(rangeDays):14;
-  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),todayKey=`${today.getFullYear()}-${today.getMonth()+1}-${today.getDate()}`;
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),chiHourSlot=Math.floor(((now.getHours()+1)%24)/2),todayKey=`${today.getFullYear()}-${today.getMonth()+1}-${today.getDate()}-h${chiHourSlot}`;
   const prefs=loadGDrivePrefs(),plan=loadBackupPlan(),due=getBackupDueInfo(plan),auth=gdriveState.auth||{};
   const issues=Array.isArray(dataIntegrityReport?.issues)?dataIntegrityReport.issues:[];
   const unlockedSig=[...unlockedLineIds].sort().join(','),lockedFlags=LN.map(l=>l.id+':'+(lineHasPassword(l.id)?1:0)).join(',');
@@ -11169,10 +11176,15 @@ function getHomeDashboardModel(rangeDays=homeAttentionRange){
   LN.forEach(l=>{lineById.set(String(l.id),l);if(isLineLocked(l.id))lockedIds.add(String(l.id))});
 
   const lunarToday=solarToLunar(today.getDate(),today.getMonth()+1,today.getFullYear());
-  const weekdays=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+  const weekdays=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
   const p2=n=>String(n).padStart(2,'0');
   const todaySolarLabel=`${weekdays[today.getDay()]}, ${p2(today.getDate())}/${p2(today.getMonth()+1)}/${today.getFullYear()}`;
-  const todayLunarLabel=`${p2(lunarToday.day)}/${p2(lunarToday.month)}${lunarToday.leap?' nhuận':''}/${lunarToday.year} ÂL`;
+  const todayLunarYearCanChi=kdYearCanChi(lunarToday.year);
+  const todayLunarLabel=`${p2(lunarToday.day)}/${p2(lunarToday.month)}${lunarToday.leap?' nhuận':''}/${todayLunarYearCanChi}`;
+  const todayMonthCanChi=kdMonthCanChi(lunarToday.month,lunarToday.year,!!lunarToday.leap);
+  const todayDayCanChi=kdDayCanChi(today.getDate(),today.getMonth()+1,today.getFullYear());
+  const todayHourCanChi=kdHourCanChi(now.getHours(),today.getDate(),today.getMonth()+1,today.getFullYear());
+  const todayCanChiLabel=`(tháng ${todayMonthCanChi}, ngày ${todayDayCanChi}, giờ ${todayHourCanChi})`;
 
   const placesSet=new Set();
   const addPlaceName=raw=>{const norm=String(raw||'').trim().toLocaleLowerCase('vi');if(norm)placesSet.add(norm)};
@@ -11330,6 +11342,7 @@ function getHomeDashboardModel(rangeDays=homeAttentionRange){
     rangeDays:validRange,
     todaySolarLabel,
     todayLunarLabel,
+    todayCanChiLabel,
     cloudReady,
     totals:{lines:LN.length,lockedLines:lockedIds.size,people:ALL.length,places:placesSet.size,upcomingCount:upcomingAll.length},
     firstUnlockedLineId,
@@ -11348,7 +11361,7 @@ function getHomeDashboardModel(rangeDays=homeAttentionRange){
 function renderHomeOverviewCard(model){
   const t=model.totals;
   const subLines=t.lockedLines?`${t.lockedLines} đang khóa`:(t.lines?'Đang quản lý':'Chưa có dòng');
-  return `<section class="hm-overview-card" id="hmOverviewCard" aria-label="Tổng quan không gian làm việc"><div class="hm-overview-top"><div><h2 class="serif hm-overview-title">Tổng quan truyền thừa</h2><div class="hm-overview-date">${esc(model.todaySolarLabel)} · ${esc(model.todayLunarLabel)}</div></div></div><div class="hm-stat-grid"><div class="hm-stat-cell"><div class="hm-stat-val">${t.lines}</div><div class="hm-stat-label">Dòng truyền thừa</div><div class="hm-stat-sub">${esc(subLines)}</div></div><div class="hm-stat-cell"><div class="hm-stat-val">${t.people}</div><div class="hm-stat-label">Hồ sơ thành viên</div><div class="hm-stat-sub">Toàn bộ dữ liệu</div></div><div class="hm-stat-cell"><div class="hm-stat-val">${t.places}</div><div class="hm-stat-label">Chùa · Tịnh thất</div><div class="hm-stat-sub">${t.lockedLines?'Dòng đang mở':'Đã ghi nhận'}</div></div><div class="hm-stat-cell"><div class="hm-stat-val">${t.upcomingCount}</div><div class="hm-stat-label">Sắp tới (${model.rangeDays} ngày)</div><div class="hm-stat-sub">Sinh nhật · Húy kỵ · Nhắc</div></div></div><div class="hm-overview-actions"><button type="button" class="hm-overview-btn-pri" data-a="newl">+ Dòng mới</button><button type="button" class="hm-overview-btn-sec" data-a="bk">Nhập / Sao lưu JSON</button>${model.cloudReady?'<button type="button" class="hm-overview-btn-sec" data-a="openGDriveBackup">☁ Drive</button>':''}</div></section>`;
+  return `<section class="hm-overview-card" id="hmOverviewCard" aria-label="Tổng quan không gian làm việc"><div class="hm-overview-top"><div><h2 class="serif hm-overview-title">Tổng quan truyền thừa</h2><div class="hm-overview-date"><div class="hm-overview-date-wrap"><div class="hm-overview-date-main"><span class="hm-overview-date-solar">${esc(model.todaySolarLabel)}</span><span class="hm-overview-date-lunar">${esc(model.todayLunarLabel)}</span></div></div><div class="hm-overview-date-canchi">${esc(model.todayCanChiLabel)}</div></div></div></div><div class="hm-stat-grid"><div class="hm-stat-cell"><div class="hm-stat-val">${t.lines}</div><div class="hm-stat-label">Dòng truyền thừa</div><div class="hm-stat-sub">${esc(subLines)}</div></div><div class="hm-stat-cell"><div class="hm-stat-val">${t.people}</div><div class="hm-stat-label">Hồ sơ thành viên</div><div class="hm-stat-sub">Toàn bộ dữ liệu</div></div><div class="hm-stat-cell"><div class="hm-stat-val">${t.places}</div><div class="hm-stat-label">Chùa · Tịnh thất</div><div class="hm-stat-sub">${t.lockedLines?'Dòng đang mở':'Đã ghi nhận'}</div></div><div class="hm-stat-cell"><div class="hm-stat-val">${t.upcomingCount}</div><div class="hm-stat-label">Sắp tới (${model.rangeDays} ngày)</div><div class="hm-stat-sub">Sinh nhật · Húy kỵ · Nhắc</div></div></div><div class="hm-overview-actions"><button type="button" class="hm-overview-btn-pri" data-a="newl">+ Dòng mới</button><button type="button" class="hm-overview-btn-sec" data-a="bk">Nhập / Sao lưu JSON</button>${model.cloudReady?'<button type="button" class="hm-overview-btn-sec" data-a="openGDriveBackup">☁ Drive</button>':''}</div></section>`;
 }
 function renderHomeResumeCard(model){
   const rowsHtml=model.recentItems.length
