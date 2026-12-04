@@ -496,6 +496,12 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 #md .md-actions button svg{flex:none;width:15px;height:15px;opacity:.88}
 #md .md-actions button.pri svg{opacity:.96}
 body.clean-mode #md .md-actions button,body.mint-mode #md .md-actions button{border-radius:10px}
+.md-template-select{width:100%;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:12.5px}
+.md-template-summary{font-size:12px;line-height:1.45;color:var(--mute);padding:8px 10px;border-radius:8px;border:1px dashed color-mix(in srgb,var(--line) 90%,transparent);background:color-mix(in srgb,var(--card) 84%,transparent)}
+.md-template-summary b{color:var(--ink);font-weight:600}
+.md-template-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.md-template-tag{display:inline-block;padding:2px 7px;border-radius:6px;border:1px solid color-mix(in srgb,var(--line) 88%,transparent);background:color-mix(in srgb,var(--soft) 60%,var(--card));color:var(--ink);font-size:11px;line-height:1.25}
+.md-template-tip{margin-top:5px;font-size:11.5px;color:var(--mute)}
 #bm:empty{display:none}
 #bm{display:block;margin-top:8px}
 @media(max-width:560px){
@@ -4549,7 +4555,7 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
 <div id="generationRail" hidden aria-label="Mốc đời cố định"></div>
 <section id="presentationControls" class="presentation-controls" hidden aria-label="Điều khiển trình chiếu"><div class="presentation-nav"><button type="button" data-a="presentPrev" aria-label="Thành viên trước">← Trước</button><button type="button" data-a="presentNext" aria-label="Thành viên tiếp theo">Tiếp →</button></div><div class="presentation-person" aria-live="polite"><strong id="presentationName"></strong><span id="presentationMeta"></span></div><div class="presentation-nav"><span id="presentationCounter" class="presentation-counter"></span><button type="button" class="presentation-exit" data-a="exitPresentation">Thoát · Esc</button></div></section>
 <section id="searchResults" hidden aria-label="Kết quả tìm kiếm" aria-live="polite"></section>
-<div id="md"><div><button type="button" class="modal-close-x" data-a="cl" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Sao lưu dữ liệu</b><p class="note">Sao chép đoạn văn bản này để lưu lại, hoặc tải về file. Muốn nạp dữ liệu, dán văn bản vào ô rồi bấm “Nạp dữ liệu”, hoặc chọn file.</p><textarea id="bt"></textarea><div class="md-actions"><section class="md-group" aria-label="Sao lưu và xuất"><span class="md-group-title">Sao lưu &amp; Xuất</span><div class="md-grid md-grid-export"><button type="button" data-a="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Sao chép</span></button><button type="button" data-a="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Tải file .json</span></button><button type="button" data-a="dlMD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>Tải file .md</span></button><button type="button" id="mdShareJsonBtn" class="md-span-full" data-a="shareBackupJson" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Lưu / chia sẻ tệp sao lưu</span></button><button type="button" id="mdDriveBtn" class="pri md-span-full" data-a="openGDriveBackup"><svg class="tt-drive-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#tt-ico-drive"/></svg><span>Sao lưu Google Drive…</span></button></div></section><section class="md-group" aria-label="Nạp dữ liệu"><span class="md-group-title">Nạp dữ liệu</span><div class="md-grid md-grid-2"><button type="button" class="pri" data-a="ld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Nạp dữ liệu</span></button><button type="button" data-a="ul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Chọn file…</span></button></div></section><section class="md-group" aria-label="Công cụ và khôi phục"><span class="md-group-title">Công cụ &amp; Khôi phục</span><div class="md-grid md-grid-2 md-grid-tools"><button type="button" data-a="backupHistory" title="Điểm khôi phục / lịch sử sao lưu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>Điểm khôi phục / lịch sử</span></button><button type="button" data-a="diffJson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg><span>So sánh / Gộp JSON</span></button><button type="button" data-a="cleanupShares" title="Xóa dữ liệu các file chia sẻ không hoạt động trong hơn 24 giờ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><span>Dọn dữ liệu share cũ</span></button><button type="button" data-a="sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>Dữ liệu mẫu</span></button></div></section></div><span class="note" id="bm"></span><input type="file" id="bf" accept="application/json,.json" hidden></div></div>
+<div id="md"><div><button type="button" class="modal-close-x" data-a="cl" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Sao lưu dữ liệu</b><p class="note">Sao chép đoạn văn bản này để lưu lại, hoặc tải về file. Muốn nạp dữ liệu, dán văn bản vào ô rồi bấm “Nạp dữ liệu”, hoặc chọn file.</p><textarea id="bt"></textarea><div class="md-actions"><section class="md-group" aria-label="Sao lưu và xuất"><span class="md-group-title">Sao lưu &amp; Xuất</span><div class="md-grid md-grid-export"><button type="button" data-a="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Sao chép</span></button><button type="button" data-a="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Tải file .json</span></button><button type="button" data-a="dlMD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>Tải file .md</span></button><button type="button" id="mdShareJsonBtn" class="md-span-full" data-a="shareBackupJson" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Lưu / chia sẻ tệp sao lưu</span></button><button type="button" id="mdDriveBtn" class="pri md-span-full" data-a="openGDriveBackup"><svg class="tt-drive-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#tt-ico-drive"/></svg><span>Sao lưu Google Drive…</span></button></div></section><section class="md-group" aria-label="Nạp dữ liệu"><span class="md-group-title">Nạp dữ liệu</span><div class="md-grid md-grid-2"><button type="button" class="pri" data-a="ld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Nạp dữ liệu</span></button><button type="button" data-a="ul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Chọn file…</span></button></div></section><section class="md-group md-template-group" aria-label="Mẫu dữ liệu tông môn tham khảo"><span class="md-group-title">Mẫu tông môn (Học cách nhập liệu)</span><select id="mdTemplateSelect" class="md-template-select" aria-label="Chọn phong cách mẫu tông môn"></select><div id="mdTemplateSummary" class="md-template-summary"></div><div class="md-grid md-grid-2"><button type="button" id="mdDownloadTemplateBtn" class="pri" data-a="dlSampleTemplate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Tải mẫu .json</span></button><button type="button" id="mdPreviewTemplateBtn" data-a="previewSampleTemplate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>Xem trong khung JSON</span></button></div></section><section class="md-group" aria-label="Công cụ và khôi phục"><span class="md-group-title">Công cụ &amp; Khôi phục</span><div class="md-grid md-grid-2 md-grid-tools"><button type="button" data-a="backupHistory" title="Điểm khôi phục / lịch sử sao lưu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>Điểm khôi phục / lịch sử</span></button><button type="button" data-a="diffJson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg><span>So sánh / Gộp JSON</span></button><button type="button" data-a="cleanupShares" title="Xóa dữ liệu các file chia sẻ không hoạt động trong hơn 24 giờ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><span>Dọn dữ liệu share cũ</span></button><button type="button" data-a="sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>Dữ liệu mẫu</span></button></div></section></div><span class="note" id="bm"></span><input type="file" id="bf" accept="application/json,.json" hidden></div></div>
 <div id="cm"><div><button type="button" class="modal-close-x" data-a="cc" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="colorModalTitle">Bảng màu sơ đồ</b><p id="colorModalNote" class="note">Tự động gán màu phân biệt cho từng nhánh truyền thừa hoặc tùy chỉnh thủ công.</p><div class="color-modal-tabs" role="tablist" aria-label="Phân loại bảng màu"><button type="button" role="tab" data-a="cmTab" data-tab="branch" aria-selected="true">Theo nhánh</button><button type="button" role="tab" data-a="cmTab" data-tab="generation" aria-selected="false">Theo đời</button></div><div class="btns color-modal-actions"><button type="button" id="colorModalAutoBtn" data-a="gp">Tự động phân màu</button><button type="button" id="colorModalClearBtn" data-a="ga">Bỏ hết màu</button></div><div id="cl"></div></div></div>
 <div id="yishiPlacementModal" role="dialog" aria-modal="true" aria-labelledby="yishiPlacementTitle"><div><button type="button" class="modal-close-x" data-yishi-choice="cancel" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="yishiPlacementTitle" class="serif" style="font-size:18px">Chọn nhánh hiển thị</b><p id="yishiPlacementPrompt" class="note">Vị này có Y Chỉ Sư. Muốn hiển thị trong nhánh nào?</p><div class="btns"><button type="button" data-yishi-choice="teacher">Nhánh Bổn Sư</button><span id="yishiPlacementTargets" style="display:contents"></span><button type="button" data-yishi-choice="cancel">Quay lại chỉnh sửa</button></div></div></div>
 <div id="memberImportModal" role="dialog" aria-modal="true" aria-labelledby="memberImportTitle"><div><button type="button" class="modal-close-x" data-a="closeMemberImport" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="memberImportTitle" class="serif" style="font-size:18px">Nhập liệu hồ sơ thành viên</b><p class="note">Hỗ trợ dán văn bản tiểu sử, bảng Excel (.xlsx, .xls) hoặc CSV/TSV. Hệ thống sẽ tự điền vào các trường thông tin bên dưới và tự động bỏ qua các mục thiếu hoặc chưa rõ.</p><div id="memberImportDropzone" class="member-import-dropzone"><div class="member-import-drop-info"><strong>Tải file Excel / CSV / Văn bản hoặc kéo thả vào đây</strong><span class="note">Định dạng hỗ trợ: .xlsx, .xls, .csv, .tsv, .txt</span><div><span id="memberImportFileBadge" class="member-import-file-badge" hidden></span></div></div><button type="button" data-a="pickMemberImportFile">Chọn file…</button><input id="memberImportFile" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt,text/plain,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div><div id="memberImportTableControls" class="member-import-table-controls" hidden><div id="memberImportSheetWrap" hidden><label for="memberImportSheetSelect">Trang tính (Sheet)</label><select id="memberImportSheetSelect"></select></div><div><label for="memberImportRowSelect">Dòng dữ liệu cần điền</label><select id="memberImportRowSelect"></select></div></div><label for="memberImportText">Nội dung văn bản / dữ liệu bảng</label><textarea id="memberImportText" placeholder="Dán văn bản hồ sơ hoặc chọn file Excel / CSV bên trên…&#10;&#10;Ví dụ:&#10;Pháp danh: Thích Minh Tâm&#10;Pháp tự - Pháp hiệu: Tự Nguyên An, Hiệu Tịnh Đức&#10;Thế danh: Nguyễn Văn An&#10;Giới tính: Tăng&#10;Giới phẩm: Hòa thượng&#10;Ngày sinh: 12/03/1945 (ÂL)&#10;Xuất gia: 1962&#10;Trụ trì: 1978 - 2010 tại Chùa Linh Sơn&#10;Quê quán: Xã An Hải, Tuy An, Phú Yên"></textarea><div id="memberImportStatus" class="member-import-status" aria-live="polite"></div><div class="btns"><button type="button" class="pri" data-a="applyMemberImport">Phân tích &amp; Điền vào hồ sơ</button><button type="button" data-a="clearMemberImport">Xóa nội dung</button><button type="button" data-a="closeMemberImport">Hủy</button></div></div></div>
@@ -5493,7 +5499,17 @@ function formatBytes(n){return n<1024?`${n} B`:n<1024*1024?`${(n/1024).toFixed(1
 let shareSessionSuffix='';
 function shareDataSuffix(key){if(key.startsWith('truyenthua-share-active-'))return null;const typed=key.match(/^truyenthua-share-(?:lines|colors|folds|peer-folds)-(.+)$/);if(typed)return typed[1];const base=key.match(/^truyenthua-share-(.+)$/);return base?base[1]:null}
 function startShareLease(){const m=KEY.match(/^truyenthua-share-(?!active-|lines-|colors-|folds-|peer-folds-)(.+)$/);if(!m)return;shareSessionSuffix=m[1];const lease='truyenthua-share-active-'+shareSessionSuffix,touch=()=>{try{localStorage.setItem(lease,String(Date.now()))}catch(e){}};touch();const timer=setInterval(touch,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')touch()});window.addEventListener('beforeunload',()=>{clearInterval(timer);try{localStorage.removeItem(lease)}catch(e){}})}
-function cleanupOldShareData(){const now=Date.now(),maxAge=24*60*60*1000;let keys=[];try{keys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(Boolean)}catch(e){}const active=new Set(shareSessionSuffix?[shareSessionSuffix]:[]);for(const key of keys){if(!key.startsWith('truyenthua-share-active-'))continue;const suffix=key.slice('truyenthua-share-active-'.length),last=Number(localStorage.getItem(key));if(Number.isFinite(last)&&now-last<maxAge)active.add(suffix)}const remove=[];for(const key of keys){if(!key.startsWith('truyenthua-share-')||key.startsWith('truyenthua-share-active-'))continue;const suffix=shareDataSuffix(key);if(suffix&&!active.has(suffix))remove.push(key)}for(const key of keys){if(key.startsWith('truyenthua-share-active-')&&now-Number(localStorage.getItem(key))>=maxAge)remove.push(key)}const before=localStorageBytes();remove.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});const freed=Math.max(0,before-localStorageBytes());updateStorageUsage();scheduleNotifBadgeRefresh();if($('#notifm')?.classList.contains('open'))renderNotifModal();toast(remove.length?`Đã dọn ${remove.length} mục share cũ · giải phóng khoảng ${formatBytes(freed)}`:'Không có dữ liệu share cũ cần dọn')}
+function staleShareKeysList(){
+  const now=Date.now(),maxAge=24*60*60*1000;
+  let keys=[];try{keys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(Boolean)}catch(e){}
+  const active=new Set(shareSessionSuffix?[shareSessionSuffix]:[]);
+  for(const key of keys){if(!key.startsWith('truyenthua-share-active-'))continue;const suffix=key.slice('truyenthua-share-active-'.length),last=Number(localStorage.getItem(key));if(Number.isFinite(last)&&now-last<maxAge)active.add(suffix)}
+  const remove=[];
+  for(const key of keys){if(!key.startsWith('truyenthua-share-')||key.startsWith('truyenthua-share-active-'))continue;const suffix=shareDataSuffix(key);if(suffix&&!active.has(suffix))remove.push(key)}
+  for(const key of keys){if(key.startsWith('truyenthua-share-active-')&&now-Number(localStorage.getItem(key))>=maxAge)remove.push(key)}
+  return remove;
+}
+function cleanupOldShareData(){const remove=staleShareKeysList();const before=localStorageBytes();remove.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});const freed=Math.max(0,before-localStorageBytes());updateStorageUsage();scheduleNotifBadgeRefresh();if($('#notifm')?.classList.contains('open'))renderNotifModal();if(typeof syncSettingsCacheStatus==='function')syncSettingsCacheStatus();toast(remove.length?`Đã dọn ${remove.length} mục share cũ · giải phóng khoảng ${formatBytes(freed)}`:'Không có dữ liệu share cũ cần dọn')}
 
 /* === SAO LƯU LÊN GOOGLE DRIVE (OAUTH PKCE HTTPONLY COOKIE + DRIVE FILE API) === */
 const GDRIVE_PREFS_KEY='truyenthua-gdrive-prefs';
@@ -6587,21 +6603,160 @@ async function maybeRunScheduledBackup(){
   }catch(e){}finally{scheduledBackupRunning=false}
 }
 function staleShareKeysInfo(){
-  const now=Date.now(),maxAge=24*60*60*1000;
-  let keys=[];try{keys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(Boolean)}catch(e){}
-  const active=new Set(shareSessionSuffix?[shareSessionSuffix]:[]);
-  for(const key of keys){if(key.startsWith('truyenthua-share-active-')){const last=Number(localStorage.getItem(key));if(Number.isFinite(last)&&now-last<maxAge)active.add(key.slice('truyenthua-share-active-'.length))}}
-  let count=0,bytes=0;
-  for(const key of keys){
-    if(!key.startsWith('truyenthua-share-'))continue;
-    if(key.startsWith('truyenthua-share-active-')){
-      if(now-Number(localStorage.getItem(key))>=maxAge){count++;bytes+=(key.length+(localStorage.getItem(key)||'').length)*2}
+  const remove=staleShareKeysList();
+  let bytes=0;
+  for(const key of remove){
+    let val='';try{val=localStorage.getItem(key)||''}catch(e){}
+    bytes+=(key.length+val.length)*2;
+  }
+  return {count:remove.length,bytes};
+}
+function intermediateCacheKeys(){
+  const set=new Set();
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);
+      if(key&&key.startsWith('tt-admin-'))set.add(key);
+    }
+  }catch(e){}
+  staleShareKeysList().forEach(key=>set.add(key));
+  return [...set];
+}
+function inspectIntermediateCache(){
+  let adminKeys=0,adminBytes=0,shareKeys=0,shareBytes=0;
+  for(const key of intermediateCacheKeys()){
+    let val='';try{val=localStorage.getItem(key)||''}catch(e){}
+    const b=(key.length+val.length)*2;
+    if(key.startsWith('tt-admin-')){adminKeys++;adminBytes+=b}
+    else if(key.startsWith('truyenthua-share-')){shareKeys++;shareBytes+=b}
+  }
+  const homeCards=(typeof _homeCardCache!=='undefined'&&typeof _homeCardCache?.size==='number'?_homeCardCache.size:0)
+    +(typeof _homeDashCache!=='undefined'&&_homeDashCache&&_homeDashCache.model?1:0);
+  const treeLayoutAndSearch=(typeof _idx!=='undefined'&&_idx?1:0)
+    +(typeof _peopleById!=='undefined'&&_peopleById?1:0)
+    +(typeof _searchIndex!=='undefined'&&typeof _searchIndex?.size==='number'?_searchIndex.size:0)
+    +(typeof _widthCache!=='undefined'&&typeof _widthCache?.size==='number'?_widthCache.size:0)
+    +(typeof _queryCache!=='undefined'&&_queryCache?1:0)
+    +(typeof _railItems!=='undefined'&&Array.isArray(_railItems)&&_railItems.length?1:0);
+  const calendar=typeof _kdAnalysisCache!=='undefined'&&typeof _kdAnalysisCache?.size==='number'?_kdAnalysisCache.size:0;
+  const adminCatalog=(typeof adminCountryData==='object'&&adminCountryData?Object.keys(adminCountryData).length:0)
+    +(typeof adminTopCache==='object'&&adminTopCache?Object.keys(adminTopCache).length:0)
+    +(typeof adminCountries!=='undefined'&&Array.isArray(adminCountries)&&adminCountries.length?1:0)
+    +(typeof adminCatalogCache!=='undefined'&&typeof adminCatalogCache?.size==='number'?_adminCatalogSize(adminCatalogCache):0);
+  const seenPeople=new Set();
+  let transientProps=0;
+  [typeof ALL!=='undefined'?ALL:null,typeof P!=='undefined'?P:null].forEach(list=>{
+    if(!Array.isArray(list))return;
+    for(let i=0;i<list.length;i++){
+      const person=list[i];
+      if(!person||typeof person!=='object'||seenPeople.has(person))continue;
+      seenPeople.add(person);
+      if('_srch' in person||'_srt' in person)transientProps++;
+    }
+  });
+  const previewClosed=typeof $==='function'?!$('#exportPreview')?.classList?.contains('open'):true;
+  if(previewClosed&&((typeof exportPreviewHTML!=='undefined'&&exportPreviewHTML)||(typeof exportPreviewMD!=='undefined'&&exportPreviewMD))){
+    transientProps++;
+  }
+  const memoryItems=homeCards+treeLayoutAndSearch+calendar+adminCatalog+transientProps;
+  return {
+    persistentKeys:adminKeys+shareKeys,
+    persistentBytes:adminBytes+shareBytes,
+    adminKeys,
+    adminBytes,
+    shareKeys,
+    shareBytes,
+    memoryItems,
+    breakdown:{homeCards,treeLayoutAndSearch,calendar,adminCatalog,transientProps}
+  };
+}
+function _adminCatalogSize(cache){
+  return typeof cache?.size==='number'?cache.size:0;
+}
+function formatIntermediateCacheNote(info){
+  const data=info||inspectIntermediateCache();
+  const hasCache=data.persistentKeys>0||data.memoryItems>0;
+  if(!hasCache){
+    return 'Cache trung gian hiện đang sạch (<b>0 B</b> cục bộ · <b>0</b> mục đệm). Dữ liệu gốc, ảnh chân dung và điểm khôi phục luôn được giữ nguyên.';
+  }
+  return `Cache trung gian hiện có <b>${esc(formatBytes(data.persistentBytes))}</b> cục bộ (${data.persistentKeys} mục) · <b>${data.memoryItems}</b> mục đệm sơ đồ/tìm kiếm. Không xóa hồ sơ, ảnh chân dung hay điểm khôi phục.`;
+}
+function syncSettingsCacheStatus(){
+  const el=typeof $==='function'?$('#settingCacheStatus'):null;
+  if(el)el.innerHTML=formatIntermediateCacheNote(inspectIntermediateCache());
+}
+async function clearIntermediateCaches(){
+  const beforeInfo=inspectIntermediateCache();
+  const beforeBytes=localStorageBytes();
+  const keys=intermediateCacheKeys();
+  let clearedKeys=0;
+  keys.forEach(key=>{
+    try{localStorage.removeItem(key);clearedKeys++}catch(e){}
+  });
+  let cacheStorageDeleted=0;
+  try{
+    if(typeof caches!=='undefined'&&caches&&typeof caches.keys==='function'){
+      const names=await caches.keys();
+      for(const name of names){
+        if(await caches.delete(name))cacheStorageDeleted++;
+      }
+    }
+  }catch(e){}
+  if(typeof _homeCardCache!=='undefined'&&typeof _homeCardCache?.clear==='function')_homeCardCache.clear();
+  if(typeof cancelHomeMiniQueue==='function')cancelHomeMiniQueue();
+  if(typeof bumpHomeDataRev==='function')bumpHomeDataRev();
+  if(typeof _homeDashCache!=='undefined'&&_homeDashCache)_homeDashCache={key:'',model:null};
+  if(typeof invalidateIndex==='function')invalidateIndex();
+  if(typeof _queryCache!=='undefined')_queryCache=null;
+  if(typeof _kdAnalysisCache!=='undefined'&&typeof _kdAnalysisCache?.clear==='function')_kdAnalysisCache.clear();
+  if(typeof adminTopCache!=='undefined')adminTopCache={};
+  if(typeof adminCountryData!=='undefined')adminCountryData={};
+  if(typeof adminCountries!=='undefined')adminCountries=null;
+  if(typeof adminCountriesPromise!=='undefined')adminCountriesPromise=null;
+  if(typeof syncedAdminCountries!=='undefined'&&typeof syncedAdminCountries?.clear==='function')syncedAdminCountries.clear();
+  if(typeof bumpAdminCatalogVersion==='function')bumpAdminCatalogVersion();
+  [typeof ALL!=='undefined'?ALL:null,typeof P!=='undefined'?P:null].forEach(list=>{
+    if(!Array.isArray(list))return;
+    for(let i=0;i<list.length;i++){
+      const person=list[i];
+      if(!person||typeof person!=='object')continue;
+      if('_srch' in person)delete person._srch;
+      if('_srt' in person)delete person._srt;
+    }
+  });
+  const previewEl=typeof $==='function'?$('#exportPreview'):null;
+  if(!previewEl||!previewEl.classList?.contains('open')){
+    if(typeof exportPreviewHTML!=='undefined')exportPreviewHTML='';
+    if(typeof exportPreviewMD!=='undefined')exportPreviewMD='';
+  }
+  const freedBytes=Math.max(0,beforeBytes-localStorageBytes());
+  const memoryItemsCleared=beforeInfo.memoryItems;
+  if(typeof ttdOn==='function'&&ttdOn()&&typeof ttdFlush==='function')ttdFlush(true);
+  if(typeof updateStorageUsage==='function')updateStorageUsage();
+  if(typeof scheduleNotifBadgeRefresh==='function')scheduleNotifBadgeRefresh();
+  if(typeof cur!=='undefined'&&cur){
+    if(typeof visualizationMode!=='undefined'&&['table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode)){
+      if(typeof renderVisualizationPanel==='function')renderVisualizationPanel();
+    }else if(typeof draw==='function'){
+      draw();
+    }
+  }else if(typeof homeDraw==='function'){
+    homeDraw();
+  }
+  if(typeof $==='function'&&$('#notifm')?.classList?.contains('open')&&typeof renderNotifModal==='function')renderNotifModal();
+  syncSettingsCacheStatus();
+  if(typeof toast==='function'){
+    if(clearedKeys||memoryItemsCleared||cacheStorageDeleted){
+      const parts=['Đã xóa cache trung gian'];
+      if(freedBytes)parts.push(`giải phóng ${formatBytes(freedBytes)}`);
+      if(memoryItemsCleared)parts.push(`làm sạch ${memoryItemsCleared} mục đệm`);
+      if(cacheStorageDeleted)parts.push(`xóa ${cacheStorageDeleted} kho đệm web`);
+      toast(parts.join(' · '));
     }else{
-      const suffix=shareDataSuffix(key);
-      if(suffix&&!active.has(suffix)){count++;bytes+=(key.length+(localStorage.getItem(key)||'').length)*2}
+      toast('Cache trung gian đã sạch, không có dữ liệu thừa cần xóa');
     }
   }
-  return {count,bytes};
+  return {freedBytes,clearedKeys,memoryItemsCleared,cacheStorageDeleted};
 }
 function inspectDataFootprint(){
   let allPhotoCount=0,allPhotoBytes=0,linePhotoCount=0,linePhotoBytes=0,richMediaCount=0,richMediaBytes=0,personRichMediaBytes=0,lineRichMediaBytes=0;
@@ -7053,9 +7208,11 @@ function renderSettingsModal(){
       <div class="btns" style="margin-top:10px">
         <button type="button" data-a="notifCompressPhotos" ${cur&&!locked?'':'disabled'}>Tối ưu ảnh dòng này</button>
         <button type="button" data-a="notifCleanupShares">Dọn dữ liệu share cũ</button>
+        <button type="button" id="settingClearCacheBtn" data-a="settingClearCache">Xóa cache trung gian</button>
         ${cur?`<button type="button" data-a="settingManageLock">${protectedLine?(locked?'Mở khóa mật khẩu…':'Đổi / gỡ mật khẩu…'):'Đặt mật khẩu dòng…'}</button>`:''}
         <button type="button" data-a="openNotifs">Kiểm tra dung lượng</button>
       </div>
+      <div id="settingCacheStatus" class="settings-inline-note" aria-live="polite">${formatIntermediateCacheNote(inspectIntermediateCache())}</div>
     </section>`;
 }
 function openSettingsModal(){
@@ -7738,7 +7895,7 @@ function executeGuideJump(target){
   if(target==='openNotifs'){openNotifModal();return}
   if(target==='openSettings'){openSettingsModal();return}
   if(target==='openGuide'){openGuideModal();return}
-  if(target==='bk'){if(cur&&isLineLocked()){toast('Dòng đang khóa. Hãy mở khóa để thao tác sao lưu / nạp.','err');return}if(cur)save();$('#bt').value=JSON.stringify({version:2,exportNotes:JSON_EXPORT_NOTES,lineages:LN,people:ALL},null,1);$('#bm').textContent='';$('#md').classList.add('open');return}
+  if(target==='bk'){if(cur&&isLineLocked()){toast('Dòng đang khóa. Hãy mở khóa để thao tác sao lưu / nạp.','err');return}if(cur)save();$('#bt').value=JSON.stringify({version:2,exportNotes:JSON_EXPORT_NOTES,lineages:LN,people:ALL},null,1);$('#bm').textContent='';if(typeof syncMdSampleTemplateUI==='function')syncMdSampleTemplateUI();$('#md').classList.add('open');return}
   if(!cur){toast('Hãy mở một dòng truyền thừa trước khi dùng tính năng này','err');return}
   if(window.innerWidth<=760)setTreeSidebarOpen(false);
   if(target.startsWith('viz:')){setVisualizationMode(target.slice(4));return}
@@ -11833,6 +11990,380 @@ function discipleRoleMarkup(p){const roles=discipleRoleLabels(p);return roles.le
 function exportSectResidenceCountry(person){const catalog=allLinePlaces(),byName=new Map(catalog.map(place=>[String(place.name||'').trim().toLocaleLowerCase('vi'),place])),seen=new Set(),residences=getPersonTempleStays(person).map(stay=>{const name=String(stay.temple||'').trim(),key=name.toLocaleLowerCase('vi'),place=byName.get(key);if(!name||seen.has(key))return null;seen.add(key);const address=place?nodePlaceAddress(place.address):'',label=place?.name||name;return {full:[label,address].filter(Boolean).join(', '),compact:`${label}${address?` (${address.split(',').pop().trim()})`:''}`,hasAddress:!!address}}).filter(Boolean),residenceText=residences.length>=2?residences.map(item=>item.hasAddress?item.compact:item.full).join(' · '):residences.map(item=>item.full).join(' · ');return [person.sect,residenceText,canonicalCountryDisplay(person.countryName||person.country,person.country)].filter(Boolean).join(' · ')}
 const EVIDENCE_EXPORT_STATE=Object.fromEntries(EVIDENCE_STATES);
 const JSON_EXPORT_NOTES={legacySource:'people[].source giữ nguyên văn bản nguồn cũ, được xem là Nguồn cũ / chưa phân loại. Không tự suy diễn tên tài liệu, tác giả, trang hoặc thông tin thư mục.',structuredEvidence:'Dẫn chứng có cấu trúc nằm trong people[].evidence và liên kết lineages[].sources qua sourceId.'};
+const LINEAGE_SAMPLE_TEMPLATES=[
+  {
+    id:'thien-to-dinh',
+    filename:'mau-tong-mon-thien-to-dinh.json',
+    title:'Tổ đình Thiền tông (Lâm Tế · Nhiều đời)',
+    style:'Tổ đình truyền thống',
+    description:'Mô phỏng tông môn Lâm Tế nhiều đời: có Tổ khai sơn, Đại đệ tử, Đệ tử kế thế, Mở rộng Pháp mạch, ngày Âm lịch và thư viện tư liệu bia ký.',
+    learningFocus:['Pháp tự - Pháp hiệu','Đại đệ tử & Kế thế','Sự kiện đời tu Âm–Dương','Thư viện & Dẫn chứng'],
+    build(){
+      const lineId='tpl-thien-to-dinh';
+      return {
+        lineages:[{
+          id:lineId,
+          name:'Mẫu · Tổ đình Từ Lâm (Lâm Tế)',
+          desc:'Dữ liệu mẫu phong cách Tổ đình Thiền tông (hư cấu để học nhập liệu).',
+          createdAt:1700000000000,
+          infoHtml:'<p><b>Kệ truyền pháp (mẫu tham khảo):</b> Từ Lâm tâm ấn chiếu thanh quang, Tế độ quần sinh định huệ trường.</p>',
+          sources:[{id:'src-tu-lam',type:'inscription',title:'Bia ký & Gia phả Tổ đình Từ Lâm',creator:'Ban Trị sự Tổ đình Từ Lâm',issued:'1998',reliability:'high',note:'Tư liệu mẫu minh họa cách gắn dẫn chứng theo từng trường.'}],
+          temples:[
+            {id:'tpl-tu-lam',kind:'temple',name:'Tổ đình Từ Lâm',address:'Phường Thủy Xuân, Thành phố Huế',lat:16.4418,lon:107.5754,foundedYear:'1888',branch:'Lâm Tế Liễu Quán',founder:'Hòa thượng Thích Hải Tịnh',notes:'Tổ đình khai sơn của dòng mẫu.'},
+            {id:'tpl-pho-quang',kind:'temple',name:'Chùa Phổ Quang',address:'Quận Ngũ Hành Sơn, Thành phố Đà Nẵng',lat:16.0046,lon:108.2584,foundedYear:'1922',branch:'Nhánh Phổ Quang',founder:'Thượng tọa Thích Minh Đạo',notes:'Tự viện chi nhánh mở rộng về phía Nam.'}
+          ],
+          hermitages:[],
+          hometowns:[{id:'ht-hue',name:'Phường Thủy Xuân, Thành phố Huế',country:'vn',countryName:'Việt Nam',notes:'Quê gốc chư Tổ đời đầu.'}],
+          milestones:[{id:'ms-tu-lam-1',year:'1888',date:'15/04/1888',title:'Khai sơn Tổ đình Từ Lâm',personId:'ttd-1',notes:'Mốc khởi phát tông môn.'}]
+        }],
+        people:[
+          {
+            id:'ttd-1',lin:lineId,name:'Thích Hải Tịnh',hao:'Tự Nguyên Minh - Hiệu Thanh Tịnh',secular:'Lê Văn Minh',gender:'Tăng',rank:'HT',sect:'Thiền tông · Lâm Tế Liễu Quán',
+            born:'15/02/1852',died:'19/08/1926',founding:'1888',place:'Tổ đình Từ Lâm',role:'Tổ khai sơn',
+            contrib:'Khai sơn Tổ đình Từ Lâm, lập quy chế tu học và truyền kệ phái.',notes:'Hồ sơ mẫu Tổ khai sơn có đầy đủ ngày Âm lịch, quê quán và dẫn chứng bia ký.',
+            status:'ok',teacher:'',links:[],leadDisciple:'ttd-2',successorDisciple:'ttd-2',dharmaExpansionDisciples:['ttd-3'],
+            dateDetails:{
+              born:{calendar:'lunar',leap:false,certainty:'exact',sourceId:'src-tu-lam',sourceNote:'Bia Tổ, mặt trước'},
+              died:{calendar:'lunar',leap:false,certainty:'exact',sourceId:'src-tu-lam',sourceNote:'Bia Tổ, mặt trước'},
+              founding:{calendar:'solar',leap:false,certainty:'exact',sourceId:'src-tu-lam',sourceNote:'Sắc tứ năm 1888'}
+            },
+            monasticEvents:[
+              {id:'me-ttd-1a',type:'Xuất gia',from:'1866',calendar:'lunar',certainty:'exact',sourceId:'src-tu-lam',sourceNote:'Theo hành trạng bia ký'},
+              {id:'me-ttd-1b',type:'Thọ cụ túc',from:'1872',calendar:'lunar',certainty:'exact',sourceId:'src-tu-lam',sourceNote:'Giới đàn Quốc Ân'},
+              {id:'me-ttd-1c',type:'Trụ trì',temple:'Tổ đình Từ Lâm',from:'1888',to:'1926',calendar:'solar',certainty:'exact',sourceId:'src-tu-lam',sourceNote:'Khai sơn trụ trì đời 1'}
+            ],
+            templeStays:[{id:'ts-ttd-1',temple:'Tổ đình Từ Lâm',role:'Khai sơn & Trụ trì',from:'1888',to:'1926',notes:'Khai sơn và trụ trì suốt 38 năm'}],
+            hometownStays:[{id:'hs-ttd-1',country:'vn',countryName:'Việt Nam',location:'Xã Hương Thủy, Thành phố Huế, Việt Nam',adminPath:[{id:'hue',level:'Tỉnh/Thành phố',key:'level_0',name:'Thành phố Huế'}],notes:'Quê quán Tổ khai sơn'}],
+            evidence:[{field:'name',sourceId:'src-tu-lam',locator:'Bia Tổ, dòng 1',status:'supports',value:'Thích Hải Tịnh',excerpt:'Tổ khai sơn húy Hải Tịnh, tự Nguyên Minh, hiệu Thanh Tịnh.'}]
+          },
+          {
+            id:'ttd-2',lin:lineId,name:'Thích Minh Trí',hao:'Tự Tế An - Hiệu Viên Dung',secular:'Trần Văn An',gender:'Tăng',rank:'HT',sect:'Thiền tông · Lâm Tế Liễu Quán',
+            born:'08/05/1882',died:'12/11/1954',place:'Tổ đình Từ Lâm',role:'Trụ trì đời 2',
+            contrib:'Trùng tu chánh điện, mở trường Phật học tại Tổ đình.',notes:'Hồ sơ mẫu Đại đệ tử kiêm Đệ tử kế thế.',
+            status:'ok',teacher:'ttd-1',links:[],successorDisciple:'ttd-4',
+            dateDetails:{born:{calendar:'lunar',leap:false,certainty:'exact'},died:{calendar:'lunar',leap:false,certainty:'exact'}},
+            monasticEvents:[
+              {id:'me-ttd-2a',type:'Xuất gia',from:'1896',calendar:'lunar',certainty:'exact'},
+              {id:'me-ttd-2b',type:'Thọ cụ túc',from:'1902',calendar:'lunar',certainty:'exact'},
+              {id:'me-ttd-2c',type:'Trụ trì',temple:'Tổ đình Từ Lâm',from:'1926',to:'1954',calendar:'solar',certainty:'exact'}
+            ],
+            templeStays:[{id:'ts-ttd-2',temple:'Tổ đình Từ Lâm',role:'Trụ trì đời 2',from:'1926',to:'1954',notes:'Kế thế trụ trì Tổ đình'}]
+          },
+          {
+            id:'ttd-3',lin:lineId,name:'Thích Minh Đạo',hao:'Tự Tế Hòa',gender:'Tăng',rank:'TT',sect:'Thiền tông · Lâm Tế Liễu Quán',
+            born:'1889',died:'1961',founding:'1922',place:'Chùa Phổ Quang',role:'Khai sơn chùa nhánh',
+            contrib:'Khai lập Chùa Phổ Quang, hoằng hóa vùng duyên hải miền Trung.',notes:'Hồ sơ mẫu đệ tử mở rộng Pháp mạch lập chùa nhánh.',
+            status:'ok',teacher:'ttd-1',links:[{t:'Khai sơn nhánh',to:'ttd-1'}],
+            monasticEvents:[
+              {id:'me-ttd-3a',type:'Xuất gia',from:'1905',calendar:'solar',certainty:'exact'},
+              {id:'me-ttd-3b',type:'Trụ trì',temple:'Chùa Phổ Quang',from:'1922',to:'1961',calendar:'solar',certainty:'exact'}
+            ],
+            templeStays:[
+              {id:'ts-ttd-3a',temple:'Tổ đình Từ Lâm',role:'Thị giả & Tu học',from:'1905',to:'1921',notes:'Tu học bên Bổn sư'},
+              {id:'ts-ttd-3b',temple:'Chùa Phổ Quang',role:'Khai sơn & Trụ trì',from:'1922',to:'1961',notes:'Khai sơn chùa nhánh'}
+            ]
+          },
+          {
+            id:'ttd-4',lin:lineId,name:'Thích Tâm Đức',hao:'Tự Chánh Đạt - Hiệu Quảng Nghiêm',gender:'Tăng',rank:'HT',degree:'ThS',sect:'Thiền tông · Lâm Tế Liễu Quán',
+            born:'20/03/1916',died:'04/09/1995',place:'Tổ đình Từ Lâm',role:'Trụ trì đời 3',
+            contrib:'Biên soạn lại gia phả tông môn và đào tạo thế hệ tăng tài.',
+            status:'ok',teacher:'ttd-2',links:[],leadDisciple:'ttd-5',successorDisciple:'ttd-6',
+            dateDetails:{born:{calendar:'solar',leap:false,certainty:'exact'},died:{calendar:'lunar',leap:false,certainty:'exact'}},
+            monasticEvents:[
+              {id:'me-ttd-4a',type:'Thọ cụ túc',from:'1938',calendar:'solar',certainty:'exact'},
+              {id:'me-ttd-4b',type:'Tấn phong',rank:'HT',from:'1987',calendar:'solar',certainty:'exact'},
+              {id:'me-ttd-4c',type:'Trụ trì',temple:'Tổ đình Từ Lâm',from:'1955',to:'1995',calendar:'solar',certainty:'exact'}
+            ],
+            templeStays:[{id:'ts-ttd-4',temple:'Tổ đình Từ Lâm',role:'Trụ trì đời 3',from:'1955',to:'1995',notes:'Kế thừa đời thứ 3'}]
+          },
+          {
+            id:'ttd-5',lin:lineId,name:'Thích Nguyên Hòa',gender:'Tăng',rank:'TT',degree:'TS',sect:'Thiền tông · Lâm Tế Liễu Quán',
+            born:'1948',place:'Chùa Phổ Quang',role:'Giảng sư & Trụ trì',
+            contrib:'Phụ trách Phật học viện và trùng tu Chùa Phổ Quang.',
+            status:'ok',teacher:'ttd-4',links:[{t:'Giáo thọ sư',to:'ttd-3'}],
+            monasticEvents:[
+              {id:'me-ttd-5a',type:'Xuất gia',from:'1963',calendar:'solar',certainty:'exact'},
+              {id:'me-ttd-5b',type:'Thọ cụ túc',from:'1970',calendar:'solar',certainty:'exact'},
+              {id:'me-ttd-5c',type:'Trụ trì',temple:'Chùa Phổ Quang',from:'1992',to:'',calendar:'solar',certainty:'exact'}
+            ],
+            templeStays:[{id:'ts-ttd-5',temple:'Chùa Phổ Quang',role:'Trụ trì',from:'1992',to:'',notes:'Đương kim trụ trì Chùa Phổ Quang'}]
+          },
+          {
+            id:'ttd-6',lin:lineId,name:'Thích Như Quang',hao:'Tự Tế Minh - Hiệu Giác Ngộ',secular:'Nguyễn Văn Bình',gender:'Tăng',rank:'ĐĐ',degree:'CN',sect:'Thiền tông · Lâm Tế Liễu Quán',
+            born:'15/06/1978',place:'Tổ đình Từ Lâm',role:'Đương kim trụ trì đời 4',
+            contrib:'Số hóa tư liệu truyền thừa và tiếp nối sinh hoạt đạo tràng.',
+            status:'ok',teacher:'ttd-4',links:[],
+            dateDetails:{born:{calendar:'solar',leap:false,certainty:'exact'}},
+            monasticEvents:[
+              {id:'me-ttd-6a',type:'Xuất gia',from:'1993',calendar:'solar',certainty:'exact'},
+              {id:'me-ttd-6b',type:'Thọ cụ túc',from:'2000',calendar:'solar',certainty:'exact'},
+              {id:'me-ttd-6c',type:'Trụ trì',temple:'Tổ đình Từ Lâm',from:'2005',to:'',calendar:'solar',certainty:'exact'}
+            ],
+            templeStays:[{id:'ts-ttd-6',temple:'Tổ đình Từ Lâm',role:'Trụ trì đời 4',from:'2005',to:'',notes:'Tiếp nối Tổ đình từ năm 2005'}],
+            hometownStays:[{id:'hs-ttd-6',country:'vn',countryName:'Việt Nam',location:'Huyện Điện Bàn, Tỉnh Quảng Nam, Việt Nam',notes:'Quê quán thế hệ hiện tại'}]
+          }
+        ]
+      };
+    }
+  },
+  {
+    id:'ni-bo-tinh-that',
+    filename:'mau-tong-mon-ni-bo-tinh-that.json',
+    title:'Ni bộ – Chùa Ni & Tịnh thất (Y Chỉ Sư)',
+    style:'Ni giới & Tịnh thất',
+    description:'Minh họa hồ sơ Chư Ni (Ni trưởng, Ni sư, Sư cô), danh mục Tịnh thất tách biệt với Chùa, học vị và liên kết Y Chỉ Sư đổi nhánh hiển thị.',
+    learningFocus:['Giới tính Ni & Giới phẩm','Tịnh thất / Niệm Phật Đường','Liên kết Y Chỉ Sư','Học vị Phật học'],
+    build(){
+      const lineId='tpl-ni-bo-tinh-that';
+      return {
+        lineages:[{
+          id:lineId,
+          name:'Mẫu · Ni bộ Diệu Giác & Tịnh thất Liên Hoa',
+          desc:'Dữ liệu mẫu phong cách Ni bộ Bắc tông (hư cấu để học nhập liệu).',
+          createdAt:1700000100000,
+          sources:[{id:'src-ni-bo',type:'book',title:'Kỷ yếu Ni bộ Diệu Giác (tư liệu mẫu)',creator:'Phân ban Ni giới mẫu',issued:'2015',reliability:'high'}],
+          temples:[{id:'tpl-dieu-giac',kind:'temple',name:'Chùa Diệu Giác',address:'Quận 3, TP. Hồ Chí Minh',lat:10.7834,lon:106.6881,foundedYear:'1952',branch:'Ni bộ Bắc tông',founder:'Ni trưởng Thích Nữ Diệu Hương'}],
+          hermitages:[{id:'hrm-lien-hoa',kind:'hermitage',name:'Tịnh thất Liên Hoa',address:'Thành phố Bảo Lộc, Tỉnh Lâm Đồng',lat:11.5479,lon:107.8077,foundedYear:'1984',branch:'Nhánh Tịnh thất',founder:'Ni sư Thích Nữ Trí Hạnh'}],
+          hometowns:[],
+          milestones:[]
+        }],
+        people:[
+          {
+            id:'ni-1',lin:lineId,name:'Thích Nữ Diệu Hương',hao:'Tự Hải Liên - Hiệu Như Thủy',secular:'Phạm Thị Lan',gender:'Ni',rank:'NT',sect:'Ni bộ Bắc tông',
+            born:'1912',died:'1990',founding:'1952',place:'Chùa Diệu Giác',role:'Ni trưởng khai sơn',
+            contrib:'Khai sơn Chùa Diệu Giác, mở lớp Ni chúng sơ đẳng.',
+            status:'ok',teacher:'',links:[],successorDisciple:'ni-2',
+            templeStays:[{id:'ts-ni-1',temple:'Chùa Diệu Giác',role:'Khai sơn & Viện chủ',from:'1952',to:'1990',notes:'Khai sơn tự viện Ni'}],
+            hometownStays:[{id:'hs-ni-1',country:'vn',countryName:'Việt Nam',location:'Tỉnh Bến Tre, Việt Nam'}]
+          },
+          {
+            id:'ni-2',lin:lineId,name:'Thích Nữ Tâm Nguyện',gender:'Ni',rank:'NT',degree:'CN',sect:'Ni bộ Bắc tông',
+            born:'1938',died:'2018',place:'Chùa Diệu Giác',role:'Trụ trì đời 2',
+            contrib:'Tiếp nối điều hành Ni chúng và mở rộng từ thiện xã hội.',
+            status:'ok',teacher:'ni-1',links:[],leadDisciple:'ni-4',
+            monasticEvents:[
+              {id:'me-ni-2a',type:'Thọ cụ túc',from:'1960',calendar:'solar',certainty:'exact'},
+              {id:'me-ni-2b',type:'Trụ trì',temple:'Chùa Diệu Giác',from:'1990',to:'2018',calendar:'solar',certainty:'exact'}
+            ],
+            templeStays:[{id:'ts-ni-2',temple:'Chùa Diệu Giác',role:'Trụ trì',from:'1990',to:'2018',notes:'Kế thừa Chùa Diệu Giác'}]
+          },
+          {
+            id:'ni-3',lin:lineId,name:'Thích Nữ Trí Hạnh',gender:'Ni',rank:'NS',sect:'Ni bộ Bắc tông',
+            born:'1945',founding:'1984',place:'Tịnh thất Liên Hoa',role:'Khai lập Tịnh thất',
+            contrib:'Lập Tịnh thất Liên Hoa chuyên tu tịnh nghiệp trên cao nguyên.',
+            status:'ok',teacher:'ni-1',links:[{t:'Khai sơn nhánh',to:'ni-1'}],
+            templeStays:[
+              {id:'ts-ni-3a',temple:'Chùa Diệu Giác',role:'Tu học',from:'1964',to:'1983',notes:'Tu học cùng Ni trưởng Bổn sư'},
+              {id:'ts-ni-3b',temple:'Tịnh thất Liên Hoa',role:'Khai lập & Trụ trì',from:'1984',to:'',notes:'An trú tịnh tu tại Tịnh thất'}
+            ]
+          },
+          {
+            id:'ni-4',lin:lineId,name:'Thích Nữ Quảng An',gender:'Ni',rank:'NS',degree:'ThS',sect:'Ni bộ Bắc tông',
+            born:'1972',place:'Tịnh thất Liên Hoa',role:'Quản chúng Tịnh thất',
+            contrib:'Xuất gia theo Ni trưởng Tâm Nguyện, sau y chỉ tu học cùng Ni sư Trí Hạnh tại Tịnh thất Liên Hoa.',
+            notes:'Hồ sơ mẫu minh họa đặt Y Chỉ Sư làm nhánh hiển thị trên sơ đồ.',
+            status:'ok',teacher:'ni-2',links:[{t:'Y Chỉ Sư',to:'ni-3'}],yishiPlacement:'yishi',yishiPlacementTargetId:'ni-3',
+            templeStays:[
+              {id:'ts-ni-4a',temple:'Chùa Diệu Giác',role:'Xuất gia & Tu học',from:'1989',to:'1998',notes:'Giai đoạn đầu cùng Bổn sư'},
+              {id:'ts-ni-4b',temple:'Tịnh thất Liên Hoa',role:'Quản chúng',from:'1999',to:'',notes:'Y chỉ tu học tại Tịnh thất'}
+            ]
+          },
+          {
+            id:'ni-5',lin:lineId,name:'Thích Nữ Minh Tuệ',gender:'Ni',rank:'SC',degree:'TS',sect:'Ni bộ Bắc tông',
+            born:'1988',place:'Chùa Diệu Giác',role:'Giảng sư & Thư ký Ni bộ',
+            contrib:'Giảng dạy Phật pháp và lưu trữ hồ sơ tăng ni trẻ.',
+            status:'ok',teacher:'ni-2',links:[{t:'Giáo thọ sư',to:'ni-4'}],
+            templeStays:[{id:'ts-ni-5',temple:'Chùa Diệu Giác',role:'Thư ký & Giảng sư',from:'2012',to:'',notes:'Đương nhiệm tại Chùa Diệu Giác'}]
+          }
+        ]
+      };
+    }
+  },
+  {
+    id:'khat-si-tinh-xa',
+    filename:'mau-tong-mon-khat-si-tinh-xa.json',
+    title:'Hệ phái Khất sĩ – Tịnh xá (An cư & Du phương)',
+    style:'Hệ thống Tịnh xá',
+    description:'Mô phỏng truyền thừa Hệ phái Khất sĩ với các Tịnh xá, sự kiện An cư kiết hạ, chuyển đổi trú xứ theo từng giai đoạn và quan hệ Pháp huynh đệ.',
+    learningFocus:['Đặt tên pháp Giác','Nhiều Tịnh xá trú xứ','Sự kiện An cư & Thọ giới','Pháp huynh đệ & Truyền giới'],
+    build(){
+      const lineId='tpl-khat-si-tinh-xa';
+      return {
+        lineages:[{
+          id:lineId,
+          name:'Mẫu · Hệ phái Khất sĩ (Tịnh xá Ngọc Quang)',
+          desc:'Dữ liệu mẫu phong cách Hệ phái Khất sĩ / Tịnh xá (hư cấu để học nhập liệu).',
+          createdAt:1700000200000,
+          sources:[],
+          temples:[
+            {id:'tpl-ngoc-quang',kind:'temple',name:'Tịnh xá Ngọc Quang',address:'Thành phố Mỹ Tho, Tỉnh Tiền Giang',lat:10.3600,lon:106.3600,foundedYear:'1956',branch:'Giáo đoàn Khất sĩ mẫu',founder:'Trưởng lão Thích Giác An'},
+            {id:'tpl-ngoc-hoa',kind:'temple',name:'Tịnh xá Ngọc Hòa',address:'Thành phố Vĩnh Long, Tỉnh Vĩnh Long',lat:10.2537,lon:105.9722,foundedYear:'1968',branch:'Giáo đoàn Khất sĩ mẫu',founder:'Thượng tọa Thích Giác Minh'}
+          ],
+          hermitages:[],
+          hometowns:[{id:'ht-my-tho',name:'Thành phố Mỹ Tho, Tỉnh Tiền Giang',country:'vn',countryName:'Việt Nam'}],
+          milestones:[{id:'ms-ks-1',year:'1956',title:'Thành lập Tịnh xá Ngọc Quang',personId:'ks-1'}]
+        }],
+        people:[
+          {
+            id:'ks-1',lin:lineId,name:'Thích Giác An',secular:'Võ Văn An',gender:'Tăng',rank:'HT',sect:'Hệ phái Khất sĩ',
+            born:'1920',died:'1992',founding:'1956',place:'Tịnh xá Ngọc Quang',role:'Khai lập Tịnh xá',
+            contrib:'Hành đạo du phương miền Tây Nam Bộ, kiến lập Tịnh xá Ngọc Quang.',
+            status:'ok',teacher:'',links:[],leadDisciple:'ks-2',successorDisciple:'ks-2',
+            monasticEvents:[
+              {id:'me-ks-1a',type:'Xuất gia',from:'1948',calendar:'solar',certainty:'exact'},
+              {id:'me-ks-1b',type:'Thọ cụ túc',from:'1951',calendar:'solar',certainty:'exact'},
+              {id:'me-ks-1c',type:'Trụ trì',temple:'Tịnh xá Ngọc Quang',from:'1956',to:'1992',calendar:'solar',certainty:'exact'}
+            ],
+            templeStays:[{id:'ts-ks-1',temple:'Tịnh xá Ngọc Quang',role:'Trưởng Tịnh xá',from:'1956',to:'1992'}]
+          },
+          {
+            id:'ks-2',lin:lineId,name:'Thích Giác Minh',gender:'Tăng',rank:'HT',sect:'Hệ phái Khất sĩ',
+            born:'1942',died:'2015',founding:'1968',place:'Tịnh xá Ngọc Quang',role:'Trưởng giáo đoàn',
+            contrib:'Khai lập Tịnh xá Ngọc Hòa rồi kế nhiệm trụ trì Tịnh xá Ngọc Quang.',
+            status:'ok',teacher:'ks-1',links:[{t:'Pháp huynh đệ',to:'ks-3'}],
+            monasticEvents:[
+              {id:'me-ks-2a',type:'An cư',from:'1965',to:'1990',calendar:'lunar',certainty:'range',sourceNote:'An cư định kỳ cùng Giáo đoàn'},
+              {id:'me-ks-2b',type:'Trụ trì',temple:'Tịnh xá Ngọc Quang',from:'1992',to:'2015',calendar:'solar',certainty:'exact'}
+            ],
+            templeStays:[
+              {id:'ts-ks-2a',temple:'Tịnh xá Ngọc Hòa',role:'Khai lập & Quản chúng',from:'1968',to:'1991'},
+              {id:'ts-ks-2b',temple:'Tịnh xá Ngọc Quang',role:'Trụ trì',from:'1992',to:'2015'}
+            ]
+          },
+          {
+            id:'ks-3',lin:lineId,name:'Thích Giác Tuệ',gender:'Tăng',rank:'TT',sect:'Hệ phái Khất sĩ',
+            born:'1946',place:'Tịnh xá Ngọc Hòa',role:'Trụ trì Tịnh xá Ngọc Hòa',
+            contrib:'Tiếp nhận và phát triển khóa tu Bát quan trai tại Tịnh xá Ngọc Hòa.',
+            status:'ok',teacher:'ks-1',links:[{t:'Pháp huynh đệ',to:'ks-2'}],
+            templeStays:[{id:'ts-ks-3',temple:'Tịnh xá Ngọc Hòa',role:'Trụ trì',from:'1992',to:''}]
+          },
+          {
+            id:'ks-4',lin:lineId,name:'Thích Minh Phước',gender:'Tăng',rank:'ĐĐ',degree:'CN',sect:'Hệ phái Khất sĩ',
+            born:'1979',place:'Tịnh xá Ngọc Quang',role:'Tri sự Tịnh xá',
+            contrib:'Tổ chức tu học và ghi chép hành trạng chư tôn đức giáo đoàn.',
+            status:'ok',teacher:'ks-2',links:[{t:'Thầy truyền giới',to:'ks-3'}],
+            templeStays:[{id:'ts-ks-4',temple:'Tịnh xá Ngọc Quang',role:'Tri sự',from:'2008',to:''}],
+            hometownStays:[{id:'hs-ks-4',country:'vn',countryName:'Việt Nam',location:'Thành phố Vĩnh Long, Tỉnh Vĩnh Long, Việt Nam'}]
+          },
+          {
+            id:'ks-5',lin:lineId,name:'Thích Minh Đức',gender:'Tăng',rank:'ĐĐ',sect:'Hệ phái Khất sĩ',
+            born:'1984',place:'Tịnh xá Ngọc Hòa',role:'Phó trụ trì',
+            contrib:'Phụ trách lớp giáo lý thanh thiếu niên.',
+            status:'ok',teacher:'ks-3',links:[],
+            templeStays:[{id:'ts-ks-5',temple:'Tịnh xá Ngọc Hòa',role:'Phó trụ trì',from:'2014',to:''}]
+          }
+        ]
+      };
+    }
+  },
+  {
+    id:'toi-gian-co-ban',
+    filename:'mau-tong-mon-co-ban-toi-gian.json',
+    title:'Mẫu cơ bản – Tối giản (Dễ bắt đầu nhập liệu)',
+    style:'Tối giản cho người mới',
+    description:'Cấu trúc gọn nhẹ nhất với 4 hồ sơ: minh họa các trường bắt buộc, năm ước lượng, dữ liệu truyền khẩu và trường hợp chưa rõ Bổn sư.',
+    learningFocus:['Trường tối thiểu cần nhập','Ước lượng năm (~1915)','Hồ sơ truyền khẩu','Chưa rõ Bổn sư'],
+    build(){
+      const lineId='tpl-toi-gian-co-ban';
+      return {
+        lineages:[{
+          id:lineId,
+          name:'Mẫu · Chùa An Lạc (Cơ bản)',
+          desc:'Dữ liệu mẫu tối giản dành cho người mới tập nhập liệu.',
+          createdAt:1700000300000,
+          sources:[],
+          temples:[{id:'tpl-an-lac',kind:'temple',name:'Chùa An Lạc',address:'Tỉnh Đồng Nai',foundedYear:'1945',branch:'Mẫu cơ bản',founder:'Thích Thanh Tịnh'}],
+          hermitages:[],
+          hometowns:[],
+          milestones:[]
+        }],
+        people:[
+          {
+            id:'cb-1',lin:lineId,name:'Thích Thanh Tịnh',gender:'Tăng',born:'~1915',died:'1988',place:'Chùa An Lạc',role:'Tổ khai sơn',
+            notes:'Ví dụ hồ sơ có năm sinh ước lượng (~1915) và không rõ Bổn sư đời trước.',
+            status:'ok',teacher:'',teacherStatus:'unknown',links:[],
+            dateDetails:{born:{calendar:'unknown',leap:false,certainty:'range',end:'1918'}},
+            templeStays:[{id:'ts-cb-1',temple:'Chùa An Lạc',role:'Trụ trì',from:'1945',to:'1988'}]
+          },
+          {
+            id:'cb-2',lin:lineId,name:'Thích Tâm An',gender:'Tăng',born:'1948',died:'2016',place:'Chùa An Lạc',role:'Trụ trì đời 2',
+            status:'ok',teacher:'cb-1',links:[],
+            templeStays:[{id:'ts-cb-2',temple:'Chùa An Lạc',role:'Trụ trì',from:'1988',to:'2016'}]
+          },
+          {
+            id:'cb-3',lin:lineId,name:'Thích Tâm Hậu',gender:'Tăng',born:'1952',place:'',
+            notes:'Ví dụ hồ sơ truyền khẩu chưa đủ tư liệu (status = "legend").',
+            status:'legend',teacher:'cb-1',links:[]
+          },
+          {
+            id:'cb-4',lin:lineId,name:'Thích Minh An',secular:'Trần Minh',gender:'Tăng',rank:'ĐĐ',born:'1980',place:'Chùa An Lạc',role:'Trụ trì hiện nay',
+            status:'ok',teacher:'cb-2',links:[],
+            templeStays:[{id:'ts-cb-4',temple:'Chùa An Lạc',role:'Trụ trì',from:'2016',to:''}],
+            hometownStays:[{id:'hs-cb-4',country:'vn',countryName:'Việt Nam',location:'Thành phố Biên Hòa, Tỉnh Đồng Nai'}]
+          }
+        ]
+      };
+    }
+  }
+];
+function getLineageSampleTemplate(id){
+  const key=String(id||'').trim();
+  return LINEAGE_SAMPLE_TEMPLATES.find(t=>t.id===key)||LINEAGE_SAMPLE_TEMPLATES[0];
+}
+function buildLineageSampleTemplatePayload(id){
+  const tpl=getLineageSampleTemplate(id),built=tpl.build();
+  return JSON.parse(JSON.stringify({
+    version:2,
+    exportNotes:JSON_EXPORT_NOTES,
+    templateMeta:{
+      id:tpl.id,
+      title:tpl.title,
+      style:tpl.style,
+      description:tpl.description,
+      learningFocus:tpl.learningFocus
+    },
+    lineages:built.lineages,
+    people:built.people
+  }));
+}
+function formatLineageSampleSummaryHtml(id){
+  const tpl=getLineageSampleTemplate(id),built=tpl.build(),peopleCount=(built.people||[]).length;
+  const tags=tpl.learningFocus.map(tag=>`<span class="md-template-tag">${esc(tag)}</span>`).join('');
+  return `<div><b>${esc(tpl.style)}</b> · ${peopleCount} hồ sơ mẫu — ${esc(tpl.description)}</div><div class="md-template-tags">${tags}</div><div class="md-template-tip">Mẹo: Tải file rồi dùng <b>Nhập dòng JSON</b> (hoặc Upload JSON ở Trang chủ) để mở học thử thành một dòng riêng mà không ảnh hưởng dữ liệu hiện tại.</div>`;
+}
+function syncMdSampleTemplateUI(){
+  const selEl=typeof $==='function'?$('#mdTemplateSelect'):null;
+  const sumEl=typeof $==='function'?$('#mdTemplateSummary'):null;
+  if(selEl&&!selEl.options.length){
+    selEl.innerHTML=LINEAGE_SAMPLE_TEMPLATES.map(tpl=>`<option value="${esc(tpl.id)}">${esc(tpl.title)}</option>`).join('');
+  }
+  const activeId=selEl?.value||LINEAGE_SAMPLE_TEMPLATES[0].id;
+  if(sumEl)sumEl.innerHTML=formatLineageSampleSummaryHtml(activeId);
+}
+function downloadLineageSampleTemplate(id){
+  const activeId=id||(typeof $==='function'?$('#mdTemplateSelect')?.value:'')||LINEAGE_SAMPLE_TEMPLATES[0].id;
+  const tpl=getLineageSampleTemplate(activeId),payload=buildLineageSampleTemplatePayload(tpl.id),json=JSON.stringify(payload,null,2);
+  try{
+    const blob=new Blob([json],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=tpl.filename;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1200);
+    const bm=typeof $==='function'?$('#bm'):null;
+    if(bm)bm.textContent=`Đã tải mẫu “${tpl.title}” (${tpl.filename}). Dùng “Nhập dòng JSON” để thêm vào cây mà không ghi đè dữ liệu hiện có.`;
+    if(typeof toast==='function')toast(`Đã tải mẫu ${tpl.filename}`);
+  }catch(e){
+    if(typeof toast==='function')toast('Không tạo được file mẫu','err');
+  }
+  return payload;
+}
+function previewLineageSampleTemplate(id){
+  const activeId=id||(typeof $==='function'?$('#mdTemplateSelect')?.value:'')||LINEAGE_SAMPLE_TEMPLATES[0].id;
+  const tpl=getLineageSampleTemplate(activeId),payload=buildLineageSampleTemplatePayload(tpl.id),json=JSON.stringify(payload,null,1);
+  const bt=typeof $==='function'?$('#bt'):null,bm=typeof $==='function'?$('#bm'):null;
+  if(bt)bt.value=json;
+  if(bm)bm.textContent=`Đang hiển thị cấu trúc JSON mẫu “${tpl.title}”. Bạn có thể đọc các trường để học cách nhập hoặc bấm “Nạp dữ liệu” để thay thế thử (có tự động tạo điểm khôi phục trước khi nạp).`;
+  if(typeof toast==='function')toast(`Đã hiển thị JSON mẫu “${tpl.style}”`);
+  return payload;
+}
 function getPrintEvidenceOptions(){return {detail:$('#printEvidenceDetail')?.value||'sources',placement:$('#printEvidencePlacement')?.value||'none'}}
 function exportEvidenceItems(person){const items=Array.isArray(person.evidence)?person.evidence.slice():[],pushIfSource=(field,label,meta,value)=>{if(meta&&(meta.sourceId||meta.sourceNote))items.push({field,label,sourceId:meta.sourceId||'',locator:meta.sourceNote||'',value,status:'unreviewed'})};for(const [field,label] of [['born','Sinh'],['died','Viên tịch'],['founding','Khai sơn / lập chùa']])pushIfSource(field,label,person.dateDetails?.[field],structuredDateText(person[field],person.dateDetails?.[field]));normalizedMonasticEvents(person).forEach(event=>pushIfSource('monasticEvents',monasticEventLabel(event),event,monasticEventSummaryItem(event,false)));const seen=new Set();return items.filter(item=>{const key=JSON.stringify([item.field,item.sourceId,item.locator,item.value,item.label].map(value=>String(value||'').trim()));if(seen.has(key))return false;seen.add(key);return true})}
 function evidenceExportValue(item){const value=String(item.value||'');return ['born','died','founding','monasticEvents','xg','tg','tp','all'].includes(item.field)?value.replace(/\s*·\s*Nguồn:[^\n]*/g,'').trim():value}
@@ -13399,6 +13930,7 @@ else if(a==='notifDownloadBackup'){if(cur)save();downloadJSON()}
 else if(a==='notifCreateSnapshot'){createRecoveryPoint('Bản sao lưu thủ công').then(()=>{toast('Đã tạo điểm khôi phục');if($('#notifm')?.classList.contains('open'))renderNotifModal();if($('#settingm')?.classList.contains('open'))renderSettingsModal()}).catch(err=>toast('Không tạo được điểm khôi phục: '+err.message,'err'))}
 else if(a==='notifCompressPhotos'){$('#notifm')?.classList.remove('open');$('#settingm')?.classList.remove('open');compressLinePhotos()}
 else if(a==='notifCleanupShares'){cleanupOldShareData()}
+else if(a==='settingClearCache'){clearIntermediateCaches()}
 else if(a==='notifPersist'){ttdPersist(false)}
 else if(a==='notifOpenBackupMgr'){$('#notifm')?.classList.remove('open');$('#settingm')?.classList.remove('open');openRecoveryManager()}
 else if(a==='notifOpenSettings'){$('#notifm')?.classList.remove('open');openSettingsModal()}
@@ -13740,7 +14272,7 @@ else if(a==='pickMemberImportFile')$('#memberImportFile')?.click()
 else if(a==='clearMemberImport')clearMemberImportModal()
 else if(a==='applyMemberImport'){if(typeof setPnEditTab==='function')setPnEditTab('all');runMemberImportAutoFill()}
 else if(a==='closeMemberImportConfirm')closeMemberImportConfirmModal()
-else if(a==='bk'){if(cur)save();$('#bt').value=JSON.stringify({version:2,exportNotes:JSON_EXPORT_NOTES,lineages:LN,people:ALL},null,1);$('#bm').textContent='';gdSyncHeaderBadge();$('#md').classList.add('open')}
+else if(a==='bk'){if(cur)save();$('#bt').value=JSON.stringify({version:2,exportNotes:JSON_EXPORT_NOTES,lineages:LN,people:ALL},null,1);$('#bm').textContent='';syncMdSampleTemplateUI();gdSyncHeaderBadge();$('#md').classList.add('open')}
 else if(a==='openGDriveBackup'){openGDriveBackupModal()}
 else if(a==='closeGDriveBackup'){closeGDriveModal()}
 else if(a==='gdriveSignIn'){gdSignIn()}
@@ -13768,6 +14300,8 @@ else if(a==='dl'){downloadJSON()}
 else if(a==='dlMD'){downloadAllMarkdown()}
 else if(a==='ul'){$('#bf').click()}
 else if(a==='ld'){applyImport($('#bt').value)}
+else if(a==='dlSampleTemplate'){downloadLineageSampleTemplate()}
+else if(a==='previewSampleTemplate'){previewLineageSampleTemplate()}
 else if(a==='sm'){$('#bt').value=JSON.stringify({version:2,lineages:[{id:'l1',name:'Dòng Linh Sơn',desc:'Dữ liệu mẫu hư cấu.'}],people:SAMPLE},null,1);$('#bm').textContent='Bấm “Nạp dữ liệu” để thay dữ liệu hiện tại bằng dữ liệu mẫu.'}
 });
 document.addEventListener('click',e=>{
@@ -13786,6 +14320,7 @@ $('#bf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;co
 $('#lineFile').addEventListener('change',e=>{const files=[...e.target.files],f=files.find(x=>/\.json$/i.test(x.name));if(f)importLineJSONFile(f,files);else if(files.length)toast('Hãy chọn file JSON cùng các ảnh nếu JSON tham chiếu ảnh rời','err');e.target.value=''});
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.id==='mdTemplateSelect'){syncMdSampleTemplateUI();return}
   if(t.id==='settingNewLineGuide'||t.id==='azTourAutoCheck'){
     const on=t.checked;
     setNewLineGuideEnabled(on);
