@@ -7,7 +7,7 @@ import {
   resolveAllowedRequestOrigin,
   sendErrorJson,
   sendJson,
-} from '../_lib/driveOAuth.js';
+} from '../_lib/driveOAuth.ts';
 
 export function handleDriveStatus(
   req: IncomingMessage,

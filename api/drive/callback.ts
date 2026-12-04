@@ -22,7 +22,7 @@ import {
   type CallbackErrorReason,
   type FetchLike,
   type TxPayload,
-} from '../_lib/driveOAuth.js';
+} from '../_lib/driveOAuth.ts';
 
 export async function handleDriveCallback(
   req: IncomingMessage,

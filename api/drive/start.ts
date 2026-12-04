@@ -17,7 +17,7 @@ import {
   sendRedirect,
   shouldUseSecureCookie,
   type TxPayload,
-} from '../_lib/driveOAuth.js';
+} from '../_lib/driveOAuth.ts';
 
 export function handleDriveStart(
   req: IncomingMessage,

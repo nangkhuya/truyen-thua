@@ -16,7 +16,7 @@ import {
   shouldUseSecureCookie,
   verifyCsrfForPost,
   type FetchLike,
-} from '../_lib/driveOAuth.js';
+} from '../_lib/driveOAuth.ts';
 
 export async function handleDriveToken(
   req: IncomingMessage,

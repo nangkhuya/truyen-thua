@@ -15,7 +15,7 @@ import {
   shouldUseSecureCookie,
   verifyCsrfForPost,
   type FetchLike,
-} from '../_lib/driveOAuth.js';
+} from '../_lib/driveOAuth.ts';
 
 export async function handleDriveDisconnect(
   req: IncomingMessage,
