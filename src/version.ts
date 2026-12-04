@@ -21,6 +21,7 @@ export const APP_VERSION_META: AppVersionMeta = {
         'Xuất Niên biểu & Ngày giỗ / Sinh nhật: Thêm menu xuất (In, PNG, PDF, DOC, MD, Excel) đặt trước nút đóng trên đầu hộp thoại Niên biểu dòng truyền thừa và Ngày giỗ / Sinh nhật.',
         'Quản lý cơ sở: Thêm trường Diện tích nằm trước và cùng dòng với Vĩ độ, Kinh độ khi sửa cơ sở Chùa / Tổ đình và Tịnh thất / Niệm Phật Đường; hiển thị và xuất kèm thông tin diện tích.',
         'Nút thêm cơ sở: Cập nhật nhãn các nút thêm thành “+ Chùa”, “+ Thất/ Đường” và “+ Quê”.',
+        'Hiển thị băng chuyền cơ sở: Các thẻ Chùa, Tịnh thất / Niệm Phật Đường và Quê quán hiển thị dạng băng chuyền cuộn ngang kèm nút điều hướng và tối ưu kích thước trên từng thiết bị.',
       ],
     },
     {
