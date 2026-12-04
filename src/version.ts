@@ -11,9 +11,18 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.12',
-  updatedAt: '2026-12-03',
+  version: '1.3.13',
+  updatedAt: '2026-12-04',
   changelog: [
+    {
+      version: '1.3.13',
+      updatedAt: '2026-12-04',
+      changes: [
+        'Xuất Niên biểu & Ngày giỗ / Sinh nhật: Thêm menu xuất (In, PNG, PDF, DOC, MD, Excel) đặt trước nút đóng trên đầu hộp thoại Niên biểu dòng truyền thừa và Ngày giỗ / Sinh nhật.',
+        'Quản lý cơ sở: Thêm trường Diện tích nằm trước và cùng dòng với Vĩ độ, Kinh độ khi sửa cơ sở Chùa / Tổ đình và Tịnh thất / Niệm Phật Đường; hiển thị và xuất kèm thông tin diện tích.',
+        'Nút thêm cơ sở: Cập nhật nút thêm chùa mới và thêm tịnh thất / niệm phật đường thành “+ ⛩️”.',
+      ],
+    },
     {
       version: '1.3.12',
       updatedAt: '2026-12-03',
