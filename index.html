@@ -73,7 +73,7 @@ aside#pn .pn-top-nav{display:inline-flex;align-items:center;gap:4px;flex:none}
 aside#pn .pn-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--mute);font-size:13px;line-height:1;cursor:pointer}
 aside#pn .pn-icon-btn:hover:not(:disabled){border-color:var(--moss);background:var(--soft);color:var(--ink)}
 aside#pn .pn-icon-btn:disabled{opacity:.35;cursor:not-allowed}
-aside#pn .pn-hero{position:relative;padding:14px 16px 12px;border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--pn-accent,var(--moss)) 6%,var(--card)) 0%,var(--card) 100%)}
+aside#pn .pn-hero{display:block;width:100%;position:relative;padding:14px 16px 11px;border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--pn-accent,var(--moss)) 6%,var(--card)) 0%,var(--card) 100%)}
 aside#pn .pn-hero-main{display:flex;gap:13px;align-items:flex-start}
 aside#pn .ph{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;background:color-mix(in srgb,var(--pn-accent,var(--moss)) 14%,var(--soft));display:flex;align-items:center;justify-content:center;font:700 27px "Noto Serif",Georgia,serif;color:color-mix(in srgb,var(--pn-accent,var(--moss)) 84%,var(--ink));border:2px solid color-mix(in srgb,var(--pn-accent,var(--moss)) 46%,var(--line));box-shadow:0 0 0 3px var(--card),0 2px 10px color-mix(in srgb,var(--ink) 8%,transparent)}
 aside#pn .pn-hero-text{min-width:0;flex:1}
@@ -85,11 +85,13 @@ aside#pn .pn-progress-row{display:flex;align-items:center;gap:8px;margin-top:7px
 aside#pn .pn-progress-row .profile-prog{flex:1 1 auto;margin:0}
 aside#pn .pn-fill-cta{flex:none;border:0;background:transparent;padding:2px 4px;border-radius:4px;font-size:11.5px;font-weight:600;color:var(--moss);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 aside#pn .pn-fill-cta:hover{color:var(--ink);background:var(--soft)}
-aside#pn .pn-stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));margin-top:11px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding-top:9px}
-aside#pn .pn-stat-cell{min-width:0;padding:0 8px;border-left:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+aside#pn .pn-stat-strip{display:grid;width:100%;grid-template-columns:minmax(0,.92fr) minmax(0,1.38fr) minmax(0,.9fr) minmax(0,.8fr);align-items:stretch;margin-top:11px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding-top:9px}
+aside#pn .pn-stat-cell{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:1px 10px;border-left:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 aside#pn .pn-stat-cell:first-child{padding-left:0;border-left:0}
-aside#pn .pn-stat-label{display:block;font-size:11px;color:var(--mute);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-aside#pn .pn-stat-val{display:block;margin-top:2px;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside#pn .pn-stat-cell:last-child{padding-right:0}
+aside#pn .pn-stat-label{display:block;font-size:11px;font-weight:500;color:var(--mute);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside#pn .pn-stat-val{display:block;font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside#pn .pn-stat-val.is-muted{color:var(--mute);font-weight:600}
 aside#pn .pn-action-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 16px;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);background:color-mix(in srgb,var(--bg) 38%,var(--card))}
 aside#pn .pn-action-bar button{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:31px;padding:0 8px;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:7px}
 aside#pn .pn-action-sub{display:flex;align-items:center;flex-wrap:wrap;gap:5px;grid-column:1/-1;padding-top:2px}
@@ -184,7 +186,9 @@ aside#pn .pn-form-footer-btns{display:flex;align-items:center;gap:7px;flex:1}
 aside#pn .pn-form-footer-btns button.pri{flex:1.4;font-weight:600}
 aside#pn .pn-form-footer-btns button{flex:1;height:34px}
 aside#pn .pn-form-footer-hint{font-size:11px;color:var(--mute);white-space:nowrap}
+@media (max-width:760px){aside#pn .pn-hero{padding:12px 14px 10px}aside#pn .pn-hero-main{gap:11px}aside#pn .ph{width:60px;height:60px;font-size:23px}aside#pn .pn-name{font-size:18.5px}aside#pn .pn-stat-strip{margin-top:9px;padding-top:8px}aside#pn .pn-stat-cell{padding:1px 7px}aside#pn .pn-stat-val{font-size:13px}}
 @media (max-width:420px){aside#pn .pn-dl-row{grid-template-columns:1fr;gap:2px}aside#pn .pn-grid-2{grid-template-columns:1fr}aside#pn .pn-form-footer-hint{display:none}}
+@media (max-width:340px){aside#pn .pn-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}aside#pn .pn-stat-cell{padding:0 8px}aside#pn .pn-stat-cell:nth-child(odd){padding-left:0;border-left:0}aside#pn .pn-stat-cell:nth-child(even){padding-right:0}aside#pn .pn-stat-cell:nth-child(n+3){padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 62%,transparent)}}
 .row{margin:0 0 10px}.row b{display:block;font-weight:500;font-size:12px;color:var(--mute)}
 .row p{margin:0;white-space:pre-wrap}
 .cal-sup{font-size:.5em;vertical-align:super;line-height:0;margin-left:0;letter-spacing:0}
@@ -3657,6 +3661,7 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
   .tree-left-sidebar .sidebar-notif-dot{top:4px;right:calc(50% - 9px)}
   aside{width:clamp(268px,34vw,320px);padding:14px}
   aside#pn{width:clamp(324px,37vw,394px);padding:0}
+  aside#pn .pn-stat-cell{padding:1px 8px}
   .visualization-panel{padding:14px 16px 48px}
   .notif-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -10000,7 +10005,7 @@ function placeReportMarkdown(temple,report='directory'){
   return parts.join('\n\n')+'\n';
 }
 function exportSelectedPlace(button){const menu=button.closest('.place-export-menu');if(menu)menu.open=false;const temple=findTempleByIdOrName(button.dataset.id);if(!temple){toast('Không tìm thấy địa điểm cần xuất','err');return}const report=['directory','community','abbots'].includes(button.dataset.report)?button.dataset.report:'directory',format=button.dataset.format,html=placeReportHTML(temple,report),md=placeReportMarkdown(temple,report),name=safeName([temple.name,report==='community'?'danh-sach-cong-tru':report==='abbots'?'danh-sach-tru-tri':'thong-tin-co-so'].join('-')),title=`${report==='community'?'Danh sách cộng trú':report==='abbots'?'Danh sách trụ trì':'Thông tin cơ sở'} · ${temple.name}`;if(format==='md'){downloadMarkdownFile(md,name+'.md');toast('Đã xuất Markdown (.md): '+title);return}if(format==='doc'){downloadNoteFile(new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'}),name+'.doc');toast('Đã xuất DOC: '+title);return}if(format==='excel'){downloadNoteFile(new Blob(['\ufeff',html],{type:'application/vnd.ms-excel;charset=utf-8'}),name+'.xls');toast('Đã xuất Excel: '+title);return}openExportPreview(html,name+'.html',title+(format==='pdf'?' · PDF':' · In'),md);toast(format==='pdf'?'Đã mở bản xem trước · chọn “In / Lưu PDF” để lưu PDF':'Đã mở bản xem trước · chọn “In / Lưu PDF” để in')}
-function printAbbotSuccession(templeId){const line=LN.find(x=>x.id===cur),temple=findTempleByIdOrName(templeId,line)||getSelectedTemple();if(!temple){toast('Không tìm thấy thông tin chùa','err');return}const {abbots,gaps}=getTempleAbbotSuccession(temple),gapMap=new Map(),addrText=temple.address?fixAdministrativeDisplay(temple.address,detectAdminCountryCode(temple.address,temple.adminPath,temple.countryName||temple.country)):'',foundedDisplay=temple.foundedYear?structuredDateText(temple.foundedYear):'';gaps.forEach(g=>gapMap.set(g.afterOrder,g));const rows=abbots.map(item=>{const p=item.person,gapHtml=gapMap.has(item.order)?`<tr class="gap-row"><td colspan="6">⚠️ ${esc(gapMap.get(item.order).message)}</td></tr>`:'';return `<tr><td style="text-align:center;font-weight:700">${item.order===1?'Đời 1 (Khai sơn)':'Đời '+item.order}</td><td><b>${esc(rankPrefix(p)+(p.name||'Chưa rõ'))}</b>${p.secular?`<br><small style="color:#666">Thế danh: ${esc(p.secular)}</small>`:''}${p.hao?`<br><small style="color:#666">Hiệu: ${esc(p.hao)}</small>`:''}</td><td style="text-align:center">Đời ${gen(p)+1}</td><td><b>${esc(item.durationText)}</b></td><td>${esc(full(p)||'—')}</td><td>${esc(richPlain(p.contrib)||item.stay.notes||'—')}</td></tr>${gapHtml}`}).join('');const html=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Bảng truyền thừa trụ trì — ${esc(temple.name)}</title><style>@page{size:A4 portrait;margin:15mm}body{font:12pt/1.5 Arial,sans-serif;color:#1c2522;margin:0;padding:10px}.header{text-align:center;border-bottom:2px double #4f6b55;padding-bottom:12px;margin-bottom:18px}.t-line{font-size:12pt;text-transform:uppercase;color:#555;letter-spacing:1px}h1{font:700 20pt Georgia,serif;color:#2c4032;margin:6px 0}.meta{font-size:10pt;color:#555;line-height:1.6}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #7d8b82;padding:6pt 8pt;text-align:left;vertical-align:top;font-size:10pt}th{background:#e8ece7;color:#223328;font-weight:700}.gap-row td{background:#fff8ea;color:#8f6006;font-size:9.5pt;font-style:italic}.footer{margin-top:24px;text-align:right;font-size:10pt;color:#555}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="header"><div class="t-line">${esc(line?.name||'Tông môn')}</div><h1>BẢNG TRUYỀN THỪA TRỤ TRÌ</h1><h2 style="font:700 16pt Georgia,serif;margin:4px 0">${esc(temple.name)}</h2><div class="meta">${addrText?`Địa chỉ: ${esc(addrText)} · `:''}${temple.area?`Diện tích: ${esc(temple.area)} · `:''}${foundedDisplay?`Năm thành lập: ${esc(foundedDisplay)} · `:''}${temple.branch?`Nhánh: ${esc(temple.branch)} · `:''}${temple.founder?`Vị khai sơn: ${esc(temple.founder)}`:''}</div></div><table><thead><tr><th style="width:10%">Thế thứ</th><th style="width:27%">Pháp danh / Pháp hiệu</th><th style="width:10%">Đời tông</th><th style="width:20%">Nhiệm kỳ tại vị</th><th style="width:13%">Sinh – tịch</th><th style="width:20%">Sự nghiệp / Trùng tu</th></tr></thead><tbody>${rows||'<tr><td colspan="6" style="text-align:center">Chưa có danh sách trụ trì</td></tr>'}</tbody></table>${temple.notes?`<div style="margin-top:16px;font-size:9.5pt;color:#444"><b>Lịch sử chùa:</b> ${esc(temple.notes)}</div>`:''}<div class="footer"><i>In từ Truyền thừa tông môn ngày ${new Date().toLocaleDateString('vi-VN')}</i></div></body></html>`;openExportPreview(html,safeName(temple.name)+'-danh-sach-tru-tri.html','Bảng truyền thừa trụ trì — '+temple.name,placeReportMarkdown(temple,'abbots'));toast('Bản xem trước danh sách trụ trì đã sẵn sàng')}
+function printAbbotSuccession(templeId){const line=LN.find(x=>x.id===cur),temple=findTempleByIdOrName(templeId,line)||getSelectedTemple();if(!temple){toast('Không tìm thấy thông tin chùa','err');return}const {abbots,gaps}=getTempleAbbotSuccession(temple),gapMap=new Map(),addrText=temple.address?fixAdministrativeDisplay(temple.address,detectAdminCountryCode(temple.address,temple.adminPath,temple.countryName||temple.country)):'',foundedDisplay=temple.foundedYear?structuredDateText(temple.foundedYear):'';gaps.forEach(g=>gapMap.set(g.afterOrder,g));const rows=abbots.map(item=>{const p=item.person,gapHtml=gapMap.has(item.order)?`<tr class="gap-row"><td colspan="6">⚠️ ${esc(gapMap.get(item.order).message)}</td></tr>`:'';return `<tr><td style="text-align:center;font-weight:700">${item.order===1?'Đời 1 (Khai sơn)':'Đời '+item.order}</td><td><b>${esc(rankPrefix(p)+(p.name||'Chưa rõ'))}</b>${p.secular?`<br><small style="color:#666">Thế danh: ${esc(p.secular)}</small>`:''}${p.hao?`<br><small style="color:#666">${esc(formatHaoSubtitle(p.hao))}</small>`:''}</td><td style="text-align:center">Đời ${gen(p)+1}</td><td><b>${esc(item.durationText)}</b></td><td>${esc(full(p)||'—')}</td><td>${esc(richPlain(p.contrib)||item.stay.notes||'—')}</td></tr>${gapHtml}`}).join('');const html=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Bảng truyền thừa trụ trì — ${esc(temple.name)}</title><style>@page{size:A4 portrait;margin:15mm}body{font:12pt/1.5 Arial,sans-serif;color:#1c2522;margin:0;padding:10px}.header{text-align:center;border-bottom:2px double #4f6b55;padding-bottom:12px;margin-bottom:18px}.t-line{font-size:12pt;text-transform:uppercase;color:#555;letter-spacing:1px}h1{font:700 20pt Georgia,serif;color:#2c4032;margin:6px 0}.meta{font-size:10pt;color:#555;line-height:1.6}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #7d8b82;padding:6pt 8pt;text-align:left;vertical-align:top;font-size:10pt}th{background:#e8ece7;color:#223328;font-weight:700}.gap-row td{background:#fff8ea;color:#8f6006;font-size:9.5pt;font-style:italic}.footer{margin-top:24px;text-align:right;font-size:10pt;color:#555}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="header"><div class="t-line">${esc(line?.name||'Tông môn')}</div><h1>BẢNG TRUYỀN THỪA TRỤ TRÌ</h1><h2 style="font:700 16pt Georgia,serif;margin:4px 0">${esc(temple.name)}</h2><div class="meta">${addrText?`Địa chỉ: ${esc(addrText)} · `:''}${temple.area?`Diện tích: ${esc(temple.area)} · `:''}${foundedDisplay?`Năm thành lập: ${esc(foundedDisplay)} · `:''}${temple.branch?`Nhánh: ${esc(temple.branch)} · `:''}${temple.founder?`Vị khai sơn: ${esc(temple.founder)}`:''}</div></div><table><thead><tr><th style="width:10%">Thế thứ</th><th style="width:27%">Pháp danh / Pháp hiệu</th><th style="width:10%">Đời tông</th><th style="width:20%">Nhiệm kỳ tại vị</th><th style="width:13%">Sinh – tịch</th><th style="width:20%">Sự nghiệp / Trùng tu</th></tr></thead><tbody>${rows||'<tr><td colspan="6" style="text-align:center">Chưa có danh sách trụ trì</td></tr>'}</tbody></table>${temple.notes?`<div style="margin-top:16px;font-size:9.5pt;color:#444"><b>Lịch sử chùa:</b> ${esc(temple.notes)}</div>`:''}<div class="footer"><i>In từ Truyền thừa tông môn ngày ${new Date().toLocaleDateString('vi-VN')}</i></div></body></html>`;openExportPreview(html,safeName(temple.name)+'-danh-sach-tru-tri.html','Bảng truyền thừa trụ trì — '+temple.name,placeReportMarkdown(temple,'abbots'));toast('Bản xem trước danh sách trụ trì đã sẵn sàng')}
 const GRAPH3D_DARK_PALETTE=['#4ade80','#60a5fa','#f6c945','#c084fc','#fb923c','#2dd4bf','#fb7185','#a3e635','#38bdf8','#facc15','#34d399','#e879f9','#f87171','#818cf8','#f472b6','#fbbf24'];
 const GRAPH3D_LIGHT_PALETTE=['#2f7a57','#2b6cb0','#b86b11','#8b3e7f','#c24e36','#1c7c85','#b83253','#5f7d22','#4c52a8','#966517','#1a8775','#9c3fa3','#1d76b8','#a14a28','#6649b0','#7a3e48'];
 const GRAPH3D_LINK_STYLES={'Y Chỉ Sư':{color:'#f5b83d',dash:[5,4]},'Truyền pháp':{color:'#38bdf8',dash:[6,3]},'Ấn khả':{color:'#c084fc',dash:[2,3]},'Khai sơn nhánh':{color:'#fb923c',dash:[8,3]}};
@@ -10450,12 +10455,45 @@ function pnPeerContext(person){
     peerTotal:peers.length||1
   };
 }
+function formatVietnameseProperName(value){
+  const clean=String(value||'').trim().replace(/\s+/g,' ');
+  if(!clean)return '';
+  return clean.toLocaleLowerCase('vi').replace(/(^|[\s(\["'“‘\-–—\/])([\p{L}])/gu,(m,sep,ch)=>sep+ch.toLocaleUpperCase('vi'));
+}
+function formatHaoSubtitle(raw){
+  const text=String(raw||'').trim().replace(/\s+/g,' ');
+  if(!text)return '';
+  const hasExplicitSep=/[-–—\/,;·]/.test(text);
+  const spacedText=hasExplicitSep?text:text.replace(/\s+(?=(?:pháp\s+)?(?:tự|hiệu)(?:\s*[:：]|\s+))/gi,' · ');
+  const parts=spacedText.split(/\s*(?:[-–—\/,;·])\s*/).map(s=>s.trim()).filter(Boolean);
+  const parsePart=part=>{
+    const m=part.match(/^(?:pháp\s+)?(tự|hiệu)\s*(?:[:：]\s*|\s+)(.+)$/i);
+    if(m)return {label:m[1].toLocaleLowerCase('vi'),name:formatVietnameseProperName(m[2])};
+    return {label:'',name:formatVietnameseProperName(part)};
+  };
+  const parsed=parts.map(parsePart).filter(x=>x.name);
+  if(!parsed.length)return '';
+  if(parsed.length===1){
+    const item=parsed[0];
+    return `${item.label||'hiệu'} ${item.name}`;
+  }
+  if(parsed.length===2){
+    const [first,second]=parsed;
+    const firstLabel=first.label||(second.label==='tự'?'hiệu':'tự');
+    const secondLabel=second.label||(firstLabel==='tự'?'hiệu':'tự');
+    return `${firstLabel} ${first.name} - ${secondLabel} ${second.name}`;
+  }
+  return parsed.map((item,idx)=>{
+    const lbl=item.label||(idx===0?'tự':idx===1?'hiệu':'');
+    return lbl?`${lbl} ${item.name}`:item.name;
+  }).join(' - ');
+}
 function pnBioSummaryText(person){
   if(!person)return '';
   const lines=[],born=structuredDateText(person.born,person.dateDetails?.born),died=structuredDateText(person.died,person.dateDetails?.died);
   const rank=rankTxt(person),teacher=by(person.teacher),children=kids(person.id),chrono=pnChronologyData(person);
   lines.push(`${rank?rank+' ':''}${person.name||'Chưa rõ pháp danh'} (Đời ${gen(person)+1})`);
-  if(person.hao)lines.push(`Pháp tự / hiệu: ${person.hao}`);
+  if(person.hao)lines.push(`Pháp tự / hiệu: ${formatHaoSubtitle(person.hao)}`);
   if(person.secular)lines.push(`Thế danh: ${person.secular}`);
   if(born||died)lines.push(`Sinh – viên tịch: ${[born||'?',died||(hasRecordedDeath(person)?'?':'')].filter(Boolean).join(' – ')}${chrono.lifeYears!==null?` (${chrono.lifeYears} tuổi)`:''}`);
   if(chrono.halaYears!==null)lines.push(`Hạ lạp: ${chrono.halaYears} hạ`);
@@ -10531,10 +10569,12 @@ function panel(){
   kickerParts.push(p.status==='legend'?'Theo truyền thuyết':'Đã có tư liệu');
   if(hasRecordedDeath(p))kickerParts.push('Đã viên tịch');
   const subtitleParts=[];
-  if(p.hao)subtitleParts.push('Hiệu '+p.hao);
+  const formattedHao=formatHaoSubtitle(p.hao);
+  if(formattedHao)subtitleParts.push(formattedHao);
   if(p.secular)subtitleParts.push('Thế danh '+p.secular);
   if(p.sect)subtitleParts.push(p.sect);
   const lifeStatVal=chrono.bornYear?(chrono.diedYear?`${chrono.bornYear}–${chrono.diedYear}`:(chrono.lifeYears!==null?`${chrono.lifeYears} tuổi`:String(chrono.bornYear))):'Chưa rõ';
+  const halaStatVal=chrono.halaYears!==null?`${chrono.halaYears} hạ`:'—';
   const branchActive=String(branchWindowId||'')===String(p.id);
   const lineageCount=(t?1:0)+children.length+siblings.length+relations.length+yishiStudents.length;
   const auditItems=[
@@ -10582,10 +10622,10 @@ function panel(){
       </div>
     </div>
     <div class="pn-stat-strip" aria-label="Chỉ số hồ sơ">
-      <div class="pn-stat-cell"><span class="pn-stat-label">Đời</span><span class="pn-stat-val">Đời ${peerCtx.genNumber}</span></div>
-      <div class="pn-stat-cell"><span class="pn-stat-label">Niên đại</span><span class="pn-stat-val">${esc(lifeStatVal)}</span></div>
-      <div class="pn-stat-cell"><span class="pn-stat-label">Hạ lạp</span><span class="pn-stat-val">${chrono.halaYears!==null?chrono.halaYears+' hạ':'—'}</span></div>
-      <div class="pn-stat-cell"><span class="pn-stat-label">Đệ tử</span><span class="pn-stat-val">${children.length}</span></div>
+      <div class="pn-stat-cell"><span class="pn-stat-label">Thế thứ</span><span class="pn-stat-val" title="Đời ${peerCtx.genNumber}">Đời ${peerCtx.genNumber}</span></div>
+      <div class="pn-stat-cell"><span class="pn-stat-label">Niên đại</span><span class="pn-stat-val${!chrono.bornYear?' is-muted':''}" title="${esc(lifeStatVal)}">${esc(lifeStatVal)}</span></div>
+      <div class="pn-stat-cell"><span class="pn-stat-label">Hạ lạp</span><span class="pn-stat-val${chrono.halaYears===null?' is-muted':''}" title="${esc(halaStatVal)}">${esc(halaStatVal)}</span></div>
+      <div class="pn-stat-cell"><span class="pn-stat-label">Đệ tử</span><span class="pn-stat-val" title="${children.length} đệ tử">${children.length}</span></div>
     </div>
   </header>
   <div class="pn-action-bar">
@@ -10609,7 +10649,7 @@ function panel(){
     <section class="pn-sec" data-pn-sec="overview"${showSec('overview')}>
       <div class="pn-sec-head"><h3 class="pn-sec-title">Định danh &amp; Trú xứ</h3><span class="pn-sec-meta">${comp.filled}/${comp.total} mục</span></div>
       <dl class="pn-dl">
-        ${dlRow('Pháp tự – hiệu',p.hao,'hao')}
+        ${dlRow('Pháp tự – hiệu',formattedHao,'hao')}
         ${dlRow('Thế danh',p.secular,'secular')}
         ${dlDate(hasRecordedDeath(p)?'Sinh – viên tịch':'Sinh',lifeDisplay,'born')}
         ${hasRecordedDeath(p)&&evidenceInlineMarkup(p,'died')?`<div class="pn-dl-row"><dt>Nguồn viên tịch</dt><dd>${evidenceInlineMarkup(p,'died')}</dd></div>`:''}
@@ -12176,7 +12216,7 @@ function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=
       const dt=monasticEventDate(ev);
       return `<div class="pcard-ed-timeline-item"><b>${esc(monasticEventLabel(ev))}</b><span>${dt||ev.temple?[dt?formatDateCalSupHtml(dt):'',ev.temple?esc(ev.temple):''].filter(Boolean).join(' · '):'Đã ghi nhận'}</span></div>`;
     });
-    const edHeroSub=[d.hao?`Pháp tự / hiệu: ${d.hao}`:'',d.secular?`Thế danh: ${d.secular}`:'',rankDeg].filter(Boolean).join(' · ');
+    const edHeroSub=[d.hao?formatHaoSubtitle(d.hao):'',d.secular?`Thế danh: ${d.secular}`:'',rankDeg].filter(Boolean).join(' · ');
     const edDisciples=[];
     if(d.lead)edDisciples.push(`<div class="pcard-ed-timeline-item"><b>Đại đệ tử</b><span>${esc(rankPrefix(d.lead)+(d.lead.name||''))}</span></div>`);
     if(d.successor)edDisciples.push(`<div class="pcard-ed-timeline-item"><b>Đệ tử kế thế</b><span>${esc(rankPrefix(d.successor)+(d.successor.name||''))}</span></div>`);
