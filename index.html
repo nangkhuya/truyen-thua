@@ -395,7 +395,7 @@ aside#pn .lrow.is-import-filled select{border-color:var(--import-mark-border);co
 .tool-menu-panel button[data-a=toggleEvidence][aria-pressed="true"],.tool-menu-panel button[data-a=toggleProgress][aria-pressed="true"]{background:var(--soft);font-weight:600;color:var(--moss)}
 .presentation-controls{position:fixed;z-index:100;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(920px,calc(100vw - 32px));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 94%,transparent);box-shadow:0 10px 42px #0005;backdrop-filter:blur(12px)}
 .presentation-controls[hidden]{display:none!important}.presentation-controls button{white-space:nowrap}.presentation-nav{display:flex;align-items:center;gap:7px}.presentation-person{min-width:0;text-align:center}.presentation-person strong{display:block;font:700 clamp(17px,2.2vw,25px) "Noto Serif",Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.presentation-person span{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.presentation-counter{color:var(--mute);font-size:12px;white-space:nowrap}.presentation-exit{border-color:var(--gold)}
-body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.presentation-mode #treeLeftSidebar,body.presentation-mode #treeSidebarBackdrop,body.presentation-mode #treeBottomDock,body.presentation-mode #treeBottomBar,body.presentation-mode #advBottomBar,body.presentation-mode #pn,body.presentation-mode #navMap,body.presentation-mode #miniMapRestore,body.presentation-mode #treeLegend,body.presentation-mode #legendRestore,body.presentation-mode #generationRail,body.presentation-mode #searchResults,body.presentation-mode #visualizationPanel,body.presentation-mode #hm{display:none!important}body.presentation-mode main{position:fixed;inset:0;display:block;z-index:80}body.presentation-mode #cv{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;overflow:auto;background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--card) 65%,transparent),transparent 65%)}body.presentation-mode #cv svg{min-height:100%}body.presentation-mode .presentation-controls{display:grid}
+body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.presentation-mode #treeLeftSidebar,body.presentation-mode #treeSidebarBackdrop,body.presentation-mode #treeBottomDock,body.presentation-mode #treeBottomBar,body.presentation-mode #advBottomBar,body.presentation-mode #pn,body.presentation-mode #navMap,body.presentation-mode #miniMapRestore,body.presentation-mode #treeLegend,body.presentation-mode #legendRestore,body.presentation-mode #generationRail,body.presentation-mode #searchResults,body.presentation-mode #visualizationPanel,body.presentation-mode #hm,body.presentation-mode #dailyFeatureBanner{display:none!important}body.presentation-mode main{position:fixed;inset:0;display:block;z-index:80}body.presentation-mode #cv{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;overflow:auto;background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--card) 65%,transparent),transparent 65%)}body.presentation-mode #cv svg{min-height:100%}body.presentation-mode .presentation-controls{display:grid}
 @media(max-width:620px){.presentation-controls{grid-template-columns:1fr auto;gap:8px;padding:10px}.presentation-person{text-align:left;grid-column:1/-1;grid-row:1}.presentation-nav:first-child{grid-column:1;grid-row:2}.presentation-nav:last-child{grid-column:2;grid-row:2;justify-content:flex-end}.presentation-controls{bottom:max(10px,env(safe-area-inset-bottom,0px))}}
 #notesm{padding:0;background:var(--bg);align-items:stretch;justify-content:center;overflow:auto}
 .notes-app{width:min(1240px,100%);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:18px clamp(14px,3vw,36px) calc(24px + env(safe-area-inset-bottom,0px));margin:auto}
@@ -1543,10 +1543,50 @@ aside#pn select.is-status-remind{border-color:var(--gold)!important;box-shadow:0
 #toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px));left:50%;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--moss);border-radius:8px;padding:10px 16px;box-shadow:0 6px 20px #0006;z-index:140;font-size:13px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{border-color:#b3392b;color:#b3392b}
+/* === DAILY FIRST-VISIT SLIDE-IN FEATURE BANNER === */
+.daily-banner{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px));z-index:42;width:min(388px,calc(100vw - 24px));background:color-mix(in srgb,var(--card) 97%,var(--bg));color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 52%,var(--line));border-left:3.5px solid var(--gold);border-radius:12px;box-shadow:0 12px 32px color-mix(in srgb,#000 18%,transparent),0 2px 8px color-mix(in srgb,#000 9%,transparent);backdrop-filter:blur(10px);overflow:hidden;transform:translate3d(calc(100% + 36px),0,0);opacity:0;pointer-events:none;will-change:transform,opacity;transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .32s ease,box-shadow .2s ease}
+body.home .daily-banner{bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+.daily-banner[hidden]{display:none!important}
+.daily-banner.is-visible{transform:translate3d(0,0,0);opacity:1;pointer-events:auto}
+.daily-banner.is-leaving{transform:translate3d(calc(100% + 36px),0,0);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.4,0,1,1),opacity .22s ease}
+.daily-banner.is-expanded{box-shadow:0 18px 42px color-mix(in srgb,#000 22%,transparent),0 4px 12px color-mix(in srgb,#000 10%,transparent);border-color:color-mix(in srgb,var(--moss) 48%,var(--gold))}
+.daily-banner-head{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px}
+.daily-banner-trigger{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;padding:0;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;cursor:pointer;box-shadow:none}
+.daily-banner-trigger:hover{border-color:transparent}
+.daily-banner-trigger:hover .daily-banner-title{color:var(--moss)}
+.daily-banner-avatar{flex:none;width:36px;height:36px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--gold) 15%,var(--soft));border:1px solid color-mix(in srgb,var(--gold) 44%,var(--line));color:var(--gold);transition:transform .2s ease}
+.daily-banner-trigger:hover .daily-banner-avatar{transform:scale(1.04)}
+.daily-banner.is-meowing .daily-banner-avatar{animation:dailyBannerPurr .52s ease}
+@keyframes dailyBannerPurr{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.1) rotate(-7deg)}55%{transform:scale(1.08) rotate(6deg)}80%{transform:scale(1.03) rotate(-2deg)}}
+.daily-banner-copy{min-width:0;flex:1;display:grid;gap:1px}
+.daily-banner-kicker{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:5px;line-height:1.2}
+.daily-banner-title{font:700 13.5px/1.3 "Noto Serif",Georgia,serif;color:var(--ink);transition:color .15s ease;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daily-banner-hint{font-size:11.3px;color:var(--mute);line-height:1.3;display:inline-flex;align-items:center;gap:4px}
+.daily-banner-chev{display:inline-flex;align-items:center;justify-content:center;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.daily-banner.is-expanded .daily-banner-chev{transform:rotate(180deg)}
+.daily-banner-tools{flex:none;display:inline-flex;align-items:center;gap:4px;align-self:flex-start}
+button.daily-banner-icon{width:27px;height:27px;padding:0;border-radius:7px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);background:color-mix(in srgb,var(--bg) 55%,var(--card));color:var(--mute);display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;box-shadow:none;transition:border-color .15s ease,color .15s ease,background-color .15s ease}
+button.daily-banner-icon:hover{border-color:var(--moss);color:var(--ink);background:var(--soft)}
+button.daily-banner-icon.is-playing{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.daily-banner-collapse{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .2s ease,visibility 0s linear .26s}
+.daily-banner.is-expanded .daily-banner-collapse{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .22s ease,visibility 0s}
+.daily-banner-collapse-inner{min-height:0;overflow:hidden}
+.daily-banner-body{padding:10px 12px 12px;border-top:1px dashed color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 34%,var(--card));display:grid;gap:9px;font-size:12px;line-height:1.48}
+.daily-banner-lead{margin:0;color:var(--ink);font-size:12px}
+.daily-banner-steps{margin:0;padding:0 0 0 17px;display:grid;gap:4px;color:var(--mute);font-size:11.6px}
+.daily-banner-steps strong{color:var(--ink);font-weight:600}
+.daily-banner-examples{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;color:var(--mute)}
+button.daily-banner-ex{height:24px;padding:0 8px;border-radius:6px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:var(--card);color:var(--ink);font-size:11px;font-weight:600;box-shadow:none;font-variant-numeric:tabular-nums}
+button.daily-banner-ex:hover{border-color:var(--moss);background:var(--soft);color:var(--moss)}
+.daily-banner-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:2px}
+.daily-banner-actions .pri{flex:1 1 auto;height:31px;font-size:12px;font-weight:600;border-radius:8px;padding:0 11px;box-shadow:none}
+.daily-banner-actions button:not(.pri){height:31px;font-size:11.5px;font-weight:500;border-radius:8px;padding:0 10px;box-shadow:none}
+header.app-header #guideQuickBtn.is-banner-spotlight{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)!important;border-color:var(--gold)!important;color:var(--gold)!important}
+@media (max-width:640px){.daily-banner{right:12px;left:12px;width:auto;max-width:none;bottom:calc(12px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px))}body.home .daily-banner{bottom:calc(54px + env(safe-area-inset-bottom,0px))}.daily-banner-title{white-space:normal}}
 @media (max-width:760px){aside.open{position:fixed;left:0;right:0;bottom:0;height:min(82dvh,calc(100dvh - 50px));width:auto;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -10px 34px #0004;z-index:28;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}aside#pn.open{padding:0}aside#pn .pn-sheet-grabber{display:block;width:38px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--line) 85%,var(--mute));margin:7px auto 1px}aside#pn .pn-topbar{top:0}aside#pn .pn-tabs{top:46px}aside#pn .pn-edit-tabs{top:48px}#q{width:130px}.info-title{font-size:29px;margin-top:26px}}
 @media print{
   @page{margin:10mm}
-  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomDock,#treeBottomBar,#advBottomBar,#homeBottomBar,aside,#hm,.home-about-btn,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#hometownm,#integritym,#personCardModal,#toast,#azTourLayer,#sm,.tg,#changelogm,#aboutm,#nodeCtxBackdrop,#nodeCtxMenu,#nodeLpRing{display:none!important}
+  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomDock,#treeBottomBar,#advBottomBar,#homeBottomBar,aside,#hm,.home-about-btn,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#hometownm,#integritym,#personCardModal,#toast,#dailyFeatureBanner,#azTourLayer,#sm,.tg,#changelogm,#aboutm,#nodeCtxBackdrop,#nodeCtxMenu,#nodeLpRing{display:none!important}
   html,body{height:auto!important;overflow:visible!important}
   body{background:#fff!important}
   #cv{overflow:visible!important}
@@ -4153,7 +4193,7 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
 }
 .temple-meta-item{flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){
-  .theme-picker-btn,.card,.guide-section,button.guide-section-toggle,.guide-section-chev,.guide-section-collapse,.guide-item-btn,.guide-az-step-btn,.az-coach-card,#toast,button{transition:none!important}
+  .theme-picker-btn,.card,.guide-section,button.guide-section-toggle,.guide-section-chev,.guide-section-collapse,.guide-item-btn,.guide-az-step-btn,.az-coach-card,.daily-banner,.daily-banner-collapse,.daily-banner-chev,#toast,button{transition:none!important;animation:none!important}
 }
 @media(min-width:761px) and (max-width:1080px){
   .tree-left-sidebar{width:clamp(220px,24vw,252px);padding:10px;gap:8px}
@@ -5439,6 +5479,50 @@ body.clean-mode button.node-ctx-tile:hover:not(:disabled),body.clean-mode button
 <div id="nodeCtxBackdrop" class="node-ctx-backdrop" hidden></div>
 <section id="nodeCtxMenu" class="node-ctx-menu" role="menu" aria-label="Menu ngữ cảnh thẻ thành viên" hidden></section>
 <div id="nodeLpRing" class="node-lp-ring" hidden aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="node-lp-track" cx="24" cy="24" r="19"/><circle class="node-lp-arc" cx="24" cy="24" r="19"/></svg></div>
+<section id="dailyFeatureBanner" class="daily-banner" role="region" aria-label="Thông báo tính năng mới trong ngày" aria-live="polite" hidden>
+  <div class="daily-banner-head">
+    <button type="button" id="dailyBannerToggle" class="daily-banner-trigger" data-a="dailyBannerToggle" aria-expanded="false" aria-controls="dailyBannerBody">
+      <span class="daily-banner-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5V5.4c0-.6.7-.9 1.2-.5l3.2 2.4c.8-.2 1.7-.3 2.6-.3s1.8.1 2.6.3l3.2-2.4c.5-.4 1.2-.1 1.2.5v5.1c1 1.2 1.5 2.6 1.5 4.2 0 3.7-3.8 6.3-8.5 6.3S3.5 18.4 3.5 14.7c0-1.6.5-3 1.5-4.2Z"/><circle cx="9.2" cy="13.5" r=".85" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.5" r=".85" fill="currentColor" stroke="none"/><path d="M10.7 16.2c.4.4.9.6 1.3.6s.9-.2 1.3-.6"/></svg>
+      </span>
+      <span class="daily-banner-copy">
+        <span class="daily-banner-kicker"><span>Mới ·</span><span id="dailyBannerVer">v1.3.14</span></span>
+        <span class="daily-banner-title">Tra cứu năm có tháng nhuần ÂL</span>
+        <span class="daily-banner-hint"><span id="dailyBannerHintText">Nhấn để mở hướng dẫn nhanh</span><span class="daily-banner-chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.2 8 10.2l4-4"/></svg></span></span>
+      </span>
+    </button>
+    <div class="daily-banner-tools">
+      <button type="button" id="dailyBannerSoundBtn" class="daily-banner-icon" data-a="dailyBannerSound" aria-label="Phát âm thanh meow" title="Nghe lại tiếng meow">
+        <svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 6.2h2.4l3-2.5v8.6l-3-2.5H2.6z"/><path d="M10.5 5.8a3.2 3.2 0 0 1 0 4.4"/><path d="M12.3 4a5.6 5.6 0 0 1 0 8"/></svg>
+      </button>
+      <button type="button" id="dailyBannerCloseBtn" class="daily-banner-icon" data-a="dailyBannerClose" aria-label="Đóng thông báo hôm nay" title="Đóng (Esc)">×</button>
+    </div>
+  </div>
+  <div id="dailyBannerBody" class="daily-banner-collapse" aria-hidden="true">
+    <div class="daily-banner-collapse-inner">
+      <div class="daily-banner-body">
+        <p class="daily-banner-lead">Tính năng mới ngay trong thanh tìm kiếm mục <strong>Thông tin / Hướng dẫn (i)</strong> giúp xem nhanh năm có <strong>2 tháng Âm lịch</strong> và đối chiếu <strong>tháng Dương lịch</strong> tương ứng:</p>
+        <ol class="daily-banner-steps">
+          <li>Mở biểu tượng <strong>(i) Hướng dẫn</strong> ở góc tiện ích nhanh trên thanh đầu trang / thanh trái.</li>
+          <li>Bấm nút <strong>Tra nhanh Âm lịch</strong> hoặc gõ năm, Can Chi, khoảng năm hay tháng nhuần cần xem.</li>
+          <li>Lọc <strong>Chỉ năm nhuần / Tất cả năm</strong>, lọc riêng từng tháng (<strong>1–12</strong>) và chuyển giai đoạn trước/sau.</li>
+        </ol>
+        <div class="daily-banner-examples">
+          <span>Thử nhanh:</span>
+          <button type="button" class="daily-banner-ex" data-a="dailyBannerTryQuery" data-query="năm nhuần">năm nhuần</button>
+          <button type="button" class="daily-banner-ex" data-a="dailyBannerTryQuery" data-query="tháng 6 nhuần">tháng 6 nhuần</button>
+          <button type="button" class="daily-banner-ex" data-a="dailyBannerTryQuery" data-query="2025">2025</button>
+          <button type="button" class="daily-banner-ex" data-a="dailyBannerTryQuery" data-query="2033">2033</button>
+          <button type="button" class="daily-banner-ex" data-a="dailyBannerTryQuery" data-query="nhuần 2000-2050">2000–2050</button>
+        </div>
+        <div class="daily-banner-actions">
+          <button type="button" class="pri" data-a="dailyBannerOpenGuide">Mở Thông tin &amp; tra ngay →</button>
+          <button type="button" data-a="dailyBannerOpenChangelog">Lịch sử thay đổi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="text/plain" id="tt-main">/* === STORE: dữ liệu, lưu trữ localStorage và chỉ mục/cache === */
 /* === VERSION & CHANGELOG: đọc từ src/version.ts thông qua window.__APP_META__ === */
@@ -19716,6 +19800,12 @@ else if(a==='info'){setQuickCreateOpen(false);openInfo()}
 else if(a==='toggleAppTheme'){const nextTheme=APP_THEMES[(APP_THEMES.indexOf(appTheme)+1)%APP_THEMES.length];setAppTheme(nextTheme);b.blur()}
 else if(a==='openGuide'){setHomeToolsOpen(false);openGuideModal()}
 else if(a==='closeGuide'){closeGuideModal()}
+else if(a==='dailyBannerToggle'){toggleDailyFeatureBanner()}
+else if(a==='dailyBannerSound'){playDailyBannerMeow(true)}
+else if(a==='dailyBannerClose'){dismissDailyFeatureBanner()}
+else if(a==='dailyBannerOpenGuide'){openGuideWithLunarQuery('năm nhuần')}
+else if(a==='dailyBannerTryQuery'){openGuideWithLunarQuery(b.dataset.query||'năm nhuần')}
+else if(a==='dailyBannerOpenChangelog'){dismissDailyFeatureBanner();openChangelogModal()}
 else if(a==='startAZTour'||a==='startAZTourFromSettings'){startAZTour(0,{auto:false})}
 else if(a==='azTourPrev'){if(azTourState.step>0)startAZTour(azTourState.step-1,{auto:azTourState.auto})}
 else if(a==='azTourNext'){if(azTourState.step<AZ_TOUR_STEPS.length-1)startAZTour(azTourState.step+1,{auto:azTourState.auto});else stopAZTour(true)}
@@ -20114,7 +20204,7 @@ document.addEventListener('click',e=>{
   const guideJump=e.target.closest&&e.target.closest('[data-guide-go]');if(guideJump){e.preventDefault();executeGuideJump(guideJump.dataset.guideGo);return}
   const info=$('#pn');
   if(!sel||ed||!info.classList.contains('open')||info.contains(e.target)||(typeof e.composedPath==='function'&&e.composedPath().includes(info)))return;
-  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#azTourLayer,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
+  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#azTourLayer,#dailyFeatureBanner,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
   if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#jm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#hanvietm.open,#lockm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open,#nodeCtxMenu:not([hidden])'))return;
   sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));panel();updatePathButton();applyRelationHighlight();updateNavMap();if(visualizationMode==='graph3d')syncGraph3DHighlight();
 });
@@ -23399,6 +23489,208 @@ $('#memberImportRowSelect')?.addEventListener('change',()=>{
   ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('is-dragover')}));
   dz.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)handleMemberImportFiles(e.dataTransfer.files)});
 })();
+/* === DAILY FIRST-VISIT SLIDE-IN BANNER (MEOW AUDIO + QUICK GUIDE) === */
+const DAILY_BANNER_STORAGE_KEY='tt-daily-feature-banner-v1';
+const DAILY_BANNER_AUDIO_SRC='/assets/aistudio/meow_56156f06.wav';
+const dailyBannerState={visible:false,expanded:false,audio:null,playedForShow:false,unlockCleanup:null,hideTimer:0,soundTimer:0,bootTimer:0};
+function dailyBannerDateKey(date=new Date()){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,'0');
+  const d=String(date.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+function readDailyBannerSeenDate(){
+  try{
+    const raw=localStorage.getItem(DAILY_BANNER_STORAGE_KEY);
+    if(!raw)return '';
+    if(/^\d{4}-\d{2}-\d{2}$/.test(raw))return raw;
+    const parsed=JSON.parse(raw);
+    return typeof parsed?.date==='string'?parsed.date:'';
+  }catch(e){return ''}
+}
+function markDailyFeatureBannerSeen(date=new Date()){
+  try{localStorage.setItem(DAILY_BANNER_STORAGE_KEY,dailyBannerDateKey(date))}catch(e){}
+}
+function shouldShowDailyFeatureBanner(date=new Date()){
+  if(typeof window!=='undefined'&&window.__TRUYENTHUA_SHARE_DATA__)return false;
+  return readDailyBannerSeenDate()!==dailyBannerDateKey(date);
+}
+function clearDailyBannerAudioUnlock(){
+  if(typeof dailyBannerState.unlockCleanup==='function'){
+    try{dailyBannerState.unlockCleanup()}catch(e){}
+    dailyBannerState.unlockCleanup=null;
+  }
+}
+function setDailyBannerGuideSpotlight(active){
+  const btn=$('#guideQuickBtn');
+  if(btn&&btn.classList)btn.classList.toggle('is-banner-spotlight',!!active);
+}
+function armDailyBannerAudioUnlock(){
+  if(dailyBannerState.unlockCleanup||typeof document==='undefined'||typeof document.addEventListener!=='function')return;
+  const onGesture=e=>{
+    clearDailyBannerAudioUnlock();
+    if(!dailyBannerState.visible||dailyBannerState.playedForShow)return;
+    if(e?.target?.closest?.('[data-a="dailyBannerClose"],[data-a="dailyBannerSound"]'))return;
+    playDailyBannerMeow(false);
+  };
+  document.addEventListener('pointerdown',onGesture,{capture:true,passive:true});
+  document.addEventListener('keydown',onGesture,{capture:true,passive:true});
+  dailyBannerState.unlockCleanup=()=>{
+    document.removeEventListener('pointerdown',onGesture,{capture:true});
+    document.removeEventListener('keydown',onGesture,{capture:true});
+  };
+}
+function triggerDailyBannerMeowPulse(){
+  const banner=$('#dailyFeatureBanner'),btn=$('#dailyBannerSoundBtn');
+  if(banner&&banner.classList){
+    banner.classList.remove('is-meowing');
+    if(typeof banner.offsetWidth==='number')void banner.offsetWidth;
+    banner.classList.add('is-meowing');
+  }
+  if(btn&&btn.classList)btn.classList.add('is-playing');
+  clearTimeout(dailyBannerState.soundTimer);
+  dailyBannerState.soundTimer=setTimeout(()=>{
+    banner?.classList?.remove('is-meowing');
+    btn?.classList?.remove('is-playing');
+  },700);
+}
+function playDailyBannerMeow(isManual=false){
+  if(typeof Audio!=='function')return Promise.resolve(false);
+  try{
+    if(!dailyBannerState.audio){
+      dailyBannerState.audio=new Audio(DAILY_BANNER_AUDIO_SRC);
+      dailyBannerState.audio.preload='auto';
+      dailyBannerState.audio.volume=0.68;
+    }
+    const audio=dailyBannerState.audio;
+    try{audio.currentTime=0}catch(e){}
+    const res=audio.play();
+    if(res&&typeof res.then==='function'){
+      return res.then(()=>{
+        dailyBannerState.playedForShow=true;
+        clearDailyBannerAudioUnlock();
+        triggerDailyBannerMeowPulse();
+        return true;
+      }).catch(()=>{
+        if(!isManual&&dailyBannerState.visible&&!dailyBannerState.playedForShow){
+          armDailyBannerAudioUnlock();
+        }
+        return false;
+      });
+    }
+    dailyBannerState.playedForShow=true;
+    clearDailyBannerAudioUnlock();
+    triggerDailyBannerMeowPulse();
+    return Promise.resolve(true);
+  }catch(e){
+    if(!isManual&&dailyBannerState.visible&&!dailyBannerState.playedForShow)armDailyBannerAudioUnlock();
+    return Promise.resolve(false);
+  }
+}
+function setDailyFeatureBannerExpanded(expanded){
+  const banner=$('#dailyFeatureBanner'),toggle=$('#dailyBannerToggle'),body=$('#dailyBannerBody'),hint=$('#dailyBannerHintText');
+  dailyBannerState.expanded=!!expanded;
+  if(banner&&banner.classList)banner.classList.toggle('is-expanded',dailyBannerState.expanded);
+  if(toggle)toggle.setAttribute('aria-expanded',dailyBannerState.expanded?'true':'false');
+  if(body)body.setAttribute('aria-hidden',dailyBannerState.expanded?'false':'true');
+  if(hint)hint.textContent=dailyBannerState.expanded?'Nhấn để thu gọn':'Nhấn để mở hướng dẫn nhanh';
+  setDailyBannerGuideSpotlight(dailyBannerState.visible&&dailyBannerState.expanded);
+}
+function toggleDailyFeatureBanner(){
+  setDailyFeatureBannerExpanded(!dailyBannerState.expanded);
+}
+function dismissDailyFeatureBanner(immediate=false){
+  const banner=$('#dailyFeatureBanner');
+  clearTimeout(dailyBannerState.bootTimer);
+  clearTimeout(dailyBannerState.hideTimer);
+  clearTimeout(dailyBannerState.soundTimer);
+  clearDailyBannerAudioUnlock();
+  dailyBannerState.visible=false;
+  dailyBannerState.expanded=false;
+  setDailyBannerGuideSpotlight(false);
+  if(!banner)return;
+  banner.classList?.remove('is-expanded','is-meowing');
+  const toggle=$('#dailyBannerToggle'),body=$('#dailyBannerBody');
+  if(toggle)toggle.setAttribute('aria-expanded','false');
+  if(body)body.setAttribute('aria-hidden','true');
+  if(immediate){
+    banner.classList?.remove('is-visible','is-leaving');
+    banner.hidden=true;
+    return;
+  }
+  banner.classList?.remove('is-visible');
+  banner.classList?.add('is-leaving');
+  dailyBannerState.hideTimer=setTimeout(()=>{
+    banner.classList?.remove('is-leaving');
+    banner.hidden=true;
+  },300);
+}
+function showDailyFeatureBanner(opts={}){
+  const {force=false,withSound=true,date=new Date(),expanded=false}=opts;
+  const banner=$('#dailyFeatureBanner');
+  if(!banner)return false;
+  if(!force&&!shouldShowDailyFeatureBanner(date))return false;
+  clearTimeout(dailyBannerState.hideTimer);
+  const verEl=$('#dailyBannerVer');
+  if(verEl&&typeof APP_VERSION==='string'&&APP_VERSION)verEl.textContent=`v${APP_VERSION}`;
+  dailyBannerState.visible=true;
+  dailyBannerState.playedForShow=false;
+  setDailyFeatureBannerExpanded(!!expanded);
+  banner.classList?.remove('is-leaving');
+  banner.hidden=false;
+  if(typeof requestAnimationFrame==='function'){
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        if(dailyBannerState.visible)banner.classList?.add('is-visible');
+      });
+    });
+  }else{
+    banner.classList?.add('is-visible');
+  }
+  markDailyFeatureBannerSeen(date);
+  if(withSound)void playDailyBannerMeow(false);
+  return true;
+}
+function openGuideWithLunarQuery(query='năm nhuần'){
+  dismissDailyFeatureBanner();
+  setHomeToolsOpen(false);
+  openGuideModal();
+  const q=String(query||'').trim();
+  const inp=$('#guideSearchInput');
+  if(inp){
+    inp.value=q;
+    inp.focus();
+  }
+  if(typeof renderGuideModal==='function')renderGuideModal(q);
+}
+function initDailyFeatureBanner(){
+  if(!shouldShowDailyFeatureBanner())return;
+  clearTimeout(dailyBannerState.bootTimer);
+  dailyBannerState.bootTimer=setTimeout(()=>{
+    if(typeof document!=='undefined'&&document.body?.classList?.contains('presentation-mode'))return;
+    showDailyFeatureBanner({force:false,withSound:true});
+  },480);
+}
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function'){
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||!dailyBannerState.visible)return;
+    if(typeof hasBlockingModalForPeek==='function'&&hasBlockingModalForPeek())return;
+    if(dailyBannerState.expanded){
+      setDailyFeatureBannerExpanded(false);
+    }else{
+      dismissDailyFeatureBanner();
+    }
+  });
+}
+if(typeof window!=='undefined'){
+  window.TTDailyBanner={
+    show:(force=true)=>showDailyFeatureBanner({force,withSound:true}),
+    dismiss:()=>dismissDailyFeatureBanner(),
+    reset:()=>{try{localStorage.removeItem(DAILY_BANNER_STORAGE_KEY)}catch(e){}},
+    playMeow:()=>playDailyBannerMeow(true)
+  };
+}
+initDailyFeatureBanner();
 </script>
 <script id="tt-boot">
 (function(){var el=document.getElementById('tt-main');if(!el)return;var src=el.textContent,km=src.match(/const KEY='([^']+)'/),lm=src.match(/const LK='([^']+)'/),KEY=km?km[1]:'',LKEY=lm?lm[1]:'',REV='truyenthua-store-rev';
