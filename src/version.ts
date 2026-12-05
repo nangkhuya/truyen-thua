@@ -20,7 +20,7 @@ export const APP_VERSION_META: AppVersionMeta = {
       changes: [
         'Tra cứu tháng nhuần Âm lịch (Thông tin / Hướng dẫn): Nâng cấp thanh tìm kiếm hỗ trợ hiển thị các năm có tháng nhuần (2 tháng Âm lịch gồm tháng thường và tháng nhuần) kèm tháng Dương lịch tương ứng, kể cả tháng vắt qua năm Dương lịch kế tiếp (vd: năm 2033).',
         'Lọc & điều hướng tra cứu Âm lịch: Thêm cụm nút tra nhanh (Năm có tháng nhuần, Nhuần 2000–2050, Năm nay), nhận diện từ khóa tự nhiên (vd: “năm nhuần”, “2 tháng âm lịch”, “tháng 6 nhuần”, “nhuần 2000-2050”), bộ lọc Chỉ năm nhuần / Tất cả năm, lọc theo từng tháng nhuần (1–12) và nút chuyển giai đoạn trước/sau.',
-        'Banner thông báo lần truy cập đầu ngày: Hiển thị banner trượt ngang ở góc dưới bên phải trong lần mở ứng dụng đầu tiên mỗi ngày kèm âm thanh “meow”; nhấn vào banner để mở rộng hướng dẫn sử dụng nhanh và mở thẳng mục tra cứu tháng nhuần trong Thông tin.',
+        'Banner thông báo lần truy cập đầu ngày & Cài đặt âm thanh: Hiển thị banner trượt ngang ở góc phải trên kèm âm thanh “meow” khi xuất hiện và phát “meow” lần 2 khi nhấn mở hướng dẫn nhanh (hỗ trợ đóng bằng Esc, nút ×, chạm ra ngoài hoặc vuốt phải trên cảm ứng). Bổ sung công tắc bật/tắt Âm thanh thông báo trong Cài đặt (mặc định: Bật) kèm nút Nghe thử và Xem lại banner.',
       ],
     },
     {

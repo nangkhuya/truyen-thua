@@ -1543,14 +1543,15 @@ aside#pn select.is-status-remind{border-color:var(--gold)!important;box-shadow:0
 #toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px));left:50%;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--moss);border-radius:8px;padding:10px 16px;box-shadow:0 6px 20px #0006;z-index:140;font-size:13px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{border-color:#b3392b;color:#b3392b}
-/* === DAILY FIRST-VISIT SLIDE-IN FEATURE BANNER === */
-.daily-banner{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px));z-index:42;width:min(388px,calc(100vw - 24px));background:color-mix(in srgb,var(--card) 97%,var(--bg));color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 52%,var(--line));border-left:3.5px solid var(--gold);border-radius:12px;box-shadow:0 12px 32px color-mix(in srgb,#000 18%,transparent),0 2px 8px color-mix(in srgb,#000 9%,transparent);backdrop-filter:blur(10px);overflow:hidden;transform:translate3d(calc(100% + 36px),0,0);opacity:0;pointer-events:none;will-change:transform,opacity;transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .32s ease,box-shadow .2s ease}
-body.home .daily-banner{bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+/* === DAILY FIRST-VISIT SLIDE-IN FEATURE BANNER (TOP-RIGHT) === */
+.daily-banner{position:fixed;top:var(--daily-banner-top,calc(66px + env(safe-area-inset-top,0px)));right:calc(18px + env(safe-area-inset-right,0px));z-index:42;width:min(388px,calc(100vw - 24px));max-height:calc(100dvh - var(--daily-banner-top,76px) - 16px);display:flex;flex-direction:column;background:color-mix(in srgb,var(--card) 97%,var(--bg));color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 52%,var(--line));border-left:3.5px solid var(--gold);border-radius:12px;box-shadow:0 12px 32px color-mix(in srgb,#000 18%,transparent),0 2px 8px color-mix(in srgb,#000 9%,transparent);backdrop-filter:blur(10px);overflow:hidden;overscroll-behavior:contain;touch-action:pan-y;transform-origin:top right;transform:translate3d(calc(100% + 36px),0,0);opacity:0;pointer-events:none;transition:transform .44s cubic-bezier(.16,1,.3,1),opacity .28s ease,box-shadow .2s ease,border-color .2s ease}
 .daily-banner[hidden]{display:none!important}
+.daily-banner.is-visible,.daily-banner.is-leaving,.daily-banner.is-dragging{will-change:transform,opacity}
 .daily-banner.is-visible{transform:translate3d(0,0,0);opacity:1;pointer-events:auto}
-.daily-banner.is-leaving{transform:translate3d(calc(100% + 36px),0,0);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.4,0,1,1),opacity .22s ease}
+.daily-banner.is-leaving{transform:translate3d(calc(100% + 36px),0,0);opacity:0;pointer-events:none;transition:transform .26s cubic-bezier(.4,0,1,1),opacity .2s ease}
+.daily-banner.is-dragging{transition:none!important}
 .daily-banner.is-expanded{box-shadow:0 18px 42px color-mix(in srgb,#000 22%,transparent),0 4px 12px color-mix(in srgb,#000 10%,transparent);border-color:color-mix(in srgb,var(--moss) 48%,var(--gold))}
-.daily-banner-head{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px}
+.daily-banner-head{flex:none;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px}
 .daily-banner-trigger{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;padding:0;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;cursor:pointer;box-shadow:none}
 .daily-banner-trigger:hover{border-color:transparent}
 .daily-banner-trigger:hover .daily-banner-title{color:var(--moss)}
@@ -1565,12 +1566,16 @@ body.home .daily-banner{bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 .daily-banner-chev{display:inline-flex;align-items:center;justify-content:center;transition:transform .24s cubic-bezier(.22,1,.36,1)}
 .daily-banner.is-expanded .daily-banner-chev{transform:rotate(180deg)}
 .daily-banner-tools{flex:none;display:inline-flex;align-items:center;gap:4px;align-self:flex-start}
-button.daily-banner-icon{width:27px;height:27px;padding:0;border-radius:7px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);background:color-mix(in srgb,var(--bg) 55%,var(--card));color:var(--mute);display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;box-shadow:none;transition:border-color .15s ease,color .15s ease,background-color .15s ease}
+button.daily-banner-icon{width:27px;height:27px;padding:0;border-radius:7px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);background:color-mix(in srgb,var(--bg) 55%,var(--card));color:var(--mute);display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;box-shadow:none;transition:border-color .15s ease,color .15s ease,background-color .15s ease,opacity .15s ease}
 button.daily-banner-icon:hover{border-color:var(--moss);color:var(--ink);background:var(--soft)}
 button.daily-banner-icon.is-playing{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}
-.daily-banner-collapse{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .2s ease,visibility 0s linear .26s}
+button.daily-banner-icon .db-mute{display:none}
+button.daily-banner-icon.is-muted{opacity:.68}
+button.daily-banner-icon.is-muted .db-wave{display:none}
+button.daily-banner-icon.is-muted .db-mute{display:inline}
+.daily-banner-collapse{min-height:0;display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .2s ease,visibility 0s linear .26s}
 .daily-banner.is-expanded .daily-banner-collapse{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .22s ease,visibility 0s}
-.daily-banner-collapse-inner{min-height:0;overflow:hidden}
+.daily-banner-collapse-inner{min-height:0;overflow-x:hidden;overflow-y:auto;max-height:calc(100dvh - var(--daily-banner-top,76px) - 96px)}
 .daily-banner-body{padding:10px 12px 12px;border-top:1px dashed color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 34%,var(--card));display:grid;gap:9px;font-size:12px;line-height:1.48}
 .daily-banner-lead{margin:0;color:var(--ink);font-size:12px}
 .daily-banner-steps{margin:0;padding:0 0 0 17px;display:grid;gap:4px;color:var(--mute);font-size:11.6px}
@@ -1581,8 +1586,19 @@ button.daily-banner-ex:hover{border-color:var(--moss);background:var(--soft);col
 .daily-banner-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:2px}
 .daily-banner-actions .pri{flex:1 1 auto;height:31px;font-size:12px;font-weight:600;border-radius:8px;padding:0 11px;box-shadow:none}
 .daily-banner-actions button:not(.pri){height:31px;font-size:11.5px;font-weight:500;border-radius:8px;padding:0 10px;box-shadow:none}
-header.app-header #guideQuickBtn.is-banner-spotlight{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)!important;border-color:var(--gold)!important;color:var(--gold)!important}
-@media (max-width:640px){.daily-banner{right:12px;left:12px;width:auto;max-width:none;bottom:calc(12px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px))}body.home .daily-banner{bottom:calc(54px + env(safe-area-inset-bottom,0px))}.daily-banner-title{white-space:normal}}
+header.app-header #guideQuickBtn.is-banner-spotlight,header.app-header #homeToolsBtn.is-banner-spotlight{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)!important;border-color:var(--gold)!important;color:var(--gold)!important}
+.settings-switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;margin:0}
+.settings-switch-ctrl{flex:none;display:inline-flex;align-items:center;gap:7px}
+.settings-switch-state{font-size:11.5px;font-weight:600;color:var(--mute);min-width:24px;text-align:right}
+.settings-switch-ctrl.is-on .settings-switch-state{color:var(--moss)}
+.settings-switch{position:relative;display:inline-block;width:38px;height:22px;flex:none}
+.settings-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.settings-switch-track{position:absolute;inset:0;border-radius:7px;background:color-mix(in srgb,var(--line) 85%,var(--bg));border:1px solid var(--line);transition:background-color .18s ease,border-color .18s ease}
+.settings-switch-thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:5px;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .18s cubic-bezier(.22,1,.36,1)}
+.settings-switch input:checked + .settings-switch-track{background:var(--moss);border-color:var(--moss)}
+.settings-switch input:checked + .settings-switch-track .settings-switch-thumb{transform:translateX(16px)}
+.settings-switch input:focus-visible + .settings-switch-track{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--moss)}
+@media (max-width:640px){.daily-banner{right:12px;left:12px;width:auto;max-width:none;top:var(--daily-banner-top,calc(58px + env(safe-area-inset-top,0px)))}.daily-banner-title{white-space:normal}}
 @media (max-width:760px){aside.open{position:fixed;left:0;right:0;bottom:0;height:min(82dvh,calc(100dvh - 50px));width:auto;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -10px 34px #0004;z-index:28;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}aside#pn.open{padding:0}aside#pn .pn-sheet-grabber{display:block;width:38px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--line) 85%,var(--mute));margin:7px auto 1px}aside#pn .pn-topbar{top:0}aside#pn .pn-tabs{top:46px}aside#pn .pn-edit-tabs{top:48px}#q{width:130px}.info-title{font-size:29px;margin-top:26px}}
 @media print{
   @page{margin:10mm}
@@ -5493,7 +5509,7 @@ body.clean-mode button.node-ctx-tile:hover:not(:disabled),body.clean-mode button
     </button>
     <div class="daily-banner-tools">
       <button type="button" id="dailyBannerSoundBtn" class="daily-banner-icon" data-a="dailyBannerSound" aria-label="Phát âm thanh meow" title="Nghe lại tiếng meow">
-        <svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 6.2h2.4l3-2.5v8.6l-3-2.5H2.6z"/><path d="M10.5 5.8a3.2 3.2 0 0 1 0 4.4"/><path d="M12.3 4a5.6 5.6 0 0 1 0 8"/></svg>
+        <svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 6.2h2.4l3-2.5v8.6l-3-2.5H2.6z"/><path class="db-wave" d="M10.5 5.8a3.2 3.2 0 0 1 0 4.4"/><path class="db-wave" d="M12.3 4a5.6 5.6 0 0 1 0 8"/><path class="db-mute" d="M10.4 6l3.4 4M13.8 6l-3.4 4"/></svg>
       </button>
       <button type="button" id="dailyBannerCloseBtn" class="daily-banner-icon" data-a="dailyBannerClose" aria-label="Đóng thông báo hôm nay" title="Đóng (Esc)">×</button>
     </div>
@@ -6172,6 +6188,14 @@ const UI_I18N_EN={
   'Đã xóa dòng':'Lineage deleted',
   'Đã bật Hướng dẫn tạo mới':'New Lineage Guide enabled',
   'Đã tắt Hướng dẫn tạo mới':'New Lineage Guide disabled',
+  'Thông báo & âm thanh':'Notifications & Sound',
+  'Âm thanh thông báo':'Notification Sound',
+  'Phát hiệu ứng âm thanh “meow” khi banner thông báo xuất hiện và khi nhấn mở (mặc định: Bật).':'Play the “meow” sound when the daily banner appears and when clicked to expand (default: On).',
+  'Đã bật âm thanh thông báo':'Notification sound enabled',
+  'Đã tắt âm thanh thông báo':'Notification sound muted',
+  'Âm thanh thông báo đang tắt (bật lại trong Cài đặt)':'Notification sound is off (re-enable in Settings)',
+  'Nghe thử':'Test sound',
+  'Xem lại banner':'Preview banner',
   'Đã kết nối':'Connected',
   'Chưa kết nối':'Not connected',
   'Không khả dụng ở trình duyệt này':'Unavailable in this browser',
@@ -6749,6 +6773,14 @@ const UI_I18N_ZH_HANT={
   'Đã xóa dòng':'已刪除此宗脈',
   'Đã bật Hướng dẫn tạo mới':'已啟新創宗脈引導',
   'Đã tắt Hướng dẫn tạo mới':'已閉新創宗脈引導',
+  'Thông báo & âm thanh':'通知與音效',
+  'Âm thanh thông báo':'通知音效',
+  'Phát hiệu ứng âm thanh “meow” khi banner thông báo xuất hiện và khi nhấn mở (mặc định: Bật).':'每日提示橫幅顯現及點擊展開時播放「meow」音效（默認：開啟）。',
+  'Đã bật âm thanh thông báo':'已啟通知音效',
+  'Đã tắt âm thanh thông báo':'已閉通知音效',
+  'Âm thanh thông báo đang tắt (bật lại trong Cài đặt)':'通知音效已閉（可於設置重啟）',
+  'Nghe thử':'試聽音效',
+  'Xem lại banner':'重覽橫幅',
   'Đã kết nối':'已連綴',
   'Chưa kết nối':'尚未連綴',
   'Không khả dụng ở trình duyệt này':'現行瀏覽器未支應此項',
@@ -7326,6 +7358,14 @@ const UI_I18N_ZH_HANS={
   'Đã xóa dòng':'已删除法脉',
   'Đã bật Hướng dẫn tạo mới':'已开启新建法脉引导',
   'Đã tắt Hướng dẫn tạo mới':'已关闭新建法脉引导',
+  'Thông báo & âm thanh':'通知与音效',
+  'Âm thanh thông báo':'通知音效',
+  'Phát hiệu ứng âm thanh “meow” khi banner thông báo xuất hiện và khi nhấn mở (mặc định: Bật).':'每日提示横幅出现及点击展开时播放“meow”音效（默认：开启）。',
+  'Đã bật âm thanh thông báo':'已开启通知音效',
+  'Đã tắt âm thanh thông báo':'已关闭通知音效',
+  'Âm thanh thông báo đang tắt (bật lại trong Cài đặt)':'通知音效已关闭（可在设置中重新开启）',
+  'Nghe thử':'试听音效',
+  'Xem lại banner':'预览横幅',
   'Đã kết nối':'已连接',
   'Chưa kết nối':'未连接',
   'Không khả dụng ở trình duyệt này':'当前浏览器不支持此功能',
@@ -10325,6 +10365,41 @@ function setNewLineGuideEnabled(enabled){
   }
 }
 
+const NOTIF_SOUND_KEY='truyenthua-notif-sound';
+function isNotifSoundEnabled(){
+  try{
+    const hyd=window.__TT_HYDRATED;
+    if(hyd&&Object.prototype.hasOwnProperty.call(hyd,NOTIF_SOUND_KEY)){
+      const v=String(hyd[NOTIF_SOUND_KEY]??'1').trim().toLowerCase();
+      return !(v==='0'||v==='false'||v==='off');
+    }
+    const raw=localStorage.getItem(NOTIF_SOUND_KEY);
+    if(raw!==null){
+      const v=String(raw).trim().toLowerCase();
+      return !(v==='0'||v==='false'||v==='off');
+    }
+  }catch(e){}
+  const embedded=window.__TRUYENTHUA_SHARE_DATA__;
+  if(embedded&&Object.prototype.hasOwnProperty.call(embedded,NOTIF_SOUND_KEY)){
+    const v=String(embedded[NOTIF_SOUND_KEY]).trim().toLowerCase();
+    if(v==='0'||v==='false'||v==='off')return false;
+  }
+  return true;
+}
+function setNotifSoundEnabled(enabled){
+  const on=!!enabled;
+  try{localStorage.setItem(NOTIF_SOUND_KEY,on?'1':'0')}catch(e){}
+  if(typeof window!=='undefined'&&window.__TT_HYDRATED&&Object.prototype.hasOwnProperty.call(window.__TT_HYDRATED,NOTIF_SOUND_KEY)){
+    window.__TT_HYDRATED[NOTIF_SOUND_KEY]=on?'1':'0';
+  }
+  if(typeof ttdOn==='function'&&ttdOn())ttdFlush(true);
+  const chk=$('#settingNotifSound');if(chk)chk.checked=on;
+  const ctrl=$('#settingNotifSoundCtrl');if(ctrl)ctrl.classList.toggle('is-on',on);
+  const st=$('#settingNotifSoundState');if(st)st.textContent=typeof ttUiText==='function'?ttUiText(on?'Bật':'Tắt'):(on?'Bật':'Tắt');
+  if(!on&&typeof stopDailyBannerAudio==='function')stopDailyBannerAudio();
+  if(typeof syncDailyBannerSoundUI==='function')syncDailyBannerSoundUI();
+}
+
 function renderSettingsModal(){
   const body=$('#settingBody');if(!body)return;
   const lang=typeof normalizeAppLang==='function'?normalizeAppLang(typeof appLang==='string'?appLang:'vi'):((typeof appLang==='string'&&APP_LANGS.includes(appLang))?appLang:'vi');
@@ -10332,7 +10407,7 @@ function renderSettingsModal(){
   const langSub=lang==='en'?'Switch the interface between Tiếng Việt, English, and Chinese (Classical/Traditional & Simplified). User-entered lineage data remains unchanged.':lang==='zh-Hant'?'於 Tiếng Việt、English、繁體文言與簡體中文之間切換介面語言；已錄入之傳承譜系與人物卷宗原貌不改。':lang==='zh-Hans'?'在 Tiếng Việt、English、繁体文言与简体中文之间切换界面语言；已录入的传承谱系与成员档案保持不变。':'Chuyển đổi ngôn ngữ giao diện giữa Tiếng Việt, English và 中文（繁體文言 / 简体）. Dữ liệu truyền thừa và hồ sơ đã nhập vẫn được giữ nguyên.';
   const langAria=lang==='en'?'Interface language':lang==='zh-Hant'?'介面語言':lang==='zh-Hans'?'界面语言':'Ngôn ngữ giao diện';
   const dateLocale=lang==='en'?'en-US':lang==='zh-Hant'?'zh-Hant-TW':lang==='zh-Hans'?'zh-Hans-CN':'vi-VN';
-  const plan=loadBackupPlan(),ab=abCfg(),nextDt=nextScheduledDate(plan),locked=cur&&isLineLocked(cur),protectedLine=cur&&lineHasPassword(cur),newLineGuideOn=isNewLineGuideEnabled();
+  const plan=loadBackupPlan(),ab=abCfg(),nextDt=nextScheduledDate(plan),locked=cur&&isLineLocked(cur),protectedLine=cur&&lineHasPassword(cur),newLineGuideOn=isNewLineGuideEnabled(),notifSoundOn=typeof isNotifSoundEnabled==='function'?isNotifSoundEnabled():true;
   const lastDlText=plan.lastDownloadAt?recoveryDate(plan.lastDownloadAt):'Chưa từng tải .json';
   const lastSnapTs=Math.max(plan.lastSnapshotAt||0,ttdS.abLast||0);
   const lastSnapText=lastSnapTs?recoveryDate(lastSnapTs):'Chưa có';
@@ -10364,6 +10439,26 @@ function renderSettingsModal(){
       </div>
       <div class="btns" style="margin-top:9px">
         <button type="button" data-a="startAZTourFromSettings">▶ Bắt đầu hướng dẫn A–Z</button>
+      </div>
+    </section>
+    <section class="settings-group">
+      <h3 class="settings-group-title">Thông báo &amp; âm thanh</h3>
+      <label class="settings-switch-row" for="settingNotifSound">
+        <span class="settings-check-copy">
+          <span class="settings-check-title">Âm thanh thông báo</span>
+          <span class="settings-check-sub">Phát hiệu ứng âm thanh “meow” khi banner thông báo xuất hiện và khi nhấn mở (mặc định: Bật).</span>
+        </span>
+        <span id="settingNotifSoundCtrl" class="settings-switch-ctrl${notifSoundOn?' is-on':''}">
+          <span id="settingNotifSoundState" class="settings-switch-state">${notifSoundOn?'Bật':'Tắt'}</span>
+          <span class="settings-switch">
+            <input type="checkbox" id="settingNotifSound" role="switch" aria-label="Âm thanh thông báo" ${notifSoundOn?'checked':''}>
+            <span class="settings-switch-track" aria-hidden="true"><span class="settings-switch-thumb"></span></span>
+          </span>
+        </span>
+      </label>
+      <div class="btns" style="margin-top:9px">
+        <button type="button" data-a="previewNotifSound">Nghe thử</button>
+        <button type="button" data-a="previewDailyBanner">Xem lại banner</button>
       </div>
     </section>
     <section class="settings-group">
@@ -19798,14 +19893,16 @@ else if(a==='chooseGroupedChild'){const parentId=b.dataset.parent,childId=b.data
 else if(a==='collapseGroupedChild'){delete expandedGroupedChild[b.dataset.parent];closeSiblingGroup();draw();toast('Đã thu gọn nhánh đã chọn')}
 else if(a==='info'){setQuickCreateOpen(false);openInfo()}
 else if(a==='toggleAppTheme'){const nextTheme=APP_THEMES[(APP_THEMES.indexOf(appTheme)+1)%APP_THEMES.length];setAppTheme(nextTheme);b.blur()}
-else if(a==='openGuide'){setHomeToolsOpen(false);openGuideModal()}
+else if(a==='openGuide'){if(typeof dismissDailyFeatureBanner==='function'&&typeof dailyBannerState!=='undefined'&&dailyBannerState.visible)dismissDailyFeatureBanner();setHomeToolsOpen(false);openGuideModal()}
 else if(a==='closeGuide'){closeGuideModal()}
 else if(a==='dailyBannerToggle'){toggleDailyFeatureBanner()}
-else if(a==='dailyBannerSound'){playDailyBannerMeow(true)}
+else if(a==='dailyBannerSound'){if(isDailyBannerSoundAllowed()){playDailyBannerMeow({manual:true,reason:'manual'})}else{toast('Âm thanh thông báo đang tắt (bật lại trong Cài đặt)')}}
 else if(a==='dailyBannerClose'){dismissDailyFeatureBanner()}
 else if(a==='dailyBannerOpenGuide'){openGuideWithLunarQuery('năm nhuần')}
 else if(a==='dailyBannerTryQuery'){openGuideWithLunarQuery(b.dataset.query||'năm nhuần')}
 else if(a==='dailyBannerOpenChangelog'){dismissDailyFeatureBanner();openChangelogModal()}
+else if(a==='previewNotifSound'){playDailyBannerMeow({manual:true,reason:'preview',forceSound:true})}
+else if(a==='previewDailyBanner'){$('#settingm')?.classList.remove('open');scheduleAZTourSync();setTimeout(()=>showDailyFeatureBanner({force:true,withSound:true}),60)}
 else if(a==='startAZTour'||a==='startAZTourFromSettings'){startAZTour(0,{auto:false})}
 else if(a==='azTourPrev'){if(azTourState.step>0)startAZTour(azTourState.step-1,{auto:azTourState.auto})}
 else if(a==='azTourNext'){if(azTourState.step<AZ_TOUR_STEPS.length-1)startAZTour(azTourState.step+1,{auto:azTourState.auto});else stopAZTour(true)}
@@ -20217,6 +20314,12 @@ document.addEventListener('change',e=>{
     const on=t.checked;
     setNewLineGuideEnabled(on);
     toast(on?'Đã bật Hướng dẫn tạo mới':'Đã tắt Hướng dẫn tạo mới');
+    return;
+  }
+  if(t.id==='settingNotifSound'){
+    const on=t.checked;
+    setNotifSoundEnabled(on);
+    toast(on?'Đã bật âm thanh thông báo':'Đã tắt âm thanh thông báo');
     return;
   }
   if(t.id==='settingPlanFreq'||t.id==='settingPlanWeekday'||t.id==='settingPlanMonthDay'||t.id==='settingPlanAutoSnap'||t.id==='settingPlanRemindDl'){
@@ -23489,15 +23592,45 @@ $('#memberImportRowSelect')?.addEventListener('change',()=>{
   ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('is-dragover')}));
   dz.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)handleMemberImportFiles(e.dataTransfer.files)});
 })();
-/* === DAILY FIRST-VISIT SLIDE-IN BANNER (MEOW AUDIO + QUICK GUIDE) === */
+/* === DAILY FIRST-VISIT SLIDE-IN BANNER (TOP-RIGHT · DOUBLE MEOW · SMART LIFECYCLE) === */
 const DAILY_BANNER_STORAGE_KEY='tt-daily-feature-banner-v1';
+const DAILY_BANNER_SOUND_KEY=typeof NOTIF_SOUND_KEY==='string'?NOTIF_SOUND_KEY:'truyenthua-notif-sound';
 const DAILY_BANNER_AUDIO_SRC='/assets/aistudio/meow_56156f06.wav';
-const dailyBannerState={visible:false,expanded:false,audio:null,playedForShow:false,unlockCleanup:null,hideTimer:0,soundTimer:0,bootTimer:0};
+const DAILY_BANNER_DEBOUNCE_MS=160;
+const dailyBannerState={
+  visible:false,
+  expanded:false,
+  audio:null,
+  playedForShow:false,
+  meowCount:0,
+  lastMeowAt:0,
+  lastMeowReason:'',
+  unlockCleanup:null,
+  dismissCleanup:null,
+  visCleanup:null,
+  hideCleanup:null,
+  posRaf:0,
+  armTimer:0,
+  hideTimer:0,
+  soundTimer:0,
+  bootTimer:0
+};
 function dailyBannerDateKey(date=new Date()){
   const y=date.getFullYear();
   const m=String(date.getMonth()+1).padStart(2,'0');
   const d=String(date.getDate()).padStart(2,'0');
   return `${y}-${m}-${d}`;
+}
+function isDailyBannerSoundAllowed(){
+  if(typeof isNotifSoundEnabled==='function')return isNotifSoundEnabled();
+  try{
+    const raw=localStorage.getItem(DAILY_BANNER_SOUND_KEY);
+    if(raw!==null){
+      const v=String(raw).trim().toLowerCase();
+      return !(v==='0'||v==='false'||v==='off');
+    }
+  }catch(e){}
+  return true;
 }
 function readDailyBannerSeenDate(){
   try{
@@ -23515,29 +23648,108 @@ function shouldShowDailyFeatureBanner(date=new Date()){
   if(typeof window!=='undefined'&&window.__TRUYENTHUA_SHARE_DATA__)return false;
   return readDailyBannerSeenDate()!==dailyBannerDateKey(date);
 }
+function syncDailyBannerSoundUI(){
+  const btn=$('#dailyBannerSoundBtn');
+  if(!btn)return;
+  const on=isDailyBannerSoundAllowed();
+  btn.classList?.toggle('is-muted',!on);
+  const label=on?'Phát âm thanh meow':'Âm thanh thông báo đang tắt';
+  const title=on?'Nghe lại tiếng meow':'Âm thanh thông báo đang tắt (bật lại trong Cài đặt)';
+  btn.setAttribute?.('aria-label',typeof ttUiText==='function'?ttUiText(label):label);
+  btn.setAttribute?.('title',typeof ttUiText==='function'?ttUiText(title):title);
+}
+function syncDailyBannerPosition(){
+  const banner=$('#dailyFeatureBanner');
+  if(!banner||!banner.style||typeof banner.style.setProperty!=='function')return;
+  const hdr=$('header.app-header');
+  const rect=hdr&&typeof hdr.getBoundingClientRect==='function'?hdr.getBoundingClientRect():null;
+  const bottom=rect&&Number.isFinite(rect.bottom)&&rect.bottom>0?rect.bottom:0;
+  const topPx=bottom>0?Math.max(12,Math.round(bottom+10)):16;
+  banner.style.setProperty('--daily-banner-top',`${topPx}px`);
+}
 function clearDailyBannerAudioUnlock(){
   if(typeof dailyBannerState.unlockCleanup==='function'){
     try{dailyBannerState.unlockCleanup()}catch(e){}
     dailyBannerState.unlockCleanup=null;
   }
 }
+function clearDailyBannerDismissListeners(){
+  clearTimeout(dailyBannerState.armTimer);
+  dailyBannerState.armTimer=0;
+  if(dailyBannerState.posRaf&&typeof cancelAnimationFrame==='function'){
+    cancelAnimationFrame(dailyBannerState.posRaf);
+    dailyBannerState.posRaf=0;
+  }
+  if(typeof dailyBannerState.dismissCleanup==='function'){
+    try{dailyBannerState.dismissCleanup()}catch(e){}
+    dailyBannerState.dismissCleanup=null;
+  }
+}
+function clearDailyBannerVisibilityWait(){
+  if(typeof dailyBannerState.visCleanup==='function'){
+    try{dailyBannerState.visCleanup()}catch(e){}
+    dailyBannerState.visCleanup=null;
+  }
+}
+function clearDailyBannerHideListener(){
+  if(typeof dailyBannerState.hideCleanup==='function'){
+    try{dailyBannerState.hideCleanup()}catch(e){}
+    dailyBannerState.hideCleanup=null;
+  }
+}
+function stopDailyBannerAudio(){
+  clearDailyBannerAudioUnlock();
+  clearTimeout(dailyBannerState.soundTimer);
+  dailyBannerState.soundTimer=0;
+  const audio=dailyBannerState.audio;
+  if(audio){
+    try{if(typeof audio.pause==='function')audio.pause()}catch(e){}
+    try{audio.currentTime=0}catch(e){}
+  }
+  $('#dailyFeatureBanner')?.classList?.remove('is-meowing');
+  $('#dailyBannerSoundBtn')?.classList?.remove('is-playing');
+}
+function isEventInsideDailyBanner(e,banner){
+  if(!banner||!e)return false;
+  const target=e.target;
+  if(target===banner)return true;
+  if(typeof banner.contains==='function'&&target&&banner.contains(target))return true;
+  if(typeof e.composedPath==='function'){
+    const path=e.composedPath();
+    if(Array.isArray(path)&&path.includes(banner))return true;
+  }
+  if(target&&typeof target.closest==='function'&&target.closest('#dailyFeatureBanner'))return true;
+  return false;
+}
 function setDailyBannerGuideSpotlight(active){
+  const on=!!active;
   const btn=$('#guideQuickBtn');
-  if(btn&&btn.classList)btn.classList.toggle('is-banner-spotlight',!!active);
+  if(btn&&btn.classList)btn.classList.toggle('is-banner-spotlight',on);
+  const pop=$('#homeToolsPopover');
+  const toolsBtn=$('#homeToolsBtn');
+  if(toolsBtn&&toolsBtn.classList){
+    const popHidden=!!(pop&&pop.hidden);
+    toolsBtn.classList.toggle('is-banner-spotlight',on&&popHidden);
+  }
 }
 function armDailyBannerAudioUnlock(){
-  if(dailyBannerState.unlockCleanup||typeof document==='undefined'||typeof document.addEventListener!=='function')return;
+  if(dailyBannerState.unlockCleanup||!isDailyBannerSoundAllowed()||typeof document==='undefined'||typeof document.addEventListener!=='function')return;
   const onGesture=e=>{
     clearDailyBannerAudioUnlock();
-    if(!dailyBannerState.visible||dailyBannerState.playedForShow)return;
-    if(e?.target?.closest?.('[data-a="dailyBannerClose"],[data-a="dailyBannerSound"]'))return;
-    playDailyBannerMeow(false);
+    if(!dailyBannerState.visible||dailyBannerState.playedForShow||!isDailyBannerSoundAllowed())return;
+    if(e?.type==='keydown'&&e?.key==='Escape')return;
+    if(e?.target?.closest?.('[data-a="dailyBannerClose"],[data-a="dailyBannerSound"],[data-a="dailyBannerToggle"]'))return;
+    if(e?.type==='pointerdown'){
+      const banner=$('#dailyFeatureBanner');
+      if(banner&&!isEventInsideDailyBanner(e,banner))return;
+    }
+    void playDailyBannerMeow({manual:false,reason:'appear'});
   };
-  document.addEventListener('pointerdown',onGesture,{capture:true,passive:true});
   document.addEventListener('keydown',onGesture,{capture:true,passive:true});
+  document.addEventListener('pointerdown',onGesture,{capture:true,passive:true});
   dailyBannerState.unlockCleanup=()=>{
-    document.removeEventListener('pointerdown',onGesture,{capture:true});
     document.removeEventListener('keydown',onGesture,{capture:true});
+    document.removeEventListener('pointerdown',onGesture,{capture:true});
   };
 }
 function triggerDailyBannerMeowPulse(){
@@ -23552,38 +23764,62 @@ function triggerDailyBannerMeowPulse(){
   dailyBannerState.soundTimer=setTimeout(()=>{
     banner?.classList?.remove('is-meowing');
     btn?.classList?.remove('is-playing');
-  },700);
+  },660);
 }
-function playDailyBannerMeow(isManual=false){
-  if(typeof Audio!=='function')return Promise.resolve(false);
+function ensureDailyBannerAudio(){
+  if(typeof Audio!=='function')return null;
+  if(!dailyBannerState.audio){
+    const audio=new Audio(DAILY_BANNER_AUDIO_SRC);
+    audio.preload='auto';
+    audio.volume=0.64;
+    dailyBannerState.audio=audio;
+  }
+  return dailyBannerState.audio;
+}
+function playDailyBannerMeow(opts=false){
+  const cfg=typeof opts==='object'&&opts!==null?opts:{manual:!!opts,reason:opts?'manual':'appear',forceSound:false};
+  const isManual=!!cfg.manual;
+  const reason=String(cfg.reason||(isManual?'manual':'appear'));
+  const forceSound=!!cfg.forceSound;
+  if(!forceSound&&!isDailyBannerSoundAllowed()){
+    clearDailyBannerAudioUnlock();
+    return Promise.resolve(false);
+  }
+  const now=Date.now();
+  if(!forceSound&&reason===dailyBannerState.lastMeowReason&&now-dailyBannerState.lastMeowAt<DAILY_BANNER_DEBOUNCE_MS){
+    return Promise.resolve(false);
+  }
+  const audio=ensureDailyBannerAudio();
+  if(!audio)return Promise.resolve(false);
+  dailyBannerState.lastMeowAt=now;
+  dailyBannerState.lastMeowReason=reason;
   try{
-    if(!dailyBannerState.audio){
-      dailyBannerState.audio=new Audio(DAILY_BANNER_AUDIO_SRC);
-      dailyBannerState.audio.preload='auto';
-      dailyBannerState.audio.volume=0.68;
-    }
-    const audio=dailyBannerState.audio;
+    audio.volume=reason==='appear'?0.62:0.74;
     try{audio.currentTime=0}catch(e){}
     const res=audio.play();
-    if(res&&typeof res.then==='function'){
-      return res.then(()=>{
-        dailyBannerState.playedForShow=true;
-        clearDailyBannerAudioUnlock();
-        triggerDailyBannerMeowPulse();
-        return true;
-      }).catch(()=>{
-        if(!isManual&&dailyBannerState.visible&&!dailyBannerState.playedForShow){
-          armDailyBannerAudioUnlock();
-        }
-        return false;
-      });
-    }
-    dailyBannerState.playedForShow=true;
-    clearDailyBannerAudioUnlock();
-    triggerDailyBannerMeowPulse();
-    return Promise.resolve(true);
+    const onSuccess=()=>{
+      if(reason==='appear'||reason==='click')dailyBannerState.playedForShow=true;
+      dailyBannerState.meowCount+=1;
+      clearDailyBannerAudioUnlock();
+      if(dailyBannerState.visible)triggerDailyBannerMeowPulse();
+      return true;
+    };
+    const onFail=()=>{
+      dailyBannerState.lastMeowAt=0;
+      dailyBannerState.lastMeowReason='';
+      if(!isManual&&reason==='appear'&&dailyBannerState.visible&&!dailyBannerState.playedForShow&&isDailyBannerSoundAllowed()){
+        armDailyBannerAudioUnlock();
+      }
+      return false;
+    };
+    if(res&&typeof res.then==='function')return res.then(onSuccess,onFail);
+    return Promise.resolve(onSuccess());
   }catch(e){
-    if(!isManual&&dailyBannerState.visible&&!dailyBannerState.playedForShow)armDailyBannerAudioUnlock();
+    dailyBannerState.lastMeowAt=0;
+    dailyBannerState.lastMeowReason='';
+    if(!isManual&&reason==='appear'&&dailyBannerState.visible&&!dailyBannerState.playedForShow&&isDailyBannerSoundAllowed()){
+      armDailyBannerAudioUnlock();
+    }
     return Promise.resolve(false);
   }
 }
@@ -23596,23 +23832,141 @@ function setDailyFeatureBannerExpanded(expanded){
   if(hint)hint.textContent=dailyBannerState.expanded?'Nhấn để thu gọn':'Nhấn để mở hướng dẫn nhanh';
   setDailyBannerGuideSpotlight(dailyBannerState.visible&&dailyBannerState.expanded);
 }
-function toggleDailyFeatureBanner(){
-  setDailyFeatureBannerExpanded(!dailyBannerState.expanded);
+function toggleDailyFeatureBanner(opts={}){
+  const {withSound=true}=opts;
+  const willExpand=!dailyBannerState.expanded;
+  setDailyFeatureBannerExpanded(willExpand);
+  clearDailyBannerAudioUnlock();
+  if(withSound&&willExpand){
+    void playDailyBannerMeow({manual:false,reason:'click'});
+  }
+}
+function attachDailyBannerDismissListeners(){
+  clearDailyBannerDismissListeners();
+  if(typeof document==='undefined'||typeof document.addEventListener!=='function')return;
+  const banner=$('#dailyFeatureBanner');
+  let outsideArmed=false;
+  const arm=()=> {outsideArmed=true};
+  dailyBannerState.armTimer=setTimeout(arm,0);
+  const onPointerDown=e=>{
+    if(!outsideArmed||!dailyBannerState.visible)return;
+    if(typeof e.button==='number'&&e.button!==0&&e.pointerType==='mouse')return;
+    if(isEventInsideDailyBanner(e,banner))return;
+    dismissDailyFeatureBanner();
+  };
+  const onKeyDown=e=>{
+    if(e.key!=='Escape'||!dailyBannerState.visible)return;
+    if(typeof hasBlockingModalForPeek==='function'&&hasBlockingModalForPeek())return;
+    dismissDailyFeatureBanner();
+  };
+  const onViewportChange=()=>{
+    if(!dailyBannerState.visible||dailyBannerState.posRaf)return;
+    if(typeof requestAnimationFrame==='function'){
+      dailyBannerState.posRaf=requestAnimationFrame(()=>{
+        dailyBannerState.posRaf=0;
+        if(dailyBannerState.visible)syncDailyBannerPosition();
+      });
+    }else{
+      syncDailyBannerPosition();
+    }
+  };
+  // Touch swipe-right-to-dismiss gesture (active only for touch/pen)
+  let dragId=-1,dragStartX=0,dragStartY=0,dragDx=0,dragLocked=false;
+  const onTouchStart=e=>{
+    if(!banner||!dailyBannerState.visible||(e.pointerType!=='touch'&&e.pointerType!=='pen'))return;
+    dragId=e.pointerId;dragStartX=e.clientX;dragStartY=e.clientY;dragDx=0;dragLocked=false;
+  };
+  const onTouchMove=e=>{
+    if(!banner||e.pointerId!==dragId)return;
+    const dx=e.clientX-dragStartX,dy=e.clientY-dragStartY;
+    if(!dragLocked){
+      if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
+      if(dx>0&&Math.abs(dx)>Math.abs(dy)*1.35){
+        dragLocked=true;
+        banner.classList?.add('is-dragging');
+      }else{
+        dragId=-1;
+        return;
+      }
+    }
+    dragDx=Math.max(0,dx);
+    if(banner.style){
+      banner.style.transform=`translate3d(${dragDx}px,0,0)`;
+      banner.style.opacity=String(Math.max(0.2,1-dragDx/240));
+    }
+  };
+  const resetDrag=()=>{
+    if(!banner)return;
+    banner.classList?.remove('is-dragging');
+    if(banner.style){banner.style.transform='';banner.style.opacity=''}
+  };
+  const onTouchEnd=e=>{
+    if(e.pointerId!==dragId)return;
+    const shouldDismiss=dragLocked&&dragDx>=56;
+    dragId=-1;dragLocked=false;dragDx=0;
+    resetDrag();
+    if(shouldDismiss)dismissDailyFeatureBanner();
+  };
+  document.addEventListener('pointerdown',onPointerDown,true);
+  document.addEventListener('keydown',onKeyDown,true);
+  const canWin=typeof window!=='undefined'&&typeof window.addEventListener==='function';
+  if(canWin){
+    window.addEventListener('resize',onViewportChange,{passive:true});
+    window.addEventListener('orientationchange',onViewportChange,{passive:true});
+  }
+  const canBannerEvt=!!(banner&&typeof banner.addEventListener==='function');
+  if(canBannerEvt){
+    banner.addEventListener('pointerdown',onTouchStart,{passive:true});
+    banner.addEventListener('pointermove',onTouchMove,{passive:true});
+    banner.addEventListener('pointerup',onTouchEnd,{passive:true});
+    banner.addEventListener('pointercancel',onTouchEnd,{passive:true});
+  }
+  dailyBannerState.dismissCleanup=()=>{
+    document.removeEventListener('pointerdown',onPointerDown,true);
+    document.removeEventListener('keydown',onKeyDown,true);
+    if(canWin){
+      window.removeEventListener('resize',onViewportChange);
+      window.removeEventListener('orientationchange',onViewportChange);
+    }
+    if(canBannerEvt){
+      banner.removeEventListener('pointerdown',onTouchStart);
+      banner.removeEventListener('pointermove',onTouchMove);
+      banner.removeEventListener('pointerup',onTouchEnd);
+      banner.removeEventListener('pointercancel',onTouchEnd);
+    }
+    resetDrag();
+  };
 }
 function dismissDailyFeatureBanner(immediate=false){
   const banner=$('#dailyFeatureBanner');
   clearTimeout(dailyBannerState.bootTimer);
   clearTimeout(dailyBannerState.hideTimer);
-  clearTimeout(dailyBannerState.soundTimer);
-  clearDailyBannerAudioUnlock();
+  clearDailyBannerHideListener();
+  clearDailyBannerVisibilityWait();
+  clearDailyBannerDismissListeners();
+  stopDailyBannerAudio();
+  if(!dailyBannerState.visible&&banner?.hidden)return;
   dailyBannerState.visible=false;
   dailyBannerState.expanded=false;
   setDailyBannerGuideSpotlight(false);
   if(!banner)return;
-  banner.classList?.remove('is-expanded','is-meowing');
+  try{
+    const active=document?.activeElement;
+    if(active&&typeof banner.contains==='function'&&banner.contains(active)&&typeof active.blur==='function')active.blur();
+  }catch(e){}
+  banner.classList?.remove('is-expanded','is-meowing','is-dragging');
+  if(banner.style){banner.style.transform='';banner.style.opacity=''}
   const toggle=$('#dailyBannerToggle'),body=$('#dailyBannerBody');
   if(toggle)toggle.setAttribute('aria-expanded','false');
   if(body)body.setAttribute('aria-hidden','true');
+  const finishHide=()=>{
+    clearTimeout(dailyBannerState.hideTimer);
+    dailyBannerState.hideTimer=0;
+    clearDailyBannerHideListener();
+    if(dailyBannerState.visible)return;
+    banner.classList?.remove('is-leaving');
+    banner.hidden=true;
+  };
   if(immediate){
     banner.classList?.remove('is-visible','is-leaving');
     banner.hidden=true;
@@ -23620,10 +23974,12 @@ function dismissDailyFeatureBanner(immediate=false){
   }
   banner.classList?.remove('is-visible');
   banner.classList?.add('is-leaving');
-  dailyBannerState.hideTimer=setTimeout(()=>{
-    banner.classList?.remove('is-leaving');
-    banner.hidden=true;
-  },300);
+  if(typeof banner.addEventListener==='function'){
+    const onEnd=e=>{if(e.target===banner&&e.propertyName==='transform')finishHide()};
+    banner.addEventListener('transitionend',onEnd);
+    dailyBannerState.hideCleanup=()=>banner.removeEventListener('transitionend',onEnd);
+  }
+  dailyBannerState.hideTimer=setTimeout(finishHide,320);
 }
 function showDailyFeatureBanner(opts={}){
   const {force=false,withSound=true,date=new Date(),expanded=false}=opts;
@@ -23631,24 +23987,36 @@ function showDailyFeatureBanner(opts={}){
   if(!banner)return false;
   if(!force&&!shouldShowDailyFeatureBanner(date))return false;
   clearTimeout(dailyBannerState.hideTimer);
+  clearDailyBannerHideListener();
+  clearDailyBannerVisibilityWait();
   const verEl=$('#dailyBannerVer');
   if(verEl&&typeof APP_VERSION==='string'&&APP_VERSION)verEl.textContent=`v${APP_VERSION}`;
+  syncDailyBannerSoundUI();
+  syncDailyBannerPosition();
   dailyBannerState.visible=true;
   dailyBannerState.playedForShow=false;
+  dailyBannerState.meowCount=0;
+  dailyBannerState.lastMeowAt=0;
+  dailyBannerState.lastMeowReason='';
   setDailyFeatureBannerExpanded(!!expanded);
-  banner.classList?.remove('is-leaving');
+  banner.classList?.remove('is-leaving','is-dragging');
+  if(banner.style){banner.style.transform='';banner.style.opacity=''}
   banner.hidden=false;
   if(typeof requestAnimationFrame==='function'){
     requestAnimationFrame(()=>{
       requestAnimationFrame(()=>{
-        if(dailyBannerState.visible)banner.classList?.add('is-visible');
+        if(dailyBannerState.visible){
+          syncDailyBannerPosition();
+          banner.classList?.add('is-visible');
+        }
       });
     });
   }else{
     banner.classList?.add('is-visible');
   }
+  attachDailyBannerDismissListeners();
   markDailyFeatureBannerSeen(date);
-  if(withSound)void playDailyBannerMeow(false);
+  if(withSound)void playDailyBannerMeow({manual:false,reason:'appear'});
   return true;
 }
 function openGuideWithLunarQuery(query='năm nhuần'){
@@ -23664,30 +24032,40 @@ function openGuideWithLunarQuery(query='năm nhuần'){
   if(typeof renderGuideModal==='function')renderGuideModal(q);
 }
 function initDailyFeatureBanner(){
+  syncDailyBannerSoundUI();
   if(!shouldShowDailyFeatureBanner())return;
-  clearTimeout(dailyBannerState.bootTimer);
-  dailyBannerState.bootTimer=setTimeout(()=>{
-    if(typeof document!=='undefined'&&document.body?.classList?.contains('presentation-mode'))return;
-    showDailyFeatureBanner({force:false,withSound:true});
-  },480);
-}
-if(typeof document!=='undefined'&&typeof document.addEventListener==='function'){
-  document.addEventListener('keydown',e=>{
-    if(e.key!=='Escape'||!dailyBannerState.visible)return;
-    if(typeof hasBlockingModalForPeek==='function'&&hasBlockingModalForPeek())return;
-    if(dailyBannerState.expanded){
-      setDailyFeatureBannerExpanded(false);
-    }else{
-      dismissDailyFeatureBanner();
-    }
-  });
+  const scheduleShow=()=>{
+    clearTimeout(dailyBannerState.bootTimer);
+    dailyBannerState.bootTimer=setTimeout(()=>{
+      if(typeof document!=='undefined'){
+        if(document.hidden)return;
+        if(document.body?.classList?.contains('presentation-mode'))return;
+      }
+      if(typeof hasBlockingModalForPeek==='function'&&hasBlockingModalForPeek())return;
+      showDailyFeatureBanner({force:false,withSound:true});
+    },420);
+  };
+  if(typeof document!=='undefined'&&document.hidden&&typeof document.addEventListener==='function'){
+    const onVis=()=>{
+      if(document.hidden)return;
+      clearDailyBannerVisibilityWait();
+      if(shouldShowDailyFeatureBanner())scheduleShow();
+    };
+    document.addEventListener('visibilitychange',onVis);
+    dailyBannerState.visCleanup=()=>document.removeEventListener('visibilitychange',onVis);
+    return;
+  }
+  scheduleShow();
 }
 if(typeof window!=='undefined'){
   window.TTDailyBanner={
     show:(force=true)=>showDailyFeatureBanner({force,withSound:true}),
     dismiss:()=>dismissDailyFeatureBanner(),
     reset:()=>{try{localStorage.removeItem(DAILY_BANNER_STORAGE_KEY)}catch(e){}},
-    playMeow:()=>playDailyBannerMeow(true)
+    playMeow:(forceSound=true)=>playDailyBannerMeow({manual:true,reason:'manual',forceSound}),
+    isSoundEnabled:()=>isDailyBannerSoundAllowed(),
+    setSoundEnabled:(on)=>{if(typeof setNotifSoundEnabled==='function')setNotifSoundEnabled(on);else try{localStorage.setItem(DAILY_BANNER_SOUND_KEY,on?'1':'0');syncDailyBannerSoundUI()}catch(e){}},
+    syncPosition:()=>syncDailyBannerPosition()
   };
 }
 initDailyFeatureBanner();
