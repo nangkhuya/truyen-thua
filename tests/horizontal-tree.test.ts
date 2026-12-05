@@ -24,6 +24,9 @@ interface PersonFixture {
   secular?: string;
   status?: string;
   photo?: string;
+  leadDisciple?: string;
+  successorDisciple?: string;
+  dharmaExpansionDisciples?: string[];
   links?: Array<{ t: string; to: string }>;
 }
 
@@ -189,7 +192,7 @@ function loadHorizontalEnv() {
   });
 
   vm.runInContext(
-    `${horizontalSlice}\n${exportSlice}\nthis.__exports = { horizontalDeviceBucket, horizontalDeviceProfile, horizontalThemeInfo, horizontalContrastText, describeSvgArc, capsuleSvgPath, computeHorizontalTreeLayout, renderAlternateTree, buildHorizontalEdgePath };`,
+    `${horizontalSlice}\n${exportSlice}\nthis.__exports = { horizontalDeviceBucket, horizontalDeviceProfile, horizontalThemeInfo, horizontalContrastText, horizontalPillLabel, describeSvgArc, capsuleSvgPath, computeHorizontalTreeLayout, renderAlternateTree, buildHorizontalEdgePath };`,
     ctx,
   );
 
@@ -271,6 +274,9 @@ function runTests() {
     '.node.hnode .hnode-ring',
     '.node.hnode .hnode-arc',
     '.node.hnode .hnode-pill',
+    '.node.hnode .lead-badge circle{fill:#FDE047',
+    '.node.hnode .role-badge[data-kind="successor"] circle{fill:#6EE7B7',
+    '.node.hnode .role-badge[data-kind="expansion"] circle{fill:#7DD3FC',
     '.sibling-group.hsibling-group',
     '.tg .tg-hit',
   ]) {
@@ -278,6 +284,9 @@ function runTests() {
   }
   const exportFnSlice = extractSlice(html, 'function svgForExport(){', 'async function svgToCanvas(');
   assert.ok(exportFnSlice.includes('.node.hnode .hnode-pill'), 'svgForExport() phải bao gồm style cho .hnode-pill');
+  assert.ok(exportFnSlice.includes('.node.hnode .lead-badge circle{fill:#FDE047'), 'svgForExport() phải bao gồm màu sáng cho .lead-badge');
+  assert.ok(exportFnSlice.includes('.node.hnode .role-badge[data-kind="successor"] circle{fill:#6EE7B7'), 'svgForExport() phải bao gồm màu sáng cho badge kế thế');
+  assert.ok(exportFnSlice.includes('.node.hnode .role-badge[data-kind="expansion"] circle{fill:#7DD3FC'), 'svgForExport() phải bao gồm màu sáng cho badge mở rộng');
   assert.ok(exportFnSlice.includes('.tg .tg-hit'), 'svgForExport() phải bao gồm style cho .tg-hit');
 
   // 2. Device profiles scale cleanly across xs/sm/md/lg
@@ -377,7 +386,38 @@ function runTests() {
   const deepSvg = elements['#cv'].innerHTML as string;
   assert.ok(deepSvg.includes('hsibling-group'), 'Phải dựng thẻ nhóm đệ tử ngang hsibling-group');
 
-  // 5. Empty state check
+  // 5. Role badges stay visible with bright styling while redundant role pills are omitted
+  assert.equal(exp.horizontalPillLabel({ id: 'x', name: 'A', role: 'Đại đệ tử' }, 1, false), 'ĐỜI 2');
+  assert.equal(exp.horizontalPillLabel({ id: 'x', name: 'A', role: 'Đệ tử kế thế' }, 1, false), 'ĐỜI 2');
+  assert.equal(exp.horizontalPillLabel({ id: 'x', name: 'A', role: 'Kế thừa' }, 1, false), 'ĐỜI 2');
+  assert.equal(exp.horizontalPillLabel({ id: 'x', name: 'A', role: 'Mở rộng Pháp mạch' }, 1, false), 'ĐỜI 2');
+  assert.equal(exp.horizontalPillLabel({ id: 'x', name: 'A', role: 'Khai sơn Tổ đình' }, 0, true), 'KHAI SƠN TỔ ĐÌNH');
+
+  const roleTree: PersonFixture[] = [
+    {
+      id: 'rt0',
+      name: 'Tổ Khai Sơn',
+      gender: 'Tăng',
+      leadDisciple: 'rt1',
+      successorDisciple: 'rt2',
+      dharmaExpansionDisciples: ['rt3'],
+    },
+    { id: 'rt1', name: 'Đệ Tử Một', teacher: 'rt0', role: 'Đại đệ tử', gender: 'Tăng' },
+    { id: 'rt2', name: 'Đệ Tử Hai', teacher: 'rt0', role: 'Đệ tử kế thế', gender: 'Tăng' },
+    { id: 'rt3', name: 'Đệ Tử Ba', teacher: 'rt0', role: 'Mở rộng Pháp mạch', gender: 'Tăng' },
+  ];
+  setupSampleTree(ctx, roleTree);
+  ctx.window.innerWidth = 1280;
+  exp.renderAlternateTree(1200);
+  const roleSvg = elements['#cv'].innerHTML as string;
+  assert.ok(roleSvg.includes('class="lead-badge"'), 'Phải hiển thị icon Đại đệ tử');
+  assert.ok(roleSvg.includes('data-kind="successor"'), 'Phải hiển thị icon Đệ tử kế thế');
+  assert.ok(roleSvg.includes('data-kind="expansion"'), 'Phải hiển thị icon Mở rộng Pháp mạch');
+  for (const redundant of ['ĐẠI ĐỆ TỬ', 'KẾ THẾ', 'KẾ THỪA', 'MỞ RỘNG']) {
+    assert.equal(roleSvg.includes(`>${redundant}<`), false, `Không được hiển thị pill thừa ${redundant}`);
+  }
+
+  // 6. Empty state check
   setupSampleTree(ctx, []);
   exp.renderAlternateTree(0);
   assert.ok((elements['#cv'].innerHTML as string).includes('Dòng này chưa có thành viên'));

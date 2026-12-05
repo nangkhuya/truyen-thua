@@ -218,6 +218,33 @@ function runTests(): void {
     assert.equal(ctxSlice.includes('#sbContextSel'), true);
   });
 
+  test('7. Đã bỏ nút Nhắc ở sidebar và tích hợp modal Nhắc vào modal Ngày giỗ / Sinh nhật (#rm)', () => {
+    const sbStart = html.indexOf('<aside id="treeLeftSidebar"');
+    const sbEnd = html.indexOf('</aside>', sbStart);
+    const sbHtml = html.slice(sbStart, sbEnd);
+    assert.equal(sbHtml.includes('data-a="reminders"'), false);
+
+    assert.equal(html.includes('id="remindm"'), false);
+    assert.equal(html.includes('#remindm'), false);
+
+    const rmStart = html.indexOf('<div id="rm"');
+    const rmEnd = html.indexOf('<div id="tm"', rmStart);
+    assert.ok(rmStart >= 0 && rmEnd > rmStart);
+    const rmHtml = html.slice(rmStart, rmEnd);
+
+    for (const id of ['annivBrowsePanel', 'annualReminderPanel', 'milestoneReminderPanel']) {
+      assert.equal(rmHtml.includes(`id="${id}"`), true, `Thiếu panel #${id} trong #rm`);
+    }
+    for (const kind of ['death', 'birthday', 'annual', 'milestone']) {
+      assert.equal(
+        rmHtml.includes(`data-a="annivKind" data-kind="${kind}"`),
+        true,
+        `Thiếu tab ${kind} trong #rm`
+      );
+    }
+    assert.match(src, /function openReminders\(tab='annual'\)\{return openAnniversaries\(tab==='milestone'\?'milestone':'annual'\)\}/);
+  });
+
   console.log(`\nTất cả ${passed} test Sidebar đều ĐẠT.`);
 }
 
