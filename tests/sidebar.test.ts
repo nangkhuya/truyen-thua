@@ -393,6 +393,123 @@ function runTests(): void {
     assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, advPeek: true, hitBottomBar: true }), 'none');
   });
 
+  test('10. Nút Lưu (Tải file + Drive) và nút Zoom vòng tròn trong Sidebar hoạt động đúng & tách biệt', () => {
+    const sbStart = html.indexOf('<aside id="treeLeftSidebar"');
+    const sbEnd = html.indexOf('</aside>', sbStart);
+    const sbHtml = html.slice(sbStart, sbEnd);
+
+    // 1. Nút Lưu chỉ có icon (không có nhãn chữ) và chứa Tải file -> Drive theo đúng thứ tự
+    const saveWrapStart = sbHtml.indexOf('id="sidebarSaveWrap"');
+    const zoomWrapStart = sbHtml.indexOf('id="sidebarZoomWrap"');
+    assert.ok(saveWrapStart >= 0 && zoomWrapStart > saveWrapStart, 'Thứ tự Lưu trước Zoom trong .header-canvas-tools');
+
+    const saveSlice = sbHtml.slice(saveWrapStart, zoomWrapStart);
+    const saveBtnStart = saveSlice.indexOf('<button type="button" id="sidebarSaveBtn"');
+    const saveBtnEnd = saveSlice.indexOf('</button>', saveBtnStart);
+    const saveBtnMarkup = saveSlice.slice(saveBtnStart, saveBtnEnd);
+    assert.equal(saveBtnMarkup.includes('<svg'), true);
+    assert.equal(saveBtnMarkup.replace(/<[^>]+>/g, '').trim(), '', 'Nút Lưu chỉ có icon');
+
+    const saveMenuStart = saveSlice.indexOf('id="sidebarSaveMenu"');
+    const saveMenuSlice = saveSlice.slice(saveMenuStart);
+    const dlIdx = saveMenuSlice.indexOf('data-a="dl"');
+    const driveIdx = saveMenuSlice.indexOf('id="headerGDriveBtn"');
+    assert.ok(dlIdx >= 0 && driveIdx > dlIdx, 'Trong nút Lưu phải có Tải file trước rồi đến Drive');
+    assert.match(saveMenuSlice.slice(dlIdx, driveIdx), /<svg[\s\S]*Tải file/);
+    assert.match(saveMenuSlice.slice(driveIdx), /<svg[\s\S]*Drive/);
+
+    // 2. Nút Zoom chỉ có icon và vòng tròn chứa đủ Fit, +, %, −
+    const zoomSlice = sbHtml.slice(zoomWrapStart, sbHtml.indexOf('<div class="sb-tool-search">'));
+    const zoomBtnStart = zoomSlice.indexOf('<button type="button" id="sidebarZoomBtn"');
+    const zoomBtnMarkup = zoomSlice.slice(zoomBtnStart, zoomSlice.indexOf('</button>', zoomBtnStart));
+    assert.equal(zoomBtnMarkup.includes('<svg'), true);
+    assert.equal(zoomBtnMarkup.replace(/<[^>]+>/g, '').trim(), '', 'Nút Zoom chỉ có icon');
+
+    const zoomMenuStart = zoomSlice.indexOf('id="sidebarZoomMenu"');
+    const zoomMenuSlice = zoomSlice.slice(zoomMenuStart);
+    assert.equal(zoomMenuSlice.includes('class="sb-zoom-ring"'), true);
+    for (const token of ['data-a="zf"', 'data-a="zi"', 'id="zi"', 'data-a="zo"', '>Fit<', '>+<', '>100%<', '>−<']) {
+      assert.equal(zoomMenuSlice.includes(token), true, `Thiếu điều khiển vòng tròn zoom: ${token}`);
+    }
+
+    // 3. CSS vòng tròn & syncTreeToolsVisibility không kéo #headerGDriveBtn ra ngoài #sidebarSaveMenu
+    assert.equal(html.includes('.sb-zoom-radial.is-open button.sb-zoom-orbit'), true);
+    assert.equal(html.includes('border-radius:50%'), true);
+    const syncStart = src.indexOf('function syncTreeToolsVisibility(');
+    const syncEnd = src.indexOf('function isTreeChromeActive(', syncStart);
+    const syncSlice = src.slice(syncStart, syncEnd);
+    assert.equal(syncSlice.includes('insertBefore(gdriveBtn'), false);
+    assert.equal(syncSlice.includes('setSidebarSaveOpen(false,true)'), true);
+    assert.equal(syncSlice.includes('setSidebarZoomOpen(false,true)'), true);
+
+    // 4. Kiểm tra runtime đóng/mở loại trừ lẫn nhau trong VM
+    const makeEl = () => {
+      const classes = new Set<string>();
+      const attrs = new Map<string, string>();
+      return {
+        hidden: true,
+        title: '',
+        classList: {
+          toggle: (c: string, force?: boolean) => {
+            if (force === undefined ? !classes.has(c) : force) classes.add(c);
+            else classes.delete(c);
+          },
+          add: (c: string) => classes.add(c),
+          remove: (c: string) => classes.delete(c),
+          contains: (c: string) => classes.has(c)
+        },
+        setAttribute: (k: string, v: string) => attrs.set(k, v),
+        getAttribute: (k: string) => attrs.get(k) ?? null
+      };
+    };
+    const els: Record<string, ReturnType<typeof makeEl>> = {
+      '#sidebarSaveWrap': makeEl(),
+      '#sidebarSaveBtn': makeEl(),
+      '#sidebarSaveMenu': makeEl(),
+      '#sidebarZoomWrap': makeEl(),
+      '#sidebarZoomBtn': makeEl(),
+      '#sidebarZoomMenu': makeEl()
+    };
+    const fnStart = src.indexOf('let treeSidebarOpen=false');
+    const fnEnd = src.indexOf('function isMobileSearchViewport(', fnStart);
+    assert.ok(fnStart >= 0 && fnEnd > fnStart);
+    const vmCtx = vm.createContext({
+      cur: 'l1',
+      presentationMode: false,
+      document: { body: { classList: { contains: () => false } } },
+      $: (sel: string) => els[sel] || null,
+      clearTimeout,
+      setTimeout,
+      requestAnimationFrame: (cb: () => void) => cb()
+    });
+    vm.runInContext(
+      `${src.slice(fnStart, fnEnd)}\nthis.ctrl = { toggleSidebarSave, toggleSidebarZoom, setSidebarSaveOpen, setSidebarZoomOpen, state: () => ({ sidebarSaveOpen, sidebarZoomOpen }) };`,
+      vmCtx
+    );
+    const ctrl = vmCtx.ctrl as {
+      toggleSidebarSave: () => void;
+      toggleSidebarZoom: () => void;
+      setSidebarSaveOpen: (open: boolean, immediate?: boolean) => void;
+      setSidebarZoomOpen: (open: boolean, immediate?: boolean) => void;
+      state: () => { sidebarSaveOpen: boolean; sidebarZoomOpen: boolean };
+    };
+
+    ctrl.toggleSidebarSave();
+    assert.deepEqual(norm(ctrl.state()), { sidebarSaveOpen: true, sidebarZoomOpen: false });
+    assert.equal(els['#sidebarSaveMenu'].hidden, false);
+    assert.equal(els['#sidebarSaveBtn'].getAttribute('aria-expanded'), 'true');
+
+    ctrl.toggleSidebarZoom();
+    assert.deepEqual(norm(ctrl.state()), { sidebarSaveOpen: false, sidebarZoomOpen: true });
+    assert.equal(els['#sidebarSaveMenu'].hidden, true);
+    assert.equal(els['#sidebarZoomMenu'].hidden, false);
+    assert.equal(els['#sidebarZoomBtn'].getAttribute('aria-expanded'), 'true');
+
+    ctrl.setSidebarZoomOpen(false, true);
+    assert.deepEqual(norm(ctrl.state()), { sidebarSaveOpen: false, sidebarZoomOpen: false });
+    assert.equal(els['#sidebarZoomMenu'].hidden, true);
+  });
+
   console.log(`\nTất cả ${passed} test Sidebar đều ĐẠT.`);
 }
 
