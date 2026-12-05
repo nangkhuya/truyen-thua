@@ -46,7 +46,7 @@ function loadSidebarModules() {
     src.slice(prefsStart, prefsEnd),
     src.slice(filterStart, filterEnd),
     src.slice(peekStart, peekEnd),
-    'this.api = { SIDEBAR_PREFS_KEY, SB_TAB_SPEC, createDefaultSidebarTabsState, loadSidebarPrefs, saveSidebarPrefs, sidebarPrefs, sbTabsState, computeSidebarFilterMatches, shouldHoverPeekSidebarZone, resolveBottomDockHoverTarget };'
+    'this.api = { SIDEBAR_PREFS_KEY, SB_TAB_SPEC, createDefaultSidebarTabsState, loadSidebarPrefs, saveSidebarPrefs, sidebarPrefs, sbTabsState, computeSidebarFilterMatches, shouldHoverPeekSidebarZone, resolveBottomDockHoverTarget, resolvePeekPromotionTarget };'
   ].join('\n');
 
   vm.runInContext(code, ctx);
@@ -99,6 +99,18 @@ function loadSidebarModules() {
         currentPeek: 'none' | 'bottom' | 'adv';
         preferSide: 'bottom' | 'adv';
       }) => 'none' | 'bottom' | 'adv';
+      resolvePeekPromotionTarget: (state: {
+        sidebarPeek: boolean;
+        sidebarOpen: boolean;
+        isDesktop: boolean;
+        bottomPeek: boolean;
+        bottomOpen: boolean;
+        advPeek: boolean;
+        advOpen: boolean;
+        hitSidebar: boolean;
+        hitBottomBar: boolean;
+        hitAdvBar: boolean;
+      }) => 'sidebar' | 'bottom' | 'adv' | 'none';
     }
   };
 }
@@ -344,6 +356,41 @@ function runTests(): void {
       api.resolveBottomDockHoverTarget({ ...baseDock, bottomOpen: true, advOpen: true, onBToggle: true }),
       'none'
     );
+  });
+
+  test('9. Chuyển động mượt mà không nhảy layout và click vào vùng đang hiện sẽ chuyển sang trạng thái Đang mở', () => {
+    // CSS mượt mà: visibility delay khi thu gọn, overlay giữ cố định khi đóng dần, opacity 0->1
+    assert.equal(html.includes('.tree-bottom-dock.is-peek-overlay.is-peek-closing'), true);
+    assert.equal(html.includes('visibility 0s linear .26s'), true);
+    assert.match(html, /\.tree-left-sidebar\.is-hover-peek\{[^}]*opacity:0/);
+    assert.equal(html.includes('.tree-bottom-bar-adv .adv-bottom-inner{max-height:min(54dvh,430px)}'), true);
+
+    // Đảm bảo lắng nghe click/change capture-phase để ghim mở khi người dùng thao tác bên trong
+    assert.equal(src.includes("$('#treeLeftSidebar')?.addEventListener('click',e=>{promoteHoverPeekFromTarget(e.target)},true)"), true);
+    assert.equal(src.includes("$('#treeBottomDock')?.addEventListener('click',e=>{promoteHoverPeekFromTarget(e.target)},true)"), true);
+    assert.equal(src.includes('closeAllHoverPeeks(false)'), true);
+
+    const basePromo = {
+      sidebarPeek: false,
+      sidebarOpen: false,
+      isDesktop: true,
+      bottomPeek: false,
+      bottomOpen: false,
+      advPeek: false,
+      advOpen: false,
+      hitSidebar: false,
+      hitBottomBar: false,
+      hitAdvBar: false
+    };
+
+    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, sidebarPeek: true, hitSidebar: true }), 'sidebar');
+    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, sidebarPeek: true, sidebarOpen: true, hitSidebar: true }), 'none');
+    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, sidebarPeek: true, isDesktop: false, hitSidebar: true }), 'none');
+    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, bottomPeek: true, hitBottomBar: true }), 'bottom');
+    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, bottomPeek: true, bottomOpen: true, hitBottomBar: true }), 'none');
+    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, advPeek: true, hitAdvBar: true }), 'adv');
+    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, advPeek: true, advOpen: true, hitAdvBar: true }), 'none');
+    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, advPeek: true, hitBottomBar: true }), 'none');
   });
 
   console.log(`\nTất cả ${passed} test Sidebar đều ĐẠT.`);
