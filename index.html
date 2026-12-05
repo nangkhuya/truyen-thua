@@ -1946,11 +1946,24 @@ body.home button.theme-picker-btn{font-size:12.5px}
 #settingm>div{background:var(--card);border-radius:12px;padding:18px;width:min(700px,100%);max-height:88vh;overflow:auto}
 .guide-search-row{margin:10px 0 12px}
 .guide-search-row input{width:100%;padding:7px 11px;border-radius:8px}
-.guide-sections{display:grid;gap:12px}
-.guide-section{border:1px solid var(--line);border-radius:10px;padding:12px;background:color-mix(in srgb,var(--bg) 42%,var(--card))}
-.guide-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
-.guide-section-head h3{margin:0;font:700 14.5px/1.35 "Noto Serif",Georgia,serif;color:var(--moss)}
-.guide-section-sub{font-size:11.5px;color:var(--mute)}
+.guide-sections{display:grid;gap:10px}
+.guide-section{border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 42%,var(--card));overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease}
+.guide-section.is-open{border-color:color-mix(in srgb,var(--moss) 48%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 6%,transparent)}
+button.guide-section-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 13px;border:0;border-radius:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;box-shadow:none;transition:background-color .15s ease}
+button.guide-section-toggle:hover{background:color-mix(in srgb,var(--soft) 52%,transparent)}
+.guide-section.is-open>button.guide-section-toggle{background:color-mix(in srgb,var(--soft) 45%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 74%,transparent)}
+.guide-section-head-copy{min-width:0;flex:1;display:grid;gap:2px}
+.guide-section-head-copy h3{margin:0;font:700 14.5px/1.35 "Noto Serif",Georgia,serif;color:var(--moss)}
+.guide-section-sub{font-size:11.5px;color:var(--mute);line-height:1.4}
+.guide-section-meta{flex:none;display:inline-flex;align-items:center;gap:8px}
+.guide-section-count{font-size:11px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.guide-section-chev{width:26px;height:26px;border-radius:7px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:var(--card);color:var(--mute);display:inline-flex;align-items:center;justify-content:center;flex:none;transition:transform .2s cubic-bezier(.22,1,.36,1),color .15s ease,border-color .15s ease,background-color .15s ease}
+button.guide-section-toggle:hover .guide-section-chev{border-color:var(--moss);color:var(--moss)}
+.guide-section.is-open>button.guide-section-toggle .guide-section-chev{transform:rotate(180deg);border-color:var(--moss);background:color-mix(in srgb,var(--moss) 12%,var(--card));color:var(--moss)}
+.guide-section-collapse{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .22s cubic-bezier(.22,1,.36,1),opacity .18s ease,visibility 0s linear .22s}
+.guide-section.is-open>.guide-section-collapse{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .22s cubic-bezier(.22,1,.36,1),opacity .18s ease,visibility 0s}
+.guide-section-collapse-inner{min-height:0;overflow:hidden}
+.guide-section-body{padding:11px 12px 12px;display:grid;gap:10px}
 .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .guide-item-btn{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);transition:border-color .15s ease,background-color .15s ease,transform .12s ease}
 .guide-item-btn:hover{border-color:var(--moss);background:color-mix(in srgb,var(--soft) 55%,var(--card));transform:translateY(-1px)}
@@ -2040,10 +2053,14 @@ body.home button.theme-picker-btn{font-size:12.5px}
 .settings-lang-btn{border:0;background:transparent;color:var(--mute);padding:6px 11px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.25;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
 .settings-lang-btn:hover{color:var(--ink)}
 .settings-lang-btn.is-active{background:var(--moss);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14)}
-.guide-az-hero{border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:11px;padding:13px;background:color-mix(in srgb,var(--gold) 7%,var(--card));display:grid;gap:10px}
-.guide-az-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.guide-az-head h3{margin:0;font:700 15.5px/1.35 "Noto Serif",Georgia,serif;color:var(--ink)}
-.guide-az-sub{margin:3px 0 0;font-size:12px;color:var(--mute);line-height:1.45}
+.guide-az-hero{border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:11px;padding:0;background:color-mix(in srgb,var(--gold) 7%,var(--card))}
+.guide-az-hero.is-open{border-color:var(--gold)}
+.guide-az-hero .guide-section-head-copy h3{margin:0;font:700 15px/1.35 "Noto Serif",Georgia,serif;color:var(--ink)}
+.guide-az-hero>button.guide-section-toggle:hover{background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.guide-az-hero.is-open>button.guide-section-toggle{background:color-mix(in srgb,var(--gold) 11%,transparent);border-bottom-color:color-mix(in srgb,var(--gold) 36%,var(--line))}
+.guide-az-hero>button.guide-section-toggle:hover .guide-section-chev,.guide-az-hero.is-open>button.guide-section-toggle .guide-section-chev{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.guide-az-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.guide-az-sub{margin:0;font-size:12px;color:var(--mute);line-height:1.45;flex:1;min-width:200px}
 .guide-az-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;font-weight:600;font-size:12.5px;white-space:nowrap}
 .guide-az-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .guide-az-step-btn{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);transition:border-color .15s ease,background-color .15s ease,transform .12s ease}
@@ -2929,7 +2946,7 @@ body.mint-mode .temple-hero-head h3,
 body.mint-mode #noteTitle,
 body.mint-mode .info-title,
 body.mint-mode .az-coach-title,
-body.mint-mode .guide-section-head h3,
+body.mint-mode .guide-section-head-copy h3,
 body.mint-mode .settings-group-title{
   color:#162B22;
   letter-spacing:-0.015em;
@@ -3488,7 +3505,7 @@ body.clean-mode .temple-hero-head h3,
 body.clean-mode #noteTitle,
 body.clean-mode .info-title,
 body.clean-mode .az-coach-title,
-body.clean-mode .guide-section-head h3,
+body.clean-mode .guide-section-head-copy h3,
 body.clean-mode .settings-group-title{
   color:#161619;
   letter-spacing:-0.015em;
@@ -4056,7 +4073,7 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
 }
 .temple-meta-item{flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){
-  .theme-picker-btn,.card,.guide-item-btn,.guide-az-step-btn,.az-coach-card,#toast,button{transition:none!important}
+  .theme-picker-btn,.card,.guide-section,button.guide-section-toggle,.guide-section-chev,.guide-section-collapse,.guide-item-btn,.guide-az-step-btn,.az-coach-card,#toast,button{transition:none!important}
 }
 @media(min-width:761px) and (max-width:1080px){
   .tree-left-sidebar{width:clamp(220px,24vw,252px);padding:10px;gap:8px}
@@ -5149,8 +5166,8 @@ body.clean-mode button.node-ctx-tile:hover:not(:disabled),body.clean-mode button
 <div id="gdriveConfirmModal" role="dialog" aria-modal="true" aria-labelledby="gdriveConfirmTitle"><div><button type="button" class="modal-close-x" data-a="gdriveCancelConfirm" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="gdriveConfirmTitle" class="serif" style="font-size:17px">Xác nhận thao tác Google Drive</b><div id="gdriveConfirmBody" class="gdrive-confirm-warn"></div><div class="btns"><button type="button" id="gdriveConfirmProceedBtn" class="pri" data-a="gdriveProceedConfirm">Xác nhận</button><button type="button" data-a="gdriveCancelConfirm">Hủy</button></div></div></div>
 <div id="lockm" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div><button type="button" class="modal-close-x" data-a="lineLockCancel" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lockTitle">Mật khẩu dòng truyền thừa</b><p id="lockDescription" class="note"></p><div id="lockCurrentWrap"><label for="lockCurrentPassword">Mật khẩu hiện tại</label><input id="lockCurrentPassword" type="password" autocomplete="current-password"></div><div id="lockNewWrap"><label for="lockNewPassword">Mật khẩu mới</label><input id="lockNewPassword" type="password" autocomplete="new-password"></div><div id="lockConfirmWrap"><label for="lockConfirmPassword">Nhập lại mật khẩu mới</label><input id="lockConfirmPassword" type="password" autocomplete="new-password"></div><p class="note">Mật khẩu khóa thao tác trong ứng dụng này; dữ liệu vẫn được lưu trên thiết bị dưới dạng JSON.</p><div class="btns"><button class="pri" data-a="lineLockSubmit">Xác nhận</button><button class="dng" data-a="lineLockRemove" hidden>Gỡ mật khẩu</button><button data-a="lineLockCancel">Hủy</button></div></div></div>
 <div id="changelogm" role="dialog" aria-modal="true" aria-labelledby="changelogTitle"><div><button type="button" class="modal-close-x" data-a="closeChangelog" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="changelogTitle" class="serif" style="font-size:18px">Lịch sử thay đổi</b><p class="note">Phiên bản hiện tại: <strong id="changelogCurrentVersion"></strong> <span id="changelogUpdatedAt"></span></p><div id="changelogList" class="changelog-list"></div></div></div>
-<div id="aboutm" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div><button type="button" class="modal-close-x" data-a="closeAboutMe" aria-label="Đóng" title="Đóng (Esc)">×</button><div class="about-hero"><div class="about-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.2v7.6M12 14.2v7.6M2.2 12h7.6M14.2 12h7.6M5.1 5.1l5.3 5.3M13.6 13.6l5.3 5.3M18.9 5.1l-5.3 5.3M10.4 13.6l-5.3 5.3"/></svg></div><div class="about-hero-copy"><div class="about-kicker">Giới thiệu ứng dụng</div><h2 id="aboutTitle" class="serif about-app-name">Truyền thừa tông môn</h2></div></div><div class="about-meta-row"><span class="about-tag-pill">Hoạt động ngoại tuyến · Dữ liệu lưu trên thiết bị</span></div><p class="about-lead">Công cụ hỗ trợ nghiên cứu, biên tập và lưu giữ dòng chảy truyền thừa tông môn – pháp phái một cách khoa học, trực quan và lâu dài.</p><div class="about-section-label">Chức năng chính</div><div class="about-features"><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4" r="2.2"/><circle cx="5" cy="15.5" r="2"/><circle cx="15" cy="15.5" r="2"/><path d="M10 6.2v3.3M10 9.5H5v4M10 9.5h5v4"/></svg></div><div><h3>Nghiên cứu &amp; biên tập truyền thừa có hệ thống</h3><p>Xây dựng và trình bày dòng chảy truyền thừa từng tông môn, pháp phái (cây đứng, cây ngang, không gian 3D, dải thời gian, bản đồ lan tỏa) cùng đầy đủ quan hệ Bổn sư – Đệ tử, Y Chỉ Sư, Truyền pháp, Ấn khả và Khai sơn.</p></div></article><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.3 12.3 4.2 4.2"/><path d="M6.5 8.5h4M8.5 6.5v4"/></svg></div><div><h3>Quản lý &amp; tra cứu nhanh thông tin</h3><p>Quản lý hồ sơ chi tiết (pháp danh, thế danh, hành trạng, chùa/trú xứ, quê quán, nguồn tư liệu, ghi chú, ngày giỗ &amp; lịch Âm–Dương); hỗ trợ tìm kiếm tức thì, lọc nâng cao, tra vai vế hai vị và kiểm tra độ đầy đủ dữ liệu.</p></div></article><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9.5M6.5 9.2 10 12.7l3.5-3.5"/><path d="M4 13.5v1.8A1.7 1.7 0 0 0 5.7 17h8.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></div><div><h3>Xuất dữ liệu &amp; sao lưu an toàn</h3><p>Xuất sơ đồ và hồ sơ đa định dạng (PNG, SVG, PDF, DOC, Excel, Tộc phả/Tiểu sử, lịch <code>.ics</code>), sao lưu/khôi phục JSON và đồng bộ dự phòng lên Google Drive cá nhân.</p></div></article></div><div class="about-foot"><span class="note" id="aboutUpdatedAt"></span><div class="about-foot-actions"><button type="button" data-a="aboutToChangelog">Lịch sử thay đổi</button><button type="button" class="pri" id="aboutCloseBtn" data-a="closeAboutMe">Đóng</button></div></div></div></div>
-<div id="guidem" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div><button type="button" class="modal-close-x" data-a="closeGuide" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="guideTitle" class="serif" style="font-size:18px">Hướng dẫn sử dụng hiệu quả</b><p class="note">Tổng hợp quy trình làm việc dành cho người mới. Nhấn vào bất kỳ mục nào dưới đây để đi thẳng tới tính năng tương ứng trên ứng dụng.</p><div class="guide-search-row"><input id="guideSearchInput" type="search" placeholder="Tìm nhanh hướng dẫn (vd: thêm vị, Y Chỉ Sư, 3D, ngày giỗ, sao lưu…)" aria-label="Tìm nhanh hướng dẫn"></div><div id="guideSections" class="guide-sections"></div></div></div>
+<div id="aboutm" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div><button type="button" class="modal-close-x" data-a="closeAboutMe" aria-label="Đóng" title="Đóng (Esc)">×</button><div class="about-hero"><div class="about-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.2v7.6M12 14.2v7.6M2.2 12h7.6M14.2 12h7.6M5.1 5.1l5.3 5.3M13.6 13.6l5.3 5.3M18.9 5.1l-5.3 5.3M10.4 13.6l-5.3 5.3"/></svg></div><div class="about-hero-copy"><div class="about-kicker">Giới thiệu ứng dụng</div><h2 id="aboutTitle" class="serif about-app-name">Truyền thừa tông môn</h2></div></div><div class="about-meta-row"><span class="about-tag-pill">Hoạt động ngoại tuyến · Dữ liệu lưu trên thiết bị</span></div><p class="about-lead">Công cụ hỗ trợ nghiên cứu, biên tập và lưu giữ dòng chảy truyền thừa tông môn – pháp phái một cách khoa học, trực quan và lâu dài.</p><div class="about-section-label">Chức năng chính</div><div class="about-features"><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4" r="2.2"/><circle cx="5" cy="15.5" r="2"/><circle cx="15" cy="15.5" r="2"/><path d="M10 6.2v3.3M10 9.5H5v4M10 9.5h5v4"/></svg></div><div><h3>Nghiên cứu &amp; biên tập truyền thừa có hệ thống</h3><p>Xây dựng và trình bày dòng chảy truyền thừa từng tông môn, pháp phái (cây đứng, cây ngang, không gian 3D, dải thời gian, bản đồ lan tỏa) cùng đầy đủ quan hệ Bổn sư – Đệ tử, Y Chỉ Sư, Truyền pháp, Ấn khả và Khai sơn; hỗ trợ nhấn giữ hoặc nhấp chuột phải lên thẻ để thao tác nhanh.</p></div></article><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.3 12.3 4.2 4.2"/><path d="M6.5 8.5h4M8.5 6.5v4"/></svg></div><div><h3>Quản lý &amp; tra cứu nhanh thông tin</h3><p>Quản lý hồ sơ chi tiết (pháp danh, thế danh, hành trạng, chùa/trú xứ, quê quán, nguồn tư liệu, ghi chú, ngày giỗ &amp; lịch Âm–Dương); hỗ trợ tìm kiếm tức thì, lọc nâng cao, tra vai vế hai vị và kiểm tra độ đầy đủ dữ liệu.</p></div></article><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9.5M6.5 9.2 10 12.7l3.5-3.5"/><path d="M4 13.5v1.8A1.7 1.7 0 0 0 5.7 17h8.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></div><div><h3>Xuất dữ liệu &amp; sao lưu an toàn</h3><p>Xuất sơ đồ và hồ sơ đa định dạng (PNG, SVG, PDF, DOC, Excel, Tộc phả/Tiểu sử, lịch <code>.ics</code>), sao lưu/khôi phục JSON và đồng bộ dự phòng lên Google Drive cá nhân.</p></div></article></div><div class="about-foot"><span class="note" id="aboutUpdatedAt"></span><div class="about-foot-actions"><button type="button" data-a="aboutToChangelog">Lịch sử thay đổi</button><button type="button" class="pri" id="aboutCloseBtn" data-a="closeAboutMe">Đóng</button></div></div></div></div>
+<div id="guidem" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div><button type="button" class="modal-close-x" data-a="closeGuide" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="guideTitle" class="serif" style="font-size:18px">Hướng dẫn sử dụng hiệu quả</b><p class="note">Nhấn vào từng tiêu đề mục bên dưới để mở các hướng dẫn chi tiết; nhấn nút <b>^</b> hoặc khoảng trống bên ngoài mục đang mở để thu gọn.</p><div class="guide-search-row"><input id="guideSearchInput" type="search" placeholder="Tìm nhanh hướng dẫn (vd: nhấn giữ thẻ, thêm vị, Y Chỉ Sư, 3D, ngày giỗ, sao lưu…)" aria-label="Tìm nhanh hướng dẫn"></div><div id="guideSections" class="guide-sections"></div></div></div>
 <div id="notifm" role="dialog" aria-modal="true" aria-labelledby="notifTitle"><div><button type="button" class="modal-close-x" data-a="closeNotifs" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="notifTitle" class="serif" style="font-size:18px">Thông báo lưu trữ &amp; sao lưu</b><p class="note">Theo dõi dung lượng trình duyệt, độ lớn ảnh nhúng và lịch sao lưu định kỳ để bảo toàn dữ liệu.</p><div id="notifStorageViz" class="notif-storage-viz" aria-live="polite"></div><div id="notifStats" class="notif-stats-grid"></div><div id="notifBody" class="notif-list"></div><section id="notifMaintenance" class="notif-maint-card" aria-label="Dọn dẹp dữ liệu tạm và cache"></section></div></div>
 <div id="settingm" role="dialog" aria-modal="true" aria-labelledby="settingTitle"><div><button type="button" class="modal-close-x" data-a="closeSettings" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="settingTitle" class="serif" style="font-size:18px">Cài đặt &amp; Kế hoạch sao lưu</b><p class="note">Thiết lập lịch sao lưu định kỳ theo ngày/tuần/tháng và tùy chỉnh hiển thị toàn ứng dụng.</p><div id="settingBody" class="settings-groups"></div></div></div>
 <div id="em"><div><button type="button" class="modal-close-x" data-a="ec" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Xuất bản &amp; in ấn</b>
@@ -10313,7 +10330,19 @@ const GUIDE_SECTIONS=[
       {title:'Gắn Bổn Sư & Y Chỉ Sư / Pháp huynh',desc:'Liên kết Bổn Sư trực hệ, kéo-thả sắp xếp thứ tự đệ tử và ghi nhận Y Chỉ Sư, Giáo thọ, Ấn khả.',go:'focusLinksEditor',keys:'bon su y chi su quan he giao tho an kha keo tha'},
       {title:'Thu gọn nhánh hậu duệ',desc:'Ẩn tạm toàn bộ đệ tử phía dưới vị đang chọn để tập trung vào một nhánh cụ thể.',go:'foldSubtree',keys:'thu gon nhanh hau due'},
       {title:'Thu gọn khoảng đời dài',desc:'Gom các khoảng đời (vd: 2-20) thành một dải gọn; nhấn lại nhãn trên cây để mở ra.',go:'manageFolds',keys:'thu gon khoang doi'},
-      {title:'Thu gọn thành viên cùng đời',desc:'Giữ nhánh đang chọn nổi bật và gom các vị đồng đời khác thành một thẻ nhỏ.',go:'foldPeers',keys:'thu gon cung doi'}
+      {title:'Thu gọn thành viên cùng đời',desc:'Giữ nhánh đang chọn nổi bật và gom các vị đồng đời khác thành một thẻ nhỏ.',go:'foldPeers',keys:'thu gon cung doi'},
+      {
+        title:'Nhấn giữ thẻ / Chuột phải mở Menu ngữ cảnh',
+        featured:true,
+        desc:'Thao tác nhanh trực tiếp trên thẻ thành viên mà không cần mở nhiều bảng.',
+        details:[
+          {label:'Cách mở:',text:'Trên điện thoại / máy tính bảng: nhấn giữ thẻ khoảng 0,4 giây cho tới khi vòng tròn vàng chạy đủ (có rung nhẹ). Trên máy tính: nhấp chuột phải vào thẻ, hoặc chọn thẻ rồi nhấn phím Menu ngữ cảnh / Shift + F10.'},
+          {label:'Phạm vi hỗ trợ:',text:'Dùng được trên cả 4 kiểu sơ đồ (cây đứng, cây ngang, đâm chồi, hình quạt), từng dòng trong Bảng thành viên và các nút trong Không gian 3D.'},
+          {label:'Các tác vụ nhanh:',text:'Thêm đệ tử trực hệ, bật/tắt mạch truyền từ Tổ đầu dòng, lọc riêng nhánh, thu gọn/mở nhánh & cùng đời, đổi Bổn sư hoặc chuyển nhánh kết nối theo Y Chỉ Sư (có tìm kiếm & chống vòng lặp), mở/sửa/xuất thẻ hồ sơ, định vị giữa màn hình và xóa an toàn 2 bước.'}
+        ],
+        go:'nodeCtxGuide',
+        keys:'nhan giu the long press chuot phai right click menu ngu canh context menu shift f10 them de tu mach truyen thu gon doi ket noi bon su y chi su 3d bang thanh vien'
+      }
     ]
   },
   {
@@ -10389,41 +10418,138 @@ const GUIDE_AZ_STEPS=[
   {step:4,badge:'Bước 5',title:'Chọn vị Tổ → nhấn “Thêm đệ tử”',desc:'Từ hồ sơ vừa lưu, bấm Thêm đệ tử để tự gắn Bổn sư và nối Đời 2.',keys:'them de tu bon su noi doi thu 2'},
   {step:6,badge:'Bước 6',title:'Viết Thông tin dòng & Xuất file .json',desc:'Bổ sung sử liệu ở mục Thông tin và xuất .json để sao lưu an toàn.',keys:'thong tin xuat json sao luu hoan tat'}
 ];
+const guideOpenSections=new Set();
+function guideChevronSvg(){
+  return '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4"/></svg>';
+}
+function syncGuideSectionDom(sectionEl,isOpen){
+  if(!sectionEl)return;
+  sectionEl.classList.toggle('is-open',isOpen);
+  const toggleBtn=sectionEl.querySelector('[data-guide-toggle]');
+  const bodyEl=sectionEl.querySelector('.guide-section-collapse');
+  if(toggleBtn){
+    toggleBtn.setAttribute('aria-expanded',isOpen?'true':'false');
+    const chev=toggleBtn.querySelector('.guide-section-chev');
+    if(chev)chev.setAttribute('title',isOpen?'Thu gọn (^)':'Mở rộng (v)');
+  }
+  if(bodyEl)bodyEl.setAttribute('aria-hidden',isOpen?'false':'true');
+}
+function setGuideSectionOpen(sectionKey,forceState){
+  const box=$('#guideSections');
+  if(!box)return;
+  const sections=[...box.querySelectorAll('.guide-section[data-guide-sec]')];
+  if(!sectionKey){
+    guideOpenSections.clear();
+    sections.forEach(sec=>syncGuideSectionDom(sec,false));
+    return;
+  }
+  const target=sections.find(sec=>sec.dataset.guideSec===sectionKey);
+  if(!target)return;
+  const nextOpen=typeof forceState==='boolean'?forceState:!guideOpenSections.has(sectionKey);
+  if(!nextOpen){
+    guideOpenSections.delete(sectionKey);
+    syncGuideSectionDom(target,false);
+    return;
+  }
+  const isSearching=!!($('#guideSearchInput')?.value||'').trim();
+  if(!isSearching){
+    guideOpenSections.clear();
+    sections.forEach(sec=>{if(sec!==target)syncGuideSectionDom(sec,false)});
+  }
+  guideOpenSections.add(sectionKey);
+  syncGuideSectionDom(target,true);
+}
 function renderGuideModal(query=''){
   const box=$('#guideSections');if(!box)return;
   const nq=nz(query).trim();
+  const isSearching=!!nq;
+  if(!isSearching)guideOpenSections.clear();
   const azHeroMatches=!nq||nz('Huong dan tu dau cho nguoi moi tao dong truyen thua moi tu A-Z mui ten truc tiep').includes(nq);
   const azMatchedSteps=GUIDE_AZ_STEPS.filter(st=>azHeroMatches||nz(st.badge+' '+st.title+' '+st.desc+' '+st.keys).includes(nq));
-  const azBlock=azMatchedSteps.length?`<section class="guide-az-hero">
-    <div class="guide-az-head">
-      <div>
+  if(isSearching&&azMatchedSteps.length)guideOpenSections.add('az');
+  const azOpen=guideOpenSections.has('az');
+  const azBlock=azMatchedSteps.length?`<section class="guide-section guide-az-hero${azOpen?' is-open':''}" data-guide-sec="az">
+    <button type="button" class="guide-section-toggle" data-guide-toggle="az" aria-expanded="${azOpen?'true':'false'}" aria-controls="guideBody-az">
+      <span class="guide-section-head-copy">
         <h3>Hướng dẫn tạo dòng truyền thừa mới từ A–Z</h3>
-        <p class="guide-az-sub">Lộ trình dành cho người mới: bật chỉ dẫn tương tác kèm mũi tên trực tiếp ngay trên giao diện để thao tác từng bước.</p>
+        <span class="guide-section-sub">Lộ trình từng bước dành cho người mới kèm mũi tên chỉ dẫn trực tiếp</span>
+      </span>
+      <span class="guide-section-meta">
+        <span class="guide-section-count">${azMatchedSteps.length} bước</span>
+        <span class="guide-section-chev" title="${azOpen?'Thu gọn (^)':'Mở rộng (v)'}" aria-hidden="true">${guideChevronSvg()}</span>
+      </span>
+    </button>
+    <div id="guideBody-az" class="guide-section-collapse" aria-hidden="${azOpen?'false':'true'}">
+      <div class="guide-section-collapse-inner">
+        <div class="guide-section-body">
+          <div class="guide-az-toolbar">
+            <p class="guide-az-sub">Bật chỉ dẫn tương tác kèm mũi tên trực tiếp ngay trên giao diện để thao tác từng bước.</p>
+            <button type="button" class="pri guide-az-cta" data-a="startAZTour">▶ Bắt đầu từ đầu (A–Z)</button>
+          </div>
+          <div class="guide-az-steps">${azMatchedSteps.map(st=>`<button type="button" class="guide-az-step-btn" data-az-step="${st.step}"><span class="guide-az-step-top"><span class="guide-az-num">${esc(st.badge)}</span><span class="guide-az-arrow-tag">Chỉ dẫn trực tiếp ↗</span></span><span class="guide-item-top"><span>${esc(st.title)}</span></span><span class="guide-item-desc">${esc(st.desc)}</span></button>`).join('')}</div>
+        </div>
       </div>
-      <button type="button" class="pri guide-az-cta" data-a="startAZTour">▶ Bắt đầu từ đầu (A–Z)</button>
     </div>
-    <div class="guide-az-steps">${azMatchedSteps.map(st=>`<button type="button" class="guide-az-step-btn" data-az-step="${st.step}"><span class="guide-az-step-top"><span class="guide-az-num">${esc(st.badge)}</span><span class="guide-az-arrow-tag">Chỉ dẫn trực tiếp ↗</span></span><span class="guide-item-top"><span>${esc(st.title)}</span></span><span class="guide-item-desc">${esc(st.desc)}</span></button>`).join('')}</div>
   </section>`:'';
-  const blocks=GUIDE_SECTIONS.map(sec=>{
+  const blocks=GUIDE_SECTIONS.map((sec,secIdx)=>{
+    const secKey=`sec-${secIdx}`;
     const secHit=!nq||nz(sec.title+' '+sec.sub).includes(nq);
     const items=sec.items.filter(it=>{
       const detailSearch=it.details?it.details.map(d=>d.label+' '+d.text).join(' '):'';
       return secHit||nz(it.title+' '+it.desc+' '+detailSearch+' '+it.keys).includes(nq);
     });
     if(!items.length)return '';
-    return `<section class="guide-section"><div class="guide-section-head"><h3>${esc(sec.title)}</h3><span class="guide-section-sub">${esc(sec.sub)}</span></div><div class="guide-grid">${items.map(it=>`<button type="button" class="guide-item-btn${it.featured?' is-featured':''}" data-guide-go="${esc(it.go)}"><span class="guide-item-top"><span>${esc(it.title)}</span><span class="guide-item-go">Đi tới →</span></span>${it.details?`<span class="guide-item-details">${it.details.map(d=>`<span class="guide-item-detail"><strong>${esc(d.label)}</strong> ${esc(d.text)}</span>`).join('')}</span>`:`<span class="guide-item-desc">${esc(it.desc)}</span>`}</button>`).join('')}</div></section>`;
+    if(isSearching)guideOpenSections.add(secKey);
+    const isOpen=guideOpenSections.has(secKey);
+    return `<section class="guide-section${isOpen?' is-open':''}" data-guide-sec="${secKey}">
+      <button type="button" class="guide-section-toggle" data-guide-toggle="${secKey}" aria-expanded="${isOpen?'true':'false'}" aria-controls="guideBody-${secKey}">
+        <span class="guide-section-head-copy">
+          <h3>${esc(sec.title)}</h3>
+          <span class="guide-section-sub">${esc(sec.sub)}</span>
+        </span>
+        <span class="guide-section-meta">
+          <span class="guide-section-count">${items.length} mục</span>
+          <span class="guide-section-chev" title="${isOpen?'Thu gọn (^)':'Mở rộng (v)'}" aria-hidden="true">${guideChevronSvg()}</span>
+        </span>
+      </button>
+      <div id="guideBody-${secKey}" class="guide-section-collapse" aria-hidden="${isOpen?'false':'true'}">
+        <div class="guide-section-collapse-inner">
+          <div class="guide-section-body">
+            <div class="guide-grid">${items.map(it=>`<button type="button" class="guide-item-btn${it.featured?' is-featured':''}" data-guide-go="${esc(it.go)}"><span class="guide-item-top"><span>${esc(it.title)}</span><span class="guide-item-go">Đi tới →</span></span>${it.details?`<span class="guide-item-details">${it.details.map(d=>`<span class="guide-item-detail"><strong>${esc(d.label)}</strong> ${esc(d.text)}</span>`).join('')}</span>`:`<span class="guide-item-desc">${esc(it.desc)}</span>`}</button>`).join('')}</div>
+          </div>
+        </div>
+      </div>
+    </section>`;
   }).filter(Boolean);
   const allHtml=[azBlock,...blocks].filter(Boolean).join('');
-  box.innerHTML=allHtml||'<div class="note" style="padding:16px 4px;text-align:center">Không tìm thấy mục hướng dẫn phù hợp. Thử từ khóa khác (vd: tạo dòng mới, thêm vị, Y Chỉ Sư, 3D, sao lưu).</div>';
+  box.innerHTML=allHtml||'<div class="note" style="padding:16px 4px;text-align:center">Không tìm thấy mục hướng dẫn phù hợp. Thử từ khóa khác (vd: nhấn giữ thẻ, tạo dòng mới, thêm vị, Y Chỉ Sư, 3D, sao lưu).</div>';
+}
+function closeGuideModal(){
+  $('#guidem')?.classList.remove('open');
+  guideOpenSections.clear();
+  scheduleAZTourSync();
 }
 function openGuideModal(){
   closeProfileSheetOnMobile(false);
   if(window.innerWidth<=760)setTreeSidebarOpen(false);
+  guideOpenSections.clear();
   const inp=$('#guideSearchInput');if(inp)inp.value='';
   renderGuideModal('');
   $('#guidem')?.classList.add('open');
   requestAnimationFrame(()=>inp?.focus());
 }
+$('#guidem')?.addEventListener('click',e=>{
+  const toggleBtn=e.target.closest&&e.target.closest('[data-guide-toggle]');
+  if(toggleBtn){
+    e.preventDefault();
+    e.stopPropagation();
+    setGuideSectionOpen(toggleBtn.dataset.guideToggle);
+    return;
+  }
+  if(e.target.closest&&e.target.closest('.guide-section.is-open'))return;
+  if(e.target.closest&&e.target.closest('#guideSearchInput')&&($('#guideSearchInput')?.value||'').trim())return;
+  if(guideOpenSections.size)setGuideSectionOpen(null);
+});
 
 /* === HƯỚNG DẪN TƯƠNG TÁC TRỰC TIẾP TẠO DÒNG MỚI (A–Z + MŨI TÊN CHỈ DẪN) === */
 const azTourState={active:false,step:0,auto:false,collapsed:false,dismissedLines:new Set(),raf:0};
@@ -10650,7 +10776,7 @@ function stopAZTour(dismissCurrent=false){
 }
 function startAZTour(stepIndex=0,{auto=false}={}){
   let idx=Math.max(0,Math.min(AZ_TOUR_STEPS.length-1,Number(stepIndex)||0));
-  $('#guidem')?.classList.remove('open');
+  closeGuideModal();
   $('#settingm')?.classList.remove('open');
   azTourState.active=true;
   azTourState.auto=!!auto;
@@ -10960,16 +11086,8 @@ function azTourHandleAppChange(eventKind){
   }
   scheduleAZTourSync();
 }
-function openGuideModal(){
-  closeProfileSheetOnMobile(false);
-  if(window.innerWidth<=760)setTreeSidebarOpen(false);
-  const inp=$('#guideSearchInput');if(inp)inp.value='';
-  renderGuideModal('');
-  $('#guidem')?.classList.add('open');
-  requestAnimationFrame(()=>inp?.focus());
-}
 function executeGuideJump(target){
-  $('#guidem')?.classList.remove('open');
+  closeGuideModal();
   if(!target)return;
   if(target==='goHome'){goHome();return}
   if(target==='openNotifs'){openNotifModal();return}
@@ -11000,6 +11118,29 @@ function executeGuideJump(target){
     case 'foldPeers':
       if(!sel){toast('Hãy chọn một vị trên cây trước rồi nhấn Thu gọn cùng đời');return}
       document.querySelector('[data-a="foldPeers"]')?.click();return;
+    case 'nodeCtxGuide':
+      if(!P.length){toast('Hãy thêm thành viên đầu tiên rồi nhấn giữ hoặc chuột phải vào thẻ');return}
+      {
+        const target=(sel&&by(sel))||P[0];
+        if(!['tree','horizontal','sprout','fan','table','graph3d'].includes(visualizationMode))setVisualizationMode('tree');
+        if(typeof ensureLineageRouteVisible==='function')ensureLineageRouteVisible(target.id);
+        sel=target.id;
+        draw();
+        if(visualizationMode==='graph3d'&&typeof focusGraph3DNode==='function')focusGraph3DNode(target.id);
+        requestAnimationFrame(()=>{
+          const escaped=CSS.escape(String(target.id));
+          const el=visualizationMode==='table'
+            ?document.querySelector(`#visualizationPanel .viz-table tbody tr[data-a="vizOpen"][data-id="${escaped}"]`)
+            :document.querySelector(`#cv .node[data-id="${escaped}"]`);
+          el?.scrollIntoView?.({block:'center',inline:'center'});
+          const r=el?.getBoundingClientRect?.();
+          if(typeof openNodeCtxMenu==='function'){
+            openNodeCtxMenu(target.id,r?r.left+r.width/2:undefined,r?r.top+r.height/2:undefined,el||null);
+            toast('Đã mở Menu ngữ cảnh · lần sau nhấn giữ thẻ hoặc nhấp chuột phải');
+          }
+        });
+        return;
+      }
     case 'zf':
       if(visualizationMode!=='tree'&&visualizationMode!=='horizontal')setVisualizationMode('tree');
       requestAnimationFrame(()=>fitZoom());return;
@@ -18840,7 +18981,7 @@ else if(a==='collapseGroupedChild'){delete expandedGroupedChild[b.dataset.parent
 else if(a==='info'){setQuickCreateOpen(false);openInfo()}
 else if(a==='toggleAppTheme'){const nextTheme=APP_THEMES[(APP_THEMES.indexOf(appTheme)+1)%APP_THEMES.length];setAppTheme(nextTheme);b.blur()}
 else if(a==='openGuide'){setHomeToolsOpen(false);openGuideModal()}
-else if(a==='closeGuide'){$('#guidem')?.classList.remove('open');scheduleAZTourSync()}
+else if(a==='closeGuide'){closeGuideModal()}
 else if(a==='startAZTour'||a==='startAZTourFromSettings'){startAZTour(0,{auto:false})}
 else if(a==='azTourPrev'){if(azTourState.step>0)startAZTour(azTourState.step-1,{auto:azTourState.auto})}
 else if(a==='azTourNext'){if(azTourState.step<AZ_TOUR_STEPS.length-1)startAZTour(azTourState.step+1,{auto:azTourState.auto});else stopAZTour(true)}
@@ -20341,7 +20482,7 @@ const MODAL_CLOSE_SPECS=[
   ['lockm',()=>closeLineLockDialog()],
   ['changelogm',()=>$('#changelogm')?.classList.remove('open')],
   ['aboutm',()=>closeAboutMeModal(true)],
-  ['guidem',()=>$('#guidem')?.classList.remove('open')],
+  ['guidem',()=>closeGuideModal()],
   ['notifm',()=>$('#notifm')?.classList.remove('open')],
   ['settingm',()=>$('#settingm')?.classList.remove('open')],
   ['sgm',()=>closeSiblingGroup()],

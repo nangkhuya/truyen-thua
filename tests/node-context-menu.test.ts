@@ -248,6 +248,170 @@ function runTests(): void {
     assert.equal(col.has('n2'), false);
   });
 
+  test('8. Guide modal includes long-press / context-menu instructions and jump handler', () => {
+    assert.match(src, /go:'nodeCtxGuide'/);
+    assert.match(src, /case 'nodeCtxGuide':/);
+    assert.match(src, /Nhấn giữ thẻ \/ Chuột phải mở Menu ngữ cảnh/);
+    assert.match(html, /button\.guide-section-toggle/);
+    assert.match(html, /\.guide-section-chev/);
+    assert.match(html, /\.guide-section-collapse/);
+  });
+
+  test('9. Guide modal headings default to closed, toggle open/close, collapse on outside click, and expand on search', () => {
+    const gStart = src.indexOf('const GUIDE_SECTIONS=[');
+    const gEnd = src.indexOf('/* === HƯỚNG DẪN TƯƠNG TÁC', gStart);
+    assert.ok(gStart >= 0 && gEnd > gStart);
+    const guideCode = src.slice(gStart, gEnd);
+
+    const makeClassList = (initial: string[] = []) => {
+      const set = new Set(initial);
+      return {
+        add: (...c: string[]) => c.forEach((x) => set.add(x)),
+        remove: (...c: string[]) => c.forEach((x) => set.delete(x)),
+        contains: (c: string) => set.has(c),
+        toggle: (c: string, force?: boolean) => {
+          const next = typeof force === 'boolean' ? force : !set.has(c);
+          if (next) set.add(c);
+          else set.delete(c);
+          return next;
+        },
+      };
+    };
+
+    interface MockSec {
+      dataset: { guideSec: string };
+      classList: ReturnType<typeof makeClassList>;
+      attrs: Record<string, string>;
+      toggleAttrs: Record<string, string>;
+      bodyAttrs: Record<string, string>;
+      querySelector: (sel: string) => {
+        setAttribute: (k: string, v: string) => void;
+        querySelector: (s: string) => { setAttribute: (k: string, v: string) => void };
+      };
+    }
+
+    let renderedHtml = '';
+    let mockSections: MockSec[] = [];
+    const searchInput = { value: '', focus: () => {} };
+    const guideModal = {
+      classList: makeClassList(),
+      listeners: {} as Record<string, (e: unknown) => void>,
+      addEventListener(evt: string, fn: (e: unknown) => void) {
+        this.listeners[evt] = fn;
+      },
+    };
+    const guideSectionsBox = {
+      set innerHTML(val: string) {
+        renderedHtml = val;
+        const matches = [...val.matchAll(/<section class="([^"]+)" data-guide-sec="([^"]+)">/g)];
+        mockSections = matches.map((m) => {
+          const sec: MockSec = {
+            dataset: { guideSec: m[2] },
+            classList: makeClassList(m[1].split(/\s+/)),
+            attrs: {},
+            toggleAttrs: { 'aria-expanded': m[1].includes('is-open') ? 'true' : 'false' },
+            bodyAttrs: { 'aria-hidden': m[1].includes('is-open') ? 'false' : 'true' },
+            querySelector(sel: string) {
+              if (sel === '[data-guide-toggle]') {
+                return {
+                  setAttribute: (k: string, v: string) => {
+                    sec.toggleAttrs[k] = v;
+                  },
+                  querySelector: () => ({
+                    setAttribute: () => {},
+                  }),
+                };
+              }
+              return {
+                setAttribute: (k: string, v: string) => {
+                  sec.bodyAttrs[k] = v;
+                },
+                querySelector: () => ({ setAttribute: () => {} }),
+              };
+            },
+          };
+          return sec;
+        });
+      },
+      get innerHTML() {
+        return renderedHtml;
+      },
+      querySelectorAll: () => mockSections,
+    };
+
+    const gCtx = vm.createContext({
+      $: (sel: string) => {
+        if (sel === '#guideSections') return guideSectionsBox;
+        if (sel === '#guideSearchInput') return searchInput;
+        if (sel === '#guidem') return guideModal;
+        return null;
+      },
+      nz: stripDiacritics,
+      esc: (s: unknown) => String(s ?? ''),
+      closeProfileSheetOnMobile: () => {},
+      setTreeSidebarOpen: () => {},
+      scheduleAZTourSync: () => {},
+      requestAnimationFrame: (fn: () => void) => fn(),
+      window: { innerWidth: 1280 },
+    });
+
+    vm.runInContext(
+      `${guideCode}\nthis.exports = { GUIDE_SECTIONS, renderGuideModal, openGuideModal, closeGuideModal, setGuideSectionOpen, guideOpenSections };`,
+      gCtx,
+    );
+
+    const gExp = gCtx.exports as {
+      GUIDE_SECTIONS: unknown[];
+      renderGuideModal: (q?: string) => void;
+      openGuideModal: () => void;
+      closeGuideModal: () => void;
+      setGuideSectionOpen: (key: string | null, force?: boolean) => void;
+      guideOpenSections: Set<string>;
+    };
+
+    // 1. Default state on open is all closed
+    gExp.openGuideModal();
+    assert.equal(mockSections.length, gExp.GUIDE_SECTIONS.length + 1);
+    assert.equal(gExp.guideOpenSections.size, 0);
+    assert.ok(mockSections.every((s) => !s.classList.contains('is-open')));
+    assert.ok(mockSections.every((s) => s.toggleAttrs['aria-expanded'] === 'false'));
+
+    // 2. Click heading 'sec-0' opens it cleanly and keeps others closed
+    gExp.setGuideSectionOpen('sec-0');
+    assert.equal(mockSections.find((s) => s.dataset.guideSec === 'sec-0')?.classList.contains('is-open'), true);
+    assert.equal(mockSections.find((s) => s.dataset.guideSec === 'sec-0')?.toggleAttrs['aria-expanded'], 'true');
+    assert.equal(mockSections.find((s) => s.dataset.guideSec === 'sec-1')?.classList.contains('is-open'), false);
+
+    // 3. Click another heading 'sec-1' closes 'sec-0' and opens 'sec-1'
+    gExp.setGuideSectionOpen('sec-1');
+    assert.equal(mockSections.find((s) => s.dataset.guideSec === 'sec-0')?.classList.contains('is-open'), false);
+    assert.equal(mockSections.find((s) => s.dataset.guideSec === 'sec-1')?.classList.contains('is-open'), true);
+
+    // 4. Outside click on #guidem (not inside .guide-section.is-open) closes open section
+    guideModal.listeners.click({
+      target: { closest: () => null },
+    });
+    assert.equal(gExp.guideOpenSections.size, 0);
+    assert.ok(mockSections.every((s) => !s.classList.contains('is-open')));
+
+    // 5. Clicking toggle again closes an open heading
+    gExp.setGuideSectionOpen('az');
+    assert.equal(mockSections.find((s) => s.dataset.guideSec === 'az')?.classList.contains('is-open'), true);
+    gExp.setGuideSectionOpen('az');
+    assert.equal(mockSections.find((s) => s.dataset.guideSec === 'az')?.classList.contains('is-open'), false);
+
+    // 6. Search auto-expands matching heading(s), clearing collapses all back to default
+    searchInput.value = 'nhấn giữ';
+    gExp.renderGuideModal('nhấn giữ');
+    assert.equal(mockSections.length, 1);
+    assert.equal(mockSections[0].dataset.guideSec, 'sec-0');
+    assert.equal(mockSections[0].classList.contains('is-open'), true);
+    searchInput.value = '';
+    gExp.renderGuideModal('');
+    assert.equal(gExp.guideOpenSections.size, 0);
+    assert.ok(mockSections.every((s) => !s.classList.contains('is-open')));
+  });
+
   console.log(`\nTất cả ${passed} test menu ngữ cảnh thẻ thành viên đều ĐẠT.`);
 }
 
