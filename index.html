@@ -1185,29 +1185,6 @@ body.mint-mode #treeLeftSidebar .tool-submenu-panel{border-radius:11px;backgroun
 body:not(.home) .hm,body:not(.home) #hm{display:none}
 #hm{flex:1;display:flex;flex-direction:column;overflow:auto;padding:clamp(14px,2.2vh,22px) clamp(12px,2.6vw,26px)}
 .hm-stage{width:min(1340px,100%);margin:0 auto;display:flex;flex-direction:column;gap:18px;padding-bottom:12px}
-.hm-global-bar{position:relative;z-index:22}
-.hm-global-box{position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 2px 10px rgba(17,22,25,.04);transition:border-color .16s ease,box-shadow .16s ease}
-.hm-global-box:focus-within{border-color:var(--moss);box-shadow:0 6px 20px rgba(17,22,25,.08)}
-.hm-global-ico{flex:none;color:var(--moss);opacity:.88}
-#hm input#hmGlobalSearchInput{flex:1 1 auto;min-width:0;height:100%;margin:0;padding:0;border:0;background:transparent;color:var(--ink);font-size:13.5px;line-height:1.4;box-shadow:none}
-#hm input#hmGlobalSearchInput:focus{outline:none;box-shadow:none}
-#hm input#hmGlobalSearchInput::-webkit-search-cancel-button{display:none}
-.hm-kbd{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--bg) 65%,var(--card));color:var(--mute);font-family:inherit;font-size:11px;font-weight:600;line-height:1;pointer-events:none}
-.hm-global-box:focus-within .hm-kbd{opacity:0}
-#hm button.hm-global-clear{flex:none;width:26px;height:26px;padding:0;border:0;border-radius:7px;background:transparent;box-shadow:none;color:var(--mute);font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-#hm button.hm-global-clear:hover{background:var(--soft);color:var(--ink)}
-#hm button.hm-global-clear[hidden]{display:none!important}
-.hm-global-results{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:26;max-height:min(420px,60dvh);overflow-y:auto;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 16px 38px rgba(17,22,25,.14)}
-.hm-global-results[hidden]{display:none!important}
-.hm-global-res-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px 7px;font-size:11.5px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);margin-bottom:4px}
-#hm button.hm-global-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border:0;border-radius:9px;background:transparent;box-shadow:none;text-align:left;cursor:pointer;transition:background-color .14s ease,transform .14s cubic-bezier(.16,1,.3,1)}
-#hm button.hm-global-item:hover,#hm button.hm-global-item.is-active{background:color-mix(in srgb,var(--soft) 78%,var(--card));transform:translateX(2px)}
-#hm button.hm-global-item:focus-visible{outline:2px solid var(--gold);outline-offset:-1px}
-.hm-global-item-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
-.hm-global-item-name{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hm-global-item-meta{font-size:12px;line-height:1.35;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
-.hm-global-item-line{color:var(--moss);font-weight:600}
-.hm-global-empty{padding:16px 12px;text-align:center;font-size:12.5px;color:var(--mute)}
 .hm-hero-grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:14px;align-items:stretch}
 .hm-overview-card{background:#1b2023;color:#f4f6f4;border:1px solid #2b3337;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;justify-content:space-between;box-shadow:0 12px 28px rgba(17,22,25,.12)}
 .hm-overview-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
@@ -1346,16 +1323,16 @@ body.old-mode .hm-stat-sub{color:rgba(251,247,239,.58)}
 body.old-mode .hm-ov-prog-fill{background:#d7b47c}
 body.old-mode #hmOverviewCard button.hm-overview-btn-pri{background:#fbf7ef;border-color:#fbf7ef;color:#3d2c21}
 body.old-mode #hmOverviewCard button.hm-overview-btn-pri:hover{background:#ffffff}
-body.old-mode .hm-resume-card,body.old-mode .hm-notes-pane,body.old-mode .hm-upcoming-pane,body.old-mode .hm-health-pane,body.old-mode .hm-global-box,body.old-mode .hm-global-results{border-radius:14px;box-shadow:var(--old-shadow)}
+body.old-mode .hm-resume-card,body.old-mode .hm-notes-pane,body.old-mode .hm-upcoming-pane,body.old-mode .hm-health-pane{border-radius:14px;box-shadow:var(--old-shadow)}
 body.mint-mode .hm-overview-card{background:#23392c;border-color:#1b2d23;color:#f5faf5;box-shadow:0 14px 30px rgba(22,43,34,.14)}
 body.mint-mode .hm-overview-date,body.mint-mode .hm-stat-label,body.mint-mode .hm-ov-prog-head{color:rgba(245,250,245,.78)}
 body.mint-mode .hm-stat-sub{color:rgba(245,250,245,.6)}
 body.mint-mode #hmOverviewCard button.hm-overview-btn-pri{background:#eef5ee;border-color:#eef5ee;color:#1d3126}
 body.mint-mode #hmOverviewCard button.hm-overview-btn-pri:hover{background:#ffffff}
-body.mint-mode .hm-resume-card,body.mint-mode .hm-notes-pane,body.mint-mode .hm-upcoming-pane,body.mint-mode .hm-health-pane,body.mint-mode .hm-global-box,body.mint-mode .hm-global-results{background:var(--mint-surface);border-radius:18px;box-shadow:var(--mint-shadow),var(--mint-inset)}
+body.mint-mode .hm-resume-card,body.mint-mode .hm-notes-pane,body.mint-mode .hm-upcoming-pane,body.mint-mode .hm-health-pane{background:var(--mint-surface);border-radius:18px;box-shadow:var(--mint-shadow),var(--mint-inset)}
 body.clean-mode .hm-overview-card{background:#161619;border-color:#161619;color:#ffffff;border-radius:18px;box-shadow:0 12px 28px rgba(17,17,22,.12)}
 body.clean-mode #hmOverviewCard button.hm-overview-btn-pri{background:#ffffff;border-color:#ffffff;color:#161619}
-body.clean-mode .hm-resume-card,body.clean-mode .hm-notes-pane,body.clean-mode .hm-upcoming-pane,body.clean-mode .hm-health-pane,body.clean-mode .hm-global-box,body.clean-mode .hm-global-results{border-radius:18px;box-shadow:var(--clean-shadow)}
+body.clean-mode .hm-resume-card,body.clean-mode .hm-notes-pane,body.clean-mode .hm-upcoming-pane,body.clean-mode .hm-health-pane{border-radius:18px;box-shadow:var(--clean-shadow)}
 body.clean-mode .hm-att-tabs,body.old-mode .hm-att-tabs,body.mint-mode .hm-att-tabs{border-radius:999px}
 body.clean-mode button.hm-att-tab,body.old-mode button.hm-att-tab,body.mint-mode button.hm-att-tab{border-radius:999px}
 @media(max-width:1160px){
@@ -1379,7 +1356,6 @@ body.clean-mode button.hm-att-tab,body.old-mode button.hm-att-tab,body.mint-mode
   .hm-note-item,#hm button.hm-upcoming-row{padding:8px 4px;gap:6px}
 }
 @media(max-width:760px){
-  .hm-kbd{display:none}
   .hm-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hm-attention-grid{grid-template-columns:minmax(0,1fr)}
   .hm-att-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1400,7 +1376,7 @@ body.clean-mode button.hm-att-tab,body.old-mode button.hm-att-tab,body.mint-mode
 @media(max-width:380px){
   .hm-att-tab,body.old-mode button.hm-att-tab,body.mint-mode button.hm-att-tab,body.clean-mode button.hm-att-tab{padding:0 4px;font-size:11.2px;height:34px}
 }
-@media(prefers-reduced-motion:reduce){#hmOverviewCard button.hm-overview-btn-pri,#hmOverviewCard button.hm-overview-btn-sec,#hmOverviewCard button.hm-stat-cell,#hm button.hm-resume-row,#hm button.hm-upcoming-row,.hm-note-item,#hm button.hm-global-item,.hm-ov-prog-fill{transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){#hmOverviewCard button.hm-overview-btn-pri,#hmOverviewCard button.hm-overview-btn-sec,#hmOverviewCard button.hm-stat-cell,#hm button.hm-resume-row,#hm button.hm-upcoming-row,.hm-note-item,.hm-ov-prog-fill{transition:none;transform:none}}
 .home-bottom-bar{flex:none;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:9px clamp(10px,2vw,22px);border-top:1px solid var(--line);background:var(--card);font-size:clamp(10.5px,2.75vw,12.5px);color:var(--mute)}
 .home-feedback{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:clamp(4px,1vw,6px);min-width:0;flex:1 1 auto;overflow:hidden;white-space:nowrap}
 .home-feedback-icon{color:var(--moss);flex:none;width:clamp(12px,3.2vw,15px);height:clamp(12px,3.2vw,15px)}
@@ -16922,7 +16898,7 @@ function saveHomePrefs(){
   homePrefs.lineSort=HOME_LINE_SORTS.includes(homeLineSort)?homeLineSort:'recent';
   try{localStorage.setItem(HOME_PREFS_KEY,JSON.stringify(homePrefs))}catch(e){}
 }
-let homeDataRev=1,homeAttentionRange=homePrefs.rangeDays,homeUpcomingKind=homePrefs.upcomingKind,homeLineLayout=homePrefs.lineLayout,homeLineSort=homePrefs.lineSort,homeMobileTab='notes',homeLineFilter='',homeGlobalQuery='',homeGlobalActiveIdx=-1,homeGlobalSearchTimer=0,homeLineFilterTimer=0,homeMiniObserver=null,homeMiniRaf=0,homeMiniQueue=[];
+let homeDataRev=1,homeAttentionRange=homePrefs.rangeDays,homeUpcomingKind=homePrefs.upcomingKind,homeLineLayout=homePrefs.lineLayout,homeLineSort=homePrefs.lineSort,homeMobileTab='notes',homeLineFilter='',homeLineFilterTimer=0,homeMiniObserver=null,homeMiniRaf=0,homeMiniQueue=[];
 const _homeCardCache=new Map(),_homeDateCache=new Map();
 let _homeDashCache={key:'',model:null};
 function bumpHomeDataRev(){homeDataRev++;_homeDashCache.key=''}
@@ -17168,7 +17144,6 @@ function getHomeDashboardModel(){
   const end30=new Date(today.getFullYear(),today.getMonth(),today.getDate()+30);
   const upcomingAll30=[];
   const notesAll=[];
-  const globalSearchItems=[];
   const lineMetaById=new Map(),lastActivityByLine=new Map();
   let firstUnlockedLineId='',unlockedPeopleCount=0,completionPctSum=0,diedUnlockedCount=0;
   const issuesByLine=new Map();
@@ -17267,22 +17242,6 @@ function getHomeDashboardModel(){
         const dt=homeParseDateCached(foundRaw,p.dateDetails?.founding||{});
         if(dt?.day&&dt?.month)reminderDateOccurrences(dt,today,end30).forEach(d=>pushUpcoming('founding','Khai sơn',displayName,d,dt.lunar,'member',p.id,p.name||''));
       }
-      const stayTemples=Array.isArray(p.templeStays)?p.templeStays.map(s=>s?.temple||'').filter(Boolean).join(' '):'';
-      const hometownText=typeof personHometownLabel==='function'?personHometownLabel(p):(p.country||'');
-      const lifeBrief=[bornRaw,diedRaw].filter(Boolean).join(' – ');
-      const metaParts=[line.name||'Dòng truyền thừa',`Đời ${depth+1}`,lifeBrief,p.place||''].filter(Boolean);
-      const rawSearch=[displayName,p.name,p.hao,p.secular,p.sect,p.place,stayTemples,hometownText,p.role,line.name].filter(Boolean).join(' ');
-      globalSearchItems.push({
-        lineId:lid,
-        lineName:line.name||'Dòng truyền thừa',
-        id:String(p.id||''),
-        name:String(p.name||'Chưa rõ pháp danh'),
-        displayName,
-        genNum:depth+1,
-        metaLine:metaParts.join(' · '),
-        nameNorm:nz(p.name||''),
-        searchBlob:nz(rawSearch)
-      });
     }
     lineMetaById.set(lid,{g:ps.length?lineMaxGen+1:0,rt,dd:lineDied,avgPct:ps.length?Math.round(linePctSum/ps.length):0,missingCore:lineMissing});
     if(lineMissing>0&&(!topAuditLine||lineMissing>topAuditLine.missingCount))topAuditLine={id:lid,name:line.name||'Dòng truyền thừa',missingCount:lineMissing};
@@ -17384,7 +17343,6 @@ function getHomeDashboardModel(){
     lineMetaById,
     lastActivityByLine,
     lockedIds,
-    globalSearchItems,
     health:{backupRow,integrityRow}
   };
   _homeDashCache={key:cacheKey,model};
@@ -17415,56 +17373,6 @@ function sortHomeLineages(lines,model,sortKey=homeLineSort){
   });
   return list;
 }
-function searchHomeGlobal(rawQuery,model=getHomeDashboardModel()){
-  const normQ=nz(String(rawQuery||'').trim());
-  if(!normQ)return {total:0,items:[]};
-  const tokens=normQ.split(/\s+/).filter(Boolean);
-  const items=model.globalSearchItems||[];
-  const scored=[];
-  for(let i=0;i<items.length;i++){
-    const it=items[i];
-    let ok=true;
-    for(let ti=0;ti<tokens.length;ti++){
-      if(!it.searchBlob.includes(tokens[ti])){ok=false;break}
-    }
-    if(!ok)continue;
-    let score=1;
-    if(it.nameNorm===normQ)score=4;
-    else if(it.nameNorm.startsWith(normQ))score=3;
-    else if(it.nameNorm.includes(normQ))score=2;
-    scored.push({score,item:it});
-  }
-  scored.sort((a,b)=>b.score-a.score||a.item.genNum-b.item.genNum||a.item.name.localeCompare(b.item.name,'vi'));
-  return {total:scored.length,items:scored.slice(0,12).map(x=>x.item)};
-}
-function renderHomeGlobalSearchBar(){
-  const clearHidden=homeGlobalQuery?'':'hidden';
-  return `<div class="hm-global-bar" id="hmGlobalBar"><div class="hm-global-box"><svg class="hm-global-ico" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.4"/><path d="M10.3 10.3 13.7 13.7"/></svg><input type="search" id="hmGlobalSearchInput" value="${esc(homeGlobalQuery)}" placeholder="Tìm nhanh thành viên, pháp tự, chùa, quê quán trên các dòng đang mở…" aria-label="Tìm nhanh toàn tông môn" autocomplete="off"><kbd class="hm-kbd" aria-hidden="true">/</kbd><button type="button" id="hmGlobalClear" class="hm-global-clear" data-a="homeGlobalClear" aria-label="Xóa tìm kiếm toàn tông môn" ${clearHidden}>×</button></div><div id="hmGlobalResults" class="hm-global-results" role="listbox" aria-label="Kết quả tìm kiếm toàn tông môn" hidden></div></div>`;
-}
-function renderHomeGlobalResults(){
-  const box=$('#hmGlobalResults'),clearBtn=$('#hmGlobalClear');
-  if(clearBtn)clearBtn.hidden=!homeGlobalQuery;
-  if(!box)return;
-  const qText=String(homeGlobalQuery||'').trim();
-  if(!qText){
-    homeGlobalActiveIdx=-1;
-    box.hidden=true;
-    box.innerHTML='';
-    return;
-  }
-  const res=searchHomeGlobal(qText);
-  if(!res.total){
-    homeGlobalActiveIdx=-1;
-    box.innerHTML='<div class="hm-global-empty">Không tìm thấy thành viên, tự viện hay quê quán nào khớp ở các dòng đang mở.</div>';
-    box.hidden=false;
-    return;
-  }
-  if(homeGlobalActiveIdx>=res.items.length)homeGlobalActiveIdx=0;
-  const head=`<div class="hm-global-res-head"><span>${res.total} kết quả khớp${res.total>res.items.length?` · hiển thị ${res.items.length}`:''}</span><span>Nhấn để mở hồ sơ</span></div>`;
-  const rows=res.items.map((it,idx)=>`<button type="button" role="option" aria-selected="${idx===homeGlobalActiveIdx}" class="hm-global-item${idx===homeGlobalActiveIdx?' is-active':''}" data-a="homeGlobalJump" data-line-id="${esc(it.lineId)}" data-entity-id="${esc(it.id)}" data-entity-name="${esc(it.name)}"><span class="hm-global-item-main"><span class="hm-global-item-name">${esc(it.displayName)}</span><span class="hm-global-item-meta"><span class="hm-global-item-line">${esc(it.lineName)}</span> · ${esc(it.metaLine.replace(it.lineName+' · ',''))}</span></span><span class="hm-row-arrow" aria-hidden="true">›</span></button>`).join('');
-  box.innerHTML=head+rows;
-  box.hidden=false;
-}
 function renderHomeOverviewCard(model){
   const t=model.totals,up=sliceHomeUpcoming(model,homeAttentionRange,homeUpcomingKind);
   const subLines=t.lockedLines?`${t.lockedLines} đang khóa`:(t.lines?'Đang quản lý':'Chưa có dòng');
@@ -17472,7 +17380,7 @@ function renderHomeOverviewCard(model){
   const progHtml=t.unlockedPeople>0?`<div class="hm-ov-prog" title="Mức độ đầy đủ trung bình của các hồ sơ đang mở"><div class="hm-ov-prog-head"><span>Độ đầy đủ hồ sơ</span><strong>${t.avgCompletionPct}%</strong></div><div class="hm-ov-prog-track"><span class="hm-ov-prog-fill" style="width:${t.avgCompletionPct}%"></span></div></div>`:'';
   const jsonIcon='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
   const driveIcon=DRIVE_ICON_HTML;
-  return `<section class="hm-overview-card" id="hmOverviewCard" aria-label="Tổng quan không gian làm việc"><div class="hm-overview-top"><div><h2 class="serif hm-overview-title">Tổng quan truyền thừa</h2><div class="hm-overview-date"><div class="hm-overview-date-wrap"><div class="hm-overview-date-main"><span class="hm-overview-date-solar">${esc(model.todaySolarLabel)}</span><span class="hm-overview-date-lunar">${esc(model.todayLunarLabel)}</span></div></div><div class="hm-overview-date-canchi">${esc(model.todayCanChiLabel)}</div></div></div>${progHtml}</div><div class="hm-stat-grid"><button type="button" class="hm-stat-cell" data-a="homeStatLines" title="Đi tới danh sách dòng truyền thừa"><div class="hm-stat-val">${t.lines}</div><div class="hm-stat-label">Dòng truyền thừa</div><div class="hm-stat-sub">${esc(subLines)}</div></button><button type="button" class="hm-stat-cell" data-a="homeStatPeople" title="Tìm nhanh thành viên trên toàn tông môn"><div class="hm-stat-val">${t.people}</div><div class="hm-stat-label">Hồ sơ thành viên</div><div class="hm-stat-sub">${esc(subPeople)}</div></button><button type="button" class="hm-stat-cell" data-a="homeStatPlaces" title="${model.firstUnlockedLineId?'Mở danh mục Chùa':'Xem danh sách chùa'}"><div class="hm-stat-val">${t.places}</div><div class="hm-stat-label">Chùa · Tịnh thất</div><div class="hm-stat-sub">${model.recentNotesTotal?model.recentNotesTotal+' ghi chú':'Dòng đang mở'}</div></button><button type="button" class="hm-stat-cell" data-a="homeStatUpcoming" title="Xem sự kiện sắp tới"><div class="hm-stat-val" id="hmStatUpcomingVal">${up.rangeTotal}</div><div class="hm-stat-label" id="hmStatUpcomingLabel">Sắp tới (${up.rangeDays} ngày)</div><div class="hm-stat-sub" id="hmStatUpcomingSub">${esc(up.breakdownText)}</div></button></div><div class="hm-overview-actions"><div class="hm-overview-actions-group"><button type="button" class="hm-overview-btn-sec" data-a="bk" title="Nhập / Sao lưu dữ liệu JSON" aria-label="Nhập / Sao lưu JSON">${jsonIcon}<span>Sao lưu JSON</span></button>${model.cloudReady?`<button type="button" class="hm-overview-btn-sec" data-a="openGDriveBackup" title="Đồng bộ Google Drive">${driveIcon}<span>Drive</span></button>`:''}</div></div></section>`;
+  return `<section class="hm-overview-card" id="hmOverviewCard" aria-label="Tổng quan không gian làm việc"><div class="hm-overview-top"><div><h2 class="serif hm-overview-title">Tổng quan truyền thừa</h2><div class="hm-overview-date"><div class="hm-overview-date-wrap"><div class="hm-overview-date-main"><span class="hm-overview-date-solar">${esc(model.todaySolarLabel)}</span><span class="hm-overview-date-lunar">${esc(model.todayLunarLabel)}</span></div></div><div class="hm-overview-date-canchi">${esc(model.todayCanChiLabel)}</div></div></div>${progHtml}</div><div class="hm-stat-grid"><button type="button" class="hm-stat-cell" data-a="homeStatLines" title="Đi tới danh sách dòng truyền thừa"><div class="hm-stat-val">${t.lines}</div><div class="hm-stat-label">Dòng truyền thừa</div><div class="hm-stat-sub">${esc(subLines)}</div></button><button type="button" class="hm-stat-cell" data-a="homeStatPeople" title="Đi tới các dòng truyền thừa"><div class="hm-stat-val">${t.people}</div><div class="hm-stat-label">Hồ sơ thành viên</div><div class="hm-stat-sub">${esc(subPeople)}</div></button><button type="button" class="hm-stat-cell" data-a="homeStatPlaces" title="${model.firstUnlockedLineId?'Mở danh mục Chùa':'Xem danh sách chùa'}"><div class="hm-stat-val">${t.places}</div><div class="hm-stat-label">Chùa · Tịnh thất</div><div class="hm-stat-sub">${model.recentNotesTotal?model.recentNotesTotal+' ghi chú':'Dòng đang mở'}</div></button><button type="button" class="hm-stat-cell" data-a="homeStatUpcoming" title="Xem sự kiện sắp tới"><div class="hm-stat-val" id="hmStatUpcomingVal">${up.rangeTotal}</div><div class="hm-stat-label" id="hmStatUpcomingLabel">Sắp tới (${up.rangeDays} ngày)</div><div class="hm-stat-sub" id="hmStatUpcomingSub">${esc(up.breakdownText)}</div></button></div><div class="hm-overview-actions"><div class="hm-overview-actions-group"><button type="button" class="hm-overview-btn-sec" data-a="bk" title="Nhập / Sao lưu dữ liệu JSON" aria-label="Nhập / Sao lưu JSON">${jsonIcon}<span>Sao lưu JSON</span></button>${model.cloudReady?`<button type="button" class="hm-overview-btn-sec" data-a="openGDriveBackup" title="Đồng bộ Google Drive">${driveIcon}<span>Drive</span></button>`:''}</div></div></section>`;
 }
 function renderHomeResumeCard(model){
   const rowsHtml=model.recentItems.length
@@ -17605,10 +17513,9 @@ function closeAboutMeModal(restoreFocus=true){const modal=$('#aboutm');if(!modal
 function homeDraw(){
   const prevTrack=$('#hmCarousel'),prevLeft=prevTrack?prevTrack.scrollLeft:0;
   const model=getHomeDashboardModel(),colorSig=homeThemeColorSig();
-  $('#hm').innerHTML=`<div class="hm-stage">${renderHomeGlobalSearchBar()}<div class="hm-hero-grid">${renderHomeOverviewCard(model)}${renderHomeResumeCard(model)}</div>${renderHomeLineagesSectionHtml(model,colorSig)}${renderHomeAttentionSection(model)}</div>`;
+  $('#hm').innerHTML=`<div class="hm-stage"><div class="hm-hero-grid">${renderHomeOverviewCard(model)}${renderHomeResumeCard(model)}</div>${renderHomeLineagesSectionHtml(model,colorSig)}${renderHomeAttentionSection(model)}</div>`;
   const nextTrack=$('#hmCarousel');if(nextTrack&&prevLeft>0&&homeLineLayout!=='grid')nextTrack.scrollLeft=prevLeft;
   if(homeLineFilter)applyHomeLineFilter(homeLineFilter,false);
-  if(homeGlobalQuery)renderHomeGlobalResults();
   bindHomeCarousel();
   syncAppVersionUI();
 }
@@ -17618,24 +17525,12 @@ document.addEventListener('input',e=>{
     const val=e.target.value;
     clearTimeout(homeLineFilterTimer);
     homeLineFilterTimer=setTimeout(()=>applyHomeLineFilter(val,false),70);
-    return;
-  }
-  if(e.target?.id==='hmGlobalSearchInput'){
-    homeGlobalQuery=e.target.value;
-    homeGlobalActiveIdx=0;
-    clearTimeout(homeGlobalSearchTimer);
-    homeGlobalSearchTimer=setTimeout(renderHomeGlobalResults,65);
   }
 });
 document.addEventListener('change',e=>{
   if(e.target?.id==='hmLineSort'){
     const next=String(e.target.value||'recent');
     if(HOME_LINE_SORTS.includes(next)&&homeLineSort!==next){homeLineSort=next;saveHomePrefs();rerenderHomeLineagesSection()}
-  }
-});
-document.addEventListener('focusin',e=>{
-  if(e.target?.id==='hmGlobalSearchInput'&&homeGlobalQuery&&String(homeGlobalQuery).trim()){
-    renderHomeGlobalResults();
   }
 });
 function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;cancelHomeMiniQueue();setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter=createEmptyAdvFilter();advMatchIndex=0;pathMode=false;vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();if(typeof clearSidebarToolFilter==='function'&&($('#sbToolFilter')?.value||'').trim())clearSidebarToolFilter(false);treeSidebarOpen=window.innerWidth>760?!!sidebarPrefs.pinnedOpen:false;document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
@@ -17656,7 +17551,6 @@ function duplicateLine(id,openCopy){
 }
 function lopen(id){le=id;const l=LN.find(x=>x.id===id);$('#lt').textContent=l?'Sửa dòng truyền thừa':'Tạo dòng truyền thừa';$('#ln1').value=l?l.name:'';$('#ld').value=l&&l.desc?l.desc:'';$('#lm').classList.add('open');$('#ln1').focus();if(!id)azTourHandleAppChange('lopen_new')}
 document.addEventListener('click',e=>{
-  if(!e.target.closest?.('#hmGlobalBar')){const gr=$('#hmGlobalResults');if(gr&&!gr.hidden)gr.hidden=true}
   const recentJump=e.target.closest&&e.target.closest('[data-recent-jump]');if(recentJump){e.preventDefault();openRecentEditTarget(recentJump);return}const nav=e.target.closest&&e.target.closest('[data-hm-nav]');if(nav){scrollHomeCarousel(Number(nav.dataset.hmNav)||1);return}const dirNav=e.target.closest&&e.target.closest('[data-dir-nav]');if(dirNav){scrollDirectoryCarousel(dirNav,Number(dirNav.dataset.dirNav)||1);return}
 if(Date.now()<carouselSuppressClickUntil&&e.target.closest&&e.target.closest('#hmCarousel'))return;
 if(Date.now()<dirCarouselSuppressClickUntil&&e.target.closest&&e.target.closest('.directory-carousel'))return;
@@ -17686,10 +17580,7 @@ else if(a==='home')goHome();
 else if(a==='homeRange'){const nextDays=Number(b.dataset.days);if(HOME_RANGES.includes(nextDays)&&homeAttentionRange!==nextDays){homeAttentionRange=nextDays;saveHomePrefs();updateHomeUpcomingInPlace()}}
 else if(a==='homeUpcomingKind'){const nextKind=String(b.dataset.kind||'all');if(HOME_UPCOMING_KINDS.includes(nextKind)&&homeUpcomingKind!==nextKind){homeUpcomingKind=nextKind;saveHomePrefs();updateHomeUpcomingInPlace()}}
 else if(a==='homeLineLayout'){const nextLayout=String(b.dataset.layout||'carousel');if(HOME_LINE_LAYOUTS.includes(nextLayout)&&homeLineLayout!==nextLayout){homeLineLayout=nextLayout;saveHomePrefs();rerenderHomeLineagesSection()}}
-else if(a==='homeGlobalClear'){homeGlobalQuery='';const inp=$('#hmGlobalSearchInput');if(inp){inp.value='';inp.focus()}renderHomeGlobalResults()}
-else if(a==='homeGlobalJump'){const lid=b.dataset.lineId,eid=b.dataset.entityId||'',ename=b.dataset.entityName||'';if(lid&&!isLineLocked(lid)){homeGlobalQuery='';openLine(lid);openRecentEditTarget({dataset:{entityType:'member',entityId:eid,entityName:ename}})}}
-else if(a==='homeStatLines'){$('#hmLineagesSec')?.scrollIntoView({behavior:'smooth',block:'start'})}
-else if(a==='homeStatPeople'){const inp=$('#hmGlobalSearchInput');if(inp){inp.scrollIntoView({behavior:'smooth',block:'center'});inp.focus()}}
+else if(a==='homeStatLines'||a==='homeStatPeople'){$('#hmLineagesSec')?.scrollIntoView({behavior:'smooth',block:'start'})}
 else if(a==='homeStatPlaces'){const lid=getHomeDashboardModel().firstUnlockedLineId;if(lid&&!isLineLocked(lid)){openLine(lid);if(typeof setVisualizationMode==='function')setVisualizationMode('temple')}else $('#hmLineagesSec')?.scrollIntoView({behavior:'smooth',block:'start'})}
 else if(a==='homeStatUpcoming'){const sec=$('#hmAttentionSec');if(sec){homeMobileTab='upcoming';sec.dataset.attTab='upcoming';sec.querySelectorAll('.hm-att-tab').forEach(btn=>{const act=btn.dataset.tab==='upcoming';btn.classList.toggle('is-active',act);btn.setAttribute('aria-selected',String(act))})};$('#hmUpcomingPane')?.scrollIntoView({behavior:'smooth',block:'start'})}
 else if(a==='homeAttTab'){const nextTab=b.dataset.tab;homeMobileTab=['notes','upcoming','health'].includes(nextTab)?nextTab:'notes';const sec=$('#hmAttentionSec');if(sec){sec.dataset.attTab=homeMobileTab;sec.querySelectorAll('.hm-att-tab').forEach(btn=>{const act=btn.dataset.tab===homeMobileTab;btn.classList.toggle('is-active',act);btn.setAttribute('aria-selected',String(act))})}}
@@ -17713,22 +17604,6 @@ else if(a==='lcl'){$('#lm').classList.remove('open');azTourHandleAppChange('lmod
 return}
 const cd=e.target.closest&&e.target.closest('.card');if(cd&&cd.dataset.l)openLine(cd.dataset.l)});
 document.addEventListener('keydown',e=>{
-  if(document.body.classList.contains('home')&&e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea,select,[contenteditable]')&&!document.querySelector('.modal.open,#lm.open,#notesm.open,#backupm.open,#gdrivem.open,#settingm.open,#aboutm.open,#changelogm.open')){
-    const inp=$('#hmGlobalSearchInput');
-    if(inp){e.preventDefault();inp.focus();return}
-  }
-  if(e.target?.id==='hmGlobalSearchInput'){
-    const box=$('#hmGlobalResults'),items=box&&!box.hidden?[...box.querySelectorAll('.hm-global-item')]:[];
-    if(e.key==='Escape'){
-      if(homeGlobalQuery){e.preventDefault();homeGlobalQuery='';e.target.value='';renderHomeGlobalResults()}
-      else if(box&&!box.hidden){box.hidden=true}
-      return;
-    }
-    if(!items.length)return;
-    if(e.key==='ArrowDown'){e.preventDefault();homeGlobalActiveIdx=(homeGlobalActiveIdx+1)%items.length;renderHomeGlobalResults();return}
-    if(e.key==='ArrowUp'){e.preventDefault();homeGlobalActiveIdx=(homeGlobalActiveIdx<=0?items.length-1:homeGlobalActiveIdx-1);renderHomeGlobalResults();return}
-    if(e.key==='Enter'){e.preventDefault();const target=items[Math.max(0,homeGlobalActiveIdx)];if(target)target.click();return}
-  }
   if(e.target.id==='ln1'&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-a=lsv]');if(b)b.click()}
   if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('card')){if(e.target.dataset.a==='newl')lopen(null);else if(e.target.dataset.l)openLine(e.target.dataset.l)}
   if((e.ctrlKey||e.metaKey)&&e.key==='\\'&&cur&&!document.body.classList.contains('home')&&!presentationMode){e.preventDefault();toggleTreeSidebar();return}

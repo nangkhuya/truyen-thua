@@ -18,7 +18,7 @@ function loadHomeDashboardModule() {
   const dashStart = src.indexOf('function getHomeDashboardModel(', upcomingStart);
 
   const sortStart = src.indexOf('function sortHomeLineages(');
-  const barStart = src.indexOf('function renderHomeGlobalSearchBar(', sortStart);
+  const barStart = src.indexOf('function renderHomeOverviewCard(', sortStart);
 
   assert.ok(
     prefsStart >= 0 &&
@@ -58,8 +58,7 @@ function loadHomeDashboardModule() {
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/đ/g, 'd')
         .replace(/Đ/g, 'D')
-        .toLowerCase(),
-    getHomeDashboardModel: () => ({ globalSearchItems: [] })
+        .toLowerCase()
   });
 
   const code = [
@@ -67,7 +66,7 @@ function loadHomeDashboardModule() {
     src.slice(fastStart, withPStart),
     src.slice(upcomingStart, dashStart),
     src.slice(sortStart, barStart),
-    'this.api = { HOME_PREFS_KEY, loadHomePrefs, saveHomePrefs, profileCompletionFast, computeHomeLineMeta, sliceHomeUpcoming, sortHomeLineages, searchHomeGlobal };'
+    'this.api = { HOME_PREFS_KEY, loadHomePrefs, saveHomePrefs, profileCompletionFast, computeHomeLineMeta, sliceHomeUpcoming, sortHomeLineages };'
   ].join('\n');
 
   vm.runInContext(code, ctx);
@@ -105,10 +104,6 @@ function loadHomeDashboardModule() {
         model: Record<string, unknown>,
         sortKey?: string
       ) => Array<Record<string, unknown>>;
-      searchHomeGlobal: (
-        rawQuery: string,
-        model?: Record<string, unknown>
-      ) => { total: number; items: Array<Record<string, unknown>> };
     }
   };
 }
@@ -126,9 +121,10 @@ function runTests(): void {
     assert.doesNotThrow(() => new Function(src));
   });
 
-  test('2. CSS & markup Dashboard đạt chuẩn cấu hình mới (stage, global search, grid, content-visibility, SVG sạch)', () => {
+  test('2. CSS & markup Dashboard đạt chuẩn cấu hình mới (stage, không còn thanh search tổng, grid, content-visibility, SVG sạch)', () => {
     assert.match(html, /\.hm-stage\{width:min\(1340px,100%\)/);
-    assert.match(html, /\.hm-global-bar\{/);
+    assert.equal(html.includes('hmGlobalBar'), false);
+    assert.equal(html.includes('hmGlobalSearchInput'), false);
     assert.match(html, /\.hm-lineages-grid\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(min\(100%,292px\),1fr\)\)/);
     assert.match(html, /\.card\{[^}]*content-visibility:auto;contain-intrinsic-size:292px 270px/);
     assert.match(src, /function setAppTheme[^\n]*homeDraw\(\)/);
@@ -277,52 +273,15 @@ function runTests(): void {
     );
   });
 
-  test('6. searchHomeGlobal hỗ trợ không dấu nhiều từ khóa, ưu tiên khớp tên trước và tôn trọng dòng đang khóa', () => {
-    const model = {
-      globalSearchItems: [
-        {
-          lineId: 'l1',
-          lineName: 'Chúc Thánh',
-          id: 'p1',
-          name: 'Thích Minh Hải',
-          displayName: 'HT. Thích Minh Hải',
-          genNum: 1,
-          nameNorm: 'thich minh hai',
-          searchBlob: 'ht thich minh hai chuc thanh quang nam'
-        },
-        {
-          lineId: 'l2',
-          lineName: 'Liễu Quán',
-          id: 'p2',
-          name: 'Thích Tế Minh',
-          displayName: 'Thích Tế Minh',
-          genNum: 2,
-          nameNorm: 'thich te minh',
-          searchBlob: 'thich te minh chua thien mu hue minh hai'
-        },
-        {
-          lineId: 'l2',
-          lineName: 'Liễu Quán',
-          id: 'p3',
-          name: 'Minh Hải',
-          displayName: 'Minh Hải',
-          genNum: 3,
-          nameNorm: 'minh hai',
-          searchBlob: 'minh hai lieu quan'
-        }
-      ]
-    };
-
-    const res = api.searchHomeGlobal('Minh Hải', model);
-    assert.equal(res.total, 3);
-    assert.deepEqual(
-      norm(res.items.map((x) => x.id)),
-      ['p3', 'p1', 'p2']
-    );
-
-    const placeHit = api.searchHomeGlobal('thien mu hue', model);
-    assert.equal(placeHit.total, 1);
-    assert.equal(placeHit.items[0].id, 'p2');
+  test('6. Dashboard không còn thanh tìm kiếm tổng #hmGlobalBar và bắt đầu trực tiếp bằng .hm-hero-grid', () => {
+    const drawStart = src.indexOf('function homeDraw(');
+    const drawEnd = src.indexOf('window.addEventListener(\'resize\',()=>{syncHomeCarouselNav()', drawStart);
+    assert.ok(drawStart >= 0 && drawEnd > drawStart);
+    const drawSlice = src.slice(drawStart, drawEnd);
+    assert.equal(drawSlice.includes('<div class="hm-stage"><div class="hm-hero-grid">'), true);
+    assert.equal(src.includes('renderHomeGlobalSearchBar'), false);
+    assert.equal(src.includes('searchHomeGlobal'), false);
+    assert.equal(src.includes('globalSearchItems'), false);
   });
 
   console.log(`\nTất cả ${passed} test Home Dashboard đều ĐẠT.`);
