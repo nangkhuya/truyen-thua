@@ -160,7 +160,7 @@ function loadI18nTestHarness() {
   const code = [
     src.slice(i18nStart, i18nEnd),
     src.slice(settingsStart, settingsEnd),
-    'this.api = { APP_LANG_KEY, APP_LANGS, getAppLang: () => appLang, setAppLang, applyAppLanguage, translateUiStr, ttUiText, translateTextNode, translateElementAttrs, translateDomSubtree, renderSettingsModal };'
+    'this.api = { APP_LANG_KEY, APP_LANGS, normalizeAppLang, UI_I18N_EN, UI_I18N_ZH_HANT, UI_I18N_ZH_HANS, getAppLang: () => appLang, setAppLang, applyAppLanguage, translateUiStr, ttUiText, translateTextNode, translateElementAttrs, translateDomSubtree, renderSettingsModal };'
   ].join('\n');
 
   vm.runInContext(code, ctx);
@@ -177,11 +177,15 @@ function loadI18nTestHarness() {
     api: ctx.api as {
       APP_LANG_KEY: string;
       APP_LANGS: string[];
-      getAppLang: () => 'vi' | 'en';
+      normalizeAppLang: (raw: string) => 'vi' | 'en' | 'zh-Hant' | 'zh-Hans';
+      UI_I18N_EN: Record<string, string>;
+      UI_I18N_ZH_HANT: Record<string, string>;
+      UI_I18N_ZH_HANS: Record<string, string>;
+      getAppLang: () => 'vi' | 'en' | 'zh-Hant' | 'zh-Hans';
       setAppLang: (lang: string) => void;
       applyAppLanguage: (root?: unknown) => void;
       translateUiStr: (raw: string) => string;
-      ttUiText: (vi: string, en?: string) => string;
+      ttUiText: (vi: string, en?: string, zhHant?: string, zhHans?: string) => string;
       translateTextNode: (node: unknown) => void;
       translateElementAttrs: (el: unknown) => void;
       translateDomSubtree: (root: unknown) => void;
@@ -190,28 +194,40 @@ function loadI18nTestHarness() {
   };
 }
 
-// 1. Default Vietnamese mode & Settings modal language toggle markup
+// 1. Default Vietnamese mode, dictionary parity & Settings modal language toggle markup
 {
   const { html, src, api, settingBody, docRoot, store } = loadI18nTestHarness();
   assert.equal(api.getAppLang(), 'vi');
   assert.equal(docRoot.lang, 'vi');
+  assert.deepEqual([...api.APP_LANGS], ['vi', 'en', 'zh-Hant', 'zh-Hans']);
+  assert.equal(api.normalizeAppLang('zh-TW'), 'zh-Hant');
+  assert.equal(api.normalizeAppLang('classical'), 'zh-Hant');
+  assert.equal(api.normalizeAppLang('zh-CN'), 'zh-Hans');
+  assert.equal(api.normalizeAppLang('zh'), 'zh-Hans');
   assert.match(html, /class="settings-lang-switch" id="settingAppLangToggle"/);
   assert.match(src, /else if\(a==='setAppLang'\)\{setAppLang\(b\.dataset\.lang\)\}/);
   assert.match(src, /function toast\(msg,type\)\{const t=\$\('#toast'\);t\.textContent=typeof ttUiText==='function'\?ttUiText\(msg\):msg;/);
-  assert.match(src, /genMatch=genText\.match\(\/\^\(\?:\(\?:đời\\s\*\(\?:thứ\\s\*\)\?\)\|\(\?:gen\(\?:eration\)\?\\s\*\)\)\?\(\\d\+\)\$\/i\)/);
+  assert.match(src, /genMatch=genText\.match\(\/\^\(\?:\(\?:đời\\s\*\(\?:thứ\\s\*\)\?\)\|\(\?:gen\(\?:eration\)\?\\s\*\)\|\(\?:第\\s\*\)\)\?\(\\d\+\)\(\?:\\s\*\[世代\]\)\?\$\/i\)/);
+
+  // Key parity across EN, Classical/Traditional ZH-Hant, and Simplified ZH-Hans
+  for (const key of Object.keys(api.UI_I18N_EN)) {
+    assert.ok(Object.prototype.hasOwnProperty.call(api.UI_I18N_ZH_HANT, key), `UI_I18N_ZH_HANT thiếu khóa: ${key}`);
+    assert.ok(Object.prototype.hasOwnProperty.call(api.UI_I18N_ZH_HANS, key), `UI_I18N_ZH_HANS thiếu khóa: ${key}`);
+  }
 
   api.renderSettingsModal();
   assert.ok(settingBody.innerHTML.includes('id="settingAppLangToggle"'));
   assert.ok(settingBody.innerHTML.includes('id="settingLangViBtn" class="settings-lang-btn is-active" data-a="setAppLang" data-lang="vi" aria-pressed="true"'));
   assert.ok(settingBody.innerHTML.includes('id="settingLangEnBtn" class="settings-lang-btn" data-a="setAppLang" data-lang="en" aria-pressed="false"'));
+  assert.ok(settingBody.innerHTML.includes('id="settingLangZhHantBtn" class="settings-lang-btn" data-a="setAppLang" data-lang="zh-Hant" aria-pressed="false"'));
+  assert.ok(settingBody.innerHTML.includes('id="settingLangZhHansBtn" class="settings-lang-btn" data-a="setAppLang" data-lang="zh-Hans" aria-pressed="false"'));
   assert.equal(store.get(api.APP_LANG_KEY), undefined);
 }
 
-// 2. Switching to English updates state, persistence, translations, Settings modal, and restores cleanly to Vietnamese
+// 2. Switching across vi -> en -> zh-Hant -> zh-Hans -> vi updates state, persistence, translations, and restores cleanly
 {
   const { api, settingBody, docRoot, documentStub, store, toastLog, createStubNode } = loadI18nTestHarness();
 
-  // Build mini DOM tree inside docBody with both UI chrome and protected user data
   const uiButton = createStubNode('BUTTON');
   uiButton.setAttribute('title', 'Giao diện Mặc định · nhấn để chuyển sang old');
   uiButton.setAttribute('aria-label', 'Cài đặt');
@@ -228,7 +244,7 @@ function loadI18nTestHarness() {
 
   const langBtn = createStubNode('BUTTON');
   langBtn._classList.add('settings-lang-btn');
-  const langBtnText = { nodeType: 3, nodeValue: 'Tiếng Việt', parentElement: langBtn };
+  const langBtnText = { nodeType: 3, nodeValue: '繁體・文言', parentElement: langBtn };
   langBtn.childNodes.push(langBtnText);
 
   const mainContainer = createStubNode('DIV');
@@ -242,36 +258,74 @@ function loadI18nTestHarness() {
   assert.equal(documentStub.title, 'Monastic Lineage Studio');
   assert.equal(toastLog.at(-1), 'Interface language switched to English');
 
-  // Re-render Settings modal in English
   api.renderSettingsModal();
   assert.ok(settingBody.innerHTML.includes('Interface Language / Ngôn ngữ'));
-  assert.ok(settingBody.innerHTML.includes('id="settingLangViBtn" class="settings-lang-btn" data-a="setAppLang" data-lang="vi" aria-pressed="false"'));
   assert.ok(settingBody.innerHTML.includes('id="settingLangEnBtn" class="settings-lang-btn is-active" data-a="setAppLang" data-lang="en" aria-pressed="true"'));
 
-  // Translate DOM subtree
   api.applyAppLanguage(mainContainer);
   assert.equal(uiButtonText.nodeValue, 'Settings');
   assert.equal(uiButton.getAttribute('title'), 'Theme: Default · click to switch to old');
   assert.equal(uiButton.getAttribute('aria-label'), 'Settings');
   assert.equal(searchInput.getAttribute('placeholder'), 'Search names, temples, hermitages, hometowns, countries…');
-  // Protected user data & language button text must remain unchanged
   assert.equal(userProfileText.nodeValue, 'Thích Minh Tâm');
-  assert.equal(langBtnText.nodeValue, 'Tiếng Việt');
+  assert.equal(langBtnText.nodeValue, '繁體・文言');
 
-  // Dynamic update to an already-tracked element attribute & text node while in English must NOT revert to stale value
+  // Switch directly from English -> Classical / Traditional Chinese (zh-Hant)
+  api.setAppLang('zh-Hant');
+  assert.equal(api.getAppLang(), 'zh-Hant');
+  assert.equal(store.get(api.APP_LANG_KEY), 'zh-Hant');
+  assert.equal(docRoot.lang, 'zh-Hant');
+  assert.equal(documentStub.title, '宗門傳承錄');
+  assert.equal(toastLog.at(-1), '介面語言已切換為繁體・文言');
+
+  api.renderSettingsModal();
+  assert.ok(settingBody.innerHTML.includes('介面語言 / Language'));
+  assert.ok(settingBody.innerHTML.includes('id="settingLangZhHantBtn" class="settings-lang-btn is-active" data-a="setAppLang" data-lang="zh-Hant" aria-pressed="true"'));
+
+  api.applyAppLanguage(mainContainer);
+  assert.equal(uiButtonText.nodeValue, '系統設置');
+  assert.equal(uiButton.getAttribute('aria-label'), '系統設置');
+  assert.equal(uiButton.getAttribute('title'), '版面：默認 · 點擊切換至 old');
+  assert.equal(searchInput.getAttribute('placeholder'), '檢尋法名、寺院、靜室、籍貫、國別…');
+  assert.equal(userProfileText.nodeValue, 'Thích Minh Tâm');
+  assert.equal(langBtnText.nodeValue, '繁體・文言');
+
+  assert.equal(api.translateUiStr('Đời thứ 4'), '第4世');
+  assert.equal(api.translateUiStr('12 vị · 5 đời'), '12 位 · 5 世');
+  assert.equal(api.translateUiStr('Ẩn 8 mục'), '隱去 8 條');
+  assert.equal(api.translateUiStr('Đâm chồi'), '萌芽宗圖');
+
+  // Switch directly from zh-Hant -> Simplified Chinese (zh-Hans)
+  api.setAppLang('zh-Hans');
+  assert.equal(api.getAppLang(), 'zh-Hans');
+  assert.equal(store.get(api.APP_LANG_KEY), 'zh-Hans');
+  assert.equal(docRoot.lang, 'zh-Hans');
+  assert.equal(documentStub.title, '宗门传承录');
+  assert.equal(toastLog.at(-1), '界面语言已切换为简体中文');
+
+  api.renderSettingsModal();
+  assert.ok(settingBody.innerHTML.includes('界面语言 / Language'));
+  assert.ok(settingBody.innerHTML.includes('id="settingLangZhHansBtn" class="settings-lang-btn is-active" data-a="setAppLang" data-lang="zh-Hans" aria-pressed="true"'));
+
+  api.applyAppLanguage(mainContainer);
+  assert.equal(uiButtonText.nodeValue, '设置');
+  assert.equal(uiButton.getAttribute('aria-label'), '设置');
+  assert.equal(uiButton.getAttribute('title'), '主题：默认 · 点击切换至 old');
+  assert.equal(searchInput.getAttribute('placeholder'), '搜索法名、寺院、静室、籍贯、国家…');
+
+  assert.equal(api.translateUiStr('Đời thứ 4'), '第4世');
+  assert.equal(api.translateUiStr('12 vị · 5 đời'), '12 位 · 5 世');
+  assert.equal(api.translateUiStr('Ẩn 8 mục'), '隐藏 8 项');
+  assert.equal(api.translateUiStr('Đâm chồi'), '萌芽宗谱树');
+
+  // Dynamic update to an already-tracked element attribute & text node while in zh-Hans
   uiButton.setAttribute('title', 'Giao diện old · nhấn để chuyển sang mint');
   api.translateElementAttrs(uiButton);
-  assert.equal(uiButton.getAttribute('title'), 'Theme: old · click to switch to mint');
+  assert.equal(uiButton.getAttribute('title'), '主题：old · 点击切换至 mint');
 
   uiButtonText.nodeValue = 'Đang lưu…';
   api.translateTextNode(uiButtonText);
-  assert.equal(uiButtonText.nodeValue, 'Saving…');
-
-  // Dynamic string patterns
-  assert.equal(api.translateUiStr('Đời thứ 4'), 'Gen 4');
-  assert.equal(api.translateUiStr('12 vị · 5 đời'), '12 members · 5 gens');
-  assert.equal(api.translateUiStr('Đã bật Hướng dẫn tạo mới'), 'New Lineage Guide enabled');
-  assert.equal(api.translateUiStr('Ẩn 8 mục'), 'Hide 8 items');
+  assert.equal(uiButtonText.nodeValue, '正在保存…');
 
   // Switch back to Vietnamese
   api.setAppLang('vi');
@@ -288,13 +342,16 @@ function loadI18nTestHarness() {
   assert.equal(userProfileText.nodeValue, 'Thích Minh Tâm');
 }
 
-// 3. Generation parser accepts both Vietnamese and English formats
+// 3. Generation parser accepts Vietnamese, English, and Chinese formats
 {
-  const genRegex = /^(?:(?:đời\s*(?:thứ\s*)?)|(?:gen(?:eration)?\s*))?(\d+)$/i;
+  const genRegex = /^(?:(?:đời\s*(?:thứ\s*)?)|(?:gen(?:eration)?\s*)|(?:第\s*))?(\d+)(?:\s*[世代])?$/i;
   assert.equal('Đời thứ 3'.match(genRegex)?.[1], '3');
   assert.equal('đời 5'.match(genRegex)?.[1], '5');
   assert.equal('Gen 4'.match(genRegex)?.[1], '4');
   assert.equal('Generation 12'.match(genRegex)?.[1], '12');
+  assert.equal('第3世'.match(genRegex)?.[1], '3');
+  assert.equal('第 12 代'.match(genRegex)?.[1], '12');
+  assert.equal('5世'.match(genRegex)?.[1], '5');
   assert.equal('7'.match(genRegex)?.[1], '7');
   assert.equal('không hợp lệ'.match(genRegex), null);
 }

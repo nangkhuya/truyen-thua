@@ -2036,8 +2036,8 @@ body.home button.theme-picker-btn{font-size:12.5px}
 .settings-inline-note{font-size:11.5px;color:var(--mute);margin-top:8px;line-height:1.45;padding:7px 9px;border-radius:7px;border:1px dashed var(--line);background:color-mix(in srgb,var(--card) 80%,transparent)}
 .settings-lang-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .settings-lang-copy{display:grid;gap:3px;min-width:200px;flex:1 1 240px}
-.settings-lang-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:9px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card));flex:none}
-.settings-lang-btn{border:0;background:transparent;color:var(--mute);padding:6px 13px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.25;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+.settings-lang-switch{display:inline-flex;align-items:center;flex-wrap:wrap;gap:3px;padding:3px;border-radius:9px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card));flex:none;max-width:100%}
+.settings-lang-btn{border:0;background:transparent;color:var(--mute);padding:6px 11px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.25;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
 .settings-lang-btn:hover{color:var(--ink)}
 .settings-lang-btn.is-active{background:var(--moss);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14)}
 .guide-az-hero{border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:11px;padding:13px;background:color-mix(in srgb,var(--gold) 7%,var(--card));display:grid;gap:10px}
@@ -5310,16 +5310,25 @@ function syncAppTheme(){document.body.classList.remove('paper-mode');document.bo
 function setAppTheme(nextTheme){appTheme=APP_THEMES.includes(nextTheme)?nextTheme:'default';try{localStorage.setItem(APP_THEME_KEY,appTheme);localStorage.removeItem('truyenthua-paper-ink-theme')}catch(e){}syncAppTheme();if(visualizationMode==='graph3d'&&graph3dState.bgMode==='theme')refreshGraph3DStyles();if(typeof bumpHomeDataRev==='function'){bumpHomeDataRev();if(document.body.classList.contains('home')&&typeof homeDraw==='function')homeDraw()}}
 syncAppTheme();
 const APP_LANG_KEY='truyenthua-app-lang';
-const APP_LANGS=['vi','en'];
+const APP_LANGS=['vi','en','zh-Hant','zh-Hans'];
+function normalizeAppLang(raw){
+  const v=String(raw||'').trim().toLowerCase();
+  if(v==='en'||v==='en-us'||v==='en-gb')return 'en';
+  if(v==='zh-hant'||v==='zh-tw'||v==='zh-hk'||v==='zh-mo'||v==='classical'||v==='hant')return 'zh-Hant';
+  if(v==='zh-hans'||v==='zh-cn'||v==='zh-sg'||v==='zh'||v==='hans')return 'zh-Hans';
+  return 'vi';
+}
 let appLang='vi';
 try{
   const hydLang=typeof window!=='undefined'&&window.__TT_HYDRATED&&Object.prototype.hasOwnProperty.call(window.__TT_HYDRATED,APP_LANG_KEY)?window.__TT_HYDRATED[APP_LANG_KEY]:null;
   const storedLang=hydLang||localStorage.getItem(APP_LANG_KEY);
-  if(APP_LANGS.includes(storedLang))appLang=storedLang;
+  if(storedLang)appLang=normalizeAppLang(storedLang);
 }catch(e){}
 try{if(typeof document!=='undefined'&&document.documentElement)document.documentElement.lang=appLang}catch(e){}
 const _i18nOrigText=typeof WeakMap!=='undefined'?new WeakMap():null;
 const _i18nOrigAttrs=typeof WeakMap!=='undefined'?new WeakMap():null;
+const _i18nLastText=typeof WeakMap!=='undefined'?new WeakMap():null;
+const _i18nLastAttrs=typeof WeakMap!=='undefined'?new WeakMap():null;
 let _i18nObserver=null,_i18nPendingRoots=new Set(),_i18nRaf=0;
 const UI_I18N_EN={
   'Truyền thừa tông môn':'Monastic Lineage Studio',
@@ -5898,16 +5907,1222 @@ const UI_I18N_EN={
   'Không thể xử lý mật khẩu':'Could not process password',
   'Đang lưu…':'Saving…'
 };
+const UI_I18N_ZH_HANT={
+  'Truyền thừa tông môn':'宗門傳承錄',
+  'TRUYỀN THỪA TÔNG MÔN':'宗門傳承',
+  'Công cụ biên tập':'編修軒閣',
+  'Mở thanh công cụ bên trái':'啟左欄工具列',
+  'Đóng thanh công cụ bên trái':'闔左欄工具列',
+  'Các dòng truyền thừa':'諸宗法脈',
+  'Quay lại các dòng truyền thừa':'返諸宗法脈',
+  'Tìm kiếm':'檢索',
+  'Đóng tìm kiếm':'闔檢索欄',
+  'Tìm tên, chùa, tịnh thất, quê quán, quốc gia…':'檢尋法名、寺院、靜室、籍貫、國別…',
+  'Tìm trong danh mục Chùa…':'於寺院錄中檢索…',
+  'Tìm trong danh mục Tịnh thất…':'於靜室錄中檢索…',
+  'Tìm trong danh mục Quê quán…':'於籍貫錄中檢索…',
+  'Tạo mới nhanh':'速建新錄',
+  'Thêm thành viên':'增入法眷',
+  'Thêm thông tin':'增補宗志',
+  'Thêm ghi chú':'增錄劄記',
+  'Tiện ích nhanh':'常用儀器',
+  'Mở tiện ích nhanh':'啟常用儀器',
+  'Hướng dẫn':'凡例指南',
+  'Hướng dẫn sử dụng':'使用凡例',
+  'Giao diện':'版面風貌',
+  'Đổi giao diện':'切換版面',
+  'Đổi giao diện (Mặc định / old / mint / clean)':'切換版面（素淨默認 / old / mint / clean）',
+  'Mặc định':'默認',
+  'Thông báo':'存檔警訊',
+  'Thông báo lưu trữ & sao lưu':'存儲與備份警訊',
+  'Thông báo lưu trữ và sao lưu':'存儲暨備份警訊',
+  'Cài đặt':'系統設置',
+  'Cài đặt & lịch sao lưu':'設置暨定期備份',
+  'Cài đặt và lịch sao lưu':'設置暨定期備份',
+  'Từ điển Hán Việt':'漢越辭典',
+  'Từ điển & chuyển đổi Hán Việt ↔ Hán cổ / Hán kim / Pinyin':'漢越音 ↔ 繁體古字／簡體今字／拼音轉換',
+  'Công cụ cây truyền thừa':'宗圖編校器具',
+  'Lưu & sao lưu':'存檔備份',
+  'Lưu và sao lưu':'存檔暨備份',
+  'Tùy chọn lưu':'存檔選項',
+  'Tải file JSON sao lưu':'下載 JSON 備份檔',
+  'Sao lưu lên Google Drive':'備份至 Google Drive',
+  'Xuất cây / In':'匯出宗圖／列印',
+  'Thu phóng cây':'宗圖縮放',
+  'Phóng to':'放大',
+  'Thu nhỏ':'縮小',
+  'Thu phóng hiện tại, bấm để đặt lại 100%':'現行比例，點擊復歸百一',
+  'Đặt lại 100%':'復歸 100%',
+  'Vừa khung':'適配視窗',
+  'Căn vừa khung hình':'適配視圖框',
+  'Tìm công cụ…':'尋器…',
+  'Tìm nhanh công cụ trong thanh bên':'於左欄速尋器具',
+  'Xóa tìm kiếm công cụ':'清除尋器字詞',
+  'Nhóm tính năng':'功能分部',
+  'Ghi chú và Tra cứu':'劄記暨考索',
+  'Ghi chú':'劄記',
+  'Tra cứu':'考索',
+  'Thông tin':'宗門志略',
+  'Tra quan hệ hai vị':'辨二師法緣',
+  'Kiểm tra hồ sơ':'勘校卷宗',
+  'Niên biểu':'編年紀要',
+  'Ngày giỗ & sinh nhật':'忌辰暨壽誕',
+  'Tham khảo':'曆法參稽',
+  'Ẩn/hiện tiến độ':'隱現修訂進度',
+  'Ẩn/hiện nguồn':'隱現引據出處',
+  'Đang ẩn tiến độ · nhấn để hiện tiến độ hoàn thành hồ sơ':'進度條已隱 · 點擊顯示卷宗完備度',
+  'Đang hiện tiến độ · nhấn để ẩn tiến độ hoàn thành hồ sơ':'進度條已顯 · 點擊隱藏卷宗完備度',
+  'Ẩn hoặc hiện dẫn chứng đã gắn cho thông tin':'隱現各條所附文獻引據',
+  'Đang hiện nguồn · nhấn để ẩn dẫn chứng':'引據已顯 · 點擊隱去',
+  'Đang ẩn nguồn · nhấn để hiện dẫn chứng':'引據已隱 · 點擊顯示',
+  'Sơ đồ và Trực quan':'宗圖暨諸般視圖',
+  'Sơ đồ':'宗圖',
+  'Trực quan':'視圖',
+  'Thu gọn nhánh':'斂合支脈',
+  'Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn':'斂合或展閱所選尊宿之門下法裔',
+  'Thu gọn đời':'斂合世系',
+  'Mở tất cả nhánh':'盡展諸脈',
+  'Mở toàn bộ các nhánh và khoảng đời đang thu gọn':'盡展一切所斂支脈暨世數區段',
+  'Tô màu cây theo':'宗圖設色依',
+  'Nhánh (tự động)':'依支脈（自動）',
+  'Nhánh (mặc định)':'依支脈（默認）',
+  'Đời':'世系',
+  'Chùa':'寺院',
+  'Kiểu nối nhánh':'枝脈連線式',
+  'Vuông bo góc':'方折圓角',
+  'Cong mềm':'柔曲流暢',
+  'Tự động phân loại nhánh':'自動分判支脈',
+  'Bảng màu sơ đồ…':'宗圖色譜…',
+  'Dạng cây':'宗圖形制',
+  'Cây đứng':'豎式宗圖',
+  'Cây ngang':'橫式宗圖',
+  'Đâm chồi':'萌芽宗圖',
+  'Cây đâm chồi':'萌芽宗圖',
+  'Dải thời gian':'年譜長卷',
+  'Bản đồ lan tỏa':'傳法輿圖',
+  '3D':'立體法界',
+  'Danh mục':'典籍目錄',
+  'Bảng thành viên':'法眷名錄表',
+  'Danh mục Chùa':'寺院錄',
+  'Danh mục Tịnh thất / Niệm Phật Đường':'靜室／念佛堂錄',
+  'Danh mục Quê Quán':'籍貫錄',
+  'Danh sách cộng trú':'常住僧眾錄',
+  'Danh sách trụ trì':'歷代住持錄',
+  'Trình chiếu':'宣講展演',
+  'Trình chiếu sơ đồ cây':'展演宗圖法脈',
+  'Dữ liệu và Vừa sửa':'典籍暨近修',
+  'Dữ liệu':'典籍',
+  'Vừa sửa':'近修',
+  'Xuất cây':'匯出宗圖',
+  'Mời tham gia':'延請協修',
+  'Chia sẻ dòng':'分享法脈',
+  'Nhân đôi dòng':'複寫宗脈',
+  'Tạo bản sao của dòng đang mở':'據現行宗脈另立副本',
+  'Sao lưu / Nạp':'備份／匯入',
+  'Sao lưu Google Drive':'Google Drive 備份',
+  'So sánh / Gộp JSON':'對校／合併 JSON',
+  'Nhập dòng JSON':'匯入 JSON 宗脈',
+  'Thao tác gần nhất':'近時修訂紀錄',
+  'Xóa':'刪去',
+  'Không tìm thấy công cụ khớp từ khóa.':'未覓得相合器具。',
+  'Chưa chọn vị trên sơ đồ':'尚未擇定圖上尊宿',
+  'Mạch truyền':'法脈源流',
+  'Tắt mạch truyền':'息顯法脈',
+  'Tắt làm nổi mạch truyền':'息顯法脈源流脈絡',
+  'Làm nổi đường truyền từ Tổ đầu dòng đến vị đang chọn':'標舉自開山祖師至所選尊宿之法脈',
+  'Chọn một vị trên cây để làm nổi mạch truyền':'擇圖上一位尊宿以標舉法脈',
+  'Thu gọn cùng đời':'斂合諸同輩',
+  'Hiện cùng đời':'復顯諸同輩',
+  'Chọn một vị để thu gọn các thành viên cùng đời':'擇一位以斂合同世諸師',
+  'Thu gọn các thành viên cùng đời với vị đang chọn':'斂合與所選尊宿同世諸師',
+  'Đang thu gọn thành viên cùng đời · nhấn để hiện lại':'已斂合同世諸師 · 點擊復顯',
+  'Toàn cảnh · kéo để di chuyển':'全圖俯瞰 · 拖曳移視',
+  'Thu gọn mini map':'斂合縮略圖',
+  'Ẩn mini map':'隱縮略圖',
+  'Hiện mini map':'顯縮略圖',
+  'Mini map':'縮略圖',
+  'Chú giải sơ đồ':'宗圖凡例',
+  'Chú giải ký hiệu sơ đồ':'宗圖符號凡例',
+  'Thu gọn chú giải':'斂合凡例',
+  'Mở rộng chú giải':'展開凡例',
+  'Ẩn chú giải':'隱去凡例',
+  'Hiện chú giải':'顯示凡例',
+  'Chú giải':'凡例',
+  'Tăng':'比丘僧',
+  '· nền đậm, viền liền':'· 濃底實框',
+  'Ni':'比丘尼',
+  '· nền nhạt, viền đứt':'· 淡底虛框',
+  'Đại đệ tử':'首座弟子',
+  'Đệ tử kế thế':'嗣法弟子',
+  'Mở rộng Pháp mạch':'弘法支脈',
+  'Nét đứt · quan hệ Y Chỉ Sư':'虛線 · 依止師緣',
+  'Đứt quãng · đời hoặc nhánh bị ẩn':'斷線 · 世系或支脈已隱',
+  'Góp ý công cụ tại:':'賜教垂詢處：',
+  'Giới thiệu nhanh về ứng dụng':'本典器具簡介',
+  'About Me':'關於作者',
+  'Bộ lọc':'篩選',
+  'Lọc nâng cao':'精細篩選',
+  'Mở rộng thanh lọc nhanh':'展開速篩欄',
+  'Mở rộng bộ lọc và thống kê':'展開篩選暨統計欄',
+  'Thu gọn bộ lọc và thống kê':'斂合篩選暨統計欄',
+  'Mở rộng lọc nâng cao':'展開精細篩選欄',
+  'Thu gọn lọc nâng cao':'斂合精細篩選欄',
+  'Ghim mở lọc nâng cao':'常駐精細篩選欄',
+  'Từ đời':'自世',
+  'Đến đời':'至世',
+  'Đầu dòng':'開山首世',
+  'Cuối dòng':'末傳極世',
+  'Từ nhánh':'自支脈',
+  'Toàn bộ cây':'通觀全圖',
+  'VÀ':'且',
+  'HOẶC':'或',
+  'Đảo lọc':'反選',
+  'Giữ Tổ':'留祖師',
+  'Chỉ khớp':'僅取合選',
+  '+Hậu duệ':'＋門下裔嗣',
+  'Xem bảng':'表列覽閱',
+  'Sao chép':'謄錄',
+  'Lưu mẫu':'存為篩式',
+  'Bỏ lọc':'罷篩選',
+  'Tất cả':'悉覽',
+  'Cơ bản':'要略',
+  'Tu học & Địa điểm':'修學暨駐錫地',
+  'Niên đại & Tư liệu':'年代暨文獻',
+  'Lưu':'保存',
+  'Hủy':'取消',
+  'Từ khóa tự do':'任意檢詞',
+  'Pháp danh, thế danh, hiệu, chùa, ghi chú…':'法名、俗諱、別號、寺院、劄記…',
+  'Đời (đơn hoặc từ – đến)':'世數（單世或區間）',
+  'Đến… (đơn)':'至…（單世）',
+  'Giới tính':'僧俗類屬',
+  'Cư sĩ / Khác':'居士／餘眾',
+  'Chưa ghi':'闕載',
+  'Tình trạng':'世壽狀態',
+  'Còn trụ thế':'尚住世',
+  'Đã viên tịch':'已圓寂',
+  'Giới phẩm':'戒品',
+  'Học vị':'學位',
+  'Nhánh truyền thừa':'傳承支脈',
+  'Tông phái / chùa':'宗派／寺院',
+  'Vai trò & kế thừa':'職司暨承繼',
+  'Trụ trì / Viện chủ':'住持／院主',
+  'Khai sơn':'開山祖',
+  'Đại đệ tử / Kế thế / Mở rộng':'首座／嗣法／弘法',
+  'Có đệ tử':'有門徒',
+  'Chưa có đệ tử':'尚無門徒',
+  'Có liên kết phụ (Y chỉ / Truyền pháp…)':'兼載旁緣（依止／傳法…）',
+  'Sự kiện đời tu':'修道行歷',
+  'Có ít nhất 1 sự kiện':'至少載一事蹟',
+  'Chưa ghi sự kiện':'未載行歷',
+  'Quốc gia':'國別',
+  'Tỉnh / địa điểm hành chính':'省府／地名',
+  'Năm sinh (từ – đến)':'生年（起迄）',
+  'Năm viên tịch (từ – đến)':'圓寂年（起迄）',
+  'Từ năm':'自某年',
+  'Đến năm':'至某年',
+  'Độ tin cậy tư liệu':'史料信度',
+  'Đã có tư liệu':'確有典據',
+  'Theo truyền thuyết, chưa kiểm chứng':'口傳待考',
+  'Chưa đánh giá':'未評定',
+  'Mức độ hồ sơ':'卷宗完備度',
+  'Đầy đủ (≥ 80%)':'完備（≥ 80%）',
+  'Trung bình (45–79%)':'尚可（45–79%）',
+  'Cần bổ sung (< 45%)':'待補闕（< 45%）',
+  'Thiếu năm sinh':'闕生年',
+  'Thiếu nguồn tư liệu':'闕典據出處',
+  'Có điểm cần rà soát':'有待勘校處',
+  'Ảnh & tư liệu':'真容暨文獻',
+  'Có ảnh chân dung':'載有真容',
+  'Chưa có ảnh':'未載真容',
+  'Có dẫn chứng cấu trúc':'載有明細引據',
+  'Có ghi chú / cống hiến':'載有劄記／功德',
+  'Tất cả quốc gia':'諸國悉覽',
+  'Tất cả giới phẩm':'諸戒品',
+  'Tất cả học vị':'諸學位',
+  'Tất cả nhánh':'諸支脈',
+  'Tất cả tông phái / chùa':'諸宗派／寺院',
+  'Tất cả địa điểm hành chính':'諸地界悉覽',
+  '← Trước':'← 前位',
+  'Tiếp →':'次位 →',
+  'Thoát · Esc':'退出 · Esc',
+  'Đóng':'關閉',
+  'Đóng (Esc)':'關閉 (Esc)',
+  'Cài đặt & Kế hoạch sao lưu':'設置暨定期備份方略',
+  'Thiết lập lịch sao lưu định kỳ theo ngày/tuần/tháng và tùy chỉnh hiển thị toàn ứng dụng.':'訂定按日、週、月備份之期程，並調校全圖諸般顯示體例。',
+  'Hướng dẫn thao tác':'操作引導',
+  'Hướng dẫn tạo mới':'新創宗脈引導',
+  'Tự động hiện mũi tên & chỉ dẫn từng bước khi tạo dòng truyền thừa mới (chế độ mặc định: Bật).':'凡新立宗脈，自動示以矢號暨次第指引（默認開啟）。',
+  '▶ Bắt đầu hướng dẫn A–Z':'▶ 啟全篇指引',
+  'Kế hoạch sao lưu định kỳ':'定期備份方略',
+  'Chu kỳ nhắc tải .json':'提醒下載 .json 週期',
+  'Hằng ngày':'每日',
+  'Hằng tuần (khuyên dùng)':'每週（宜用）',
+  'Hằng tháng':'每月',
+  'Không nhắc':'免於提醒',
+  'Ngày trong tuần':'星期幾',
+  'Chủ nhật':'星期日',
+  'Thứ hai':'星期一',
+  'Thứ Hai':'星期一',
+  'Thứ ba':'星期二',
+  'Thứ Ba':'星期二',
+  'Thứ tư':'星期三',
+  'Thứ Tư':'星期三',
+  'Thứ năm':'星期四',
+  'Thứ Năm':'星期四',
+  'Thứ sáu':'星期五',
+  'Thứ Sáu':'星期五',
+  'Thứ bảy':'星期六',
+  'Thứ Bảy':'星期六',
+  'Ngày trong tháng':'每月何日',
+  'Chu kỳ tự tạo điểm khôi phục ngầm':'自動靜默立復原點週期',
+  'Mỗi 15 phút':'每十五分',
+  'Mỗi 30 phút':'每半時辰（三十分）',
+  'Mỗi 1 giờ':'每一小時',
+  'Mỗi 3 giờ':'每三小時',
+  'Tự tạo điểm khôi phục khi đến kỳ':'屆期自動立復原點',
+  'Nhắc chuông tải file .json ngoài máy':'鳴鐘提醒下載外存 .json 檔',
+  'Tự sao lưu ngầm khi có thay đổi':'遇有修訂即自動靜默存檔',
+  'Chưa từng tải .json':'尚未下載 .json',
+  'Chưa có':'尚無',
+  'Tải .json gần nhất:':'近次下載 .json：',
+  '· Điểm khôi phục gần nhất:':'· 近次復原點：',
+  '· Kỳ tới:':'· 下期：',
+  '· Gửi Drive gần nhất:':'· 近次 Drive 存檔：',
+  'Tải file .json ngay':'即刻下載 .json',
+  'Sao lưu Google Drive…':'Google Drive 備份…',
+  'Tạo điểm khôi phục':'立復原點',
+  'Điểm khôi phục…':'歷次復原點…',
+  'Đã lưu bền':'已獲持久存儲權',
+  'Yêu cầu lưu bền':'請求持久存儲權',
+  'Giao diện & Sơ đồ cây':'版面暨宗圖體例',
+  'Giao diện ứng dụng':'應用版面風貌',
+  'old (ấm áp, dịu mắt)':'old（溫潤古紙）',
+  'mint (thanh nhã, dịu mắt)':'mint（清雅青竹）',
+  'clean (tối giản, nhẹ mượt)':'clean（素簡明淨）',
+  'Kiểu nối nhánh sơ đồ':'宗圖枝脈連線式',
+  'Kích thước thẻ thành viên':'尊宿圖牌尺寸',
+  'Tự động theo zoom':'隨縮放自動',
+  'Gọn':'簡約',
+  'Có ảnh':'連真容',
+  'Chi tiết':'詳備',
+  'Gom nhóm đệ tử khi vượt':'門徒逾數則合群斂納',
+  'Ghim mốc đời bên trái':'左欄釘固世數標',
+  'Hiện chú giải ký hiệu':'顯示符號凡例',
+  'Hiện mini map toàn cảnh':'顯示全圖縮略圖',
+  'Mở sẵn thanh Bộ lọc đáy':'常啟底部篩選欄',
+  'Mở sẵn thanh Lọc nâng cao đáy':'常啟底部精細篩選欄',
+  'Hiện nguồn dẫn chứng':'顯示文獻引據',
+  'Bảng màu nhánh & đời…':'支脈暨世系色譜…',
+  'Ảnh, Dung lượng & Bảo mật':'真容、容量暨保密',
+  'Mức nén ảnh chân dung mới':'新入真容壓縮規格',
+  '128 px · nhỏ nhẹ nhất':'128 px · 至輕至簡',
+  '160 px · cân bằng (mặc định)':'160 px · 均衡（默認）',
+  '240 px · rõ nét hơn':'240 px · 較為清晰',
+  'Tối ưu ảnh dòng này':'優化本宗圖像',
+  'Đặt mật khẩu dòng…':'設定本宗密鑰…',
+  'Đổi / gỡ mật khẩu…':'更易／解除密鑰…',
+  'Mở khóa mật khẩu…':'輸鑰啟封…',
+  'Kiểm tra dung lượng & dọn cache…':'檢視容量暨清理暫存…',
+  'Tổng quan truyền thừa':'宗門傳承總覽',
+  'Độ đầy đủ hồ sơ':'卷宗完備度',
+  'Dòng truyền thừa':'傳承宗脈',
+  'Hồ sơ thành viên':'法眷卷宗',
+  'Chùa · Tịnh thất':'寺院 · 靜室',
+  'Sao lưu JSON':'JSON 備份',
+  'Đang quản lý':'現行輯錄',
+  'Chưa có dòng':'尚無宗脈',
+  'Chưa có hồ sơ':'尚無卷宗',
+  'Dòng đang mở':'已啟封之宗脈',
+  'Tiếp tục gần đây':'近修續覽',
+  'Chưa có thao tác':'尚無修訂紀錄',
+  'Khôi phục / Nhập JSON':'復原／匯入 JSON',
+  'Ghi chú gần đây':'近時劄記',
+  '+ Ghi chú':'＋劄記',
+  '+ Tạo ghi chú':'＋新立劄記',
+  'Nhắc':'備忘提點',
+  'Chưa có nội dung':'尚無文辭',
+  'Chưa có ghi chú nào ở các dòng đang mở.':'已啟諸宗中尚無劄記。',
+  'Sự kiện sắp tới':'近期行事',
+  'Húy kỵ':'忌辰',
+  'Sinh nhật':'壽誕',
+  'Nhắc · Mốc':'備忘 · 碑記',
+  'An toàn dữ liệu & Rà soát':'典籍安全暨勘校',
+  'An toàn':'穩妥',
+  'Chi tiết ›':'詳覽 ›',
+  'Sao lưu & Đồng bộ':'備份暨同步',
+  'Toàn vẹn & Rà soát':'完整暨勘校',
+  'Ổn định':'安穩無虞',
+  'Đã kết nối Drive':'Drive 已連綴',
+  'Drive sẵn sàng':'Drive 就緒',
+  'Chưa tải .json':'尚未下載 .json',
+  'Đến hạn sao lưu':'已屆備份期',
+  'Cần kết nối lại':'須重連 Drive',
+  'Lỗi lưu cục bộ':'本機存儲異常',
+  'Tải .json ngay':'即刻下載 .json',
+  'Sao lưu Drive':'備份至 Drive',
+  'Kết nối Drive':'連綴 Drive',
+  'Cài đặt Drive':'Drive 設置',
+  'Lưu trữ & khôi phục':'存儲暨復原',
+  'Xem & xử lý':'閱覽並治',
+  'Xem lưu trữ':'檢視存儲',
+  'Tạo dòng truyền thừa mới':'於此新立傳承宗脈',
+  '+ Tạo mới':'＋新立宗脈',
+  'Băng chuyền':'畫卷列覽',
+  'Lưới':'方格並陳',
+  'Gần đây':'近修',
+  'Số thành viên':'人數多寡',
+  'Tên A–Z':'名序排列',
+  'Cần rà soát':'待勘校',
+  'Lọc dòng…':'篩選宗脈…',
+  'Hiện tất cả':'悉數顯現',
+  'Không có dòng truyền thừa nào khớp từ khóa lọc.':'未有相合之宗脈。',
+  'Chưa có thành viên':'尚無法眷',
+  'Mở khóa':'啟封',
+  'Đã mở':'已啟',
+  'Sửa':'修訂',
+  'Chia sẻ':'傳布',
+  'Nhân đôi':'複寫',
+  'Đặt mật khẩu':'設密鑰',
+  'Đổi / Gỡ mật khẩu':'改／除密鑰',
+  'Khóa':'緘封',
+  'Sao lưu dữ liệu':'典籍備份暨匯入',
+  'Sao lưu & Xuất':'備份暨匯出',
+  'Tải file .json':'下載 .json 檔',
+  'Tải file .md':'下載 .md 文檔',
+  'Lưu / chia sẻ tệp sao lưu':'存檔／分發備份檔',
+  'Nạp dữ liệu':'匯入典籍',
+  'Chọn file…':'擇取檔案…',
+  'Mẫu tông môn (Học cách nhập liệu)':'宗門範例（錄入式樣）',
+  'Tải mẫu .json':'下載範例 .json',
+  'Xem trong khung JSON':'於 JSON 框閱覽',
+  'Công cụ & Khôi phục':'器具暨復原',
+  'Điểm khôi phục / lịch sử':'復原點／沿革',
+  'Dọn dữ liệu share cũ':'清理舊分享暫存',
+  'Dữ liệu mẫu':'載入範例典籍',
+  'Bảng màu sơ đồ':'宗圖色譜',
+  'Theo nhánh':'依支脈',
+  'Theo đời':'依世系',
+  'Tự động phân màu':'自動設色',
+  'Bỏ hết màu':'盡去諸色',
+  'Chọn nhánh hiển thị':'擇取顯示支脈',
+  'Nhánh Bổn Sư':'本師支脈',
+  'Quay lại chỉnh sửa':'返歸編修',
+  'Nhập liệu hồ sơ thành viên':'批匯尊宿卷宗',
+  'Phân tích & Điền vào hồ sơ':'解析並填入卷宗',
+  'Xóa nội dung':'清空正文',
+  'Kiểm tra thông tin':'核閱資訊',
+  'Chọn đệ tử':'擇取弟子',
+  'Sắp xếp danh sách':'整列次序',
+  'Thu gọn khoảng đời':'斂合世數區段',
+  'Các khoảng đời':'世數區段',
+  'Áp dụng':'施行',
+  'Mở tất cả khoảng đã thu gọn':'盡展所斂世段',
+  'Ngày giỗ / ngày viên tịch':'忌辰暨壽誕',
+  'Ngày giỗ':'諱日忌辰',
+  'Tháng này · Dương lịch':'今月 · 陽曆',
+  'Tháng này · Âm lịch':'今月 · 農曆',
+  'Ngày giỗ sắp tới':'將臨忌辰',
+  'Tất cả tháng':'十二月悉覽',
+  'Loại lịch':'曆法',
+  'Tất cả lịch':'兼覽二曆',
+  'Dương lịch':'陽曆（西曆）',
+  'Âm lịch':'農曆（夏曆）',
+  'Tháng':'月',
+  'Năm viên tịch (nếu có)':'圓寂年（若有）',
+  'Tất cả năm':'歷年悉覽',
+  'Sắp xếp':'序次',
+  'Ngày sắp tới':'按近日期',
+  'Tháng / ngày':'按月日',
+  'Tên thành viên':'按法名',
+  'Sắp tới trong tháng':'本月餘日',
+  'Cả tháng':'全月',
+  'Tháng Âm lịch':'農曆月份',
+  'Tháng tới':'來月',
+  'Loại sự kiện':'事蹟類別',
+  'Tất cả loại':'諸類悉覽',
+  'Niên biểu dòng truyền thừa':'宗門編年表',
+  'Loại mốc':'紀要類別',
+  'Tất cả mốc':'諸紀悉覽',
+  'Thứ tự':'次序',
+  'Cũ đến mới':'由古及今',
+  'Mới đến cũ':'由今溯古',
+  'Tra quan hệ giữa hai vị':'辨二師法緣淵源',
+  'Vị thứ nhất':'首位尊宿',
+  'Vị thứ hai':'次位尊宿',
+  'Tham khảo · Đổi lịch & Can Chi':'曆法換算暨干支參稽',
+  'Dương lịch → Âm lịch':'陽曆轉農曆',
+  'Âm lịch → Dương lịch':'農曆轉陽曆',
+  'Ngày':'日',
+  'Năm':'年',
+  'Tháng nhuận':'閏月',
+  'Sao chép kết quả':'謄錄結果',
+  'Hôm nay':'今日',
+  'Chuyển đổi Hán Việt':'漢越漢字轉換',
+  'Tự động':'自動判別',
+  'Chữ Hán':'漢字',
+  'Hán Việt':'漢越音',
+  'Kiểm tra tính đầy đủ & độ tin cậy':'勘校完備度暨史料信度',
+  'Nhóm hồ sơ':'卷宗分群',
+  'Cảnh báo toàn vẹn dữ liệu':'典籍完整警示',
+  'Chọn tất cả':'全選',
+  'Bỏ chọn':'罷選',
+  'Áp dụng các mục đã chọn':'施行所選修訂',
+  'Giữ nguyên (Đóng)':'仍舊（關閉）',
+  'Tên dòng':'宗脈名稱',
+  'Mô tả (tông phái, nguồn gốc…)':'略述（宗風、源流…）',
+  'Chùa / Địa điểm':'寺院／駐錫地',
+  'Lưu thông tin địa điểm':'存儲地名資料',
+  'Thêm Quê quán':'增錄籍貫',
+  'Lưu Quê quán':'存儲籍貫',
+  'Điểm khôi phục':'復原點',
+  'Tự động sao lưu':'自動備份',
+  'Tạo bản sao ngay':'即立存檔副本',
+  'Sao lưu lên Google Drive':'備份至 Google Drive',
+  'Các bản sao lưu trên Google Drive':'Google Drive 上諸備份',
+  'Làm mới danh sách':'重整清冊',
+  'Xác nhận thao tác Google Drive':'確認 Google Drive 操作',
+  'Xác nhận':'確認',
+  'Mật khẩu dòng truyền thừa':'宗脈密鑰',
+  'Mật khẩu hiện tại':'現行密鑰',
+  'Mật khẩu mới':'新設密鑰',
+  'Nhập lại mật khẩu mới':'重輸新密鑰',
+  'Gỡ mật khẩu':'解除密鑰',
+  'Lịch sử thay đổi':'版本沿革',
+  'Giới thiệu ứng dụng':'應用簡介',
+  'Chức năng chính':'要義功能',
+  'Hướng dẫn sử dụng hiệu quả':'修輯要訣',
+  'Thông báo lưu trữ & sao lưu':'存儲暨備份警訊',
+  'Dọn dẹp dữ liệu tạm & cache':'清理暫存暨快取',
+  'Xóa cache trung gian':'清除中間暫存',
+  'Xuất bản & in ấn':'刊印暨匯出',
+  'Phạm vi xuất':'匯出範圍',
+  'Nhánh từ vị đang chọn':'自所選尊宿之支脈',
+  'Danh sách thành viên':'所選法眷清冊',
+  'Phạm vi in tiểu sử / tộc phả':'行實／宗譜刊印範圍',
+  'Tất cả (mặc định)':'全宗（默認）',
+  'Từ đời … đến đời …':'自第…世至第…世',
+  'Từ nhánh (kèm các nhánh con liên quan)':'自本支脈（兼攝諸分枝）',
+  'Loại dẫn chứng':'引據詳略',
+  'Chi tiết cho từng trường thông tin':'逐項詳列文獻',
+  'Chỉ hiển thị nguồn dẫn chứng':'僅標出處典籍',
+  'Vị trí xuất hiện':'引據附列處',
+  'Xuất hiện ngay dưới thành viên':'隨附每位尊宿之下',
+  'Bảng Index (cuối danh sách thành viên)':'綴於譜末總目索引',
+  'Không xuất hiện':'隱而不列',
+  'Xem trước bản xuất':'預覽刊印樣式',
+  'In / Lưu PDF':'列印／存為 PDF',
+  'Tải file HTML':'下載 HTML 檔',
+  'So sánh / Gộp hai file JSON':'對校／合併二 JSON 檔',
+  '1. File gốc':'一、底本原檔',
+  '2. File đã chỉnh sửa':'二、修訂新檔',
+  'So sánh khác biệt':'勘異對校',
+  'Gộp thay đổi an toàn':'穩妥併入修訂',
+  'Tự lưu trên thiết bị này':'自動存於此器',
+  'Đã lưu trên thiết bị này':'已存於此器',
+  'Đang khóa · chỉ xem':'已緘封 · 唯讀',
+  'Mốc kỷ niệm của dòng':'宗門大事碑記',
+  'Thêm mốc':'增立大事記',
+  'Thư viện tư liệu của dòng':'宗門文獻典藏',
+  'Thêm tư liệu':'增入文獻',
+  'Mời tham gia chỉnh sửa':'延請共修',
+  'Địa chỉ Gmail':'Gmail 信箱',
+  'Tải file và soạn thư Gmail':'下載檔案並草擬 Gmail',
+  'Thẻ hồ sơ cá nhân':'尊宿卷宗簡卡',
+  'Sửa thông tin':'修訂行實',
+  'Thêm đệ tử':'增收弟子',
+  'Thẻ':'圖牌',
+  'Định vị cây':'宗圖定位',
+  'Lọc nhánh':'篩取此脈',
+  'Đang lọc nhánh':'正篩取此脈',
+  'Chép tiểu sử':'謄錄小傳',
+  'Pháp mạch':'法脈',
+  'Tư liệu':'文獻',
+  'Định danh & Trú xứ':'法號暨駐錫地',
+  'Niên biểu hành trạng':'行歷編年',
+  'Mạng lưới truyền thừa':'法脈淵源網',
+  'Hành trạng, Tư liệu & Rà soát':'功德、典據暨勘校',
+  'Bổn sư':'本師',
+  'Đệ tử':'弟子',
+  'Đồng môn':'同門法侶',
+  'Thế thứ':'世系輩次',
+  'Niên đại':'住世年代',
+  'Hạ lạp':'戒臘夏數',
+  'Cống hiến':'功德著述',
+  'Lưu hồ sơ':'存儲卷宗',
+  'Không gian 3D':'立體法界視圖',
+  'Quay lại cây':'返歸宗圖',
+  'Quay lại sơ đồ cây':'返歸宗圖',
+  'Xem hồ sơ':'閱覽卷宗',
+  'Mở hồ sơ':'啟閱卷宗',
+  'Xem vị này':'檢視此尊宿',
+  'Phân bổ dung lượng':'存儲容量配比',
+  'Chưa rõ':'未詳',
+  'Đã chuyển giao diện sang Tiếng Việt':'介面語言已切換為 Tiếng Việt',
+  'Đã sao chép':'已謄錄至剪貼簿',
+  'Đã tạo điểm khôi phục':'復原點已立',
+  'Đã xóa':'已刪去',
+  'Đã xóa dòng':'已刪除此宗脈',
+  'Đã bật Hướng dẫn tạo mới':'已啟新創宗脈引導',
+  'Đã tắt Hướng dẫn tạo mới':'已閉新創宗脈引導',
+  'Đã kết nối':'已連綴',
+  'Chưa kết nối':'尚未連綴',
+  'Không khả dụng ở trình duyệt này':'現行瀏覽器未支應此項',
+  'Không khả dụng ở phiên bản này':'現行版本未備此功能',
+  'Đời phải có số thứ tự hợp lệ':'世次須為合宜數序',
+  'Đời phải từ 1 trở lên':'世次須自第 1 世始',
+  'Vui lòng kiểm tra lại mục Độ tin cậy trước khi lưu':'存儲前請覆核史料信度一欄',
+  'Mở một dòng truyền thừa trước':'請先啟開一宗法脈',
+  'Đã thu gọn nhánh đã chọn':'已斂合所選支脈',
+  'Đã khóa dòng truyền thừa':'宗脈已緘封',
+  'Đã gỡ mật khẩu':'已解除密鑰',
+  'Đã đổi mật khẩu':'已更易密鑰',
+  'Đã đặt mật khẩu; dòng hiện đã khóa':'密鑰已設；宗脈現已緘封',
+  'Mật khẩu chưa đúng':'密鑰未符',
+  'Mật khẩu hiện tại chưa đúng':'現行密鑰未符',
+  'Mật khẩu cần có ít nhất 6 ký tự':'密鑰至少須滿六字元',
+  'Hai lần nhập mật khẩu chưa khớp':'兩次所輸密鑰不符',
+  'Không thể xử lý mật khẩu':'未能處理密鑰',
+  'Đang lưu…':'方存檔中…'
+};
+const UI_I18N_ZH_HANS={
+  'Truyền thừa tông môn':'宗门传承录',
+  'TRUYỀN THỪA TÔNG MÔN':'宗门传承',
+  'Công cụ biên tập':'编辑工作台',
+  'Mở thanh công cụ bên trái':'打开左侧工具栏',
+  'Đóng thanh công cụ bên trái':'收起左侧工具栏',
+  'Các dòng truyền thừa':'法脉列表',
+  'Quay lại các dòng truyền thừa':'返回法脉列表',
+  'Tìm kiếm':'搜索',
+  'Đóng tìm kiếm':'关闭搜索',
+  'Tìm tên, chùa, tịnh thất, quê quán, quốc gia…':'搜索法名、寺院、静室、籍贯、国家…',
+  'Tìm trong danh mục Chùa…':'在寺院目录中搜索…',
+  'Tìm trong danh mục Tịnh thất…':'在静室目录中搜索…',
+  'Tìm trong danh mục Quê quán…':'在籍贯目录中搜索…',
+  'Tạo mới nhanh':'快速新建',
+  'Thêm thành viên':'添加成员',
+  'Thêm thông tin':'添加宗门信息',
+  'Thêm ghi chú':'添加笔记',
+  'Tiện ích nhanh':'快捷工具',
+  'Mở tiện ích nhanh':'打开快捷工具',
+  'Hướng dẫn':'使用指南',
+  'Hướng dẫn sử dụng':'使用说明',
+  'Giao diện':'主题外观',
+  'Đổi giao diện':'切换主题',
+  'Đổi giao diện (Mặc định / old / mint / clean)':'切换主题（默认 / old / mint / clean）',
+  'Mặc định':'默认',
+  'Thông báo':'提醒通知',
+  'Thông báo lưu trữ & sao lưu':'存储与备份通知',
+  'Thông báo lưu trữ và sao lưu':'存储与备份通知',
+  'Cài đặt':'设置',
+  'Cài đặt & lịch sao lưu':'设置与备份计划',
+  'Cài đặt và lịch sao lưu':'设置与备份计划',
+  'Từ điển Hán Việt':'汉越词典',
+  'Từ điển & chuyển đổi Hán Việt ↔ Hán cổ / Hán kim / Pinyin':'汉越音 ↔ 繁体字／简体字／拼音转换',
+  'Công cụ cây truyền thừa':'传承树工具',
+  'Lưu & sao lưu':'保存与备份',
+  'Lưu và sao lưu':'保存与备份',
+  'Tùy chọn lưu':'保存选项',
+  'Tải file JSON sao lưu':'下载 JSON 备份文件',
+  'Sao lưu lên Google Drive':'备份到 Google Drive',
+  'Xuất cây / In':'导出宗谱树 / 打印',
+  'Thu phóng cây':'缩放视图',
+  'Phóng to':'放大',
+  'Thu nhỏ':'缩小',
+  'Thu phóng hiện tại, bấm để đặt lại 100%':'当前缩放比例，点击重置为 100%',
+  'Đặt lại 100%':'重置 100%',
+  'Vừa khung':'适应屏幕',
+  'Căn vừa khung hình':'居中适应窗口',
+  'Tìm công cụ…':'搜索工具…',
+  'Tìm nhanh công cụ trong thanh bên':'在侧栏快速搜索工具',
+  'Xóa tìm kiếm công cụ':'清除工具搜索',
+  'Nhóm tính năng':'功能分组',
+  'Ghi chú và Tra cứu':'笔记与查询',
+  'Ghi chú':'笔记',
+  'Tra cứu':'查询',
+  'Thông tin':'宗门信息',
+  'Tra quan hệ hai vị':'关系对比查询',
+  'Kiểm tra hồ sơ':'档案核查',
+  'Niên biểu':'大事年表',
+  'Ngày giỗ & sinh nhật':'忌日与寿诞',
+  'Tham khảo':'历法换算参考',
+  'Ẩn/hiện tiến độ':'显示/隐藏进度',
+  'Ẩn/hiện nguồn':'显示/隐藏来源',
+  'Đang ẩn tiến độ · nhấn để hiện tiến độ hoàn thành hồ sơ':'已隐藏进度 · 点击显示档案完整度',
+  'Đang hiện tiến độ · nhấn để ẩn tiến độ hoàn thành hồ sơ':'已显示进度 · 点击隐藏档案完整度',
+  'Ẩn hoặc hiện dẫn chứng đã gắn cho thông tin':'显示或隐藏信息附带的文献引证',
+  'Đang hiện nguồn · nhấn để ẩn dẫn chứng':'已显示来源 · 点击隐藏引证',
+  'Đang ẩn nguồn · nhấn để hiện dẫn chứng':'已隐藏来源 · 点击显示引证',
+  'Sơ đồ và Trực quan':'宗谱图与视图',
+  'Sơ đồ':'谱图',
+  'Trực quan':'视图',
+  'Thu gọn nhánh':'折叠分支',
+  'Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn':'折叠或展开当前选中者的全部弟子后裔',
+  'Thu gọn đời':'折叠世代',
+  'Mở tất cả nhánh':'全部展开',
+  'Mở toàn bộ các nhánh và khoảng đời đang thu gọn':'展开所有已折叠的分支和世代区间',
+  'Tô màu cây theo':'谱图着色依据',
+  'Nhánh (tự động)':'按支脉（自动）',
+  'Nhánh (mặc định)':'按支脉（默认）',
+  'Đời':'世代',
+  'Chùa':'寺院',
+  'Kiểu nối nhánh':'连线样式',
+  'Vuông bo góc':'圆角折线',
+  'Cong mềm':'平滑曲线',
+  'Tự động phân loại nhánh':'自动识别支脉',
+  'Bảng màu sơ đồ…':'谱图配色方案…',
+  'Dạng cây':'树形布局',
+  'Cây đứng':'竖向宗谱树',
+  'Cây ngang':'横向宗谱树',
+  'Đâm chồi':'萌芽宗谱树',
+  'Cây đâm chồi':'萌芽宗谱树',
+  'Dải thời gian':'生平时间轴',
+  'Bản đồ lan tỏa':'地理分布图',
+  '3D':'3D 空间',
+  'Danh mục':'名录列表',
+  'Bảng thành viên':'成员汇总表',
+  'Danh mục Chùa':'寺院名录',
+  'Danh mục Tịnh thất / Niệm Phật Đường':'静室 / 念佛堂名录',
+  'Danh mục Quê Quán':'籍贯名录',
+  'Danh sách cộng trú':'常住僧众列表',
+  'Danh sách trụ trì':'历代住持列表',
+  'Trình chiếu':'演示模式',
+  'Trình chiếu sơ đồ cây':'演示传承谱图',
+  'Dữ liệu và Vừa sửa':'数据与最近编辑',
+  'Dữ liệu':'数据',
+  'Vừa sửa':'最近',
+  'Xuất cây':'导出谱图',
+  'Mời tham gia':'邀请协作',
+  'Chia sẻ dòng':'分享法脉',
+  'Nhân đôi dòng':'复制法脉',
+  'Tạo bản sao của dòng đang mở':'为当前打开的法脉创建副本',
+  'Sao lưu / Nạp':'备份 / 导入',
+  'Sao lưu Google Drive':'Google Drive 备份',
+  'So sánh / Gộp JSON':'对比 / 合并 JSON',
+  'Nhập dòng JSON':'导入法脉 JSON',
+  'Thao tác gần nhất':'最近操作记录',
+  'Xóa':'删除',
+  'Không tìm thấy công cụ khớp từ khóa.':'未找到匹配的工具。',
+  'Chưa chọn vị trên sơ đồ':'尚未在谱图上选择成员',
+  'Mạch truyền':'法脉源流',
+  'Tắt mạch truyền':'关闭高亮',
+  'Tắt làm nổi mạch truyền':'关闭法脉源流高亮',
+  'Làm nổi đường truyền từ Tổ đầu dòng đến vị đang chọn':'高亮显示从开山祖师到当前选中者的传承路径',
+  'Chọn một vị trên cây để làm nổi mạch truyền':'在谱图上选择一位成员以高亮传承路径',
+  'Thu gọn cùng đời':'折叠同代',
+  'Hiện cùng đời':'显示同代',
+  'Chọn một vị để thu gọn các thành viên cùng đời':'选择一位成员以折叠同代其他成员',
+  'Thu gọn các thành viên cùng đời với vị đang chọn':'折叠与当前选中者同代的其他成员',
+  'Đang thu gọn thành viên cùng đời · nhấn để hiện lại':'已折叠同代成员 · 点击重新显示',
+  'Toàn cảnh · kéo để di chuyển':'全景概览 · 拖动平移',
+  'Thu gọn mini map':'收起小地图',
+  'Ẩn mini map':'隐藏小地图',
+  'Hiện mini map':'显示小地图',
+  'Mini map':'小地图',
+  'Chú giải sơ đồ':'图例说明',
+  'Chú giải ký hiệu sơ đồ':'谱图符号图例',
+  'Thu gọn chú giải':'收起图例',
+  'Mở rộng chú giải':'展开图例',
+  'Ẩn chú giải':'隐藏图例',
+  'Hiện chú giải':'显示图例',
+  'Chú giải':'图例',
+  'Tăng':'比丘僧',
+  '· nền đậm, viền liền':'· 深色填充，实线边框',
+  'Ni':'比丘尼',
+  '· nền nhạt, viền đứt':'· 浅色填充，虚线边框',
+  'Đại đệ tử':'大弟子',
+  'Đệ tử kế thế':'嗣法弟子',
+  'Mở rộng Pháp mạch':'弘法支脉',
+  'Nét đứt · quan hệ Y Chỉ Sư':'虚线 · 依止师关系',
+  'Đứt quãng · đời hoặc nhánh bị ẩn':'断线 · 存在已隐藏的世代或分支',
+  'Góp ý công cụ tại:':'意见反馈：',
+  'Giới thiệu nhanh về ứng dụng':'应用功能简介',
+  'About Me':'关于',
+  'Bộ lọc':'筛选',
+  'Lọc nâng cao':'高级筛选',
+  'Mở rộng thanh lọc nhanh':'展开筛选栏',
+  'Mở rộng bộ lọc và thống kê':'展开筛选与统计栏',
+  'Thu gọn bộ lọc và thống kê':'收起筛选与统计栏',
+  'Mở rộng lọc nâng cao':'展开高级筛选',
+  'Thu gọn lọc nâng cao':'收起高级筛选',
+  'Ghim mở lọc nâng cao':'固定高级筛选栏',
+  'Từ đời':'起始世',
+  'Đến đời':'结束世',
+  'Đầu dòng':'起始',
+  'Cuối dòng':'末尾',
+  'Từ nhánh':'起始支脉',
+  'Toàn bộ cây':'全部谱图',
+  'VÀ':'且',
+  'HOẶC':'或',
+  'Đảo lọc':'反选',
+  'Giữ Tổ':'保留祖师',
+  'Chỉ khớp':'仅显示匹配',
+  '+Hậu duệ':'+含弟子后裔',
+  'Xem bảng':'表格视图',
+  'Sao chép':'复制',
+  'Lưu mẫu':'保存模板',
+  'Bỏ lọc':'重置筛选',
+  'Tất cả':'全部',
+  'Cơ bản':'基本信息',
+  'Tu học & Địa điểm':'修学与地点',
+  'Niên đại & Tư liệu':'年代与文献',
+  'Lưu':'保存',
+  'Hủy':'取消',
+  'Từ khóa tự do':'关键词',
+  'Pháp danh, thế danh, hiệu, chùa, ghi chú…':'法名、俗名、别号、寺院、备注…',
+  'Đời (đơn hoặc từ – đến)':'世代（单代或区间）',
+  'Đến… (đơn)':'至…（单代）',
+  'Giới tính':'身份类别',
+  'Cư sĩ / Khác':'居士 / 其他',
+  'Chưa ghi':'未记录',
+  'Tình trạng':'状态',
+  'Còn trụ thế':'在世',
+  'Đã viên tịch':'已圆寂',
+  'Giới phẩm':'戒品',
+  'Học vị':'学位',
+  'Nhánh truyền thừa':'传承支脉',
+  'Tông phái / chùa':'宗派 / 寺院',
+  'Vai trò & kế thừa':'职务与传承',
+  'Trụ trì / Viện chủ':'住持 / 院主',
+  'Khai sơn':'开山祖师',
+  'Đại đệ tử / Kế thế / Mở rộng':'大弟子 / 嗣法 / 弘法',
+  'Có đệ tử':'有弟子',
+  'Chưa có đệ tử':'暂无弟子',
+  'Có liên kết phụ (Y chỉ / Truyền pháp…)':'有附加关系（依止 / 传法…）',
+  'Sự kiện đời tu':'修学履历事件',
+  'Có ít nhất 1 sự kiện':'至少有 1 项事件',
+  'Chưa ghi sự kiện':'暂无事件记录',
+  'Quốc gia':'国家',
+  'Tỉnh / địa điểm hành chính':'省份 / 行政地点',
+  'Năm sinh (từ – đến)':'出生年份（起止）',
+  'Năm viên tịch (từ – đến)':'圆寂年份（起止）',
+  'Từ năm':'起始年',
+  'Đến năm':'结束年',
+  'Độ tin cậy tư liệu':'资料可信度',
+  'Đã có tư liệu':'已有文献佐证',
+  'Theo truyền thuyết, chưa kiểm chứng':'口述传说，待考证',
+  'Chưa đánh giá':'未评级',
+  'Mức độ hồ sơ':'档案完整度',
+  'Đầy đủ (≥ 80%)':'完整 (≥ 80%)',
+  'Trung bình (45–79%)':'中等 (45–79%)',
+  'Cần bổ sung (< 45%)':'待补充 (< 45%)',
+  'Thiếu năm sinh':'缺出生年份',
+  'Thiếu nguồn tư liệu':'缺来源文献',
+  'Có điểm cần rà soát':'有待核查项',
+  'Ảnh & tư liệu':'照片与资料',
+  'Có ảnh chân dung':'有法相/照片',
+  'Chưa có ảnh':'暂无照片',
+  'Có dẫn chứng cấu trúc':'有结构化引证',
+  'Có ghi chú / cống hiến':'有备注 / 贡献记录',
+  'Tất cả quốc gia':'所有国家',
+  'Tất cả giới phẩm':'所有戒品',
+  'Tất cả học vị':'所有学位',
+  'Tất cả nhánh':'所有支脉',
+  'Tất cả tông phái / chùa':'所有宗派 / 寺院',
+  'Tất cả địa điểm hành chính':'所有行政地点',
+  '← Trước':'← 上一位',
+  'Tiếp →':'下一位 →',
+  'Thoát · Esc':'退出 · Esc',
+  'Đóng':'关闭',
+  'Đóng (Esc)':'关闭 (Esc)',
+  'Cài đặt & Kế hoạch sao lưu':'设置与备份计划',
+  'Thiết lập lịch sao lưu định kỳ theo ngày/tuần/tháng và tùy chỉnh hiển thị toàn ứng dụng.':'设置按天、周、月的定期备份计划，并自定义全局显示选项。',
+  'Hướng dẫn thao tác':'操作引导',
+  'Hướng dẫn tạo mới':'新建法脉引导',
+  'Tự động hiện mũi tên & chỉ dẫn từng bước khi tạo dòng truyền thừa mới (chế độ mặc định: Bật).':'新建传承法脉时自动显示箭头与分步提示（默认：开启）。',
+  '▶ Bắt đầu hướng dẫn A–Z':'▶ 开始全程引导',
+  'Kế hoạch sao lưu định kỳ':'定期备份计划',
+  'Chu kỳ nhắc tải .json':'.json 下载提醒周期',
+  'Hằng ngày':'每天',
+  'Hằng tuần (khuyên dùng)':'每周（推荐）',
+  'Hằng tháng':'每月',
+  'Không nhắc':'不提醒',
+  'Ngày trong tuần':'星期',
+  'Chủ nhật':'星期日',
+  'Thứ hai':'星期一',
+  'Thứ Hai':'星期一',
+  'Thứ ba':'星期二',
+  'Thứ Ba':'星期二',
+  'Thứ tư':'星期三',
+  'Thứ Tư':'星期三',
+  'Thứ năm':'星期四',
+  'Thứ Năm':'星期四',
+  'Thứ sáu':'星期五',
+  'Thứ Sáu':'星期五',
+  'Thứ bảy':'星期六',
+  'Thứ Bảy':'星期六',
+  'Ngày trong tháng':'每月日期',
+  'Chu kỳ tự tạo điểm khôi phục ngầm':'后台自动创建恢复点周期',
+  'Mỗi 15 phút':'每 15 分钟',
+  'Mỗi 30 phút':'每 30 分钟',
+  'Mỗi 1 giờ':'每 1 小时',
+  'Mỗi 3 giờ':'每 3 小时',
+  'Tự tạo điểm khôi phục khi đến kỳ':'到期自动创建恢复点',
+  'Nhắc chuông tải file .json ngoài máy':'提醒下载本地 .json 备份文件',
+  'Tự sao lưu ngầm khi có thay đổi':'发生修改时自动后台备份',
+  'Chưa từng tải .json':'尚未下载 .json',
+  'Chưa có':'暂无',
+  'Tải .json gần nhất:':'最近下载 .json：',
+  '· Điểm khôi phục gần nhất:':'· 最近恢复点：',
+  '· Kỳ tới:':'· 下次到期：',
+  '· Gửi Drive gần nhất:':'· 最近 Drive 备份：',
+  'Tải file .json ngay':'立即下载 .json',
+  'Sao lưu Google Drive…':'Google Drive 备份…',
+  'Tạo điểm khôi phục':'创建恢复点',
+  'Điểm khôi phục…':'恢复点管理…',
+  'Đã lưu bền':'已授予持久存储权限',
+  'Yêu cầu lưu bền':'请求持久存储权限',
+  'Giao diện & Sơ đồ cây':'外观与谱图设置',
+  'Giao diện ứng dụng':'应用主题',
+  'old (ấm áp, dịu mắt)':'old（暖色护眼宣纸）',
+  'mint (thanh nhã, dịu mắt)':'mint（清雅薄荷绿）',
+  'clean (tối giản, nhẹ mượt)':'clean（极简素雅）',
+  'Kiểu nối nhánh sơ đồ':'谱图连线样式',
+  'Kích thước thẻ thành viên':'成员卡片尺寸',
+  'Tự động theo zoom':'随缩放自动调整',
+  'Gọn':'紧凑',
+  'Có ảnh':'带头像',
+  'Chi tiết':'详细',
+  'Gom nhóm đệ tử khi vượt':'弟子数量超过此值时自动折叠分组',
+  'Ghim mốc đời bên trái':'在左侧固定世代标签',
+  'Hiện chú giải ký hiệu':'显示符号图例',
+  'Hiện mini map toàn cảnh':'显示全景小地图',
+  'Mở sẵn thanh Bộ lọc đáy':'默认展开底部筛选栏',
+  'Mở sẵn thanh Lọc nâng cao đáy':'默认展开底部高级筛选栏',
+  'Hiện nguồn dẫn chứng':'显示引证来源',
+  'Bảng màu nhánh & đời…':'支脉与世代配色…',
+  'Ảnh, Dung lượng & Bảo mật':'图片、存储与安全',
+  'Mức nén ảnh chân dung mới':'新增头像压缩尺寸',
+  '128 px · nhỏ nhẹ nhất':'128 px · 体积最小',
+  '160 px · cân bằng (mặc định)':'160 px · 均衡（默认）',
+  '240 px · rõ nét hơn':'240 px · 更清晰',
+  'Tối ưu ảnh dòng này':'优化当前法脉图片',
+  'Đặt mật khẩu dòng…':'设置法脉密码…',
+  'Đổi / gỡ mật khẩu…':'修改 / 移除密码…',
+  'Mở khóa mật khẩu…':'输入密码解锁…',
+  'Kiểm tra dung lượng & dọn cache…':'查看存储占用与清理缓存…',
+  'Tổng quan truyền thừa':'传承工作台概览',
+  'Độ đầy đủ hồ sơ':'档案完整度',
+  'Dòng truyền thừa':'法脉',
+  'Hồ sơ thành viên':'成员档案',
+  'Chùa · Tịnh thất':'寺院 · 静室',
+  'Sao lưu JSON':'JSON 备份',
+  'Đang quản lý':'正在管理',
+  'Chưa có dòng':'暂无法脉',
+  'Chưa có hồ sơ':'暂无档案',
+  'Dòng đang mở':'已解锁法脉',
+  'Tiếp tục gần đây':'最近编辑',
+  'Chưa có thao tác':'暂无最近操作',
+  'Khôi phục / Nhập JSON':'恢复 / 导入 JSON',
+  'Ghi chú gần đây':'最近笔记',
+  '+ Ghi chú':'+ 笔记',
+  '+ Tạo ghi chú':'+ 新建笔记',
+  'Nhắc':'提醒',
+  'Chưa có nội dung':'暂无内容',
+  'Chưa có ghi chú nào ở các dòng đang mở.':'已解锁的法脉中暂无笔记。',
+  'Sự kiện sắp tới':'近期事项',
+  'Húy kỵ':'忌日',
+  'Sinh nhật':'寿诞',
+  'Nhắc · Mốc':'备忘 · 节点',
+  'An toàn dữ liệu & Rà soát':'数据安全与核查',
+  'An toàn':'安全状态',
+  'Chi tiết ›':'详情 ›',
+  'Sao lưu & Đồng bộ':'备份与同步',
+  'Toàn vẹn & Rà soát':'完整性与核查',
+  'Ổn định':'正常',
+  'Đã kết nối Drive':'Drive 已连接',
+  'Drive sẵn sàng':'Drive 就绪',
+  'Chưa tải .json':'尚未下载 .json',
+  'Đến hạn sao lưu':'需及时备份',
+  'Cần kết nối lại':'需重新连接',
+  'Lỗi lưu cục bộ':'本地存储异常',
+  'Tải .json ngay':'立即下载 .json',
+  'Sao lưu Drive':'备份到 Drive',
+  'Kết nối Drive':'连接 Drive',
+  'Cài đặt Drive':'Drive 设置',
+  'Lưu trữ & khôi phục':'存储与恢复',
+  'Xem & xử lý':'查看与处理',
+  'Xem lưu trữ':'查看存储',
+  'Tạo dòng truyền thừa mới':'在此新建传承法脉',
+  '+ Tạo mới':'+ 新建法脉',
+  'Băng chuyền':'轮播视图',
+  'Lưới':'网格视图',
+  'Gần đây':'最近更新',
+  'Số thành viên':'成员数量',
+  'Tên A–Z':'名称排序',
+  'Cần rà soát':'待核查',
+  'Lọc dòng…':'筛选法脉…',
+  'Hiện tất cả':'显示全部',
+  'Không có dòng truyền thừa nào khớp từ khóa lọc.':'没有符合筛选条件的法脉。',
+  'Chưa có thành viên':'暂无成员',
+  'Mở khóa':'解锁',
+  'Đã mở':'已解锁',
+  'Sửa':'编辑',
+  'Chia sẻ':'分享',
+  'Nhân đôi':'复制',
+  'Đặt mật khẩu':'设置密码',
+  'Đổi / Gỡ mật khẩu':'修改 / 移除密码',
+  'Khóa':'锁定',
+  'Sao lưu dữ liệu':'数据备份与导入',
+  'Sao lưu & Xuất':'备份与导出',
+  'Tải file .json':'下载 .json',
+  'Tải file .md':'下载 .md',
+  'Lưu / chia sẻ tệp sao lưu':'保存 / 分享备份文件',
+  'Nạp dữ liệu':'导入数据',
+  'Chọn file…':'选择文件…',
+  'Mẫu tông môn (Học cách nhập liệu)':'宗门示例模板',
+  'Tải mẫu .json':'下载示例 .json',
+  'Xem trong khung JSON':'在 JSON 框中预览',
+  'Công cụ & Khôi phục':'工具与恢复',
+  'Điểm khôi phục / lịch sử':'恢复点 / 历史记录',
+  'Dọn dữ liệu share cũ':'清理旧分享缓存',
+  'Dữ liệu mẫu':'加载示例数据',
+  'Bảng màu sơ đồ':'谱图配色板',
+  'Theo nhánh':'按支脉',
+  'Theo đời':'按世代',
+  'Tự động phân màu':'自动分配颜色',
+  'Bỏ hết màu':'清除全部颜色',
+  'Chọn nhánh hiển thị':'选择显示支脉',
+  'Nhánh Bổn Sư':'本师支脉',
+  'Quay lại chỉnh sửa':'返回编辑',
+  'Nhập liệu hồ sơ thành viên':'导入成员档案',
+  'Phân tích & Điền vào hồ sơ':'解析并填入档案',
+  'Xóa nội dung':'清空内容',
+  'Kiểm tra thông tin':'核查信息',
+  'Chọn đệ tử':'选择弟子',
+  'Sắp xếp danh sách':'排序列表',
+  'Thu gọn khoảng đời':'折叠世代区间',
+  'Các khoảng đời':'世代区间',
+  'Áp dụng':'应用',
+  'Mở tất cả khoảng đã thu gọn':'展开所有折叠区间',
+  'Ngày giỗ / ngày viên tịch':'忌日与寿诞',
+  'Ngày giỗ':'忌日',
+  'Tháng này · Dương lịch':'本月 · 公历',
+  'Tháng này · Âm lịch':'本月 · 农历',
+  'Ngày giỗ sắp tới':'即将到来的忌日',
+  'Tất cả tháng':'所有月份',
+  'Loại lịch':'历法类型',
+  'Tất cả lịch':'所有历法',
+  'Dương lịch':'公历',
+  'Âm lịch':'农历',
+  'Tháng':'月',
+  'Năm viên tịch (nếu có)':'圆寂年份（如有）',
+  'Tất cả năm':'所有年份',
+  'Sắp xếp':'排序方式',
+  'Ngày sắp tới':'临近日期',
+  'Tháng / ngày':'月 / 日',
+  'Tên thành viên':'成员姓名',
+  'Sắp tới trong tháng':'本月后续',
+  'Cả tháng':'整月',
+  'Tháng Âm lịch':'农历月份',
+  'Tháng tới':'下个月',
+  'Loại sự kiện':'事件类型',
+  'Tất cả loại':'所有类型',
+  'Niên biểu dòng truyền thừa':'法脉大事年表',
+  'Loại mốc':'节点类型',
+  'Tất cả mốc':'所有节点',
+  'Thứ tự':'排序',
+  'Cũ đến mới':'从早到晚',
+  'Mới đến cũ':'从晚到早',
+  'Tra quan hệ giữa hai vị':'查询两位成员关系',
+  'Vị thứ nhất':'第一位成员',
+  'Vị thứ hai':'第二位成员',
+  'Tham khảo · Đổi lịch & Can Chi':'历法换算与干支参考',
+  'Dương lịch → Âm lịch':'公历 → 农历',
+  'Âm lịch → Dương lịch':'农历 → 公历',
+  'Ngày':'日',
+  'Năm':'年',
+  'Tháng nhuận':'闰月',
+  'Sao chép kết quả':'复制结果',
+  'Hôm nay':'今天',
+  'Chuyển đổi Hán Việt':'汉越汉字转换',
+  'Tự động':'自动',
+  'Chữ Hán':'汉字',
+  'Hán Việt':'汉越音',
+  'Kiểm tra tính đầy đủ & độ tin cậy':'完整度与可信度核查',
+  'Nhóm hồ sơ':'筛选分组',
+  'Cảnh báo toàn vẹn dữ liệu':'数据完整性警告',
+  'Chọn tất cả':'全选',
+  'Bỏ chọn':'取消选择',
+  'Áp dụng các mục đã chọn':'应用所选修复',
+  'Giữ nguyên (Đóng)':'保持不变（关闭）',
+  'Tên dòng':'法脉名称',
+  'Mô tả (tông phái, nguồn gốc…)':'简介（宗派、渊源…）',
+  'Chùa / Địa điểm':'寺院 / 地点',
+  'Lưu thông tin địa điểm':'保存地点信息',
+  'Thêm Quê quán':'添加籍贯',
+  'Lưu Quê quán':'保存籍贯',
+  'Điểm khôi phục':'恢复点',
+  'Tự động sao lưu':'自动备份',
+  'Tạo bản sao ngay':'立即创建快照',
+  'Sao lưu lên Google Drive':'Google Drive 备份',
+  'Các bản sao lưu trên Google Drive':'Google Drive 上的备份',
+  'Làm mới danh sách':'刷新列表',
+  'Xác nhận thao tác Google Drive':'确认 Google Drive 操作',
+  'Xác nhận':'确认',
+  'Mật khẩu dòng truyền thừa':'法脉密码',
+  'Mật khẩu hiện tại':'当前密码',
+  'Mật khẩu mới':'新密码',
+  'Nhập lại mật khẩu mới':'确认新密码',
+  'Gỡ mật khẩu':'移除密码',
+  'Lịch sử thay đổi':'更新日志',
+  'Giới thiệu ứng dụng':'关于应用',
+  'Chức năng chính':'核心功能',
+  'Hướng dẫn sử dụng hiệu quả':'使用指南',
+  'Thông báo lưu trữ & sao lưu':'存储与备份通知',
+  'Dọn dẹp dữ liệu tạm & cache':'临时数据与缓存清理',
+  'Xóa cache trung gian':'清除中间缓存',
+  'Xuất bản & in ấn':'导出与打印',
+  'Phạm vi xuất':'导出范围',
+  'Nhánh từ vị đang chọn':'选中成员所在支脉',
+  'Danh sách thành viên':'所选成员列表',
+  'Phạm vi in tiểu sử / tộc phả':'生平传记 / 宗谱打印范围',
+  'Tất cả (mặc định)':'全部（默认）',
+  'Từ đời … đến đời …':'从第 … 世至第 … 世',
+  'Từ nhánh (kèm các nhánh con liên quan)':'从支脉（含相关子支脉）',
+  'Loại dẫn chứng':'引证详细程度',
+  'Chi tiết cho từng trường thông tin':'逐字段详列',
+  'Chỉ hiển thị nguồn dẫn chứng':'仅显示来源名称',
+  'Vị trí xuất hiện':'引证显示位置',
+  'Xuất hiện ngay dưới thành viên':'显示在每位成员下方',
+  'Bảng Index (cuối danh sách thành viên)':'文末索引附录',
+  'Không xuất hiện':'隐藏',
+  'Xem trước bản xuất':'导出预览',
+  'In / Lưu PDF':'打印 / 保存 PDF',
+  'Tải file HTML':'下载 HTML',
+  'So sánh / Gộp hai file JSON':'对比 / 合并 JSON 文件',
+  '1. File gốc':'1. 原始 JSON',
+  '2. File đã chỉnh sửa':'2. 修改后 JSON',
+  'So sánh khác biệt':'对比差异',
+  'Gộp thay đổi an toàn':'安全合并更改',
+  'Tự lưu trên thiết bị này':'已自动保存于本设备',
+  'Đã lưu trên thiết bị này':'已保存于本设备',
+  'Đang khóa · chỉ xem':'已锁定 · 只读',
+  'Mốc kỷ niệm của dòng':'法脉里程碑',
+  'Thêm mốc':'添加里程碑',
+  'Thư viện tư liệu của dòng':'法脉文献库',
+  'Thêm tư liệu':'添加文献',
+  'Mời tham gia chỉnh sửa':'邀请协作者',
+  'Địa chỉ Gmail':'Gmail 邮箱',
+  'Tải file và soạn thư Gmail':'下载文件并撰写 Gmail',
+  'Thẻ hồ sơ cá nhân':'成员档案卡片',
+  'Sửa thông tin':'编辑资料',
+  'Thêm đệ tử':'添加弟子',
+  'Thẻ':'卡片',
+  'Định vị cây':'在谱图定位',
+  'Lọc nhánh':'筛选此支脉',
+  'Đang lọc nhánh':'已筛选支脉',
+  'Chép tiểu sử':'复制小传',
+  'Pháp mạch':'法脉',
+  'Tư liệu':'文献',
+  'Định danh & Trú xứ':'法号与驻锡地',
+  'Niên biểu hành trạng':'生平年表',
+  'Mạng lưới truyền thừa':'传承网络',
+  'Hành trạng, Tư liệu & Rà soát':'行实、文献与核查',
+  'Bổn sư':'本师',
+  'Đệ tử':'弟子',
+  'Đồng môn':'同门',
+  'Thế thứ':'世代辈分',
+  'Niên đại':'生卒年代',
+  'Hạ lạp':'戒腊',
+  'Cống hiến':'贡献与著述',
+  'Lưu hồ sơ':'保存档案',
+  'Không gian 3D':'3D 空间视图',
+  'Quay lại cây':'返回谱图',
+  'Quay lại sơ đồ cây':'返回谱图',
+  'Xem hồ sơ':'查看档案',
+  'Mở hồ sơ':'打开档案',
+  'Xem vị này':'查看此人',
+  'Phân bổ dung lượng':'存储空间分配',
+  'Chưa rõ':'未知',
+  'Đã chuyển giao diện sang Tiếng Việt':'界面语言已切换为 Tiếng Việt',
+  'Đã sao chép':'已复制到剪贴板',
+  'Đã tạo điểm khôi phục':'已创建恢复点',
+  'Đã xóa':'已删除',
+  'Đã xóa dòng':'已删除法脉',
+  'Đã bật Hướng dẫn tạo mới':'已开启新建法脉引导',
+  'Đã tắt Hướng dẫn tạo mới':'已关闭新建法脉引导',
+  'Đã kết nối':'已连接',
+  'Chưa kết nối':'未连接',
+  'Không khả dụng ở trình duyệt này':'当前浏览器不支持此功能',
+  'Không khả dụng ở phiên bản này':'当前版本暂不支持',
+  'Đời phải có số thứ tự hợp lệ':'世代必须为有效数字',
+  'Đời phải từ 1 trở lên':'世代必须从 1 开始',
+  'Vui lòng kiểm tra lại mục Độ tin cậy trước khi lưu':'保存前请检查资料可信度',
+  'Mở một dòng truyền thừa trước':'请先打开一条法脉',
+  'Đã thu gọn nhánh đã chọn':'已折叠所选支脉',
+  'Đã khóa dòng truyền thừa':'法脉已锁定',
+  'Đã gỡ mật khẩu':'密码已移除',
+  'Đã đổi mật khẩu':'密码已修改',
+  'Đã đặt mật khẩu; dòng hiện đã khóa':'密码已设置；法脉现已锁定',
+  'Mật khẩu chưa đúng':'密码不正确',
+  'Mật khẩu hiện tại chưa đúng':'当前密码不正确',
+  'Mật khẩu cần có ít nhất 6 ký tự':'密码至少需要 6 个字符',
+  'Hai lần nhập mật khẩu chưa khớp':'两次输入的密码不一致',
+  'Không thể xử lý mật khẩu':'无法处理密码',
+  'Đang lưu…':'正在保存…'
+};
+const UI_I18N_DICTS={en:UI_I18N_EN,'zh-Hant':UI_I18N_ZH_HANT,'zh-Hans':UI_I18N_ZH_HANS};
 function translateUiStr(raw){
   if(raw==null)return '';
   const s=String(raw);
-  if(appLang!=='en'||!s)return s;
+  const dict=UI_I18N_DICTS[appLang];
+  if(!dict||!s)return s;
   const lead=(s.match(/^\s*/)||[''])[0],trail=(s.match(/\s*$/)||[''])[0],t=s.trim();
   if(!t)return s;
-  if(Object.prototype.hasOwnProperty.call(UI_I18N_EN,t))return lead+UI_I18N_EN[t]+trail;
+  if(Object.prototype.hasOwnProperty.call(dict,t))return lead+dict[t]+trail;
   const norm=t.replace(/\s+/g,' ');
-  if(norm!==t&&Object.prototype.hasOwnProperty.call(UI_I18N_EN,norm))return lead+UI_I18N_EN[norm]+trail;
+  if(norm!==t&&Object.prototype.hasOwnProperty.call(dict,norm))return lead+dict[norm]+trail;
   let m;
+  if(appLang==='zh-Hant'||appLang==='zh-Hans'){
+    const hant=appLang==='zh-Hant';
+    if((m=t.match(/^Đời(?:\s+thứ)?\s+(\d+)$/i)))return `${lead}第${m[1]}世${trail}`;
+    if((m=t.match(/^(\d+)\s+đệ tử$/i)))return hant?`${lead}弟子 ${m[1]} 人${trail}`:`${lead}${m[1]} 位弟子${trail}`;
+    if((m=t.match(/^(\d+)\s+vị\s*·\s*(\d+)\s+đời(?:\s*·\s*(\d+)\s+vị phù hợp)?(?:\s*·\s*(\d+)\s+kết quả)?$/i))){
+      return lead+`${m[1]} 位 · ${m[2]} 世`+(m[3]?(hant?` · ${m[3]} 位合選`:` · ${m[3]} 项匹配`):'')+(m[4]?(hant?` · ${m[4]} 項結果`:` · ${m[4]} 条结果`):'')+trail;
+    }
+    if((m=t.match(/^(\d+)\s+vị\s*·\s*(\d+)\s+đời(\s*·\s*\d+\s+viên tịch)?(\s*·\s*\d+%\s+hồ sơ)?$/i))){
+      return lead+`${m[1]} 位 · ${m[2]} 世`+(m[3]?m[3].replace(/viên tịch/i,hant?'圓寂':'圆寂'):'')+(m[4]?m[4].replace(/hồ sơ/i,hant?'卷宗':'完整'):'')+trail;
+    }
+    if((m=t.match(/^(\d+)\s+vị$/i)))return `${lead}${m[1]} 位${trail}`;
+    if((m=t.match(/^(\d+)\s+đời$/i)))return `${lead}${m[1]} 世${trail}`;
+    if((m=t.match(/^(\d+)\s+dòng$/i)))return hant?`${lead}${m[1]} 宗脈${trail}`:`${lead}${m[1]} 条法脉${trail}`;
+    if((m=t.match(/^(\d+)\s*\/\s*(\d+)\s+dòng$/i)))return hant?`${lead}${m[1]} / ${m[2]} 宗脈${trail}`:`${lead}${m[1]} / ${m[2]} 条法脉${trail}`;
+    if((m=t.match(/^(\d+)\s+ngày$/i)))return hant?`${lead}${m[1]} 日${trail}`:`${lead}${m[1]} 天${trail}`;
+    if((m=t.match(/^Còn\s+(\d+)\s+ngày$/i)))return hant?`${lead}尚餘 ${m[1]} 日${trail}`:`${lead}还有 ${m[1]} 天${trail}`;
+    if((m=t.match(/^Sắp tới\s*\((\d+)(?:\s+ngày)?\)$/i)))return `${lead}近期（${m[1]}）${trail}`;
+    if((m=t.match(/^Ghi chú\s*\((\d+)\)$/i)))return hant?`${lead}劄記（${m[1]}）${trail}`:`${lead}笔记（${m[1]}）${trail}`;
+    if((m=t.match(/^(\d+)\s+ghi chú$/i)))return hant?`${lead}${m[1]} 條劄記${trail}`:`${lead}${m[1]} 条笔记${trail}`;
+    if((m=t.match(/^(\d+)\s+mục$/i)))return hant?`${lead}${m[1]} 條${trail}`:`${lead}${m[1]} 项${trail}`;
+    if((m=t.match(/^(\d+)\s*\/\s*(\d+)\s+mục$/i)))return hant?`${lead}${m[1]}/${m[2]} 條${trail}`:`${lead}${m[1]}/${m[2]} 项${trail}`;
+    if((m=t.match(/^(\d+)\s+mốc$/i)))return hant?`${lead}${m[1]} 碑記${trail}`:`${lead}${m[1]} 个节点${trail}`;
+    if((m=t.match(/^(\d+)\s+bản$/i)))return hant?`${lead}${m[1]} 份${trail}`:`${lead}${m[1]} 个备份${trail}`;
+    if((m=t.match(/^(\d+)\s+rà soát$/i)))return hant?`${lead}${m[1]} 待勘校${trail}`:`${lead}${m[1]} 项待核查${trail}`;
+    if((m=t.match(/^(\d+)\s+mục mới nhất$/i)))return hant?`${lead}最近 ${m[1]} 條${trail}`:`${lead}最新 ${m[1]} 项${trail}`;
+    if((m=t.match(/^(\d+)\s+cảnh báo cấu trúc$/i)))return hant?`${lead}${m[1]} 項結構警示${trail}`:`${lead}${m[1]} 项结构警告${trail}`;
+    if((m=t.match(/^(\d+)\s+hồ sơ thiếu mục$/i)))return hant?`${lead}${m[1]} 卷宗缺項${trail}`:`${lead}${m[1]} 份档案缺项${trail}`;
+    if((m=t.match(/^Tháng\s+(\d{1,2})$/i)))return `${lead}${m[1]}月${trail}`;
+    if((m=t.match(/^Ngày\s+(\d{1,2})$/i)))return `${lead}${m[1]}日${trail}`;
+    if((m=t.match(/^Đã chọn\s+(\d+)\s+mục$/i)))return hant?`${lead}已選 ${m[1]} 條${trail}`:`${lead}已选 ${m[1]} 项${trail}`;
+    if((m=t.match(/^Đang chọn:\s*(.+)$/i)))return hant?`${lead}今選：${m[1]}${trail}`:`${lead}当前选中：${m[1]}${trail}`;
+    if((m=t.match(/^Tổ đầu dòng:\s*(.+)$/i)))return hant?`${lead}開山祖師：${m[1]}${trail}`:`${lead}开山祖师：${m[1]}${trail}`;
+    if((m=t.match(/^Đời\s+(\d+)\s*\((\d+)\)$/i)))return `${lead}第${m[1]}世 (${m[2]})${trail}`;
+    if((m=t.match(/^([^·]+)·\s*đời\s+(\d+)(\s*\(\d+\s*vị\))?$/i)))return `${lead}${m[1].trim()} · 第${m[2]}世${m[3]?m[3].replace(/vị/i,'位'):''}${trail}`;
+    if((m=t.match(/^\+\s*(\d+)\s+đệ tử\s+(.+)$/i)))return `${lead}+ ${m[1]} 位${m[2]}弟子${trail}`;
+    if((m=t.match(/^Nhánh Bổn Sư:\s*(.+)$/i)))return hant?`${lead}本師支脈：${m[1]}${trail}`:`${lead}本师支脉：${m[1]}${trail}`;
+    if((m=t.match(/^Nhánh Y Chỉ Sư:\s*(.+)$/i)))return hant?`${lead}依止師支脈：${m[1]}${trail}`:`${lead}依止师支脉：${m[1]}${trail}`;
+    if((m=t.match(/^Gửi Drive gần nhất:\s*(.+)$/i)))return hant?`${lead}近次 Drive 存檔：${m[1]}${trail}`:`${lead}最近 Drive 备份：${m[1]}${trail}`;
+    if((m=t.match(/^Kỳ tới:\s*(.+)$/i)))return hant?`${lead}下期：${m[1]}${trail}`:`${lead}下次：${m[1]}${trail}`;
+    if((m=t.match(/^Dọn dữ liệu share cũ(?:\s*\((\d+)\))?$/i)))return hant?`${lead}清理舊分享暫存${m[1]?`（${m[1]}）`:''}${trail}`:`${lead}清理旧分享缓存${m[1]?`（${m[1]}）`:''}${trail}`;
+    if((m=t.match(/^Ảnh\s*&\s*Media\s*\((\d+)\s+ảnh\)$/i)))return hant?`${lead}圖像媒體（${m[1]} 張）${trail}`:`${lead}图片与媒体（${m[1]} 张）${trail}`;
+    if((m=t.match(/^Đã tạo bản sao\s+“(.+)”$/i)))return hant?`${lead}已複寫「${m[1]}」${trail}`:`${lead}已复制“${m[1]}”${trail}`;
+    if((m=t.match(/^Đã mở nhánh\s+(.+)$/i)))return hant?`${lead}已展閱支脈 ${m[1]}${trail}`:`${lead}已展开支脉 ${m[1]}${trail}`;
+    if((m=t.match(/^Đã mở khóa\s+“(.+)”$/i)))return hant?`${lead}已啟封「${m[1]}」${trail}`:`${lead}已解锁“${m[1]}”${trail}`;
+    if((m=t.match(/^Không tạo được điểm khôi phục:\s*(.+)$/i)))return hant?`${lead}未能立復原點：${m[1]}${trail}`:`${lead}无法创建恢复点：${m[1]}${trail}`;
+    if((m=t.match(/^Ẩn\s+(\d+)\s+mục$/i)))return hant?`${lead}隱去 ${m[1]} 條${trail}`:`${lead}隐藏 ${m[1]} 项${trail}`;
+    if((m=t.match(/^Hiện\s+(\d+)\s+mục$/i)))return hant?`${lead}顯現 ${m[1]} 條${trail}`:`${lead}显示 ${m[1]} 项${trail}`;
+    if((m=t.match(/^Giao diện\s+(.+?)\s*·\s*nhấn để chuyển sang\s+(.+)$/i))){const lbl=v=>(String(v).trim()==='Mặc định'?(hant?'默認':'默认'):String(v).trim());return hant?`${lead}版面：${lbl(m[1])} · 點擊切換至 ${lbl(m[2])}${trail}`:`${lead}主题：${lbl(m[1])} · 点击切换至 ${lbl(m[2])}${trail}`}
+    return s;
+  }
   if((m=t.match(/^Đời(?:\s+thứ)?\s+(\d+)$/i)))return `${lead}Gen ${m[1]}${trail}`;
   if((m=t.match(/^(\d+)\s+đệ tử$/i)))return `${lead}${m[1]} disciples${trail}`;
   if((m=t.match(/^(\d+)\s+vị\s*·\s*(\d+)\s+đời(?:\s*·\s*(\d+)\s+vị phù hợp)?(?:\s*·\s*(\d+)\s+kết quả)?$/i))){
@@ -5958,7 +7173,12 @@ function translateUiStr(raw){
   if((m=t.match(/^Giao diện\s+(.+?)\s*·\s*nhấn để chuyển sang\s+(.+)$/i))){const lbl=v=>(String(v).trim()==='Mặc định'?'Default':String(v).trim());return `${lead}Theme: ${lbl(m[1])} · click to switch to ${lbl(m[2])}${trail}`}
   return s;
 }
-function ttUiText(vi,en){return appLang==='en'?(en!==undefined?en:translateUiStr(vi)):vi}
+function ttUiText(vi,en,zhHant,zhHans){
+  if(appLang==='en')return en!==undefined?en:translateUiStr(vi);
+  if(appLang==='zh-Hant')return zhHant!==undefined?zhHant:translateUiStr(vi);
+  if(appLang==='zh-Hans')return zhHans!==undefined?zhHans:translateUiStr(vi);
+  return vi;
+}
 function isI18nProtectedNode(node){
   if(!node)return true;
   const el=node.nodeType===1?node:node.parentElement;
@@ -5971,50 +7191,62 @@ function isI18nProtectedNode(node){
 function translateTextNode(node){
   if(!node||node.nodeType!==3||!_i18nOrigText||isI18nProtectedNode(node))return;
   const curVal=node.nodeValue||'';
-  if(appLang==='en'){
+  if(appLang!=='vi'){
     if(!_i18nOrigText.has(node)){
       if(!curVal.trim())return;
       _i18nOrigText.set(node,curVal);
     }
     let orig=_i18nOrigText.get(node);
-    let next=translateUiStr(orig);
-    if(curVal===next)return;
-    if(curVal!==orig){
+    const lastRendered=_i18nLastText?_i18nLastText.get(node):undefined;
+    if(curVal!==orig&&curVal!==lastRendered){
       _i18nOrigText.set(node,curVal);
       orig=curVal;
-      next=translateUiStr(curVal);
     }
+    const next=translateUiStr(orig);
+    if(_i18nLastText)_i18nLastText.set(node,next);
     if(next!==curVal)node.nodeValue=next;
   }else if(_i18nOrigText.has(node)){
     const orig=_i18nOrigText.get(node);
-    if(curVal!==orig)node.nodeValue=orig;
+    const lastRendered=_i18nLastText?_i18nLastText.get(node):undefined;
+    if(_i18nLastText)_i18nLastText.delete(node);
+    if(curVal!==orig&&(lastRendered===undefined||curVal===lastRendered))node.nodeValue=orig;
+    else if(curVal!==orig)_i18nOrigText.set(node,curVal);
   }
 }
 const I18N_ATTRS=['placeholder','title','aria-label','data-ph'];
 function translateElementAttrs(el){
   if(!el||el.nodeType!==1||!_i18nOrigAttrs||isI18nProtectedNode(el))return;
-  if(appLang==='en'){
+  if(appLang!=='vi'){
     let map=_i18nOrigAttrs.get(el);
+    let lastMap=_i18nLastAttrs?_i18nLastAttrs.get(el):null;
     for(let i=0;i<I18N_ATTRS.length;i++){
       const attr=I18N_ATTRS[i];
       if(!el.hasAttribute(attr))continue;
       const curVal=el.getAttribute(attr)||'';
       if(!map){map={};_i18nOrigAttrs.set(el,map)}
+      if(_i18nLastAttrs&&!lastMap){lastMap={};_i18nLastAttrs.set(el,lastMap)}
       if(!Object.prototype.hasOwnProperty.call(map,attr))map[attr]=curVal;
-      let orig=map[attr],next=translateUiStr(orig);
-      if(curVal===next)continue;
-      if(curVal!==orig){
+      let orig=map[attr];
+      const lastAttrVal=lastMap?lastMap[attr]:undefined;
+      if(curVal!==orig&&curVal!==lastAttrVal){
         map[attr]=curVal;
         orig=curVal;
-        next=translateUiStr(curVal);
       }
+      const next=translateUiStr(orig);
+      if(lastMap)lastMap[attr]=next;
       if(next!==curVal)el.setAttribute(attr,next);
     }
   }else if(_i18nOrigAttrs.has(el)){
     const map=_i18nOrigAttrs.get(el);
+    const lastMap=_i18nLastAttrs?_i18nLastAttrs.get(el):null;
     Object.keys(map).forEach(attr=>{
-      if(el.hasAttribute(attr)&&el.getAttribute(attr)!==map[attr])el.setAttribute(attr,map[attr]);
+      if(!el.hasAttribute(attr))return;
+      const curVal=el.getAttribute(attr)||'';
+      const lastAttrVal=lastMap?lastMap[attr]:undefined;
+      if(curVal!==map[attr]&&(lastAttrVal===undefined||curVal===lastAttrVal))el.setAttribute(attr,map[attr]);
+      else if(curVal!==map[attr])map[attr]=curVal;
     });
+    if(_i18nLastAttrs)_i18nLastAttrs.delete(el);
   }
 }
 function translateDomSubtree(root){
@@ -6033,10 +7265,10 @@ function translateDomSubtree(root){
 }
 function syncI18nObserver(){
   if(typeof MutationObserver==='undefined'||typeof document==='undefined'||!document.body)return;
-  if(appLang==='en'){
+  if(appLang!=='vi'){
     if(!_i18nObserver){
       _i18nObserver=new MutationObserver(mutations=>{
-        if(appLang!=='en')return;
+        if(appLang==='vi')return;
         for(let i=0;i<mutations.length;i++){
           const mut=mutations[i];
           if(mut.type==='childList'){
@@ -6048,11 +7280,11 @@ function syncI18nObserver(){
         if(_i18nPendingRoots.size&&!_i18nRaf){
           const flush=()=>{
             _i18nRaf=0;
-            if(appLang!=='en'||!_i18nPendingRoots.size)return;
+            if(appLang==='vi'||!_i18nPendingRoots.size)return;
             const roots=[..._i18nPendingRoots];
             _i18nPendingRoots.clear();
             _i18nObserver.disconnect();
-            try{roots.forEach(r=>translateDomSubtree(r))}finally{if(appLang==='en'&&document.body)_i18nObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS})}
+            try{roots.forEach(r=>translateDomSubtree(r))}finally{if(appLang!=='vi'&&document.body)_i18nObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS})}
           };
           _i18nRaf=typeof requestAnimationFrame==='function'?requestAnimationFrame(flush):setTimeout(flush,0);
         }
@@ -6068,12 +7300,12 @@ function syncI18nObserver(){
 function applyAppLanguage(root){
   if(typeof document==='undefined')return;
   if(document.documentElement)document.documentElement.lang=appLang;
-  document.title=appLang==='en'?'Monastic Lineage Studio':'Truyền thừa tông môn';
+  document.title=appLang==='en'?'Monastic Lineage Studio':appLang==='zh-Hant'?'宗門傳承錄':appLang==='zh-Hans'?'宗门传承录':'Truyền thừa tông môn';
   if(_i18nObserver)_i18nObserver.disconnect();
   try{translateDomSubtree(root||document.body)}finally{syncI18nObserver()}
 }
 function setAppLang(nextLang){
-  const normalized=nextLang==='en'?'en':'vi';
+  const normalized=normalizeAppLang(nextLang);
   appLang=normalized;
   try{localStorage.setItem(APP_LANG_KEY,appLang)}catch(e){}
   if(typeof ttdOn==='function'&&ttdOn())ttdFlush(true);
@@ -6110,7 +7342,10 @@ function setAppLang(nextLang){
     }
   }
   applyAppLanguage(typeof document!=='undefined'?document.body:null);
-  if(typeof toast==='function')toast(appLang==='en'?'Interface language switched to English':'Đã chuyển giao diện sang Tiếng Việt');
+  if(typeof toast==='function'){
+    const switchMsg=appLang==='en'?'Interface language switched to English':appLang==='zh-Hant'?'介面語言已切換為繁體・文言':appLang==='zh-Hans'?'界面语言已切换为简体中文':'Đã chuyển giao diện sang Tiếng Việt';
+    toast(switchMsg);
+  }
 }
 
 function presentationLifeText(person){return [person.born?String(person.born).replace(/\s*\([^)]*\)/g,''):'',person.died?String(person.died).replace(/\s*\([^)]*\)/g,''):'nay'].filter(Boolean).join(' – ')}
@@ -8807,7 +10042,11 @@ function setNewLineGuideEnabled(enabled){
 
 function renderSettingsModal(){
   const body=$('#settingBody');if(!body)return;
-  const lang=(typeof appLang==='string'&&appLang==='en')?'en':'vi';
+  const lang=typeof normalizeAppLang==='function'?normalizeAppLang(typeof appLang==='string'?appLang:'vi'):((typeof appLang==='string'&&APP_LANGS.includes(appLang))?appLang:'vi');
+  const langTitle=lang==='en'?'Interface Language / Ngôn ngữ':lang==='zh-Hant'?'介面語言 / Language':lang==='zh-Hans'?'界面语言 / Language':'Ngôn ngữ giao diện / Interface Language';
+  const langSub=lang==='en'?'Switch the interface between Tiếng Việt, English, and Chinese (Classical/Traditional & Simplified). User-entered lineage data remains unchanged.':lang==='zh-Hant'?'於 Tiếng Việt、English、繁體文言與簡體中文之間切換介面語言；已錄入之傳承譜系與人物卷宗原貌不改。':lang==='zh-Hans'?'在 Tiếng Việt、English、繁体文言与简体中文之间切换界面语言；已录入的传承谱系与成员档案保持不变。':'Chuyển đổi ngôn ngữ giao diện giữa Tiếng Việt, English và 中文（繁體文言 / 简体）. Dữ liệu truyền thừa và hồ sơ đã nhập vẫn được giữ nguyên.';
+  const langAria=lang==='en'?'Interface language':lang==='zh-Hant'?'介面語言':lang==='zh-Hans'?'界面语言':'Ngôn ngữ giao diện';
+  const dateLocale=lang==='en'?'en-US':lang==='zh-Hant'?'zh-Hant-TW':lang==='zh-Hans'?'zh-Hans-CN':'vi-VN';
   const plan=loadBackupPlan(),ab=abCfg(),nextDt=nextScheduledDate(plan),locked=cur&&isLineLocked(cur),protectedLine=cur&&lineHasPassword(cur),newLineGuideOn=isNewLineGuideEnabled();
   const lastDlText=plan.lastDownloadAt?recoveryDate(plan.lastDownloadAt):'Chưa từng tải .json';
   const lastSnapTs=Math.max(plan.lastSnapshotAt||0,ttdS.abLast||0);
@@ -8816,12 +10055,14 @@ function renderSettingsModal(){
     <section class="settings-group settings-lang-group">
       <div class="settings-lang-row">
         <div class="settings-lang-copy">
-          <h3 class="settings-group-title" style="margin:0">${lang==='en'?'Interface Language / Ngôn ngữ':'Ngôn ngữ giao diện / Interface Language'}</h3>
-          <div class="settings-check-sub">${lang==='en'?'Switch the application interface between Vietnamese and English. User-entered lineage data remains unchanged.':'Chuyển đổi ngôn ngữ giao diện giữa Tiếng Việt và English. Dữ liệu truyền thừa và hồ sơ đã nhập vẫn được giữ nguyên.'}</div>
+          <h3 class="settings-group-title" style="margin:0">${langTitle}</h3>
+          <div class="settings-check-sub">${langSub}</div>
         </div>
-        <div class="settings-lang-switch" id="settingAppLangToggle" role="group" aria-label="${lang==='en'?'Interface language':'Ngôn ngữ giao diện'}">
+        <div class="settings-lang-switch" id="settingAppLangToggle" role="group" aria-label="${langAria}">
           <button type="button" id="settingLangViBtn" class="settings-lang-btn${lang==='vi'?' is-active':''}" data-a="setAppLang" data-lang="vi" aria-pressed="${lang==='vi'}">Tiếng Việt</button>
           <button type="button" id="settingLangEnBtn" class="settings-lang-btn${lang==='en'?' is-active':''}" data-a="setAppLang" data-lang="en" aria-pressed="${lang==='en'}">English</button>
+          <button type="button" id="settingLangZhHantBtn" class="settings-lang-btn${lang==='zh-Hant'?' is-active':''}" data-a="setAppLang" data-lang="zh-Hant" aria-pressed="${lang==='zh-Hant'}" title="Chinese (Classical / Traditional)">繁體・文言</button>
+          <button type="button" id="settingLangZhHansBtn" class="settings-lang-btn${lang==='zh-Hans'?' is-active':''}" data-a="setAppLang" data-lang="zh-Hans" aria-pressed="${lang==='zh-Hans'}" title="Chinese (Simplified)">简体中文</button>
         </div>
       </div>
     </section>
@@ -8871,7 +10112,7 @@ function renderSettingsModal(){
         <label class="settings-check"><input type="checkbox" id="settingPlanRemindDl" ${plan.remindDownload?'checked':''}> Nhắc chuông tải file .json ngoài máy</label>
         <label class="settings-check"><input type="checkbox" id="settingAbOn" ${ab.on?'checked':''}> Tự sao lưu ngầm khi có thay đổi</label>
       </div>
-      <div class="settings-inline-note">Tải .json gần nhất: <b>${esc(lastDlText)}</b> · Điểm khôi phục gần nhất: <b>${esc(lastSnapText)}</b>${nextDt?` · Kỳ tới: <b>${esc(nextDt.toLocaleDateString(lang==='en'?'en-US':'vi-VN'))}</b>`:''}</div>
+      <div class="settings-inline-note">Tải .json gần nhất: <b>${esc(lastDlText)}</b> · Điểm khôi phục gần nhất: <b>${esc(lastSnapText)}</b>${nextDt?` · Kỳ tới: <b>${esc(nextDt.toLocaleDateString(dateLocale))}</b>`:''}</div>
       ${gdHasCloudServer()?`<div class="settings-inline-note" style="margin-top:4px">Google Drive: <b>${esc(gdStatusBadgeInfo().label)}${gdIsConnected()&&loadGDrivePrefs().accountEmail?' ('+loadGDrivePrefs().accountEmail+')':''}</b>${loadGDrivePrefs().lastBackupAt?` · Gửi Drive gần nhất: <b>${esc(recoveryDate(loadGDrivePrefs().lastBackupAt))}</b>`:''}</div>`:''}
       <div class="btns" style="margin-top:10px">
         <button type="button" class="pri" data-a="notifDownloadBackup">Tải file .json ngay</button>
@@ -17836,7 +19077,7 @@ else if(a==='printAbbotList'){printAbbotSuccession(b.dataset.id||selectedTempleI
 else if(a==='al'){$('#ls').insertAdjacentHTML('beforeend',lr({},new Set()))}
 else if(a==='rl'){b.parentElement.remove()}
 else if(a==='sv'||a==='svForce'){const forceStatus=a==='svForce';if(forceStatus&&ed){ed.statusTouched=true;ed.statusWarned=false}const d=ed.d,f={};document.querySelectorAll('[data-f]').forEach(i=>f[i.dataset.f]=i.value.trim());const hasTempleEditor=!!$('#templeStayList'),hasHometownEditor=!!$('#hometownStayList');f.dateDetails=readDateDetails();f.monasticEvents=readMonasticEventForm();f.templeStays=readTempleStayForm();f.place=hasTempleEditor?(f.templeStays[0]?.temple||''):String(d.place||'').trim();f.hometownStays=readHometownStayForm();const parentsData=typeof readParentsForm==='function'?readParentsForm():{};if(parentsData.father!==undefined)f.father=parentsData.father;if(parentsData.mother!==undefined)f.mother=parentsData.mother;if($('#contribEventList'))f.contributions=readContribEventForm();const primaryHometown=primaryHometownStay(f.hometownStays);if(primaryHometown){f.country=primaryHometown.country||detectAdminCountryCode(primaryHometown.location||primaryHometown.detail,primaryHometown.adminPath,primaryHometown.countryName)||'';f.countryName=primaryHometown.countryName||canonicalCountryDisplay(f.country,f.country)||f.country||'';f.adminPath=Array.isArray(primaryHometown.adminPath)?primaryHometown.adminPath:[]}else if(hasHometownEditor){f.country='';f.countryName='';f.adminPath=[]}else{f.country=d.country||'';f.countryName=d.countryName||f.country;f.adminPath=Array.isArray(d.adminPath)?d.adminPath:[]}const curLine=LN.find(x=>x.id===cur);if(curLine&&Array.isArray(f.templeStays)){f.templeStays.forEach(s=>{if(s.temple)autoRegisterTemple(s.temple,curLine)})}if(f.place&&curLine){autoRegisterTemple(f.place,curLine)}const teacherChoice=f.teacher;if(teacherChoice==='__teacher_unknown'){f.teacher='';f.teacherStatus='unknown'}else if(teacherChoice==='__teacher_other_line'){f.teacher='';f.teacherStatus='other-line'}else{f.teacherStatus=''}f.contrib=contribVal();f.notes=noteVal();if(f.country){const c=(adminCountries||[]).find(x=>x.code===f.country);f.countryName=f.countryName||c?.name||d.countryName||f.country;if(!Array.isArray(f.adminPath)||!f.adminPath.length){const path=collectAdminPath();if(path!==null&&path.length)f.adminPath=path;else if(!hasHometownEditor)f.adminPath=Array.isArray(d.adminPath)?d.adminPath:[]}const last=[...(f.adminPath||[])].reverse().find(x=>x&&x.lat!==null&&x.lon!==null&&x.lat!==undefined&&x.lon!==undefined);if(last){f.lat=last.lat;f.lon=last.lon}else if(!(d.lat!==undefined&&d.lon!==undefined&&f.adminPath?.length&&f.adminPath?.length&&String(f.adminPath[f.adminPath.length-1]?.id||'')===String(d.adminPath[d.adminPath.length-1]?.id||''))){delete f.lat;delete f.lon}else{f.lat=d.lat;f.lon=d.lon}}else{f.countryName='';f.adminPath=[];delete f.lat;delete f.lon}
-const genText=String(f.generation||'').trim(),genMatch=genText.match(/^(?:(?:đời\s*(?:thứ\s*)?)|(?:gen(?:eration)?\s*))?(\d+)$/i),assignedGeneration=genMatch?Number(genMatch[1]):null;
+const genText=String(f.generation||'').trim(),genMatch=genText.match(/^(?:(?:đời\s*(?:thứ\s*)?)|(?:gen(?:eration)?\s*)|(?:第\s*))?(\d+)(?:\s*[世代])?$/i),assignedGeneration=genMatch?Number(genMatch[1]):null;
 if(genText&&!genMatch){setPnEditTab('identity');$('[data-f=generation]')?.focus();toast('Đời phải có số thứ tự hợp lệ','err');return}
 if(assignedGeneration!==null&&assignedGeneration<1){setPnEditTab('identity');$('[data-f=generation]')?.focus();toast('Đời phải từ 1 trở lên','err');return}
 if(assignedGeneration===null)delete f.generation;else f.generation=assignedGeneration;
@@ -19233,7 +20474,7 @@ ttdInit();gdInit();startShareLease();syncAppVersionUI();
 (function restore(){try{const z=parseFloat(localStorage.getItem('tt-zoom'));if(z>=.3&&z<=2)zoom=z}catch(x){}syncMiniMapToggle();updateZoom();
   try{const last=readStoredValue('tt-last',null)||window.__TRUYENTHUA_SHARE_LINE_ID__;if(last&&LN.some(l=>l.id===last))openLine(last);else{homeDraw();azTourHandleAppChange('go_home')}}catch(x){homeDraw()}
   if(dataIntegrityReport.issues.length)setTimeout(()=>notifyDataIntegrityIssues({openModal:true}),120);
-  if(appLang==='en'&&typeof applyAppLanguage==='function')applyAppLanguage(document.body)})();
+  if(appLang!=='vi'&&typeof applyAppLanguage==='function')applyAppLanguage(document.body)})();
 window.addEventListener('beforeunload',()=>{if(infoSaveTimer){clearTimeout(infoSaveTimer);infoSaveTimer=null;saveInfo()}try{localStorage.setItem('tt-zoom',zoom)}catch(x){}});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{invalidateIndex();cur?draw():homeDraw()});updateStorageUsage();scheduleNotifBadgeRefresh();setInterval(refreshNotifBadge,300000);if(!ttdOn()){warnStorage(localStorageBytes());setTimeout(maybeRunScheduledBackup,3500)}
 // Fallback trực tiếp cho các thao tác cây trọng yếu: không phụ thuộc vào các bộ xử lý click/change dạng bubble.
