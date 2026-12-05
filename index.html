@@ -285,6 +285,29 @@ label{display:block;font-size:12px;color:var(--mute);margin:10px 0 3px}
 .node.hnode .role-badge[data-kind="successor"] .role-icon{color:#064E3B;stroke-width:1.85}
 .node.hnode .role-badge[data-kind="expansion"] circle{fill:#7DD3FC}
 .node.hnode .role-badge[data-kind="expansion"] .role-icon{color:#0C4A6E;stroke-width:1.85}
+#cv.is-sprout-tree{background-image:radial-gradient(ellipse at 50% 90%,color-mix(in srgb,var(--moss) 13%,transparent) 0%,transparent 58%),radial-gradient(ellipse at 18% 20%,color-mix(in srgb,var(--soft) 46%,transparent) 0%,transparent 52%),radial-gradient(ellipse at 82% 24%,color-mix(in srgb,var(--gold) 8%,transparent) 0%,transparent 48%);background-size:100% 100%;background-repeat:no-repeat}
+#cv.is-sprout-tree .gline{stroke:color-mix(in srgb,var(--line) 36%,transparent);stroke-dasharray:2 7}
+#cv.is-sprout-tree .gl{font-size:10.5px;letter-spacing:.02em;opacity:.84}
+.sprout-stem{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .16s ease,stroke-width .16s ease}
+.sprout-stem.dim,.sprout-leaf.dim,.sprout-root.dim{opacity:.16}
+.sprout-stem.search-dim,.sprout-leaf.search-dim,.sprout-root.search-dim{opacity:.14}
+.sprout-stem.route,.sprout-stem.relation-focus,.sprout-stem.filter-match{stroke:var(--gold)!important;opacity:1}
+.sprout-leaf,.sprout-root,.sprout-tip{pointer-events:none}
+.sprout-leaf-blade{fill:color-mix(in srgb,var(--nc,var(--moss)) 72%,#6ab04c);fill-opacity:.84;stroke:color-mix(in srgb,var(--nc,var(--moss)) 88%,var(--ink));stroke-width:.75;stroke-linejoin:round}
+.sprout-leaf-vein{fill:none;stroke:color-mix(in srgb,var(--card) 74%,#fff);stroke-width:.7;stroke-linecap:round;opacity:.78}
+.sprout-root-arc{fill:none;stroke:color-mix(in srgb,var(--nc,var(--moss)) 62%,var(--ink));stroke-linecap:round;opacity:.78}
+.sprout-root-soil{fill:color-mix(in srgb,var(--moss) 11%,transparent);stroke:color-mix(in srgb,var(--moss) 28%,var(--line));stroke-width:.95;stroke-dasharray:4 4}
+.node.snode .snode-bg{fill:color-mix(in srgb,var(--card) 78%,transparent);stroke:transparent;stroke-width:1.1;transition:fill .16s ease,stroke-color .16s ease}
+.node.snode:hover .snode-bg{fill:color-mix(in srgb,var(--nc,var(--moss)) 7%,var(--card));stroke:color-mix(in srgb,var(--nc,var(--line)) 42%,transparent)}
+.node.snode.sel .snode-bg{fill:color-mix(in srgb,var(--gold) 10%,var(--card));stroke:color-mix(in srgb,var(--gold) 68%,transparent);stroke-width:1.5}
+.node.snode.hit .snode-bg{fill:color-mix(in srgb,var(--gold) 15%,var(--card))!important;stroke:var(--gold)!important;stroke-width:2}
+.sibling-group.ssibling-group rect.hsibling-hit{fill:transparent;stroke:none}
+.sibling-group.ssibling-group:hover rect.hsibling-hit{fill:color-mix(in srgb,var(--nc,var(--gold)) 7%,transparent)}
+.sibling-group.ssibling-group .hsibling-ring{fill:var(--card);stroke:var(--nc,var(--gold));stroke-width:1.6;stroke-dasharray:4 3}
+.sibling-group.ssibling-group.hit .hsibling-ring{stroke:var(--gold);stroke-width:2.2;stroke-dasharray:none}
+.sibling-group.ssibling-group .hsibling-num{text-anchor:middle;font:700 13px "Be Vietnam Pro",system-ui,sans-serif;fill:var(--nc,var(--gold))}
+.sibling-group.ssibling-group .group-count{text-anchor:middle;font-size:12px}
+.sibling-group.ssibling-group .group-hint{text-anchor:middle}
 
 #searchResults{position:fixed;z-index:22;left:calc(14px + var(--tree-left-sidebar-w,0px));width:min(430px,calc(100vw - 28px - var(--tree-left-sidebar-w,0px)));max-height:min(66vh,620px);overflow:auto;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 38px #0008}#searchResults[hidden]{display:none}.search-results-head{position:sticky;top:-12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0 9px;background:var(--card);z-index:1}.search-results-head strong{font-size:14px}.search-results-list{display:grid;gap:8px}.search-results-divider{display:flex;align-items:center;gap:9px;margin:11px 0 6px;color:var(--mute);font-size:11px;font-weight:600}.search-results-divider:before,.search-results-divider:after{content:"";height:1px;flex:1;background:var(--line)}.search-result-reason{color:var(--gold);font-weight:600}.search-related-group{border-top:1px solid var(--line);padding:7px 0}.search-related-group:last-child{border-bottom:1px solid var(--line)}.search-related-group>summary{cursor:pointer;list-style:none;font-weight:600;color:var(--ink);padding:4px 2px}.search-related-group>summary::-webkit-details-marker{display:none}.search-related-group>summary:after{content:"＋";float:right;color:var(--mute)}.search-related-group[open]>summary:after{content:"−"}.search-related-content{padding-top:7px}.search-related-section{padding-bottom:7px}.search-result{padding:10px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--bg) 55%,var(--card));min-width:0}.search-result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.search-result-title{font-weight:700;line-height:1.35;min-width:0;overflow-wrap:anywhere}.search-result-badge{flex:none;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--moss) 32%,var(--line));background:color-mix(in srgb,var(--moss) 11%,var(--card));color:var(--moss);white-space:nowrap}.search-result-meta{margin-top:3px;color:var(--mute);font-size:12px;line-height:1.45;overflow-wrap:anywhere}.search-result-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.search-result-actions button{font-size:12px;padding:5px 9px}.search-result-actions .pri{background:var(--moss);color:#fff}.search-results-empty{padding:12px 5px;color:var(--mute)}@media(max-width:760px){#searchResults{left:10px;width:calc(100vw - 20px);max-height:52vh}.search-result{padding:8px}}
 #generationRail{position:fixed;z-index:4;pointer-events:none;overflow:hidden;contain:layout style}
@@ -4821,7 +4844,7 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
           <button type="button" data-a="gc" title="Xem và tùy chỉnh màu từng nhánh hoặc từng đời" data-sb-keywords="bang mau so do tuy chinh"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="6.2" cy="6.2" r=".9" fill="currentColor" stroke="none"/><circle cx="9.8" cy="6.2" r=".9" fill="currentColor" stroke="none"/><circle cx="6" cy="9.6" r=".9" fill="currentColor" stroke="none"/><circle cx="10" cy="9.8" r="1.1"/></svg><span class="sb-item-lbl">Bảng màu sơ đồ…</span></button>
         </div>
         <div id="sbPaneViz" class="sb-seg-panel tool-menu-panel" role="tabpanel" aria-labelledby="sbTabViz" data-sb-pane="viz" hidden>
-          <details class="tool-submenu" data-sb-submenu="vizStyle"><summary><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg><span class="sb-item-lbl">Dạng cây</span></summary><div class="tool-submenu-panel"><button type="button" data-a="vizMode" data-mode="tree" data-sb-keywords="cay dung so do goc"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3.2" r="1.3"/><path d="M8 4.5v3.2M4 11.4V7.7h8v3.7"/></svg><span class="sb-item-lbl">Cây đứng</span></button><button type="button" data-a="vizMode" data-mode="horizontal" data-sb-keywords="cay ngang trai phai"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="3.2" cy="8" r="1.3"/><path d="M4.5 8h3.2M11.4 4H7.7v8h3.7"/></svg><span class="sb-item-lbl">Cây ngang</span></button><button type="button" data-a="vizMode" data-mode="timeline" data-sb-keywords="dai thoi gian tuoi tho nam"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12.5h11"/><path d="M3.5 5h6M5.5 8.5h7"/></svg><span class="sb-item-lbl">Dải thời gian</span></button><button type="button" data-a="vizMode" data-mode="map" data-sb-keywords="ban do lan toa dia ly"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.2 6 2.8l4 1.4 3.5-1.4v9l-3.5 1.4-4-1.4-3.5 1.4v-9z"/><path d="M6 2.8v9M10 4.2v9"/></svg><span class="sb-item-lbl">Bản đồ lan tỏa</span></button></div></details>
+          <details class="tool-submenu" data-sb-submenu="vizStyle"><summary><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg><span class="sb-item-lbl">Dạng cây</span></summary><div class="tool-submenu-panel"><button type="button" data-a="vizMode" data-mode="tree" data-sb-keywords="cay dung so do goc"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3.2" r="1.3"/><path d="M8 4.5v3.2M4 11.4V7.7h8v3.7"/></svg><span class="sb-item-lbl">Cây đứng</span></button><button type="button" data-a="vizMode" data-mode="horizontal" data-sb-keywords="cay ngang trai phai"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="3.2" cy="8" r="1.3"/><path d="M4.5 8h3.2M11.4 4H7.7v8h3.7"/></svg><span class="sb-item-lbl">Cây ngang</span></button><button type="button" data-a="vizMode" data-mode="sprout" data-sb-keywords="dam choi cay mam non sinh truong huu co"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5V7.2"/><path d="M8 9.2c0-2.7 2-4.7 4.7-4.7-.1 2.7-2 4.7-4.7 4.7Z"/><path d="M8 7.6C8 5.2 6.2 3.4 3.5 3.4c.1 2.5 1.9 4.2 4.5 4.2Z"/><path d="M5 13.5h6"/></svg><span class="sb-item-lbl">Đâm chồi</span></button><button type="button" data-a="vizMode" data-mode="timeline" data-sb-keywords="dai thoi gian tuoi tho nam"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12.5h11"/><path d="M3.5 5h6M5.5 8.5h7"/></svg><span class="sb-item-lbl">Dải thời gian</span></button><button type="button" data-a="vizMode" data-mode="map" data-sb-keywords="ban do lan toa dia ly"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.2 6 2.8l4 1.4 3.5-1.4v9l-3.5 1.4-4-1.4-3.5 1.4v-9z"/><path d="M6 2.8v9M10 4.2v9"/></svg><span class="sb-item-lbl">Bản đồ lan tỏa</span></button></div></details>
           <hr class="tool-menu-divider" aria-hidden="true">
           <button type="button" data-a="vizMode" data-mode="graph3d" data-sb-keywords="khong gian 3d cau truc"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 13 5v6l-5 2.8L3 11V5l5-2.8z"/><path d="M3 5l5 2.8L13 5M8 7.8v6"/></svg><span class="sb-item-lbl">3D</span></button>
           <hr class="tool-menu-divider" aria-hidden="true">
@@ -5279,7 +5302,7 @@ const ADV_CRITERIA_KEYS=['keyword','generation','genTo','gender','liveness','ran
 function createEmptyAdvFilter(){return {keyword:'',generation:'',genTo:'',gender:'',liveness:'',rank:'',degree:'',country:'',site:'',admin:'',branch:'',roleType:'',eventType:'',reliability:'',completeness:'',media:'',bornFrom:'',bornTo:'',diedFrom:'',diedTo:'',matchMode:'and',invert:false,contextMode:'ancestors'}}
 const SHOW_PROGRESS_KEY='truyenthua-show-progress';let showEvidence=false,showProgress=false,fresh=false,ALL=[],LN=[],cur=null,P=[],sel=null,ed=null,pendingYishiSave=null,zoom=1,col=new Set(),q='',pos={},photo=null,adminCountries=null,adminCountryData={},anniversaryKind='death',advFilter=createEmptyAdvFilter(),advMatchIndex=0,pathMode=false,diffBaseData=null,diffEditData=null,pendingJsonMerge=null,selectedTempleId=null;try{if(localStorage.getItem(SHOW_PROGRESS_KEY)==='1')showProgress=true}catch(e){}
 ALL=load();
-const VISUALIZATION_KEY='truyenthua-visualization-mode',TREE_COLOR_KEY='truyenthua-tree-color-mode',TREE_EDGE_STYLE_KEY='truyenthua-tree-edge-style',CARD_SIZE_KEY='truyenthua-card-size-mode',VIZ_SORT_STORAGE_KEY='truyenthua-viz-table-sort',VIZ_SORT_KEYS=['name','generation','teacher','life','place','role'];let visualizationMode='tree',treeColorMode='branch',treeEdgeStyle='ortho',cardSizeMode='detail',activeCardDensity='detail',vizSortKey='generation',vizSortDirection=1,vizTableQuery='',vizTableGenFrom='',vizTableGenTo='',leafletMap=null,leafletPromise=null,mapRenderSequence=0,lineageMapYear=new Date().getFullYear();try{visualizationMode=localStorage.getItem(VISUALIZATION_KEY)||'tree';if(!['tree','horizontal','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode))visualizationMode='tree';treeColorMode=localStorage.getItem(TREE_COLOR_KEY)||'branch';if(!['generation','branch','temple'].includes(treeColorMode))treeColorMode='branch';const savedEdgeStyle=localStorage.getItem(TREE_EDGE_STYLE_KEY);if(savedEdgeStyle==='ortho'||savedEdgeStyle==='curve')treeEdgeStyle=savedEdgeStyle;cardSizeMode=localStorage.getItem(CARD_SIZE_KEY)||'detail';if(!['auto','compact','photo','detail'].includes(cardSizeMode))cardSizeMode='detail';const savedSort=JSON.parse(localStorage.getItem(VIZ_SORT_STORAGE_KEY)||'null');if(savedSort&&VIZ_SORT_KEYS.includes(savedSort.key)){vizSortKey=savedSort.key;vizSortDirection=savedSort.dir===-1?-1:1}}catch(e){}
+const VISUALIZATION_KEY='truyenthua-visualization-mode',TREE_COLOR_KEY='truyenthua-tree-color-mode',TREE_EDGE_STYLE_KEY='truyenthua-tree-edge-style',CARD_SIZE_KEY='truyenthua-card-size-mode',VIZ_SORT_STORAGE_KEY='truyenthua-viz-table-sort',VIZ_SORT_KEYS=['name','generation','teacher','life','place','role'];let visualizationMode='tree',treeColorMode='branch',treeEdgeStyle='ortho',cardSizeMode='detail',activeCardDensity='detail',vizSortKey='generation',vizSortDirection=1,vizTableQuery='',vizTableGenFrom='',vizTableGenTo='',leafletMap=null,leafletPromise=null,mapRenderSequence=0,lineageMapYear=new Date().getFullYear();try{visualizationMode=localStorage.getItem(VISUALIZATION_KEY)||'tree';if(!['tree','horizontal','sprout','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode))visualizationMode='tree';treeColorMode=localStorage.getItem(TREE_COLOR_KEY)||'branch';if(!['generation','branch','temple'].includes(treeColorMode))treeColorMode='branch';const savedEdgeStyle=localStorage.getItem(TREE_EDGE_STYLE_KEY);if(savedEdgeStyle==='ortho'||savedEdgeStyle==='curve')treeEdgeStyle=savedEdgeStyle;cardSizeMode=localStorage.getItem(CARD_SIZE_KEY)||'detail';if(!['auto','compact','photo','detail'].includes(cardSizeMode))cardSizeMode='detail';const savedSort=JSON.parse(localStorage.getItem(VIZ_SORT_STORAGE_KEY)||'null');if(savedSort&&VIZ_SORT_KEYS.includes(savedSort.key)){vizSortKey=savedSort.key;vizSortDirection=savedSort.dir===-1?-1:1}}catch(e){}
 function saveVizSortState(){try{localStorage.setItem(VIZ_SORT_STORAGE_KEY,JSON.stringify({key:vizSortKey,dir:vizSortDirection}))}catch(e){}}
 const APP_THEME_KEY='truyenthua-app-theme';const APP_THEMES=['default','old','mint','clean'];const APP_THEME_LABELS={default:'Mặc định',old:'old',mint:'mint',clean:'clean'};let appTheme='default',presentationMode=false,presentationPeople=[],presentationIndex=0,presentationSession=null;
 try{localStorage.removeItem('truyenthua-paper-ink-theme');const storedTheme=localStorage.getItem(APP_THEME_KEY);if(APP_THEMES.includes(storedTheme))appTheme=storedTheme;else if(storedTheme==='paper')localStorage.setItem(APP_THEME_KEY,'default')}catch(e){}
@@ -5387,6 +5410,8 @@ const UI_I18N_EN={
   'Dạng cây':'Tree layout',
   'Cây đứng':'Vertical tree',
   'Cây ngang':'Horizontal tree',
+  'Đâm chồi':'Sprout tree',
+  'Cây đâm chồi':'Sprout tree',
   'Dải thời gian':'Lifespan timeline',
   'Bản đồ lan tỏa':'Geographic map',
   '3D':'3D Space',
@@ -6092,7 +6117,7 @@ function presentationLifeText(person){return [person.born?String(person.born).re
 function renderPresentationControls(){const person=presentationPeople[presentationIndex];if(!person)return;const events=normalizedMonasticEvents(person).slice().sort((a,b)=>(yearFromEntry(a.from)||99999)-(yearFromEntry(b.from)||99999)).slice(0,3).map(event=>{const year=yearFromEntry(event.from);return `${year?year+': ':''}${event.type||'Sự kiện'}`}),teacher=by(person.teacher)?.name,meta=[`Đời ${gen(person)+1}`,presentationLifeText(person),teacher?`Bổn sư: ${teacher}`:'',events.length?events.join(' · '):''].filter(Boolean).join(' · ');$('#presentationName').textContent=(person.rank?person.rank+' ':'')+(person.name||'');$('#presentationMeta').textContent=meta;$('#presentationCounter').textContent=`${presentationIndex+1} / ${presentationPeople.length}`;const previous=$('[data-a="presentPrev"]'),next=$('[data-a="presentNext"]');if(previous)previous.disabled=presentationIndex<=0;if(next)next.disabled=presentationIndex>=presentationPeople.length-1}
 function focusPresentationPerson(){const person=presentationPeople[presentationIndex];if(!person)return;requestAnimationFrame(()=>{const cv=$('#cv'),node=cv?.querySelector(`.node[data-id="${CSS.escape(String(person.id))}"]`);if(node)node.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});else{const c=pos[person.id];if(cv&&c){const ri=rowOfGen.get(c.d)??c.d;cv.scrollTo({left:(L+c.cx)*zoom-cv.clientWidth/2,top:(20+ri*(H+GY))*zoom-cv.clientHeight/3,behavior:'smooth'})}}})}
 function presentAt(index){if(!presentationMode||!presentationPeople.length)return;presentationIndex=Math.max(0,Math.min(presentationPeople.length-1,index));sel=presentationPeople[presentationIndex].id;draw();renderPresentationControls();focusPresentationPerson()}
-function startPresentation(){if(!cur){toast('Mở một dòng truyền thừa trước khi trình chiếu','err');return}if(ed){toast('Hãy lưu hoặc hủy phần đang sửa trước khi trình chiếu','err');return}const people=orderExportPeople(visualizationPeople());if(!people.length){toast('Không có thành viên trong phạm vi đang chọn để trình chiếu','err');return}if(typeof closeAllHoverPeeks==='function')closeAllHoverPeeks(true);setQuickCreateOpen(false,true);setSearchOpen(false);presentationSession={visualizationMode,selected:sel,foldRanges:foldRanges.map(range=>range.slice()),peerFolds:{...peerFolds},collapsed:[...col],forceShowAllSiblings};presentationPeople=people;presentationIndex=Math.max(0,people.findIndex(person=>person.id===sel));if(presentationIndex<0)presentationIndex=0;foldRanges=[];peerFolds={};col.clear();forceShowAllSiblings=true;presentationMode=true;document.body.classList.add('presentation-mode');syncTreeBottomBarMetrics();$('#presentationControls').hidden=false;if(visualizationMode!=='tree')setVisualizationMode('tree');else draw();presentAt(presentationIndex);toast('Trình chiếu · dùng ← / → để chuyển thành viên')}
+function startPresentation(){if(!cur){toast('Mở một dòng truyền thừa trước khi trình chiếu','err');return}if(ed){toast('Hãy lưu hoặc hủy phần đang sửa trước khi trình chiếu','err');return}const people=orderExportPeople(visualizationPeople());if(!people.length){toast('Không có thành viên trong phạm vi đang chọn để trình chiếu','err');return}if(typeof closeAllHoverPeeks==='function')closeAllHoverPeeks(true);setQuickCreateOpen(false,true);setSearchOpen(false);presentationSession={visualizationMode,selected:sel,foldRanges:foldRanges.map(range=>range.slice()),peerFolds:{...peerFolds},collapsed:[...col],forceShowAllSiblings};presentationPeople=people;presentationIndex=Math.max(0,people.findIndex(person=>person.id===sel));if(presentationIndex<0)presentationIndex=0;foldRanges=[];peerFolds={};col.clear();forceShowAllSiblings=true;presentationMode=true;document.body.classList.add('presentation-mode');syncTreeBottomBarMetrics();$('#presentationControls').hidden=false;if(!['tree','horizontal','sprout'].includes(visualizationMode))setVisualizationMode('tree');else draw();presentAt(presentationIndex);toast('Trình chiếu · dùng ← / → để chuyển thành viên')}
 function exitPresentation(){if(!presentationMode)return;presentationMode=false;document.body.classList.remove('presentation-mode');$('#presentationControls').hidden=true;const session=presentationSession;presentationSession=null;presentationPeople=[];presentationIndex=0;if(session){foldRanges=session.foldRanges;peerFolds=session.peerFolds;col.clear();session.collapsed.forEach(id=>col.add(id));forceShowAllSiblings=session.forceShowAllSiblings;sel=session.selected;visualizationMode=session.visualizationMode;try{localStorage.setItem(VISUALIZATION_KEY,visualizationMode)}catch(e){}}syncTreeBottomBarMetrics();draw();panel();updatePathButton();updateNavMap()}
 document.addEventListener('keydown',event=>{if(!presentationMode)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();exitPresentation();return}if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)||document.activeElement?.isContentEditable)return;if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();event.stopImmediatePropagation();presentAt(presentationIndex-1)}else if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();event.stopImmediatePropagation();presentAt(presentationIndex+1)}});
 const SIDEBAR_PREFS_KEY='truyenthua-sidebar-prefs';
@@ -12840,7 +12865,7 @@ function syncGraph3DHighlight(){if(visualizationMode!=='graph3d'||!graph3dState.
 function renderGraph3D(){const panel=$('#visualizationPanel');if(!panel)return;const people=filteredVizPeople();panel.classList.add('is-graph3d');panel.setAttribute('data-g3d-bg',graph3dState.bgMode);const sig=[cur||'',people.map(p=>`${p.id}:${p.teacher||''}:${p.yishiPlacementTargetId||''}:${(p.links||[]).map(l=>l.t+'>'+l.to).join(';')}`).join('|')].join('::');const existingCanvas=$('#graph3dCanvas'),existingStage=panel.querySelector('.graph3d-stage');if(existingCanvas&&existingStage&&graph3dState.stage===existingStage&&graph3dState.sig===sig){refreshGraph3DStyles(true);startGraph3DLoop();return}destroyGraph3D();panel.classList.add('is-graph3d');panel.setAttribute('data-g3d-bg',graph3dState.bgMode);const model=buildGraph3DModel(people);graph3dState.nodes=model.nodes;graph3dState.edges=model.edges;graph3dState.orbits=model.orbits;graph3dState.roots=model.roots;graph3dState.meanDepth=model.meanDepth;graph3dState.childrenMap=model.childrenMap;graph3dState.nodeMap=model.nodeMap;graph3dState.adj=model.adj;graph3dState.sig=sig;const isNewLine=graph3dState.lineId!==cur;graph3dState.lineId=cur;graph3dState.stratifyMix=graph3dState.stratify?1:0;updateGraph3DSolarPositions(0,false);panel.innerHTML=`<div class="graph3d-stage${graph3dState.bgMode==='theme'?' is-theme-bg':''}"><canvas id="graph3dCanvas" class="graph3d-canvas" aria-label="Sơ đồ không gian 3D truyền thừa mô hình hệ mặt trời"></canvas><div class="graph3d-topbar"><div class="graph3d-title-block"><h2>Không gian 3D</h2><span class="graph3d-stats" id="graph3dStats"></span></div><div class="graph3d-top-actions"><button type="button" class="graph3d-chip-btn" data-g3d="fit" title="Căn vừa khung hình">Vừa khung</button>${renderBackToTreeButton()}</div></div><div id="graph3dHud" class="graph3d-hud" hidden></div>${people.length?'':`<div class="graph3d-empty">Chưa có thành viên trong phạm vi hiển thị để dựng không gian 3D.</div>`}<div class="graph3d-dock${graph3dState.dockCollapsed?' is-collapsed':''}"><div class="graph3d-dock-head"><span class="graph3d-dock-hint">Hệ mặt trời 3D · Kéo nền xoay · Cuộn thu phóng · Kéo nút di chuyển · Nhấp chấm màu để đổi</span><button type="button" class="graph3d-dock-toggle" data-g3d="dock" aria-expanded="${!graph3dState.dockCollapsed}" aria-controls="g3dDockBody" aria-label="${graph3dState.dockCollapsed?'Tùy chỉnh 3D':'Thu gọn tùy chỉnh 3D'}">${g3dDockToggleMarkup(graph3dState.dockCollapsed)}</button></div><div id="g3dDockBody" class="graph3d-dock-body"${graph3dState.dockCollapsed?' hidden':''}><div class="graph3d-controls"><label class="graph3d-select-wrap">Màu<select id="g3dColorMode" aria-label="Tô màu nút 3D"><option value="branch">Nhánh</option><option value="generation">Đời</option><option value="temple">Chùa</option></select></label><label class="graph3d-select-wrap">Cỡ nút<select id="g3dSizeMode" aria-label="Kích thước nút 3D"><option value="generation">Thế hệ</option><option value="degree">Kết nối</option><option value="descendants">Hậu duệ</option></select></label><button type="button" class="graph3d-toggle-btn" data-g3d="orbits" aria-pressed="${graph3dState.showOrbits}">Quỹ đạo</button><button type="button" class="graph3d-toggle-btn" data-g3d="primaryLinks" aria-pressed="${graph3dState.showPrimaryLinks}">Đường nối</button><button type="button" class="graph3d-toggle-btn" data-g3d="links" aria-pressed="${graph3dState.showLinks}">Liên kết phụ</button><button type="button" class="graph3d-toggle-btn" data-g3d="stratify" aria-pressed="${graph3dState.stratify}">Phân tầng đời</button><button type="button" class="graph3d-toggle-btn" data-g3d="labels" aria-pressed="${graph3dState.showLabels}">Nhãn tên</button><button type="button" class="graph3d-toggle-btn" data-g3d="rotate" aria-pressed="${graph3dState.autoRotate}">Tự xoay</button><button type="button" class="graph3d-toggle-btn" data-g3d="bg" aria-pressed="${graph3dState.bgMode==='theme'}">${graph3dState.bgMode==='theme'?'Nền sáng':'Nền tối'}</button></div><div id="g3dLegendStrip" class="graph3d-legend-strip"></div></div></div></div>`;const stage=panel.querySelector('.graph3d-stage'),canvas=$('#graph3dCanvas');graph3dState.stage=stage;graph3dState.canvas=canvas;bindGraph3DEvents(stage,canvas);if(window.ResizeObserver){graph3dState.ro=new ResizeObserver(()=>{graph3dState.needsDraw=true});graph3dState.ro.observe(stage)}updateGraph3DLegendAndControls();updateGraph3DHud();if(isNewLine){fitGraph3D(true,false)}else{fitGraph3D(false,false);graph3dState.needsDraw=true}startGraph3DLoop()}
 function renderVisualizationPanel(){if(visualizationMode==='table')renderMemberTable();else if(visualizationMode==='temple')renderTempleDirectoryView('temple');else if(visualizationMode==='hermitage')renderTempleDirectoryView('hermitage');else if(visualizationMode==='hometown')renderHometownDirectoryView();else if(visualizationMode==='temple-history')renderTempleHistoryView();else if(visualizationMode==='temple-abbots')renderTempleAbbotsView();else if(visualizationMode==='timeline')renderLifespanTimeline();else if(visualizationMode==='map')renderLineageMap();else if(visualizationMode==='graph3d')renderGraph3D()}
 function closeProfileSheetOnMobile(allowWhenEditing=false){if(window.innerWidth>760)return;if(ed&&!allowWhenEditing)return;const profile=$('#pn');if(!sel&&!ed&&(!profile||!profile.classList.contains('open')))return;if(allowWhenEditing)ed=null;sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(node=>node.classList.remove('sel'));if(profile){profile.className='';profile.innerHTML=''}syncTreeBottomBarMetrics()}
-function setVisualizationMode(mode){if(!['tree','horizontal','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(mode))return;const prevMode=visualizationMode;visualizationMode=mode;try{localStorage.setItem(VISUALIZATION_KEY,mode)}catch(e){}const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;document.querySelectorAll('[data-a="vizMode"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));if(mode!=='map'&&leafletMap){leafletMap.remove();leafletMap=null;mapRenderSequence++}if(mode!=='graph3d')destroyGraph3D();closeProfileSheetOnMobile(true);draw();updateSearchHighlights({hideResults:true});if(mode==='horizontal'&&prevMode!=='horizontal'){const cv=$('#cv');if(cv){const selNode=sel&&cv.querySelector(`.node[data-id="${CSS.escape(String(sel))}"]`);if(selNode)selNode.scrollIntoView({block:'center',inline:'center'});else cv.scrollTo({left:0,top:0})}}}
+function setVisualizationMode(mode){if(!['tree','horizontal','sprout','table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(mode))return;const prevMode=visualizationMode;visualizationMode=mode;try{localStorage.setItem(VISUALIZATION_KEY,mode)}catch(e){}const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;document.querySelectorAll('[data-a="vizMode"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));if(mode!=='map'&&leafletMap){leafletMap.remove();leafletMap=null;mapRenderSequence++}if(mode!=='graph3d')destroyGraph3D();closeProfileSheetOnMobile(true);draw();updateSearchHighlights({hideResults:true});if((mode==='horizontal'||mode==='sprout')&&prevMode!==mode){const cv=$('#cv');if(cv){const selNode=sel&&cv.querySelector(`.node[data-id="${CSS.escape(String(sel))}"]`);if(selNode)selNode.scrollIntoView({block:'center',inline:'center'});else if(mode==='sprout'){const svg=cv.querySelector('svg'),sw=parseFloat(svg?.getAttribute('width')||'0'),sh=parseFloat(svg?.getAttribute('height')||'0');cv.scrollTo({left:Math.max(0,(sw-cv.clientWidth)/2),top:Math.max(0,sh-cv.clientHeight)})}else cv.scrollTo({left:0,top:0})}}}
 document.addEventListener('input',e=>{if(e.target.id==='vizTableSearchInput'){vizTableQuery=e.target.value;updateMemberTableContent();return}if(e.target.id==='hometownSearch'){const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.hometown-card').forEach(card=>card.hidden=!!q&&!card.dataset.search.includes(q));return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);const label=$('#vizMapYearLabel');if(label)label.value=String(lineageMapYear)}});document.addEventListener('keydown',e=>{if(e.target?.id==='vizTableSearchInput'&&e.key==='Escape'){e.preventDefault();e.stopPropagation();if(vizTableQuery){vizTableQuery='';e.target.value='';updateMemberTableContent()}}else if((e.target?.id==='vizTableGenFrom'||e.target?.id==='vizTableGenTo')&&e.key==='Escape'){if(vizTableGenFrom||vizTableGenTo){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent()}}});document.addEventListener('change',e=>{if(e.target.id==='vizTableGenFrom'||e.target.id==='vizTableGenTo'){setVizTableGenRange(e.target.id);return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);renderLineageMap()}});
 document.addEventListener('click',e=>{const button=e.target.closest&&e.target.closest('[data-a=vizMode],[data-a=vizOpen],[data-a=vizSort],[data-a=vizTableClear],[data-a=vizTableGenClear],[data-a=vizTableClearAll]');if(!button)return;const action=button.dataset.a;if(action==='vizMode'){e.preventDefault();e.stopPropagation();setVisualizationMode(button.dataset.mode);return}if(action==='vizTableClear'){e.preventDefault();e.stopPropagation();vizTableQuery='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizTableGenClear'){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent();$('#vizTableGenFrom')?.focus();return}if(action==='vizTableClearAll'){e.preventDefault();e.stopPropagation();vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizOpen'){e.preventDefault();e.stopPropagation();open(button.dataset.id);const profile=$('#pn');if(profile)profile.classList.add('open');document.querySelectorAll('.viz-table tr.selected').forEach(row=>row.classList.remove('selected'));const row=button.closest('.viz-table tr');if(row)row.classList.add('selected');document.querySelectorAll('.viz-table [aria-current="true"]').forEach(item=>item.setAttribute('aria-current','false'));const memberButton=document.querySelector(`.viz-table button[data-id="${CSS.escape(String(button.dataset.id))}"]`);if(memberButton)memberButton.setAttribute('aria-current','true');return}if(action==='vizSort'){e.preventDefault();e.stopPropagation();const key=button.dataset.key;if(!VIZ_SORT_KEYS.includes(key))return;if(vizSortKey===key)vizSortDirection*=-1;else{vizSortKey=key;vizSortDirection=1}saveVizSortState();renderMemberTable()}});
 function buildTreeEdgePath(x1,y1,x2,y2,yBus,style=treeEdgeStyle){
@@ -13222,6 +13247,324 @@ function renderHorizontalNode(p,c,g,ctx={}){
   s+='</g></g>';
   return s;
 }
+function sproutDeviceProfile(viewportW,density=activeCardDensity){
+  const bucket=horizontalDeviceBucket(viewportW);
+  const d=density==='compact'||density==='detail'?density:'photo';
+  const baseByBucket={
+    lg:{
+      tiers:[
+        {avR:40,ringGap:7.5,arcOut:1.5,arcW:5.5,textW:164,gapBelowAv:15,nameSize:14,pillH:20,pillSize:9.5,metaSize:10.5,metaLines:3},
+        {avR:28,ringGap:6,arcOut:1.3,arcW:4.5,textW:144,gapBelowAv:13,nameSize:12.5,pillH:18,pillSize:9,metaSize:10,metaLines:2},
+        {avR:21,ringGap:4.5,arcOut:1,arcW:3.6,textW:128,gapBelowAv:11,nameSize:11.5,pillH:16,pillSize:8.5,metaSize:9.5,metaLines:2}
+      ],
+      hGap:24,subGap:16,rootGap:44,tierGap:68,padX:38,padY:44,rootPadBottom:46,railReserve:54,stemWidths:[3.2,2.5,1.9,1.5],leafScale:1
+    },
+    md:{
+      tiers:[
+        {avR:35,ringGap:6.5,arcOut:1.4,arcW:5,textW:148,gapBelowAv:14,nameSize:13.2,pillH:19,pillSize:9,metaSize:10,metaLines:2},
+        {avR:25,ringGap:5.5,arcOut:1.2,arcW:4,textW:130,gapBelowAv:12,nameSize:12,pillH:17,pillSize:8.5,metaSize:9.5,metaLines:2},
+        {avR:19,ringGap:4,arcOut:.9,arcW:3.3,textW:116,gapBelowAv:10,nameSize:11,pillH:15.5,pillSize:8,metaSize:9,metaLines:2}
+      ],
+      hGap:18,subGap:12,rootGap:36,tierGap:58,padX:28,padY:38,rootPadBottom:40,railReserve:48,stemWidths:[2.9,2.3,1.8,1.4],leafScale:0.92
+    },
+    sm:{
+      tiers:[
+        {avR:30,ringGap:6,arcOut:1.3,arcW:4.5,textW:132,gapBelowAv:12,nameSize:12.5,pillH:18,pillSize:8.8,metaSize:9.5,metaLines:2},
+        {avR:22,ringGap:4.5,arcOut:1.1,arcW:3.6,textW:118,gapBelowAv:11,nameSize:11.5,pillH:16,pillSize:8.2,metaSize:9,metaLines:2},
+        {avR:17,ringGap:3.8,arcOut:.9,arcW:3,textW:106,gapBelowAv:9,nameSize:10.5,pillH:15,pillSize:7.8,metaSize:8.5,metaLines:1}
+      ],
+      hGap:14,subGap:10,rootGap:28,tierGap:50,padX:20,padY:34,rootPadBottom:34,railReserve:42,stemWidths:[2.6,2.1,1.65,1.3],leafScale:0.84
+    },
+    xs:{
+      tiers:[
+        {avR:26,ringGap:5,arcOut:1.1,arcW:4,textW:116,gapBelowAv:11,nameSize:12,pillH:17,pillSize:8.3,metaSize:9,metaLines:2},
+        {avR:20,ringGap:4,arcOut:1,arcW:3.3,textW:106,gapBelowAv:10,nameSize:11,pillH:15.5,pillSize:7.8,metaSize:8.5,metaLines:1},
+        {avR:16,ringGap:3.5,arcOut:.8,arcW:2.8,textW:96,gapBelowAv:8,nameSize:10,pillH:14.5,pillSize:7.5,metaSize:8.2,metaLines:1}
+      ],
+      hGap:12,subGap:8,rootGap:22,tierGap:44,padX:14,padY:30,rootPadBottom:30,railReserve:36,stemWidths:[2.4,1.95,1.55,1.25],leafScale:0.78
+    }
+  };
+  const src=baseByBucket[bucket],scale=d==='compact'?0.84:(d==='detail'?1.06:1);
+  const tiers=src.tiers.map((t,idx)=>{
+    const avR=Math.round(t.avR*(d==='compact'?0.84:(d==='detail'?1.04:1)));
+    const ringGap=Math.max(3,Math.round(t.ringGap*(d==='compact'?0.84:1)*10)/10);
+    const arcW=Math.max(2.6,Math.round(t.arcW*(d==='compact'?0.86:1)*10)/10);
+    const ringR=avR+ringGap;
+    const arcR=ringR+t.arcOut+arcW*0.25;
+    const outerR=arcR+arcW*0.5;
+    const textW=Math.round(t.textW*(d==='compact'?0.88:(d==='detail'?1.1:1)));
+    const metaLines=d==='compact'?Math.max(1,t.metaLines-1):(d==='detail'?Math.min(3,idx===2?3:t.metaLines):t.metaLines);
+    return {...t,tier:idx,avR,ringGap,arcW,ringR,arcR,outerR,textW,metaLines};
+  });
+  return {
+    bucket,density:d,tiers,
+    hGap:Math.max(10,Math.round(src.hGap*(d==='compact'?0.82:scale))),
+    subGap:Math.max(6,Math.round(src.subGap*(d==='compact'?0.82:scale))),
+    rootGap:Math.max(18,Math.round(src.rootGap*(d==='compact'?0.84:scale))),
+    tierGap:Math.max(38,Math.round(src.tierGap*(d==='compact'?0.84:scale))),
+    padX:src.padX,padY:src.padY,rootPadBottom:src.rootPadBottom,railReserve:src.railReserve,
+    stemWidths:src.stemWidths,leafScale:src.leafScale
+  };
+}
+function sproutThemeInfo(){
+  const h=horizontalThemeInfo();
+  const leafByKind={old:'#6D8B4E',mint:'#3E8E63',clean:'#4E7A5B',dark:'#78B87E',default:'#4E8B57'};
+  return {...h,stem:h.kind==='default'?'#47684D':h.stem,leaf:leafByKind[h.kind]||'#4E8B57'};
+}
+function measureSproutNode(item,ri,profile,showProg){
+  const spec=profile.tiers[ri===0?0:(ri===1?1:2)];
+  if(item.isAggregate){
+    const aggSpec=profile.tiers[ri<=1?1:2],avR=Math.round(aggSpec.avR*0.86),ringR=avR+aggSpec.ringGap,outerR=ringR+2;
+    const count=item.children.length,title=count?`+ ${count} đệ tử ${item.gender}`:'Thu gọn nhánh';
+    const hint=item.selectedId?'Bấm để đổi vị mở':'Bấm chọn vị mở nhánh';
+    const tf='700 12px "Be Vietnam Pro",system-ui,sans-serif',hf='400 9.5px "Be Vietnam Pro",system-ui,sans-serif';
+    const textW=Math.min(aggSpec.textW,Math.max(tw(title,tf),tw(hint,hf),82));
+    const w=Math.ceil(Math.max(outerR*2+16,textW+16));
+    const avCx=w/2,avCy=10+outerR;
+    const titleY=avCy+outerR+15,hintY=titleY+14,h=Math.ceil(hintY+8);
+    return {id:item.id,isAggregate:true,ri,tier:aggSpec.tier,spec:aggSpec,avR,ringR,arcR:ringR,outerR,w,h,avCx,avCy,titleY,hintY,stemTopRelY:Math.max(0,avCy-outerR-3),stemBotRelY:h+2,title,hint};
+  }
+  const d=Number.isFinite(pos[item.id]?.d)?pos[item.id].d:gen(item);
+  const isRoot=!visualParentMap.get(item.id);
+  const fullName=vizDisplayName(item);
+  const pillLabel=horizontalPillLabel(item,d,isRoot);
+  const nameFont=`700 ${spec.nameSize}px "Be Vietnam Pro",system-ui,sans-serif`;
+  const pillFont=`600 ${spec.pillSize}px "Be Vietnam Pro",system-ui,sans-serif`;
+  const metaFont=`400 ${spec.metaSize}px "Be Vietnam Pro",system-ui,sans-serif`;
+  const maxTextW=spec.textW;
+  const nameLines=wrapSvgLines(fullName.toLocaleUpperCase('vi'),nameFont,maxTextW,2);
+  const pillText=fitSvgText(pillLabel,pillFont,Math.max(46,maxTextW-14));
+  const pillW=Math.min(maxTextW,Math.max(54,Math.ceil(tw(pillText,pillFont)+18)));
+  const metaLines=horizontalMetaLines(item,profile.density,maxTextW,metaFont,spec.metaLines);
+  const nameLineH=Math.round(spec.nameSize*1.22),metaLineH=Math.round(spec.metaSize*1.3);
+  const contentW=Math.max(spec.outerR*2,pillW,...nameLines.map(t=>tw(t,nameFont)),...metaLines.map(t=>tw(t,metaFont)));
+  const w=Math.ceil(Math.max(spec.outerR*2+16,Math.min(maxTextW,contentW)+16));
+  const avCx=w/2,avCy=12+spec.outerR;
+  const nameTop=avCy+spec.outerR+spec.gapBelowAv;
+  const pillY=nameTop+nameLines.length*nameLineH+2;
+  const metaTop=pillY+spec.pillH+12;
+  const progH=showProg?13:0;
+  const bodyBottom=metaLines.length?(metaTop+(metaLines.length-1)*metaLineH+4):pillY+spec.pillH+4;
+  const h=Math.ceil(bodyBottom+progH+7);
+  return {id:item.id,isAggregate:false,ri,tier:spec.tier,spec,avR:spec.avR,ringR:spec.ringR,arcR:spec.arcR,outerR:spec.outerR,w,h,avCx,avCy,stemTopRelY:Math.max(0,avCy-spec.outerR-3),stemBotRelY:h+1,nameLines,nameLineH,nameTop,pillText,pillW,pillY,metaLines,metaLineH,metaTop,progY:bodyBottom+8,isRoot};
+}
+function computeSproutTreeLayout(opts={}){
+  const rows=opts.rows||displayRows,people=opts.shownPeople||shownPeople,groups=opts.aggregateGroups||aggregateGroups;
+  const viewportW=opts.viewportW||(typeof window!=='undefined'&&window.innerWidth)||1280;
+  const density=opts.density||activeCardDensity,showProg=opts.showProgress!==undefined?opts.showProgress:showProgress;
+  const profile=sproutDeviceProfile(viewportW,density);
+  const metrics=new Map();
+  for(let i=0;i<people.length;i++){const p=people[i],c=pos[p.id];if(!c)continue;metrics.set(p.id,measureSproutNode(p,rowIdxOfGen(c.d),profile,showProg))}
+  for(let i=0;i<groups.length;i++){const g=groups[i],c=pos[g.id];if(!c)continue;metrics.set(g.id,measureSproutNode(g,rowIdxOfGen(c.d),profile,showProg))}
+  const rowAbove=rows.map((_,ri)=>{const sp=profile.tiers[ri===0?0:(ri===1?1:2)];return 12+sp.outerR});
+  const rowBelow=rows.map((_,ri)=>ri===0?86:66);
+  metrics.forEach(m=>{
+    if(m.ri>=0&&m.ri<rows.length){
+      if(m.avCy>rowAbove[m.ri])rowAbove[m.ri]=m.avCy;
+      const below=m.h-m.avCy;
+      if(below>rowBelow[m.ri])rowBelow[m.ri]=below;
+    }
+  });
+  const rowH=rows.map((_,ri)=>rowAbove[ri]+rowBelow[ri]);
+  const relRowTop=[];
+  for(let i=0;i<rows.length;i++){
+    if(i===0)relRowTop.push(-rowH[0]/2);
+    else relRowTop.push(relRowTop[i-1]-profile.tierGap-rowH[i]);
+  }
+  const visualKids=id=>visualKidsMap.get(id)||EMPTY_ARRAY;
+  const treeKids=id=>{const vk=visualKids(id),ag=aggregateGroupsByParent.get(id);return ag?vk.concat(ag):vk};
+  const walked=new Set();
+  function buildSSub(id){
+    if(walked.has(id))return null;
+    const m=metrics.get(id);if(!m)return null;
+    walked.add(id);
+    const kids=m.isAggregate||col.has(id)?EMPTY_ARRAY:treeKids(id);
+    const childSubs=[];
+    for(let i=0;i<kids.length;i++){const sub=buildSSub(kids[i].id);if(sub)childSubs.push(sub)}
+    const leftP=new Map(),rightP=new Map(),leftOff=-m.avCx,rightOff=m.w-m.avCx;
+    leftP.set(m.ri,leftOff);rightP.set(m.ri,rightOff);
+    if(!childSubs.length)return {id,m,ri:m.ri,relX:0,children:EMPTY_ARRAY,leftP,rightP,minX:leftOff,maxX:rightOff};
+    const shifts=new Array(childSubs.length).fill(0),placedRight=new Map(childSubs[0].rightP);
+    for(let i=1;i<childSubs.length;i++){
+      const sub=childSubs[i];let shift=-Infinity;
+      sub.leftP.forEach((lVal,r)=>{if(placedRight.has(r)){const req=placedRight.get(r)+profile.hGap-lVal;if(req>shift)shift=req}});
+      if(!Number.isFinite(shift))shift=shifts[i-1]+Math.max(childSubs[i-1].m.w-childSubs[i-1].m.avCx,childSubs[i-1].maxX)+profile.hGap-Math.min(-sub.m.avCx,sub.minX);
+      const minCenterShift=shifts[i-1]+(childSubs[i-1].m.w-childSubs[i-1].m.avCx)+sub.m.avCx+profile.subGap;
+      if(shift<minCenterShift)shift=minCenterShift;
+      shifts[i]=shift;
+      sub.rightP.forEach((rVal,r)=>{const sR=rVal+shift;if(!placedRight.has(r)||sR>placedRight.get(r))placedRight.set(r,sR)});
+    }
+    if(childSubs.length>=3){
+      const nextLeftBound=new Map();
+      childSubs[childSubs.length-1].leftP.forEach((lVal,r)=>nextLeftBound.set(r,lVal+shifts[childSubs.length-1]));
+      for(let i=childSubs.length-2;i>=1;i--){
+        const sub=childSubs[i];let maxAllowed=Infinity;
+        sub.rightP.forEach((rVal,r)=>{if(nextLeftBound.has(r)){const allow=nextLeftBound.get(r)-profile.hGap-rVal;if(allow<maxAllowed)maxAllowed=allow}});
+        const maxAnchor=shifts[i+1]-childSubs[i+1].m.avCx-(sub.m.w-sub.m.avCx)-profile.subGap;
+        if(maxAnchor<maxAllowed)maxAllowed=maxAnchor;
+        if(Number.isFinite(maxAllowed)&&maxAllowed>shifts[i]){
+          const idealEven=(shifts[0]+shifts[childSubs.length-1])*(i/(childSubs.length-1));
+          shifts[i]=Math.max(shifts[i],Math.min(maxAllowed,idealEven));
+        }
+        sub.leftP.forEach((lVal,r)=>{const sL=lVal+shifts[i];if(!nextLeftBound.has(r)||sL<nextLeftBound.get(r))nextLeftBound.set(r,sL)});
+      }
+    }
+    const parentShift=(shifts[0]+shifts[childSubs.length-1])/2;
+    let minX=leftOff,maxX=rightOff;
+    for(let i=0;i<childSubs.length;i++){
+      const sub=childSubs[i],rel=shifts[i]-parentShift;
+      sub.relX=rel;
+      if(sub.minX+rel<minX)minX=sub.minX+rel;
+      if(sub.maxX+rel>maxX)maxX=sub.maxX+rel;
+      sub.leftP.forEach((lVal,r)=>{const v=lVal+rel;if(!leftP.has(r)||v<leftP.get(r))leftP.set(r,v)});
+      sub.rightP.forEach((rVal,r)=>{const v=rVal+rel;if(!rightP.has(r)||v>rightP.get(r))rightP.set(r,v)});
+    }
+    return {id,m,ri:m.ri,relX:0,children:childSubs,leftP,rightP,minX,maxX};
+  }
+  const roots=[];
+  for(let i=0;i<people.length;i++){const p=people[i];if(!visualParentMap.get(p.id)&&!walked.has(p.id)){const sub=buildSSub(p.id);if(sub)roots.push(sub)}}
+  for(let i=0;i<people.length;i++){const p=people[i];if(!walked.has(p.id)){const sub=buildSSub(p.id);if(sub)roots.push(sub)}}
+  for(let i=0;i<groups.length;i++){const g=groups[i];if(!walked.has(g.id)){const sub=buildSSub(g.id);if(sub)roots.push(sub)}}
+  const geometry=new Map(),rowY=[];
+  let svgW=340,svgH=320;
+  if(roots.length){
+    const rootShifts=new Array(roots.length).fill(0),forestRight=new Map(roots[0].rightP);
+    let forestMaxX=roots[0].maxX;
+    for(let i=1;i<roots.length;i++){
+      const sub=roots[i];let shift=-Infinity;
+      sub.leftP.forEach((lVal,r)=>{if(forestRight.has(r)){const req=forestRight.get(r)+profile.rootGap-lVal;if(req>shift)shift=req}});
+      if(!Number.isFinite(shift))shift=forestMaxX+profile.rootGap-sub.minX;
+      const minOrder=rootShifts[i-1]+(roots[i-1].m.w-roots[i-1].m.avCx)+sub.m.avCx+profile.rootGap;
+      if(shift<minOrder)shift=minOrder;
+      rootShifts[i]=shift;
+      if(sub.maxX+shift>forestMaxX)forestMaxX=sub.maxX+shift;
+      sub.rightP.forEach((rVal,r)=>{const sR=rVal+shift;if(!forestRight.has(r)||sR>forestRight.get(r))forestRight.set(r,sR)});
+    }
+    let globalMinX=Infinity,globalMaxX=-Infinity;
+    for(let i=0;i<roots.length;i++){
+      const s=rootShifts[i];
+      if(roots[i].minX+s<globalMinX)globalMinX=roots[i].minX+s;
+      if(roots[i].maxX+s>globalMaxX)globalMaxX=roots[i].maxX+s;
+    }
+    let minY=Infinity,maxY=-Infinity;
+    for(let i=0;i<rows.length;i++){
+      const top=relRowTop[i],bot=relRowTop[i]+rowH[i];
+      if(top<minY)minY=top;if(bot>maxY)maxY=bot;
+    }
+    if(!Number.isFinite(minY)){minY=-60;maxY=60}
+    const xOffset=profile.padX+profile.railReserve-globalMinX;
+    const yOffset=profile.padY-minY;
+    for(let i=0;i<rows.length;i++)rowY.push(relRowTop[i]+yOffset+rowAbove[i]);
+    const placed=new Set();
+    const assignS=(sub,absCx)=>{
+      if(placed.has(sub.id))return;
+      placed.add(sub.id);
+      const m=sub.m,avY=rowY[m.ri]??(yOffset+m.avCy),x=absCx-m.avCx,y=avY-m.avCy;
+      geometry.set(sub.id,{
+        x,y,w:m.w,h:m.h,cx:absCx,cy:avY,ri:m.ri,
+        stemTopX:absCx,stemTopY:y+m.stemTopRelY,
+        stemBotX:absCx,stemBotY:y+m.stemBotRelY,
+        avCx:m.avCx,avCy:m.avCy,metrics:m
+      });
+      for(let i=0;i<sub.children.length;i++)assignS(sub.children[i],absCx+sub.children[i].relX);
+    };
+    for(let i=0;i<roots.length;i++)assignS(roots[i],roots[i].relX+rootShifts[i]+xOffset);
+    svgW=Math.max(340,Math.ceil(globalMaxX-globalMinX+profile.padX*2+profile.railReserve));
+    svgH=Math.max(320,Math.ceil(maxY-minY+profile.padY+profile.rootPadBottom));
+  }
+  return {geometry,rowY,rowH,svgW,svgH,profile};
+}
+function buildSproutStemPath(x1,y1,x2,y2){
+  const dy=y1-y2,dx=x2-x1;
+  if(dy>6){
+    if(Math.abs(dx)<2.5)return `M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1-2.5).toFixed(1)} ${(y1-dy*0.36).toFixed(1)},${(x2+2.5).toFixed(1)} ${(y2+dy*0.36).toFixed(1)},${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    const c1x=x1+dx*0.09,c1y=y1-dy*0.56,c2x=x2-dx*0.14,c2y=y2+dy*0.44;
+    return `M${x1.toFixed(1)} ${y1.toFixed(1)} C${c1x.toFixed(1)} ${c1y.toFixed(1)},${c2x.toFixed(1)} ${c2y.toFixed(1)},${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  }
+  const arch=Math.max(24,Math.abs(dx)*0.24);
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)} C${x1.toFixed(1)} ${(y1-arch).toFixed(1)},${x2.toFixed(1)} ${(y2-arch).toFixed(1)},${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+function renderSproutLeafCluster(x1,y1,x2,y2,color,scale=1,classes=''){
+  const dy=y1-y2,dx=x2-x1;
+  if(dy<18)return '';
+  const c1x=x1+dx*0.09,c1y=y1-dy*0.56,c2x=x2-dx*0.14,c2y=y2+dy*0.44,t=0.44,mt=1-t;
+  const px=mt*mt*mt*x1+3*mt*mt*t*c1x+3*mt*t*t*c2x+t*t*t*x2;
+  const py=mt*mt*mt*y1+3*mt*mt*t*c1y+3*mt*t*t*c2y+t*t*t*y2;
+  const tx=3*mt*mt*(c1x-x1)+6*mt*t*(c2x-c1x)+3*t*t*(x2-c2x);
+  const ty=3*mt*mt*(c1y-y1)+6*mt*t*(c2y-c1y)+3*t*t*(y2-c2y);
+  const ang=Math.atan2(ty,tx)*180/Math.PI;
+  const side=dx>=0?-38:38;
+  const rot=ang+side;
+  return `<g class="sprout-leaf ${classes}"${color?` style="--nc:${esc(color)}"`:''} transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${scale.toFixed(2)})"><path class="sprout-leaf-blade" d="M0 0 C3.4 -4.5 9.6 -5.2 12.2 0 C9.6 5.2 3.4 4.5 0 0 Z"/><path class="sprout-leaf-vein" d="M1.2 0 Q6.2 -.4 10.6 0"/></g>`;
+}
+function renderSproutRootBase(cx,bottomY,color,profile,dim=false){
+  const rx=Math.round((profile.bucket==='xs'?42:profile.bucket==='sm'?50:60)),ry=10,spread=rx*0.86,depth=Math.round(profile.rootPadBottom*0.46);
+  const sw1=profile.stemWidths[0]||3,sw2=Math.max(1.2,sw1*0.62);
+  return `<g class="sprout-root${dim?' dim':''}"${color?` style="--nc:${esc(color)}"`:''}>`+
+    `<ellipse class="sprout-root-soil" cx="${cx.toFixed(1)}" cy="${(bottomY+depth*0.68).toFixed(1)}" rx="${rx}" ry="${ry}"/>`+
+    `<path class="sprout-root-arc" stroke-width="${sw1.toFixed(1)}" d="M${cx.toFixed(1)} ${(bottomY-1).toFixed(1)} Q${(cx-spread*0.36).toFixed(1)} ${(bottomY+depth*0.58).toFixed(1)},${(cx-spread*0.88).toFixed(1)} ${(bottomY+depth*0.72).toFixed(1)}"/>`+
+    `<path class="sprout-root-arc" stroke-width="${sw1.toFixed(1)}" d="M${cx.toFixed(1)} ${(bottomY-1).toFixed(1)} Q${(cx+spread*0.36).toFixed(1)} ${(bottomY+depth*0.58).toFixed(1)},${(cx+spread*0.88).toFixed(1)} ${(bottomY+depth*0.72).toFixed(1)}"/>`+
+    `<path class="sprout-root-arc" stroke-width="${sw2.toFixed(1)}" d="M${cx.toFixed(1)} ${(bottomY+2).toFixed(1)} Q${(cx-spread*0.18).toFixed(1)} ${(bottomY+depth*0.74).toFixed(1)},${(cx-spread*0.44).toFixed(1)} ${(bottomY+depth*0.92).toFixed(1)}"/>`+
+    `<path class="sprout-root-arc" stroke-width="${sw2.toFixed(1)}" d="M${cx.toFixed(1)} ${(bottomY+2).toFixed(1)} Q${(cx+spread*0.18).toFixed(1)} ${(bottomY+depth*0.74).toFixed(1)},${(cx+spread*0.44).toFixed(1)} ${(bottomY+depth*0.92).toFixed(1)}"/>`+
+    `</g>`;
+}
+function renderSproutNode(p,c,g,ctx={}){
+  const m=g.metrics,spec=m.spec,theme=sproutThemeInfo(),density=ctx.density||activeCardDensity,isCompact=density==='compact';
+  const rawColor=visualNodeColor(p,c.d),accent=rawColor||theme.palette[m.tier]||theme.palette[0],pillFg=horizontalContrastText(accent,theme.pillDarkInk);
+  const teacher=p.teacher?by(p.teacher):null,lead=!!(teacher&&teacher.leadDisciple===p.id),successor=!!(teacher&&teacher.successorDisciple===p.id),expansion=!!(teacher&&Array.isArray(teacher.dharmaExpansionDisciples)&&teacher.dharmaExpansionDisciples.includes(p.id));
+  const badgeItems=[];
+  if(lead)badgeItems.push('<g class="lead-badge" transform="__POS__"><circle r="8.5"/><text y="3.5">1</text><title>Đại đệ tử</title></g>');
+  if(successor)badgeItems.push(roleBadge('successor','Đệ tử kế thế',29).replace('transform="translate(29,10)"','transform="__POS__"'));
+  if(expansion)badgeItems.push(roleBadge('expansion','Đệ tử mở rộng Pháp mạch',48).replace('transform="translate(48,10)"','transform="__POS__"'));
+  const badgeScale=m.tier===2?0.84:0.94;
+  const badges=badgeItems.map((tpl,idx)=>{
+    const ang=(138-idx*34)*Math.PI/180,bx=m.avCx+(m.outerR+3)*Math.cos(ang),byPos=m.avCy+(m.outerR+3)*Math.sin(ang);
+    return tpl.replace('__POS__',`translate(${bx.toFixed(1)},${byPos.toFixed(1)}) scale(${badgeScale})`);
+  }).join('');
+  const activeFilter=ctx.activeFilter!==undefined?ctx.activeFilter:hasAdvancedFilter(),near=(ctx.relationFocus||selectedRelationContext(sel)).ids.has(p.id),hasQuery=ctx.hasQuery!==undefined?ctx.hasQuery:!!q.trim(),hit=!!(hasQuery&&(ctx.hitIds?ctx.hitIds.has(String(p.id)):match(p))),searchDim=!!(hasQuery&&!hit&&String(sel||'')!==String(p.id)),filterMatch=!!ctx.filterMatches?.has(p.id),filterContext=activeFilter&&!filterMatch,route=!!ctx.routeIds?.has(p.id),dim=!!sel&&!activeFilter&&!near&&!route;
+  const isBranchHead=treeColorMode==='branch'&&computeBranchAssignment().branchByKey.has(String(p.id));
+  const classes=`node hnode snode stier-${m.tier}${isCompact?' is-compact':''}${m.isRoot?' is-root':''}${isBranchHead?' is-branch-head':''}${lead?' lead':''}${p.status==='legend'?' legend':''}${sel===p.id?' sel':''}${near?' near':''}${dim?' dim':''}${hit?' hit':''}${searchDim?' search-dim':''}${route?' route':''}${filterMatch?' filter-match':''}${filterContext?' filter-context':''}`;
+  const fullName=vizDisplayName(p),fullDates=yrs(p)||'',fullRes=density==='compact'?'':nodeResidence(p);
+  const tipText=[fullName,fullDates,fullRes].filter(Boolean).join(' · ');
+  const arcAngles=m.tier===0?[[176,268],[-4,88]]:m.tier===1?[[-58,18],[122,198]]:[[-154,-74],[26,106]];
+  const arc1=describeSvgArc(0,0,m.arcR,arcAngles[0][0],arcAngles[0][1]),arc2=describeSvgArc(0,0,m.arcR,arcAngles[1][0],arcAngles[1][1]);
+  const initial=(p.name||'?').trim().split(' ').pop()[0]||'?';
+  const avFontSize=Math.max(11,Math.round(m.avR*0.72));
+  const cx=m.avCx;
+  let s=`<g class="${classes}" data-id="${esc(p.id)}"${p.gender==='Tăng'?' data-g="tang"':p.gender==='Ni'?' data-g="ni"':''}${accent?` data-c="1" style="--nc:${esc(accent)}"`:''} transform="translate(${g.x.toFixed(1)},${g.y.toFixed(1)})"><g class="in"><rect class="snode-bg" x="-2" y="-2" width="${m.w+4}" height="${m.h+4}" rx="15"/>${tipText?`<title>${esc(tipText)}</title>`:''}`;
+  if(ctx.isTerminalTip){
+    const tipY=Math.max(2,m.avCy-m.outerR-3);
+    s+=`<g class="sprout-tip" transform="translate(${cx.toFixed(1)},${tipY.toFixed(1)})"><path class="sprout-leaf-blade" d="M0 0 C-1.5 -5.5 -6.2 -7.2 -8.2 -4.2 C-6.4 -1.2 -2.4 -.2 0 0 Z"/><path class="sprout-leaf-blade" d="M0 0 C1.5 -5.5 6.2 -7.2 8.2 -4.2 C6.4 -1.2 2.4 -.2 0 0 Z"/></g>`;
+  }
+  s+=`<g transform="translate(${cx.toFixed(1)},${m.avCy.toFixed(1)})">`;
+  s+=`<circle class="hnode-photo-bg" r="${m.ringR.toFixed(1)}"/>`;
+  s+=`<circle class="hnode-ring" r="${m.ringR.toFixed(1)}"/>`;
+  if(p.photo)s+=`<image href="${esc(p.photo)}" x="${-m.avR}" y="${-m.avR}" width="${m.avR*2}" height="${m.avR*2}" clip-path="url(#tt-hav-clip-${m.tier})" preserveAspectRatio="xMidYMid slice"/>`;
+  else s+=`<circle class="hnode-av" r="${m.avR}"/><text class="hnode-avt" y="${(avFontSize*0.35).toFixed(1)}" text-anchor="middle" style="font-size:${avFontSize}px">${esc(initial)}</text>`;
+  s+=`<path class="hnode-arc" d="${arc1}" stroke="${esc(accent)}" stroke-width="${spec.arcW}"/>`;
+  s+=`<path class="hnode-arc" d="${arc2}" stroke="${esc(accent)}" stroke-width="${spec.arcW}"/>`;
+  s+=`</g>`;
+  m.nameLines.forEach((line,idx)=>{
+    s+=`<text class="hnode-nm" x="${cx.toFixed(1)}" y="${(m.nameTop+idx*m.nameLineH).toFixed(1)}" text-anchor="middle" style="font-size:${spec.nameSize}px">${esc(line)}</text>`;
+  });
+  const pillX=cx-m.pillW/2;
+  s+=`<path class="hnode-pill" d="${capsuleSvgPath(pillX,m.pillY,m.pillW,spec.pillH)}" fill="${esc(accent)}"/>`;
+  s+=`<text class="hnode-pill-txt" x="${cx.toFixed(1)}" y="${(m.pillY+spec.pillH*0.5+spec.pillSize*0.36).toFixed(1)}" text-anchor="middle" fill="${esc(pillFg)}" style="font-size:${spec.pillSize}px">${esc(m.pillText)}</text>`;
+  m.metaLines.forEach((line,idx)=>{
+    s+=`<text class="hnode-meta" x="${cx.toFixed(1)}" y="${(m.metaTop+idx*m.metaLineH).toFixed(1)}" text-anchor="middle" style="font-size:${spec.metaSize}px">${esc(line)}</text>`;
+  });
+  if(ctx.showProg){
+    const comp=profileCompletion(p),barW=Math.min(108,Math.max(52,m.w-38)),barX1=cx-barW/2,barX2=barX1+barW,fillX2=barX1+barW*(comp.pct/100);
+    s+=`<g class="node-prog" data-tier="${comp.tier}"><title>${esc(comp.title)}</title><line class="node-prog-track" x1="${barX1.toFixed(1)}" y1="${m.progY.toFixed(1)}" x2="${barX2.toFixed(1)}" y2="${m.progY.toFixed(1)}" stroke-width="3"/>${comp.pct>0?`<line class="node-prog-fill" x1="${barX1.toFixed(1)}" y1="${m.progY.toFixed(1)}" x2="${fillX2.toFixed(1)}" y2="${m.progY.toFixed(1)}" stroke-width="3"/>`:''}</g>`;
+  }
+  s+=badges;
+  if(p.died){
+    const lx=(cx+(m.outerR+1)*0.72)-8,ly=(m.avCy-(m.outerR+1)*0.72)-8;
+    s+=`<g class="hnode-lotus" transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) scale(0.76)">${LOTUS(22).replace(/translate\([^)]*\)/,'translate(0,0)')}</g>`;
+  }
+  s+='</g></g>';
+  return s;
+}
 function buildHorizontalEdgePath(x1,y1,x2,y2,xBus,style=treeEdgeStyle,cornerR=10){
   if(Math.abs(y2-y1)<1.5&&x2>x1)return `M${x1} ${y1} L${x2} ${y2}`;
   if(style==='ortho'&&x2>x1+10){
@@ -13234,9 +13577,12 @@ function buildHorizontalEdgePath(x1,y1,x2,y2,xBus,style=treeEdgeStyle,cornerR=10
 }
 function renderAlternateTree(n){
   const rows=displayRows,routeIds=pathMode&&sel?lineageRoute(sel):EMPTY_SET,relationFocus=selectedRelationContext(sel),activeFilter=hasAdvancedFilter(),filterMatches=activeFilter?new Set(P.filter(matchesAdvanced).map(p=>p.id)):EMPTY_SET,hasQuery=!!q.trim(),hitIds=hasQuery?new Set(P.filter(match).map(p=>String(p.id))):EMPTY_SET,vizCtx={routeIds,relationFocus,filterMatches,activeFilter,hitIds,hasQuery};
-  const horizontal=visualizationMode==='horizontal',fan=visualizationMode==='fan',cvEl=$('#cv');
-  if(cvEl)cvEl.classList.toggle('is-horizontal-tree',horizontal);
-  if(horizontal&&(!P.length||!shownPeople.length)){
+  const horizontal=visualizationMode==='horizontal',sprout=visualizationMode==='sprout',fan=visualizationMode==='fan',cvEl=$('#cv');
+  if(cvEl){
+    cvEl.classList.toggle('is-horizontal-tree',horizontal);
+    cvEl.classList.toggle('is-sprout-tree',sprout);
+  }
+  if((horizontal||sprout)&&(!P.length||!shownPeople.length)){
     if(cvEl){
       cvEl.classList.toggle('is-dense-tree',false);
       cvEl.innerHTML=!P.length?'<p class="note" style="padding:24px">Dòng này chưa có thành viên. Bấm “Thêm Thành Viên” để thêm vị tổ đầu dòng.</p>':'<p class="note" style="padding:24px">Không có thành viên trong khoảng đời hoặc phù hợp bộ lọc đã chọn.</p>';
@@ -13251,10 +13597,13 @@ function renderAlternateTree(n){
   for(let i=0;i<aggregateGroups.length;i++){const w=aggregateGroups[i].w||0;if(w>maxWidth)maxWidth=w}
   let geometry=new Map(),ringRadii=new Map();
   let svgW=320,svgH=240,fanCX=0,fanCY=0,fanR=0;const backflowIds=sel?lineageRoute(sel):EMPTY_SET,relationLabelLanes=new Map();
-  let colGap=84,colW=rows.map(()=>160),colX=[],hProfile=null;
+  let colGap=84,colW=rows.map(()=>160),colX=[],hProfile=null,rowY=[],sProfile=null;
   if(horizontal){
     const hLayout=computeHorizontalTreeLayout({rows,shownPeople,aggregateGroups});
     geometry=hLayout.geometry;colX=hLayout.colX;colW=hLayout.colW;colGap=hLayout.colGap;svgW=hLayout.svgW;svgH=hLayout.svgH;hProfile=hLayout.profile;
+  }else if(sprout){
+    const sLayout=computeSproutTreeLayout({rows,shownPeople,aggregateGroups});
+    geometry=sLayout.geometry;rowY=sLayout.rowY;svgW=sLayout.svgW;svgH=sLayout.svgH;sProfile=sLayout.profile;
   }else if(fan){
     const kidsOf=id=>{const vk=visualKidsMap.get(id)||EMPTY_ARRAY,ag=aggregateGroupsByParent.get(id);return ag?vk.concat(ag):vk};
     const weightCache=new Map(),weightOf=(id,visiting=new Set())=>{
@@ -13314,18 +13663,22 @@ function renderAlternateTree(n){
     fanR=previousRadius;const margin=maxWidth/2+76;fanCX=fanR+margin;fanCY=fanR+margin;svgW=Math.max(360,fanCX*2);svgH=Math.max(360,fanCY*2);
     geometry.forEach(g=>{g.x+=fanCX-g.w/2;g.y+=fanCY-H/2;g.cx+=fanCX;g.cy+=fanCY});
   }
-  const hTheme=horizontal?horizontalThemeInfo():null;
+  const hTheme=horizontal?horizontalThemeInfo():(sprout?sproutThemeInfo():null);
   const hBusX=a=>{
     const colRight=(colX[a.ri]??a.x)+(colW[a.ri]??a.w);
     return Math.max((a.stemOutX??(a.x+a.w))+14,colRight+colGap*0.48);
   };
   const nodeGeom=id=>geometry.get(id),edge=(from,to,classes='',title='',attrs='')=>{
-    const a=nodeGeom(from),b=nodeGeom(to);if(!a||!b)return '';let d;
+    const a=nodeGeom(from),b=nodeGeom(to);if(!a||!b)return '';let d='',stemW=0;
     if(horizontal){
       const outX=a.stemOutX??(a.x+a.w),inX=b.stemInX??b.x;
       if(Math.abs(a.x-b.x)<1){const rx=Math.max(outX,b.stemOutX??(b.x+b.w));d=`M${outX} ${a.cy} Q${rx+40} ${(a.cy+b.cy)/2},${b.stemOutX??(b.x+b.w)} ${b.cy}`}
       else if(inX<outX){const dx=Math.max(24,(outX-inX)/2);d=`M${outX} ${a.cy} C${outX-dx} ${a.cy},${inX+dx} ${b.cy},${inX} ${b.cy}`}
       else{const xBus=hBusX(a);d=buildHorizontalEdgePath(outX,a.cy,inX,b.cy,xBus,treeEdgeStyle,4)}
+    }else if(sprout){
+      const x1=a.stemTopX??a.cx,y1=a.stemTopY??a.y,x2=b.stemBotX??b.cx,y2=b.stemBotY??(b.y+b.h);
+      d=buildSproutStemPath(x1,y1,x2,y2);
+      if(!classes.includes('xl')&&!classes.includes('backflow-edge'))stemW=sProfile.stemWidths[Math.min(3,a.ri||0)]||1.8;
     }else{
       if((a.ringR||0)===0){d=`M${a.cx} ${a.cy} L${b.cx} ${b.cy}`}
       else{
@@ -13333,35 +13686,69 @@ function renderAlternateTree(n){
         d=`M${a.cx} ${a.cy} Q${controlX} ${controlY},${b.cx} ${b.cy}`;
       }
     }
-    const target=by(to),stroke=horizontal?hTheme.stem:(target&&visualNodeColor(target,gen(target)));
-    return `<path class="edge ${classes}"${attrs?' '+attrs:''}${classes.includes('backflow-edge')?' marker-end="url(#backwardArrow)"':''}${stroke?` style="stroke:${stroke}"`:''} d="${d}">${title?`<title>${esc(title)}</title>`:''}</path>`;
+    const target=by(to),stroke=horizontal?hTheme.stem:(sprout?((target&&visualNodeColor(target,gen(target)))||hTheme.stem):(target&&visualNodeColor(target,gen(target))));
+    const styleParts=[];
+    if(stroke)styleParts.push(`stroke:${stroke}`);
+    if(stemW>0)styleParts.push(`stroke-width:${stemW.toFixed(2)}`);
+    return `<path class="edge ${sprout&&!classes.includes('xl')?'sprout-stem ':''}${classes}"${attrs?' '+attrs:''}${classes.includes('backflow-edge')?' marker-end="url(#backwardArrow)"':''}${styleParts.length?` style="${styleParts.join(';')}"`:''} d="${d}">${title?`<title>${esc(title)}</title>`:''}</path>`;
   };
-  const hClipDefs=horizontal&&hProfile?hProfile.tiers.map((t,idx)=>`<clipPath id="tt-hav-clip-${idx}"><circle cx="0" cy="0" r="${t.avR}"/></clipPath>`).join(''):'';
-  const parts=[`<svg width="${svgW*zoom}" height="${svgH*zoom}" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="${horizontal?'Cây ngang':'Cây tỏa tròn'}"><defs><clipPath id="tt-av-clip"><circle cx="30" cy="46" r="19"/></clipPath>${hClipDefs}<marker id="backwardArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--gold)"/></marker></defs>`];
+  const clipTiers=horizontal&&hProfile?hProfile.tiers:(sprout&&sProfile?sProfile.tiers:null);
+  const hClipDefs=clipTiers?clipTiers.map((t,idx)=>`<clipPath id="tt-hav-clip-${idx}"><circle cx="0" cy="0" r="${t.avR}"/></clipPath>`).join(''):'';
+  const parts=[`<svg width="${svgW*zoom}" height="${svgH*zoom}" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="${horizontal?'Cây ngang':(sprout?'Cây đâm chồi':'Cây tỏa tròn')}"><defs><clipPath id="tt-av-clip"><circle cx="30" cy="46" r="19"/></clipPath>${hClipDefs}<marker id="backwardArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--gold)"/></marker></defs>`];
   if(horizontal){rows.forEach((row,i)=>{const x=colX[i]??30,labelColor=treeColorMode==='generation'?GC[row.from]:'';if(i>0)parts.push(`<line class="gline" x1="${(x-colGap*0.24).toFixed(1)}" x2="${(x-colGap*0.24).toFixed(1)}" y1="22" y2="${svgH-20}"/>`);parts.push(`<text class="gl" x="${x}" y="18"${labelColor?` style="fill:${labelColor};font-weight:600"`:''}>${esc(row.label)}</text>`)})}
+  else if(sprout){
+    rows.forEach((row,i)=>{
+      const y=rowY[i];if(y===undefined)return;
+      const labelColor=treeColorMode==='generation'?GC[row.from]:'';
+      parts.push(`<line class="gline" x1="${(sProfile.padX+sProfile.railReserve-8).toFixed(1)}" x2="${(svgW-14).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text class="gl" x="12" y="${(y+4).toFixed(1)}"${labelColor?` style="fill:${labelColor};font-weight:600"`:''}>${esc(row.label)}</text>`);
+    });
+    for(let i=0;i<shownPeople.length;i++){
+      const p=shownPeople[i];
+      if(!visualParentMap.get(p.id)){
+        const g=nodeGeom(p.id);
+        if(g){
+          const rootDim=!!sel&&!activeFilter&&!relationFocus.ids.has(p.id)&&!routeIds.has(p.id);
+          parts.push(renderSproutRootBase(g.cx,g.y+g.h,visualNodeColor(p,gen(p))||hTheme.stem,sProfile,rootDim));
+        }
+      }
+    }
+  }
   else rows.forEach((row,i)=>{const r=ringRadii.get(i);if(r===undefined)return;const color=(treeColorMode==='generation'?GC[row.from]:'')||'var(--line)';if(r===0){parts.push(`<text class="gl" text-anchor="middle" x="${fanCX}" y="${fanCY-H/2-11}" style="fill:${color};font-weight:600">${esc(row.label)}</text>`);return}parts.push(`<circle class="fan-guide" cx="${fanCX}" cy="${fanCY}" r="${r}" style="stroke:${color}"/><text class="gl" text-anchor="middle" x="${fanCX}" y="${fanCY-r-9}" style="fill:${color};font-weight:600">${esc(row.label)}</text>`)});
   const hJunctionDone=new Set();
-  for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i],parentId=visualParentMap.get(p.id),parent=parentId&&by(parentId),actual=by(displayParentId(p)),gap=!!(parent&&((gen(p)-gen(parent)>1)||actual?.id!==parent.id||isYishiTreePlacement(p))),route=routeIds.has(p.id)&&routeIds.has(parentId),backflow=backflowIds.has(p.id)&&backflowIds.has(parentId),focus=relationFocus.primaryEdges.has(p.id)||backflow,dim=!!sel&&!activeFilter&&!focus&&!route,searchMatch=hasQuery&&hitIds.has(String(parentId||''))&&hitIds.has(String(p.id)),searchDim=hasQuery&&!searchMatch;parts.push(edge(parentId,p.id,`${gap?'gap':''} ${isYishiTreePlacement(p)?'yishi-edge':''} ${route?'route':''} ${focus?'relation-focus':''} ${filterMatches.has(p.id)?'filter-match':''} ${searchMatch?'search-match':''} ${searchDim?'search-dim':''} ${dim?'dim':''}`,gap?`Quan hệ hiển thị có khoảng đời bị ẩn hoặc theo Y Chỉ Sư`:'',`data-parent-id="${esc(parentId||'')}" data-child-id="${esc(p.id)}"`));if(horizontal&&treeEdgeStyle==='ortho'&&parentId&&!hJunctionDone.has(parentId)){const a=nodeGeom(parentId),b=nodeGeom(p.id),outCnt=(visualKidsMap.get(parentId)?.length||0)+(aggregateGroupsByParent.get(parentId)?.length||0);if(a&&b&&(b.stemInX??b.x)>(a.stemOutX??(a.x+a.w))+10&&outCnt>=2){hJunctionDone.add(parentId);const xBus=hBusX(a),jc=hTheme.stem;parts.push(`<circle class="edge-junction${dim?' dim':''}" cx="${xBus}" cy="${a.cy}" r="2.4"${jc?` style="fill:${jc}"`:''}/>`)}}if(backflow)parts.push(edge(p.id,parentId,'backflow-edge',`Hướng ngược về đời ${gen(parent)+1}`))}
-  for(let i=0;i<aggregateGroups.length;i++){const g=aggregateGroups[i],rep=(g.selectedId&&by(g.selectedId))||by(g.parentId)||g.children[0],gc=horizontal?hTheme.stem:(rep?visualNodeColor(rep,g.d):'');parts.push(edge(g.parentId,g.id,`sibling-group-edge ${hasQuery?'search-dim':''}`,'',gc?`style="stroke:${gc}"`:''))}
+  for(let i=0;i<shownPeople.length;i++){
+    const p=shownPeople[i],parentId=visualParentMap.get(p.id),parent=parentId&&by(parentId),actual=by(displayParentId(p)),gap=!!(parent&&((gen(p)-gen(parent)>1)||actual?.id!==parent.id||isYishiTreePlacement(p))),route=routeIds.has(p.id)&&routeIds.has(parentId),backflow=backflowIds.has(p.id)&&backflowIds.has(parentId),focus=relationFocus.primaryEdges.has(p.id)||backflow,dim=!!sel&&!activeFilter&&!focus&&!route,searchMatch=hasQuery&&hitIds.has(String(parentId||''))&&hitIds.has(String(p.id)),searchDim=hasQuery&&!searchMatch;
+    const edgeCls=`${gap?'gap':''} ${isYishiTreePlacement(p)?'yishi-edge':''} ${route?'route':''} ${focus?'relation-focus':''} ${filterMatches.has(p.id)?'filter-match':''} ${searchMatch?'search-match':''} ${searchDim?'search-dim':''} ${dim?'dim':''}`;
+    parts.push(edge(parentId,p.id,edgeCls,gap?`Quan hệ hiển thị có khoảng đời bị ẩn hoặc theo Y Chỉ Sư`:'',`data-parent-id="${esc(parentId||'')}" data-child-id="${esc(p.id)}"`));
+    if(sprout&&parentId&&!isYishiTreePlacement(p)){
+      const a=nodeGeom(parentId),b=nodeGeom(p.id);
+      if(a&&b)parts.push(renderSproutLeafCluster(a.stemTopX,a.stemTopY,b.stemBotX,b.stemBotY,visualNodeColor(p,gen(p))||hTheme.leaf,sProfile.leafScale,`${dim?'dim':''} ${searchDim?'search-dim':''}`));
+    }
+    if(horizontal&&treeEdgeStyle==='ortho'&&parentId&&!hJunctionDone.has(parentId)){const a=nodeGeom(parentId),b=nodeGeom(p.id),outCnt=(visualKidsMap.get(parentId)?.length||0)+(aggregateGroupsByParent.get(parentId)?.length||0);if(a&&b&&(b.stemInX??b.x)>(a.stemOutX??(a.x+a.w))+10&&outCnt>=2){hJunctionDone.add(parentId);const xBus=hBusX(a),jc=hTheme.stem;parts.push(`<circle class="edge-junction${dim?' dim':''}" cx="${xBus}" cy="${a.cy}" r="2.4"${jc?` style="fill:${jc}"`:''}/>`)}}
+    if(backflow)parts.push(edge(p.id,parentId,'backflow-edge',`Hướng ngược về đời ${gen(parent)+1}`));
+  }
+  for(let i=0;i<aggregateGroups.length;i++){const g=aggregateGroups[i],rep=(g.selectedId&&by(g.selectedId))||by(g.parentId)||g.children[0],gc=horizontal?hTheme.stem:((rep&&visualNodeColor(rep,g.d))||(sprout?hTheme.stem:''));parts.push(edge(g.parentId,g.id,`sibling-group-edge ${hasQuery?'search-dim':''}`,'',gc?`style="stroke:${gc}"`:''))}
   for(let i=0;i<shownPeople.length;i++){const p=shownPeople[i],links=p.links;if(!Array.isArray(links))continue;for(let j=0;j<links.length;j++){const link=links[j];if(link.t==='Y Chỉ Sư'&&isPrimaryTreeYishiLink(p,link))continue;const target=by(link.to),a=nodeGeom(p.id),b=nodeGeom(link.to);if(!target||!a||!b)continue;const special=['Truyền pháp','Ấn khả','Khai sơn nhánh','Y Chỉ Sư'].includes(link.t),focus=relationFocus.secondaryEdges.has(p.id+'>'+link.to),dim=!!sel&&!activeFilter&&!focus,searchMatch=hasQuery&&hitIds.has(String(p.id))&&hitIds.has(String(link.to)),searchDim=hasQuery&&!searchMatch,fromLife=gen(p)+1,toLife=gen(target)+1,pairKey=Math.min(fromLife,toLife)+':'+Math.max(fromLife,toLife),lane=relationLabelLanes.get(pairKey)||0;relationLabelLanes.set(pairKey,lane+1);const sign=lane%2===0?1:-1,step=Math.floor(lane/2),labelX=(a.cx+b.cx)/2+sign*Math.min(38,12+step*9),labelY=(a.cy+b.cy)/2+sign*(12+step*18),invLabel=inverseRelationLabel(link.t,p,target),shownRole=String(sel)===String(target.id)?invLabel:link.t,labelWidth=Math.min(190,Math.max(82,Math.max(String(shownRole).length,`Đời ${fromLife} → Đời ${toLife}`.length)*5.4+14)),kind=link.t==='Truyền pháp'?'phap':link.t==='Ấn khả'?'an-kha':link.t==='Khai sơn nhánh'?'khai-son':'',movingBack=toLife<fromLife;parts.push(edge(p.id,link.to,`xl ${kind} ${focus?'relation-focus':''} ${searchMatch?'search-match':''} ${searchDim?'search-dim':''} ${dim?'dim':''} ${movingBack?'backflow-edge':''}`,`${target.name} là ${link.t} của ${p.name} (${p.name} là ${invLabel} của ${target.name}) · Đời ${fromLife} → Đời ${toLife}`,`data-rel-from="${esc(p.id)}" data-rel-to="${esc(link.to)}"`));if(special&&(focus||pathMode))parts.push(`<g class="rel-label ${dim?'dim':''} ${searchDim?'search-dim':''}"><rect x="${labelX-labelWidth/2}" y="${labelY-13}" width="${labelWidth}" height="27" rx="4"/><text x="${labelX}" y="${labelY-2}"><tspan class="rel-role">${esc(shownRole)}</tspan><tspan class="rel-distance" x="${labelX}" dy="10">Đời ${fromLife} → Đời ${toLife}</tspan></text></g>`)}}
   for(let i=0;i<shownPeople.length;i++){
     const p=shownPeople[i],g=nodeGeom(p.id),c=pos[p.id],k=(visualKidsMap.get(p.id)?.length||0)+(aggregateGroupsByParent.get(p.id)?.length||0);
     if(!g)continue;
-    parts.push(horizontal?renderHorizontalNode(p,c,g,{...vizCtx,density:activeCardDensity,showProg:showProgress}):renderVizNode(p,c,g.x,g.y,g.w,g.h,vizCtx));
+    parts.push(horizontal?renderHorizontalNode(p,c,g,{...vizCtx,density:activeCardDensity,showProg:showProgress}):(sprout?renderSproutNode(p,c,g,{...vizCtx,density:activeCardDensity,showProg:showProgress,isTerminalTip:k===0}):renderVizNode(p,c,g.x,g.y,g.w,g.h,vizCtx)));
     if(k){
       const xBus=horizontal?hBusX(g):0;
-      const tx=horizontal?Math.min(xBus-11,(g.stemOutX??(g.x+g.w))+9):g.cx,ty=horizontal?g.cy:g.y+g.h+1,folded=col.has(p.id),dset=folded?displayDescSet(p.id):null,tgCol=visualNodeColor(p,c.d)||(horizontal?hTheme.palette[g.metrics.tier]:'');
+      const tx=horizontal?Math.min(xBus-11,(g.stemOutX??(g.x+g.w))+9):g.cx,ty=horizontal?g.cy:(sprout?(g.stemTopY-4):(g.y+g.h+1)),folded=col.has(p.id),dset=folded?displayDescSet(p.id):null,tgCol=visualNodeColor(p,c.d)||((horizontal||sprout)?hTheme.palette[g.metrics.tier]:'');
       let foldHasHit=false;
       if(folded&&hasQuery){for(const cid of dset)if(hitIds.has(String(cid))){foldHasHit=true;break}}
-      parts.push(`<g class="tg ${folded?'is-folded':''} ${foldHasHit?'has-search-hit':''}" data-t="${esc(p.id)}"${tgCol?` style="--nc:${tgCol}"`:''} transform="translate(${tx.toFixed(1)},${ty.toFixed(1)})">${horizontal?'<circle class="tg-hit" r="14"/>':''}<circle r="9.5"/><text text-anchor="middle" y="3.5">${folded?'+'+dset.size:'−'}</text></g>`);
+      parts.push(`<g class="tg ${folded?'is-folded':''} ${foldHasHit?'has-search-hit':''}" data-t="${esc(p.id)}"${tgCol?` style="--nc:${tgCol}"`:''} transform="translate(${tx.toFixed(1)},${ty.toFixed(1)})">${horizontal||sprout?'<circle class="tg-hit" r="14"/>':''}<circle r="9.5"/><text text-anchor="middle" y="3.5">${folded?'+'+dset.size:'−'}</text></g>`);
     }
   }
   for(let i=0;i<aggregateGroups.length;i++){
     const g=aggregateGroups[i],box=nodeGeom(g.id);if(!box)continue;
-    const count=g.children.length,title=count?`+ ${count} đệ tử ${g.gender}`:'Thu gọn nhánh',hint=g.selectedId?'Bấm để đổi vị đang mở':'Bấm để chọn vị mở nhánh',groupHit=hasQuery&&g.children.some(child=>hitIds.has(String(child.id))),groupDim=hasQuery&&!groupHit,rep=(g.selectedId&&by(g.selectedId))||by(g.parentId)||g.children[0],gc=(rep?visualNodeColor(rep,g.d):'')||(horizontal?hTheme.palette[1]:'');
+    const count=g.children.length,title=count?`+ ${count} đệ tử ${g.gender}`:'Thu gọn nhánh',hint=g.selectedId?'Bấm để đổi vị đang mở':'Bấm để chọn vị mở nhánh',groupHit=hasQuery&&g.children.some(child=>hitIds.has(String(child.id))),groupDim=hasQuery&&!groupHit,rep=(g.selectedId&&by(g.selectedId))||by(g.parentId)||g.children[0],gc=(rep?visualNodeColor(rep,g.d):'')||((horizontal||sprout)?hTheme.palette[1]:'');
     if(horizontal){
       const m=box.metrics;
       parts.push(`<g class="sibling-group hsibling-group ${groupHit?'hit':''} ${groupDim?'search-dim':''}" data-group-parent="${esc(g.parentId)}" data-group-gender="${esc(g.gender)}"${gc?` data-c="1" style="--nc:${esc(gc)}"`:''} role="button" tabindex="0" aria-label="${count?`Mở danh sách ${count} đệ tử ${g.gender} đang gom`:'Thu gọn nhánh đã chọn'}" transform="translate(${box.x.toFixed(1)},${box.y.toFixed(1)})"><title>${count?`Chọn trong ${count} đệ tử ${g.gender} đang gom`:'Thu gọn nhánh đã chọn'}</title><rect class="hsibling-hit" x="-2" y="-2" width="${box.w+4}" height="${box.h+4}" rx="14"/><circle class="hsibling-ring" cx="${m.avCx.toFixed(1)}" cy="${m.avCy.toFixed(1)}" r="${m.ringR.toFixed(1)}"/><text class="hsibling-num" x="${m.avCx.toFixed(1)}" y="${(m.avCy+4.5).toFixed(1)}">${count?'+'+count:'−'}</text><text class="group-count" x="${m.textX.toFixed(1)}" y="${(m.avCy-2).toFixed(1)}">${esc(title)}</text><text class="group-hint" x="${m.textX.toFixed(1)}" y="${(m.avCy+13).toFixed(1)}">${esc(hint)}</text></g>`);
+    }else if(sprout){
+      const m=box.metrics;
+      parts.push(`<g class="sibling-group ssibling-group ${groupHit?'hit':''} ${groupDim?'search-dim':''}" data-group-parent="${esc(g.parentId)}" data-group-gender="${esc(g.gender)}"${gc?` data-c="1" style="--nc:${esc(gc)}"`:''} role="button" tabindex="0" aria-label="${count?`Mở danh sách ${count} đệ tử ${g.gender} đang gom`:'Thu gọn nhánh đã chọn'}" transform="translate(${box.x.toFixed(1)},${box.y.toFixed(1)})"><title>${count?`Chọn trong ${count} đệ tử ${g.gender} đang gom`:'Thu gọn nhánh đã chọn'}</title><rect class="hsibling-hit" x="-2" y="-2" width="${box.w+4}" height="${box.h+4}" rx="14"/><circle class="hsibling-ring" cx="${m.avCx.toFixed(1)}" cy="${m.avCy.toFixed(1)}" r="${m.ringR.toFixed(1)}"/><text class="hsibling-num" x="${m.avCx.toFixed(1)}" y="${(m.avCy+4.5).toFixed(1)}">${count?'+'+count:'−'}</text><text class="group-count" x="${m.avCx.toFixed(1)}" y="${m.titleY.toFixed(1)}">${esc(title)}</text><text class="group-hint" x="${m.avCx.toFixed(1)}" y="${m.hintY.toFixed(1)}">${esc(hint)}</text></g>`);
     }else{
       parts.push(`<g class="sibling-group ${groupHit?'hit':''} ${groupDim?'search-dim':''}" data-group-parent="${esc(g.parentId)}" data-group-gender="${esc(g.gender)}"${gc?` data-c="1" style="--nc:${gc}"`:''} role="button" tabindex="0" aria-label="${count?`Mở danh sách ${count} đệ tử ${g.gender} đang gom`:'Thu gọn nhánh đã chọn'}" transform="translate(${box.x},${box.y})"><title>${count?`Chọn trong ${count} đệ tử ${g.gender} đang gom`:'Thu gọn nhánh đã chọn'}</title><rect width="${box.w}" height="${box.h}" rx="11"/><text class="group-count" x="${box.w/2}" y="${activeCardDensity==='compact'?26:42}">${esc(title)}</text><text class="group-hint" x="${box.w/2}" y="${activeCardDensity==='compact'?44:62}">${esc(hint)}</text></g>`);
     }
@@ -13377,8 +13764,8 @@ function renderAlternateTree(n){
 
 function draw(){
   ensureDefaultGenerationColors();updateCardDensity();const n=layout(),rows=displayRows;
-  if(['table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode)){const cv=$('#cv'),panel=$('#visualizationPanel');if(cv){cv.hidden=true;cv.classList.remove('is-horizontal-tree')}if(panel){panel.hidden=false;panel.classList.toggle('is-graph3d',visualizationMode==='graph3d');panel.classList.toggle('is-table-view',visualizationMode==='table')}if(visualizationMode!=='graph3d')destroyGraph3D();$('#treeLegend').hidden=true;$('#legendRestore').hidden=true;$('#miniMapRestore').hidden=true;renderVisualizationPanel();updateGenerationRail(rows,true);updateNavMap();updateGenerationWindowControls();if(!(q&&q.trim()&&['temple','hermitage','hometown'].includes(visualizationMode))){const dm=P.length?getIndex().maxGen:0,filtered=hasAdvancedFilter();$('#st').textContent=P.length+' vị · '+(P.length?dm+1:0)+' đời'+(filtered?' · '+P.filter(matchesAdvanced).length+' vị phù hợp':'')}if(typeof syncSidebarContextUI==='function')syncSidebarContextUI();return}else{destroyGraph3D();const cv=$('#cv'),panel=$('#visualizationPanel');if(cv)cv.hidden=false;if(panel){panel.hidden=true;panel.classList.remove('is-table-view','is-graph3d')}}
-  if(visualizationMode==='horizontal'||visualizationMode==='fan'){syncTreeLegendUI();$('#miniMapRestore').hidden=true;renderAlternateTree(n);return}else{$('#cv')?.classList.remove('is-horizontal-tree');syncTreeLegendUI();syncMiniMapToggle()}
+  if(['table','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d'].includes(visualizationMode)){const cv=$('#cv'),panel=$('#visualizationPanel');if(cv){cv.hidden=true;cv.classList.remove('is-horizontal-tree','is-sprout-tree')}if(panel){panel.hidden=false;panel.classList.toggle('is-graph3d',visualizationMode==='graph3d');panel.classList.toggle('is-table-view',visualizationMode==='table')}if(visualizationMode!=='graph3d')destroyGraph3D();$('#treeLegend').hidden=true;$('#legendRestore').hidden=true;$('#miniMapRestore').hidden=true;renderVisualizationPanel();updateGenerationRail(rows,true);updateNavMap();updateGenerationWindowControls();if(!(q&&q.trim()&&['temple','hermitage','hometown'].includes(visualizationMode))){const dm=P.length?getIndex().maxGen:0,filtered=hasAdvancedFilter();$('#st').textContent=P.length+' vị · '+(P.length?dm+1:0)+' đời'+(filtered?' · '+P.filter(matchesAdvanced).length+' vị phù hợp':'')}if(typeof syncSidebarContextUI==='function')syncSidebarContextUI();return}else{destroyGraph3D();const cv=$('#cv'),panel=$('#visualizationPanel');if(cv)cv.hidden=false;if(panel){panel.hidden=true;panel.classList.remove('is-table-view','is-graph3d')}}
+  if(visualizationMode==='horizontal'||visualizationMode==='sprout'||visualizationMode==='fan'){syncTreeLegendUI();$('#miniMapRestore').hidden=true;renderAlternateTree(n);return}else{$('#cv')?.classList.remove('is-horizontal-tree','is-sprout-tree');syncTreeLegendUI();syncMiniMapToggle()}
   const routeIds=pathMode&&sel?lineageRoute(sel):EMPTY_SET,backflowIds=sel?lineageRoute(sel):EMPTY_SET,relationFocus=selectedRelationContext(sel),activeFilter=hasAdvancedFilter(),filterMatches=activeFilter?new Set(P.filter(matchesAdvanced).map(p=>p.id)):EMPTY_SET,hasQuery=!!q.trim(),hitIds=hasQuery?new Set(P.filter(match).map(p=>String(p.id))):EMPTY_SET,vizCtx={routeIds,relationFocus,filterMatches,activeFilter,hitIds,hasQuery};
   const X=p=>L+p.cx-p.w/2,Y=p=>20+rowIdxOfGen(p.d)*(H+GY),w=L+Math.max(n,1)+28,h=40+rows.length*(H+GY);
   const parts=[`<svg width="${w*zoom}" height="${h*zoom}" viewBox="0 0 ${w} ${h}"><defs><clipPath id="tt-av-clip"><circle cx="30" cy="46" r="19"/></clipPath><marker id="backwardArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--gold)"/></marker></defs>`];
@@ -13471,7 +13858,7 @@ function showSearchPerson(id){const person=by(id);if(!person)return;const route=
   for(const life of routeLives){if(peerFolds[life]&&!route.some(x=>x.id===peerFolds[life]))delete peerFolds[life]}saveFoldState();savePeerFoldState();
   for(let i=1;i<route.length;i++){const parent=route[i-1],child=route[i],siblings=displayKidsRef(parent.id);if(siblings.length>siblingGroupThreshold&&!siblings.some(x=>x.id===child.id&&[parent.leadDisciple,parent.successorDisciple,...(Array.isArray(parent.dharmaExpansionDisciples)?parent.dharmaExpansionDisciples:EMPTY_ARRAY)].includes(x.id)))expandedGroupedChild[parent.id]=child.id;else if(expandedGroupedChild[parent.id]&&expandedGroupedChild[parent.id]!==child.id)delete expandedGroupedChild[parent.id]}
   draw();updateSearchHighlights();open(id);if(visualizationMode==='graph3d')focusGraph3DNode(id)}
-function openSearchProfile(id){if(!by(id))return;sel=id;ed=null;photo=null;const isTreeMode=['tree','horizontal','fan'].includes(visualizationMode);if(isTreeMode)draw();else if(visualizationMode==='graph3d')syncGraph3DHighlight();else{document.querySelectorAll('#cv .node.sel').forEach(node=>node.classList.remove('sel'));const node=[...document.querySelectorAll('#cv .node')].find(item=>item.dataset.id===id);if(node)node.classList.add('sel');applyRelationHighlight()}panel();updatePathButton();updateNavMap(!isTreeMode)}
+function openSearchProfile(id){if(!by(id))return;sel=id;ed=null;photo=null;const isTreeMode=['tree','horizontal','sprout','fan'].includes(visualizationMode);if(isTreeMode)draw();else if(visualizationMode==='graph3d')syncGraph3DHighlight();else{document.querySelectorAll('#cv .node.sel').forEach(node=>node.classList.remove('sel'));const node=[...document.querySelectorAll('#cv .node')].find(item=>item.dataset.id===id);if(node)node.classList.add('sel');applyRelationHighlight()}panel();updatePathButton();updateNavMap(!isTreeMode)}
 
 function applyRelationHighlight(){
   const focus=selectedRelationContext(sel),active=!!sel,route=active&&pathMode?lineageRoute(sel):EMPTY_SET;
@@ -14812,7 +15199,7 @@ function form(){
 </div>`;
 }
 function lr(l,ex){const rawTo=String(l?.to||'').trim(),known=!!rawTo&&P.some(o=>o.id!==(ed&&ed.id)&&String(o.id)===rawTo),preservedOpt=rawTo&&!known?`<option value="${esc(rawTo)}" selected>⚠ Giữ nguyên tham chiếu (${esc(by(rawTo)?.name||('ID: '+rawTo))})</option>`:'';return `<div class="lrow"><select data-lt>${LT.map(t=>`<option ${t===l.t?'selected':''}>${t}</option>`).join('')}</select><select data-lp><option value="">—</option>${preservedOpt}${peopleByGeneration(P.filter(o=>o.id!==(ed&&ed.id))).map(o=>`<option value="${o.id}" ${o.id===l.to?'selected':''}>${esc(o.name)} · đời ${gen(o)+1}</option>`).join('')}</select><button type="button" data-a="rl" aria-label="Xóa">×</button></div>`}
-function open(id){delArm=false;sel=id;ed=null;photo=null;if(presentationMode){draw();const i=presentationPeople.findIndex(person=>String(person.id)===String(id));if(i>=0)presentationIndex=i;renderPresentationControls();focusPresentationPerson();return}const isTreeMode=pathMode||['tree','horizontal','fan'].includes(visualizationMode);if(isTreeMode)draw();else if(visualizationMode==='graph3d')syncGraph3DHighlight();else{document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));const node=[...document.querySelectorAll('#cv .node')].find(n=>n.dataset.id===id);if(node)node.classList.add('sel');applyRelationHighlight()}panel();updatePathButton();updateNavMap(!isTreeMode);const c=pos[id];if(c){const cv=$('#cv'),node=cv.querySelector(`.node[data-id="${CSS.escape(String(id))}"]`);if(visualizationMode==='horizontal'||visualizationMode==='fan')node?.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});else if(visualizationMode==='tree'){const ri=rowOfGen.get(c.d)??c.d;cv.scrollTo({left:(L+c.cx)*zoom-cv.clientWidth/2,top:(20+ri*(H+GY))*zoom-cv.clientHeight/3,behavior:'smooth'})}}}
+function open(id){delArm=false;sel=id;ed=null;photo=null;if(presentationMode){draw();const i=presentationPeople.findIndex(person=>String(person.id)===String(id));if(i>=0)presentationIndex=i;renderPresentationControls();focusPresentationPerson();return}const isTreeMode=pathMode||['tree','horizontal','sprout','fan'].includes(visualizationMode);if(isTreeMode)draw();else if(visualizationMode==='graph3d')syncGraph3DHighlight();else{document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));const node=[...document.querySelectorAll('#cv .node')].find(n=>n.dataset.id===id);if(node)node.classList.add('sel');applyRelationHighlight()}panel();updatePathButton();updateNavMap(!isTreeMode);const c=pos[id];if(c){const cv=$('#cv'),node=cv.querySelector(`.node[data-id="${CSS.escape(String(id))}"]`);if(visualizationMode==='horizontal'||visualizationMode==='sprout'||visualizationMode==='fan')node?.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});else if(visualizationMode==='tree'){const ri=rowOfGen.get(c.d)??c.d;cv.scrollTo({left:(L+c.cx)*zoom-cv.clientWidth/2,top:(20+ri*(H+GY))*zoom-cv.clientHeight/3,behavior:'smooth'})}}}
 let delArm=false;
 let toastTimer=null;
 function toast(msg,type){const t=$('#toast');t.textContent=typeof ttUiText==='function'?ttUiText(msg):msg;t.className='show'+(type==='err'?' err':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className=''},2400)}
@@ -14939,7 +15326,7 @@ function updateUndoBtns(){const u=document.querySelector('[data-a=undo]'),r=docu
 function updateZoom(){const e=$('#zi');if(e)e.textContent=Math.round(zoom*100)+'%'}
 function applyZoom(){if(updateCardDensity()){draw();return}const svg=$('#cv svg');if(svg){const vb=svg.viewBox.baseVal;svg.setAttribute('width',vb.width*zoom);svg.setAttribute('height',vb.height*zoom)}updateZoom();updateNavMap(false);updateGenerationRail()}
 function zoomAround(nextZoom,clientX,clientY){const cv=$('#cv'),rect=cv.getBoundingClientRect(),x=clientX-rect.left,y=clientY-rect.top,worldX=(cv.scrollLeft+x)/zoom,worldY=(cv.scrollTop+y)/zoom;zoom=Math.max(.3,Math.min(2,nextZoom));applyZoom();cv.scrollLeft=worldX*zoom-x;cv.scrollTop=worldY*zoom-y;scheduleViewportOverlaySync()}
-function fitZoom(){const svg=$('#cv svg');if(!svg){toast('Chưa có gì để vừa khung');return}const vw=svg.viewBox.baseVal.width,vh=svg.viewBox.baseVal.height,cw=$('#cv').clientWidth-20,ch=$('#cv').clientHeight-20;if(!vw||!vh)return;zoom=Math.max(.3,Math.min(2,Math.min(cw/vw,ch/vh)));applyZoom();$('#cv').scrollTo({left:0,top:0});scheduleViewportOverlaySync()}
+function fitZoom(){const svg=$('#cv svg');if(!svg){toast('Chưa có gì để vừa khung');return}const vw=svg.viewBox.baseVal.width,vh=svg.viewBox.baseVal.height,cw=$('#cv').clientWidth-20,ch=$('#cv').clientHeight-20;if(!vw||!vh)return;zoom=Math.max(.3,Math.min(2,Math.min(cw/vw,ch/vh)));applyZoom();if(visualizationMode==='sprout'){$('#cv').scrollTo({left:Math.max(0,(vw*zoom-$('#cv').clientWidth)/2),top:Math.max(0,vh*zoom-$('#cv').clientHeight)})}else $('#cv').scrollTo({left:0,top:0});scheduleViewportOverlaySync()}
 let panState=null,touchPointers=new Map(),pinchLastDistance=0,suppressTreeClickUntil=0,navDragging=false,_scrollSyncRaf=0,_wheelZoomRaf=0,_wheelZoomScale=1,_wheelZoomX=0,_wheelZoomY=0,_interactIdleTimer=null;
 const treeViewport=$('#cv'),navSvgElement=$('#navSvg');
 function markTreeInteracting(){treeViewport.classList.add('is-interacting');clearTimeout(_interactIdleTimer);_interactIdleTimer=setTimeout(()=>{if(!panState&&!navDragging&&touchPointers.size<2)treeViewport.classList.remove('is-interacting')},150)}
@@ -14961,7 +15348,7 @@ document.addEventListener('click',e=>{if(Date.now()<suppressTreeClickUntil&&e.ta
 function navigateFromMiniMap(e){const rect=navSvgElement.getBoundingClientRect(),vb=navSvgElement.viewBox.baseVal,x=(e.clientX-rect.left)*vb.width/rect.width,y=(e.clientY-rect.top)*vb.height/rect.height;treeViewport.scrollLeft=Math.max(0,x*zoom-treeViewport.clientWidth/2);treeViewport.scrollTop=Math.max(0,y*zoom-treeViewport.clientHeight/2);scheduleViewportOverlaySync()}
 navSvgElement.addEventListener('pointerdown',e=>{navDragging=true;markTreeInteracting();navSvgElement.setPointerCapture(e.pointerId);navigateFromMiniMap(e)});navSvgElement.addEventListener('pointermove',e=>{if(navDragging){markTreeInteracting();navigateFromMiniMap(e)}});['pointerup','pointercancel'].forEach(name=>navSvgElement.addEventListener(name,()=>{navDragging=false;markTreeInteracting()}));
 let _lastHorizontalBucket=horizontalDeviceBucket();
-treeViewport.addEventListener('scroll',()=>{markTreeInteracting();scheduleViewportOverlaySync()},{passive:true});window.addEventListener('resize',()=>{invalidateGenerationRail();updateNavMap(false);updateGenerationRail(displayRows,true);const nextBucket=horizontalDeviceBucket();if(nextBucket!==_lastHorizontalBucket){_lastHorizontalBucket=nextBucket;if(visualizationMode==='horizontal')requestAnimationFrame(()=>draw())}});if(window.ResizeObserver){const generationRailObserver=new ResizeObserver(()=>{invalidateGenerationRail();updateGenerationRail(displayRows,true)});generationRailObserver.observe(treeViewport)}
+treeViewport.addEventListener('scroll',()=>{markTreeInteracting();scheduleViewportOverlaySync()},{passive:true});window.addEventListener('resize',()=>{invalidateGenerationRail();updateNavMap(false);updateGenerationRail(displayRows,true);const nextBucket=horizontalDeviceBucket();if(nextBucket!==_lastHorizontalBucket){_lastHorizontalBucket=nextBucket;if(visualizationMode==='horizontal'||visualizationMode==='sprout')requestAnimationFrame(()=>draw())}});if(window.ResizeObserver){const generationRailObserver=new ResizeObserver(()=>{invalidateGenerationRail();updateGenerationRail(displayRows,true)});generationRailObserver.observe(treeViewport)}
 function downloadJSON(){
   const data=JSON.stringify({version:2,exportNotes:JSON_EXPORT_NOTES,lineages:LN,people:ALL,viewState:allViewStates()},null,1);
   try{const blob=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='truyenthua-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);markBackupDownloaded();toast('Đã tải file sao lưu')}catch(e){toast('Không tạo được file','err')}
@@ -15724,6 +16111,17 @@ function svgForExport(){
     .sibling-group.hsibling-group text{text-anchor:start}
     .sibling-group.hsibling-group .group-count{font-size:12.5px}
     .sibling-group.hsibling-group .hsibling-num{text-anchor:middle;font:700 13px "Be Vietnam Pro",system-ui,sans-serif;fill:var(--nc,${gold})}
+    .node.snode .snode-bg{fill:color-mix(in srgb,${card} 78%,transparent);stroke:none}
+    .sprout-stem{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .sprout-leaf-blade{fill:color-mix(in srgb,var(--nc,${moss}) 72%,#6ab04c);fill-opacity:.84;stroke:color-mix(in srgb,var(--nc,${moss}) 88%,${ink});stroke-width:.75;stroke-linejoin:round}
+    .sprout-leaf-vein{fill:none;stroke:color-mix(in srgb,${card} 74%,#fff);stroke-width:.7;stroke-linecap:round;opacity:.78}
+    .sprout-root-arc{fill:none;stroke:color-mix(in srgb,var(--nc,${moss}) 62%,${ink});stroke-linecap:round;opacity:.78}
+    .sprout-root-soil{fill:color-mix(in srgb,${moss} 11%,transparent);stroke:color-mix(in srgb,${moss} 28%,${line});stroke-width:.95;stroke-dasharray:4 4}
+    .sibling-group.ssibling-group rect.hsibling-hit{fill:transparent;stroke:none}
+    .sibling-group.ssibling-group .hsibling-ring{fill:${card};stroke:var(--nc,${gold});stroke-width:1.6;stroke-dasharray:4 3}
+    .sibling-group.ssibling-group .hsibling-num{text-anchor:middle;font:700 13px "Be Vietnam Pro",system-ui,sans-serif;fill:var(--nc,${gold})}
+    .sibling-group.ssibling-group .group-count{text-anchor:middle;font-size:12px}
+    .sibling-group.ssibling-group .group-hint{text-anchor:middle}
     .edge{fill:none;stroke:${moss};stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
     .edge.gap{stroke-dasharray:6 5}.edge.yishi-edge{stroke-dasharray:4 4}
     .edge-junction{fill:var(--nc,${moss});stroke:${bg};stroke-width:1.1}
@@ -17140,8 +17538,8 @@ else if(a==='clearSuccessorDisciple'){if(!p||!p.successorDisciple||!requireLineU
 else if(a==='removeExpansionDisciple'){if(!p||!Array.isArray(p.dharmaExpansionDisciples)||!requireLineUnlocked())return;const id=b.dataset.id,next=p.dharmaExpansionDisciples.filter(x=>x!==id);if(next.length===p.dharmaExpansionDisciples.length)return;pushUndo();if(next.length)p.dharmaExpansionDisciples=next;else delete p.dharmaExpansionDisciples;invalidateIndex();save();recordRecentEdit({action:'edit',kind:'role',verb:'Sửa',entityType:'member',entityId:p.id,entityName:p.name||'Thành viên',detail:'Mở rộng Pháp mạch'});draw();panel();toast('Đã bỏ vị khỏi danh sách mở rộng Pháp mạch')}
 else if(a==='pnOpenPerson'){if(b.dataset.id)open(b.dataset.id)}
 else if(a==='pnPrevPeer'||a==='pnNextPeer'){if(b.dataset.id)open(b.dataset.id)}
-else if(a==='pnFocusTree'){if(!p)return;if(!['tree','horizontal','fan'].includes(visualizationMode))setVisualizationMode('tree');open(p.id);toast('Đã định vị trên sơ đồ')}
-else if(a==='pnFilterBranch'){if(!p)return;const bid=String(p.id);branchWindowId=String(branchWindowId||'')===bid?'':bid;if($('#branchWindowSelect'))$('#branchWindowSelect').value=branchWindowId;if(!['tree','horizontal','fan'].includes(visualizationMode))setVisualizationMode('tree');else draw();panel();toast(branchWindowId?`Đang lọc nhánh ${p.name}`:'Đã hiện lại toàn bộ cây')}
+else if(a==='pnFocusTree'){if(!p)return;if(!['tree','horizontal','sprout','fan'].includes(visualizationMode))setVisualizationMode('tree');open(p.id);toast('Đã định vị trên sơ đồ')}
+else if(a==='pnFilterBranch'){if(!p)return;const bid=String(p.id);branchWindowId=String(branchWindowId||'')===bid?'':bid;if($('#branchWindowSelect'))$('#branchWindowSelect').value=branchWindowId;if(!['tree','horizontal','sprout','fan'].includes(visualizationMode))setVisualizationMode('tree');else draw();panel();toast(branchWindowId?`Đang lọc nhánh ${p.name}`:'Đã hiện lại toàn bộ cây')}
 else if(a==='pnCopyBio'){if(!p)return;const txt=pnBioSummaryText(p);const fallback=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();toast(ok?'Đã sao chép tiểu sử':'Không thể tự động sao chép',ok?undefined:'err')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>toast('Đã sao chép tiểu sử'),fallback);else fallback()}
 else if(a==='pnViewTab'){pnSwitchViewTab(b.dataset.tab||'all')}
 else if(a==='pnEditTab'){setPnEditTab(b.dataset.tab||'all')}
