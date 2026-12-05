@@ -419,11 +419,23 @@ function runTests(): void {
 
     const saveMenuStart = saveSlice.indexOf('id="sidebarSaveMenu"');
     const saveMenuSlice = saveSlice.slice(saveMenuStart);
-    const dlIdx = saveMenuSlice.indexOf('data-a="dl"');
-    const driveIdx = saveMenuSlice.indexOf('id="headerGDriveBtn"');
-    assert.ok(dlIdx >= 0 && driveIdx > dlIdx, 'Trong nút Lưu phải có Tải file trước rồi đến Drive');
-    assert.match(saveMenuSlice.slice(dlIdx, driveIdx), /<svg[\s\S]*Tải file/);
-    assert.match(saveMenuSlice.slice(driveIdx), /<svg[\s\S]*Drive/);
+    assert.equal(saveMenuSlice.includes('sb-zoom-radial sb-save-radial'), true);
+    assert.equal(saveMenuSlice.includes('class="sb-zoom-ring sb-save-ring"'), true);
+    const dlBtnStart = saveMenuSlice.indexOf('<button type="button" id="sidebarSaveJsonBtn"');
+    const dlBtnEnd = saveMenuSlice.indexOf('</button>', dlBtnStart);
+    const driveBtnStart = saveMenuSlice.indexOf('<button type="button" id="headerGDriveBtn"');
+    const driveBtnEnd = saveMenuSlice.indexOf('</button>', driveBtnStart);
+    assert.ok(dlBtnStart >= 0 && driveBtnStart > dlBtnStart, 'Trong nút Lưu phải có Tải file trước rồi đến Drive');
+    const dlBtnMarkup = saveMenuSlice.slice(dlBtnStart, dlBtnEnd);
+    const driveBtnMarkup = saveMenuSlice.slice(driveBtnStart, driveBtnEnd);
+    assert.equal(dlBtnMarkup.includes('sb-zoom-orbit'), true);
+    assert.equal(dlBtnMarkup.includes('data-a="dl"'), true);
+    assert.equal(dlBtnMarkup.includes('<svg'), true);
+    assert.equal(dlBtnMarkup.replace(/<[^>]+>/g, '').trim(), '', 'Nút Tải file trong vòng tròn Lưu chỉ có icon');
+    assert.equal(driveBtnMarkup.includes('sb-zoom-orbit'), true);
+    assert.equal(driveBtnMarkup.includes('data-a="openGDriveBackup"'), true);
+    assert.equal(driveBtnMarkup.includes('<svg'), true);
+    assert.equal(driveBtnMarkup.replace(/<[^>]+>/g, '').trim(), '', 'Nút Drive trong vòng tròn Lưu chỉ có icon');
 
     // 2. Nút Zoom chỉ có icon và vòng tròn chứa đủ Fit, +, %, −; thanh tìm kiếm ở cuối hàng
     const zoomSlice = toolsBarSlice.slice(zoomWrapStart, searchBoxStart);
@@ -445,6 +457,7 @@ function runTests(): void {
 
     // 3. CSS vòng tròn, hàng công cụ flex + syncTreeToolsVisibility không kéo #headerGDriveBtn ra ngoài #sidebarSaveMenu
     assert.equal(html.includes('.sb-zoom-radial.is-open button.sb-zoom-orbit'), true);
+    assert.equal(html.includes('.sb-save-radial.is-open button.sb-save-orbit'), true);
     assert.equal(html.includes('.tree-left-sidebar .sb-tool-search{position:relative;flex:1 1 0;min-width:0'), true);
     assert.equal(html.includes('border-radius:50%'), true);
     const syncStart = src.indexOf('function syncTreeToolsVisibility(');
