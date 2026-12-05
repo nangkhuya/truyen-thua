@@ -87,30 +87,29 @@ function loadSidebarModules() {
       }) => 'show' | 'keep' | 'hide';
       resolveBottomDockHoverTarget: (state: {
         active: boolean;
-        bottomOpen: boolean;
+        modalOpen?: boolean;
+        dragging?: boolean;
         advOpen: boolean;
-        bottomSuppressed: boolean;
         advSuppressed: boolean;
-        onBToggle: boolean;
+        onBasicZone?: boolean;
+        onBToggle?: boolean;
         onAToggle: boolean;
-        inBBar: boolean;
+        inBBar?: boolean;
         inABar: boolean;
-        inBottomProximity: boolean;
-        currentPeek: 'none' | 'bottom' | 'adv';
-        preferSide: 'bottom' | 'adv';
-      }) => 'none' | 'bottom' | 'adv';
+        inAdvProximity?: boolean;
+      }) => 'none' | 'adv';
       resolvePeekPromotionTarget: (state: {
         sidebarPeek: boolean;
         sidebarOpen: boolean;
         isDesktop: boolean;
-        bottomPeek: boolean;
-        bottomOpen: boolean;
+        bottomPeek?: boolean;
+        bottomOpen?: boolean;
         advPeek: boolean;
         advOpen: boolean;
         hitSidebar: boolean;
-        hitBottomBar: boolean;
+        hitBottomBar?: boolean;
         hitAdvBar: boolean;
-      }) => 'sidebar' | 'bottom' | 'adv' | 'none';
+      }) => 'sidebar' | 'adv' | 'none';
     }
   };
 }
@@ -286,11 +285,13 @@ function runTests(): void {
     assert.match(src, /function openReminders\(tab='annual'\)\{return openAnniversaries\(tab==='milestone'\?'milestone':'annual'\)\}/);
   });
 
-  test('8. Hover auto-reveal / auto-hide kiểu Cốc Cốc cho Sidebar trái và 2 thanh lọc đáy', () => {
-    // CSS lớp phủ & không làm giật layout canvas
+  test('8. Hover auto-reveal / auto-hide chỉ áp dụng cho Sidebar trái và Lọc nâng cao (không áp dụng cho Bộ lọc)', () => {
+    // CSS lớp phủ & không làm giật layout canvas (kể cả khi Bộ lọc đang mở sẵn)
     assert.equal(html.includes('.tree-left-sidebar.is-hover-peek'), true);
     assert.equal(html.includes('.tree-left-sidebar.is-hover-peek.is-peek-visible'), true);
     assert.equal(html.includes('.tree-bottom-dock.is-peek-overlay'), true);
+    assert.equal(html.includes('.tree-bottom-bar-adv.is-hover-peek.is-peek-standalone'), true);
+    assert.equal(src.includes('treeBottomBarPeek'), false, 'Không còn trạng thái hover-peek cho thanh Bộ lọc');
 
     const metricsStart = src.indexOf('function syncTreeBottomBarMetrics(');
     const metricsEnd = src.indexOf('function setTreeSidebarOpen(', metricsStart);
@@ -319,48 +320,37 @@ function runTests(): void {
     assert.equal(api.shouldHoverPeekSidebarZone({ ...baseSb, inEdgeZone: true, dragging: true }), 'hide');
     assert.equal(api.shouldHoverPeekSidebarZone({ ...baseSb, inEdgeZone: true, modalOpen: true }), 'hide');
 
-    // Thanh lọc đáy (Bộ lọc & Lọc nâng cao)
+    // Thanh lọc đáy: chỉ Lọc nâng cao phản hồi rê chuột; khu vực Bộ lọc luôn trả về 'none'
     const baseDock = {
       active: true,
-      bottomOpen: false,
+      modalOpen: false,
+      dragging: false,
       advOpen: false,
-      bottomSuppressed: false,
       advSuppressed: false,
+      onBasicZone: false,
       onBToggle: false,
       onAToggle: false,
       inBBar: false,
       inABar: false,
-      inBottomProximity: false,
-      currentPeek: 'none' as const,
-      preferSide: 'bottom' as const
+      inAdvProximity: false
     };
-    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onBToggle: true }), 'bottom');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onBToggle: true }), 'none');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, inBBar: true }), 'none');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onBasicZone: true, inAdvProximity: true }), 'none');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onBasicZone: true, onAToggle: true }), 'none');
     assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onAToggle: true }), 'adv');
-    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onBToggle: true, bottomSuppressed: true }), 'none');
-    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, inBBar: true, currentPeek: 'bottom' }), 'bottom');
-    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, inABar: true, currentPeek: 'adv' }), 'adv');
-    assert.equal(
-      api.resolveBottomDockHoverTarget({ ...baseDock, inBottomProximity: true, preferSide: 'adv' }),
-      'adv'
-    );
-    assert.equal(
-      api.resolveBottomDockHoverTarget({
-        ...baseDock,
-        bottomOpen: true,
-        inBottomProximity: true,
-        preferSide: 'bottom'
-      }),
-      'adv'
-    );
-    assert.equal(
-      api.resolveBottomDockHoverTarget({ ...baseDock, bottomOpen: true, advOpen: true, onBToggle: true }),
-      'none'
-    );
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, inABar: true }), 'adv');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, inAdvProximity: true }), 'adv');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onAToggle: true, advSuppressed: true }), 'none');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onAToggle: true, advOpen: true }), 'none');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onAToggle: true, modalOpen: true }), 'none');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onAToggle: true, dragging: true }), 'none');
   });
 
   test('9. Chuyển động mượt mà không nhảy layout và click vào vùng đang hiện sẽ chuyển sang trạng thái Đang mở', () => {
     // CSS mượt mà: visibility delay khi thu gọn, overlay giữ cố định khi đóng dần, opacity 0->1
     assert.equal(html.includes('.tree-bottom-dock.is-peek-overlay.is-peek-closing'), true);
+    assert.equal(html.includes('.tree-bottom-bar-adv.is-hover-peek.is-peek-standalone.is-peek-closing'), true);
     assert.equal(html.includes('visibility 0s linear .26s'), true);
     assert.match(html, /\.tree-left-sidebar\.is-hover-peek\{[^}]*opacity:0/);
     assert.equal(html.includes('.tree-bottom-bar-adv .adv-bottom-inner{max-height:min(54dvh,430px)}'), true);
@@ -386,19 +376,24 @@ function runTests(): void {
     assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, sidebarPeek: true, hitSidebar: true }), 'sidebar');
     assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, sidebarPeek: true, sidebarOpen: true, hitSidebar: true }), 'none');
     assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, sidebarPeek: true, isDesktop: false, hitSidebar: true }), 'none');
-    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, bottomPeek: true, hitBottomBar: true }), 'bottom');
-    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, bottomPeek: true, bottomOpen: true, hitBottomBar: true }), 'none');
+    assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, bottomPeek: true, hitBottomBar: true }), 'none');
     assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, advPeek: true, hitAdvBar: true }), 'adv');
     assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, advPeek: true, advOpen: true, hitAdvBar: true }), 'none');
     assert.equal(api.resolvePeekPromotionTarget({ ...basePromo, advPeek: true, hitBottomBar: true }), 'none');
   });
 
-  test('10. Nút Lưu (Tải file + Drive) và nút Zoom vòng tròn trong Sidebar hoạt động đúng & tách biệt', () => {
+  test('10. Nút Lưu (Tải file + Drive + Xuất/In) và nút Zoom vòng tròn trong Sidebar hoạt động đúng & tách biệt', () => {
+    const hdrPrimaryStart = html.indexOf('<div class="header-primary">');
+    const hdrPrimaryEnd = html.indexOf('<div class="header-tail">', hdrPrimaryStart);
+    assert.ok(hdrPrimaryStart >= 0 && hdrPrimaryEnd > hdrPrimaryStart);
+    const hdrPrimaryHtml = html.slice(hdrPrimaryStart, hdrPrimaryEnd);
+    assert.equal(hdrPrimaryHtml.includes('id="headerExportBtn"'), false, 'Đã di chuyển nút Xuất cây khỏi góc phải header');
+
     const sbStart = html.indexOf('<aside id="treeLeftSidebar"');
     const sbEnd = html.indexOf('</aside>', sbStart);
     const sbHtml = html.slice(sbStart, sbEnd);
 
-    // 1. Nút Lưu chỉ có icon (không có nhãn chữ) và chứa Tải file -> Drive theo đúng thứ tự
+    // 1. Nút Lưu chỉ có icon (không có nhãn chữ) và chứa Tải file -> Drive -> Xuất/In theo đúng thứ tự
     const toolsBarStart = sbHtml.indexOf('<div class="header-canvas-tools">');
     const navGroupsStart = sbHtml.indexOf('<nav class="tool-groups sb-groups');
     assert.ok(toolsBarStart >= 0 && navGroupsStart > toolsBarStart, 'Thiếu .header-canvas-tools trước danh sách nhóm công cụ');
@@ -425,9 +420,12 @@ function runTests(): void {
     const dlBtnEnd = saveMenuSlice.indexOf('</button>', dlBtnStart);
     const driveBtnStart = saveMenuSlice.indexOf('<button type="button" id="headerGDriveBtn"');
     const driveBtnEnd = saveMenuSlice.indexOf('</button>', driveBtnStart);
-    assert.ok(dlBtnStart >= 0 && driveBtnStart > dlBtnStart, 'Trong nút Lưu phải có Tải file trước rồi đến Drive');
+    const exportBtnStart = saveMenuSlice.indexOf('<button type="button" id="headerExportBtn"');
+    const exportBtnEnd = saveMenuSlice.indexOf('</button>', exportBtnStart);
+    assert.ok(dlBtnStart >= 0 && driveBtnStart > dlBtnStart && exportBtnStart > driveBtnStart, 'Trong nút Lưu phải có Tải file -> Drive -> Xuất/In');
     const dlBtnMarkup = saveMenuSlice.slice(dlBtnStart, dlBtnEnd);
     const driveBtnMarkup = saveMenuSlice.slice(driveBtnStart, driveBtnEnd);
+    const exportBtnMarkup = saveMenuSlice.slice(exportBtnStart, exportBtnEnd);
     assert.equal(dlBtnMarkup.includes('sb-zoom-orbit'), true);
     assert.equal(dlBtnMarkup.includes('data-a="dl"'), true);
     assert.equal(dlBtnMarkup.includes('<svg'), true);
@@ -436,6 +434,12 @@ function runTests(): void {
     assert.equal(driveBtnMarkup.includes('data-a="openGDriveBackup"'), true);
     assert.equal(driveBtnMarkup.includes('<svg'), true);
     assert.equal(driveBtnMarkup.replace(/<[^>]+>/g, '').trim(), '', 'Nút Drive trong vòng tròn Lưu chỉ có icon');
+    assert.equal(exportBtnMarkup.includes('sb-zoom-orbit'), true);
+    assert.equal(exportBtnMarkup.includes('sb-save-export'), true);
+    assert.equal(exportBtnMarkup.includes('data-a="ex"'), true);
+    assert.equal(exportBtnMarkup.includes('<svg'), true);
+    assert.equal(exportBtnMarkup.includes('<rect'), true, 'Nút Xuất cây dùng icon print');
+    assert.equal(exportBtnMarkup.replace(/<[^>]+>/g, '').trim(), '', 'Nút Xuất/In trong vòng tròn Lưu chỉ có icon');
 
     // 2. Nút Zoom chỉ có icon và vòng tròn chứa đủ Fit, +, %, −; thanh tìm kiếm ở cuối hàng
     const zoomSlice = toolsBarSlice.slice(zoomWrapStart, searchBoxStart);
@@ -458,8 +462,10 @@ function runTests(): void {
     // 3. CSS vòng tròn, hàng công cụ flex + syncTreeToolsVisibility không kéo #headerGDriveBtn ra ngoài #sidebarSaveMenu
     assert.equal(html.includes('.sb-zoom-radial.is-open button.sb-zoom-orbit'), true);
     assert.equal(html.includes('.sb-save-radial.is-open button.sb-save-orbit'), true);
+    assert.equal(html.includes('.tree-left-sidebar button.sb-save-export'), true);
     assert.equal(html.includes('.tree-left-sidebar .sb-tool-search{position:relative;flex:1 1 0;min-width:0'), true);
     assert.equal(html.includes('border-radius:50%'), true);
+    assert.equal(src.includes("if(a==='ex'){setQuickCreateOpen(false,true);if(sidebarSaveOpen)setSidebarSaveOpen(false,true);"), true);
     const syncStart = src.indexOf('function syncTreeToolsVisibility(');
     const syncEnd = src.indexOf('function isTreeChromeActive(', syncStart);
     const syncSlice = src.slice(syncStart, syncEnd);

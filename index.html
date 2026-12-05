@@ -842,14 +842,15 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
 .tree-left-sidebar button.sb-zoom-ind{--zi:1;--zx:var(--zoom-r);--zy:0px}
 .tree-left-sidebar button.sb-zoom-minus{--zi:2;--zx:0px;--zy:var(--zoom-r)}
 .tree-left-sidebar button.sb-zoom-fit{--zi:3;--zx:calc(var(--zoom-r) * -1);--zy:0px}
-.sb-save-radial{--save-r:39px;--save-ring:108px;--save-ring-ox:24px}
+.sb-save-radial{--save-r:40px;--save-ring:112px;--save-ring-ox:24px}
 .sb-save-ring{width:var(--save-ring);height:var(--save-ring);margin:calc(var(--save-ring) / -2) 0 0 calc(var(--save-ring) / -2 + var(--save-ring-ox))}
 .tree-left-sidebar button.sb-save-orbit{transform:translate3d(0,0,0) scale(.35) rotate(-75deg)}
 .sb-save-radial:not(.is-open) button.sb-save-orbit{transform:translate3d(0,0,0) scale(.35) rotate(-75deg)}
 .sb-save-radial.is-open button.sb-save-orbit{transform:translate3d(var(--zx),var(--zy),0) scale(1) rotate(0deg)}
 .tree-left-sidebar button.sb-save-orbit svg{display:block;flex:none;width:15px;height:15px}
-.tree-left-sidebar button.sb-save-dl{--zi:0;--zx:calc(var(--save-r) * 0.92);--zy:calc(var(--save-r) * -0.62)}
-.tree-left-sidebar button.sb-save-drive{--zi:1;--zx:calc(var(--save-r) * 0.92);--zy:calc(var(--save-r) * 0.62)}
+.tree-left-sidebar button.sb-save-dl{--zi:0;--zx:calc(var(--save-r) * 0.48);--zy:calc(var(--save-r) * -0.88)}
+.tree-left-sidebar button.sb-save-drive{--zi:1;--zx:var(--save-r);--zy:0px}
+.tree-left-sidebar button.sb-save-export{--zi:2;--zx:calc(var(--save-r) * 0.48);--zy:calc(var(--save-r) * 0.88)}
 .tree-left-sidebar button.sb-save-orbit.header-gdrive-btn .gdrive-dot{position:absolute;top:2px;right:2px;width:6px;height:6px;margin:0;box-shadow:0 0 0 1.5px var(--card);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.tree-left-sidebar button.sb-canvas-icon-btn,.sb-zoom-ring,.tree-left-sidebar button.sb-zoom-orbit{transition:none!important}}
 .tree-left-sidebar .sb-tool-search{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:5px;height:34px;padding:0 5px 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-sizing:border-box;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
@@ -1044,10 +1045,12 @@ body.mint-mode #treeLeftSidebar .tool-submenu-panel{border-radius:11px;backgroun
 .tree-bottom-bar[hidden],body.home #treeBottomBar,body.presentation-mode #treeBottomBar,body.home #advBottomBar,body.presentation-mode #advBottomBar{display:none!important}
 .tree-bottom-bar:not(.is-collapsed)+.tree-bottom-bar:not(.is-collapsed){border-top:1px solid color-mix(in srgb,var(--line) 82%,transparent)}
 .tree-bottom-bar-adv:not(.is-collapsed){background:color-mix(in srgb,var(--card) 46%,transparent)}
+.tree-bottom-bar-adv.is-hover-peek.is-peek-standalone{position:fixed;left:0;right:0;bottom:0;z-index:26;border-top:1.5px solid color-mix(in srgb,var(--moss) 36%,var(--line));background:color-mix(in srgb,var(--soft) 94%,var(--bg));box-shadow:0 -10px 30px rgba(0,0,0,.18);transition:background-color .26s ease,border-color .26s ease,box-shadow .26s ease}
+.tree-bottom-bar-adv.is-hover-peek.is-peek-standalone.is-peek-closing{border-top-color:transparent;background:transparent;box-shadow:none}
 .tree-bottom-bar select{background:var(--card)}
 .tree-bottom-toggle{pointer-events:auto;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;min-width:44px;padding:0 12px;border:1.5px solid color-mix(in srgb,var(--moss) 36%,var(--line));border-bottom:0;border-radius:9px 9px 0 0;background:color-mix(in srgb,var(--soft) 92%,var(--bg));color:var(--ink);font-size:11.5px;font-weight:600;line-height:1;white-space:nowrap;box-shadow:0 -3px 12px #00000016;backdrop-filter:blur(8px);transition:padding .18s ease,height .18s ease,color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
 .tree-bottom-toggle:hover,.tree-bottom-toggle:focus-visible{color:var(--ink);background:var(--soft);border-color:var(--moss);box-shadow:0 -4px 14px #0002}
-.tree-bottom-toggle[aria-expanded="true"],.tree-bottom-toggle.is-hover-peek{background:var(--card);border-color:color-mix(in srgb,var(--moss) 54%,var(--line));color:var(--ink)}
+.tree-bottom-toggle[aria-expanded="true"],.tree-bottom-toggle-adv.is-hover-peek{background:var(--card);border-color:color-mix(in srgb,var(--moss) 54%,var(--line));color:var(--ink)}
 .tree-bottom-toggle-icon{flex:none;transition:transform .28s cubic-bezier(.16,1,.3,1),color .18s ease}
 .tree-bottom-toggle[aria-expanded="true"] .tree-bottom-toggle-icon{transform:rotate(180deg);color:var(--moss)}
 .tree-bottom-toggle-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4.5px;border-radius:999px;background:var(--gold);color:#fff;font-size:10px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
@@ -2008,6 +2011,12 @@ body.home button.theme-picker-btn{font-size:12.5px}
 .settings-check-title{font-weight:600;color:var(--ink)}
 .settings-check-sub{font-size:11.5px;color:var(--mute);line-height:1.4}
 .settings-inline-note{font-size:11.5px;color:var(--mute);margin-top:8px;line-height:1.45;padding:7px 9px;border-radius:7px;border:1px dashed var(--line);background:color-mix(in srgb,var(--card) 80%,transparent)}
+.settings-lang-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.settings-lang-copy{display:grid;gap:3px;min-width:200px;flex:1 1 240px}
+.settings-lang-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:9px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card));flex:none}
+.settings-lang-btn{border:0;background:transparent;color:var(--mute);padding:6px 13px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.25;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+.settings-lang-btn:hover{color:var(--ink)}
+.settings-lang-btn.is-active{background:var(--moss);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14)}
 .guide-az-hero{border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:11px;padding:13px;background:color-mix(in srgb,var(--gold) 7%,var(--card));display:grid;gap:10px}
 .guide-az-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .guide-az-head h3{margin:0;font:700 15.5px/1.35 "Noto Serif",Georgia,serif;color:var(--ink)}
@@ -2670,6 +2679,16 @@ body.old-mode .tree-bottom-dock.is-dock-open{
 body.old-mode .tree-bottom-bar-adv:not(.is-collapsed){
   background:color-mix(in srgb,var(--card) 58%,transparent);
 }
+body.old-mode .tree-bottom-bar-adv.is-hover-peek.is-peek-standalone{
+  border-top:1px solid var(--old-latte);
+  background:linear-gradient(to bottom,var(--old-cream),#EFE7DA);
+  box-shadow:0 -10px 28px rgba(74,53,40,.14);
+}
+body.old-mode .tree-bottom-bar-adv.is-hover-peek.is-peek-standalone.is-peek-closing{
+  border-top-color:transparent;
+  background:transparent;
+  box-shadow:none;
+}
 body.old-mode .tree-bottom-toggle{
   border-radius:12px 12px 0 0;
   border-color:var(--old-latte);
@@ -3205,6 +3224,16 @@ body.mint-mode .tree-bottom-dock.is-dock-open{
 }
 body.mint-mode .tree-bottom-bar-adv:not(.is-collapsed){
   background:color-mix(in srgb,var(--card) 58%,transparent);
+}
+body.mint-mode .tree-bottom-bar-adv.is-hover-peek.is-peek-standalone{
+  border-top:1px solid #C8D7CA;
+  background:linear-gradient(to bottom,#F8F9F4,#ECF0E8);
+  box-shadow:0 -10px 28px rgba(22,43,34,.12);
+}
+body.mint-mode .tree-bottom-bar-adv.is-hover-peek.is-peek-standalone.is-peek-closing{
+  border-top-color:transparent;
+  background:transparent;
+  box-shadow:none;
 }
 body.mint-mode .tree-bottom-toggle{
   border-radius:14px 14px 0 0;
@@ -3798,6 +3827,16 @@ body.clean-mode .tree-bottom-dock.is-dock-open{
 body.clean-mode .tree-bottom-bar-adv:not(.is-collapsed){
   background:#FFFFFF;
 }
+body.clean-mode .tree-bottom-bar-adv.is-hover-peek.is-peek-standalone{
+  border-top:1px solid var(--line);
+  background:var(--clean-panel);
+  box-shadow:0 -8px 24px rgba(17,17,22,.1);
+}
+body.clean-mode .tree-bottom-bar-adv.is-hover-peek.is-peek-standalone.is-peek-closing{
+  border-top-color:transparent;
+  background:transparent;
+  box-shadow:none;
+}
 body.clean-mode .adv-field{background:#F7F7FA}
 body.clean-mode .adv-field.is-active{background:color-mix(in srgb,var(--moss) 8%,#FFFFFF)}
 body.clean-mode .tree-bottom-toggle{
@@ -4010,7 +4049,7 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
   #treeLeftSidebar input#sbToolFilter{font-size:11.8px}
   #treeLeftSidebar button.sb-tool-clear{width:18px;height:18px;min-width:18px;font-size:13px}
   .sb-zoom-radial{--zoom-r:36px;--zoom-ring:108px}
-  .sb-save-radial{--save-r:36px;--save-ring:100px;--save-ring-ox:22px}
+  .sb-save-radial{--save-r:37px;--save-ring:104px;--save-ring-ox:24px}
   aside{width:clamp(268px,34vw,320px);padding:14px}
   aside#pn{width:clamp(324px,37vw,394px);padding:0}
   aside#pn .pn-stat-cell{padding:1px 8px}
@@ -4644,9 +4683,6 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
           </button>
         </div>
       </div>
-      <button type="button" id="headerExportBtn" class="header-export-btn" data-a="ex" title="Xuất cây" aria-label="Xuất cây">
-        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M5.2 7.4L8 10.2l2.8-2.8"/><path d="M3 11.2v1.3a1.2 1.2 0 0 0 1.2 1.2h7.6a1.2 1.2 0 0 0 1.2-1.2v-1.3"/></svg>
-      </button>
     </div>
   </div>
   <div class="header-tail">
@@ -4707,6 +4743,9 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
         <button type="button" id="headerGDriveBtn" class="sb-zoom-orbit sb-save-orbit sb-save-drive header-gdrive-btn" data-a="openGDriveBackup" aria-label="Sao lưu lên Google Drive" title="Sao lưu lên Google Drive">
           <svg class="tt-drive-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#tt-ico-drive"/></svg>
           <span id="headerGDriveDot" class="gdrive-dot" hidden aria-hidden="true"></span>
+        </button>
+        <button type="button" id="headerExportBtn" class="sb-zoom-orbit sb-save-orbit sb-save-export" data-a="ex" title="Xuất cây / In" aria-label="Xuất cây / In">
+          <svg class="sb-save-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6V2.5h7V6"/><path d="M4.5 11.5H3a1.2 1.2 0 0 1-1.2-1.2V7.2A1.2 1.2 0 0 1 3 6h10a1.2 1.2 0 0 1 1.2 1.2v3.1a1.2 1.2 0 0 1-1.2 1.2h-1.5"/><rect x="4.5" y="9.5" width="7" height="4" rx=".6"/></svg>
         </button>
       </div>
     </div>
@@ -5247,6 +5286,808 @@ try{localStorage.removeItem('truyenthua-paper-ink-theme');const storedTheme=loca
 function syncAppTheme(){document.body.classList.remove('paper-mode');document.body.classList.toggle('old-mode',appTheme==='old');document.body.classList.toggle('mint-mode',appTheme==='mint');document.body.classList.toggle('clean-mode',appTheme==='clean');const btn=$('#appThemeToggle'),lbl=$('#appThemeLabel'),setSel=$('#settingAppTheme'),curLabel=APP_THEME_LABELS[appTheme]||'Mặc định',nextTheme=APP_THEMES[(APP_THEMES.indexOf(appTheme)+1)%APP_THEMES.length],nextLabel=APP_THEME_LABELS[nextTheme]||'Mặc định';if(lbl)lbl.textContent=curLabel;if(btn){btn.setAttribute('aria-pressed',String(appTheme!=='default'));btn.title=`Giao diện ${curLabel} · nhấn để chuyển sang ${nextLabel}`;btn.setAttribute('aria-label',btn.title)}if(setSel&&setSel.value!==appTheme)setSel.value=appTheme}
 function setAppTheme(nextTheme){appTheme=APP_THEMES.includes(nextTheme)?nextTheme:'default';try{localStorage.setItem(APP_THEME_KEY,appTheme);localStorage.removeItem('truyenthua-paper-ink-theme')}catch(e){}syncAppTheme();if(visualizationMode==='graph3d'&&graph3dState.bgMode==='theme')refreshGraph3DStyles();if(typeof bumpHomeDataRev==='function'){bumpHomeDataRev();if(document.body.classList.contains('home')&&typeof homeDraw==='function')homeDraw()}}
 syncAppTheme();
+const APP_LANG_KEY='truyenthua-app-lang';
+const APP_LANGS=['vi','en'];
+let appLang='vi';
+try{
+  const hydLang=typeof window!=='undefined'&&window.__TT_HYDRATED&&Object.prototype.hasOwnProperty.call(window.__TT_HYDRATED,APP_LANG_KEY)?window.__TT_HYDRATED[APP_LANG_KEY]:null;
+  const storedLang=hydLang||localStorage.getItem(APP_LANG_KEY);
+  if(APP_LANGS.includes(storedLang))appLang=storedLang;
+}catch(e){}
+try{if(typeof document!=='undefined'&&document.documentElement)document.documentElement.lang=appLang}catch(e){}
+const _i18nOrigText=typeof WeakMap!=='undefined'?new WeakMap():null;
+const _i18nOrigAttrs=typeof WeakMap!=='undefined'?new WeakMap():null;
+let _i18nObserver=null,_i18nPendingRoots=new Set(),_i18nRaf=0;
+const UI_I18N_EN={
+  'Truyền thừa tông môn':'Monastic Lineage Studio',
+  'TRUYỀN THỪA TÔNG MÔN':'MONASTIC LINEAGE',
+  'Công cụ biên tập':'Editorial Workspace',
+  'Mở thanh công cụ bên trái':'Open left toolbar',
+  'Đóng thanh công cụ bên trái':'Close left toolbar',
+  'Các dòng truyền thừa':'Lineages',
+  'Quay lại các dòng truyền thừa':'Back to lineages',
+  'Tìm kiếm':'Search',
+  'Đóng tìm kiếm':'Close search',
+  'Tìm tên, chùa, tịnh thất, quê quán, quốc gia…':'Search names, temples, hermitages, hometowns, countries…',
+  'Tìm trong danh mục Chùa…':'Search in Temples directory…',
+  'Tìm trong danh mục Tịnh thất…':'Search in Hermitages directory…',
+  'Tìm trong danh mục Quê quán…':'Search in Hometowns directory…',
+  'Tạo mới nhanh':'Quick create',
+  'Thêm thành viên':'Add member',
+  'Thêm thông tin':'Add lineage info',
+  'Thêm ghi chú':'Add note',
+  'Tiện ích nhanh':'Quick utilities',
+  'Mở tiện ích nhanh':'Open quick utilities',
+  'Hướng dẫn':'Guide',
+  'Hướng dẫn sử dụng':'User guide',
+  'Giao diện':'Theme',
+  'Đổi giao diện':'Switch theme',
+  'Đổi giao diện (Mặc định / old / mint / clean)':'Switch theme (Default / old / mint / clean)',
+  'Mặc định':'Default',
+  'Thông báo':'Alerts',
+  'Thông báo lưu trữ & sao lưu':'Storage & backup alerts',
+  'Thông báo lưu trữ và sao lưu':'Storage and backup alerts',
+  'Cài đặt':'Settings',
+  'Cài đặt & lịch sao lưu':'Settings & backup schedule',
+  'Cài đặt và lịch sao lưu':'Settings and backup schedule',
+  'Từ điển Hán Việt':'Sino-Viet Dictionary',
+  'Từ điển & chuyển đổi Hán Việt ↔ Hán cổ / Hán kim / Pinyin':'Sino-Vietnamese ↔ Traditional / Simplified Chinese / Pinyin converter',
+  'Công cụ cây truyền thừa':'Lineage tree tools',
+  'Lưu & sao lưu':'Save & backup',
+  'Lưu và sao lưu':'Save and backup',
+  'Tùy chọn lưu':'Save options',
+  'Tải file JSON sao lưu':'Download JSON backup',
+  'Sao lưu lên Google Drive':'Back up to Google Drive',
+  'Xuất cây / In':'Export tree / Print',
+  'Thu phóng cây':'Tree zoom',
+  'Phóng to':'Zoom in',
+  'Thu nhỏ':'Zoom out',
+  'Thu phóng hiện tại, bấm để đặt lại 100%':'Current zoom, click to reset to 100%',
+  'Đặt lại 100%':'Reset to 100%',
+  'Vừa khung':'Fit to view',
+  'Căn vừa khung hình':'Fit to frame',
+  'Tìm công cụ…':'Find tool…',
+  'Tìm nhanh công cụ trong thanh bên':'Quick-find tool in sidebar',
+  'Xóa tìm kiếm công cụ':'Clear tool search',
+  'Nhóm tính năng':'Tool groups',
+  'Ghi chú và Tra cứu':'Notes and Lookup',
+  'Ghi chú':'Notes',
+  'Tra cứu':'Lookup',
+  'Thông tin':'Lineage Info',
+  'Tra quan hệ hai vị':'Relation Finder',
+  'Kiểm tra hồ sơ':'Profile Audit',
+  'Niên biểu':'Timeline',
+  'Ngày giỗ & sinh nhật':'Memorials & Birthdays',
+  'Tham khảo':'Calendar & Reference',
+  'Ẩn/hiện tiến độ':'Toggle progress',
+  'Ẩn/hiện nguồn':'Toggle sources',
+  'Đang ẩn tiến độ · nhấn để hiện tiến độ hoàn thành hồ sơ':'Progress hidden · click to show profile completion',
+  'Đang hiện tiến độ · nhấn để ẩn tiến độ hoàn thành hồ sơ':'Progress visible · click to hide profile completion',
+  'Ẩn hoặc hiện dẫn chứng đã gắn cho thông tin':'Show or hide attached citations',
+  'Đang hiện nguồn · nhấn để ẩn dẫn chứng':'Sources visible · click to hide citations',
+  'Đang ẩn nguồn · nhấn để hiện dẫn chứng':'Sources hidden · click to show citations',
+  'Sơ đồ và Trực quan':'Tree and Visualizations',
+  'Sơ đồ':'Diagram',
+  'Trực quan':'Views',
+  'Thu gọn nhánh':'Collapse branch',
+  'Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn':'Collapse or expand all descendants of selected member',
+  'Thu gọn đời':'Collapse generations',
+  'Mở tất cả nhánh':'Expand all branches',
+  'Mở toàn bộ các nhánh và khoảng đời đang thu gọn':'Expand all collapsed branches and generation ranges',
+  'Tô màu cây theo':'Color tree by',
+  'Nhánh (tự động)':'Branch (auto)',
+  'Nhánh (mặc định)':'Branch (default)',
+  'Đời':'Generation',
+  'Chùa':'Temple',
+  'Kiểu nối nhánh':'Connector style',
+  'Vuông bo góc':'Rounded orthogonal',
+  'Cong mềm':'Smooth curves',
+  'Tự động phân loại nhánh':'Auto-classify branches',
+  'Bảng màu sơ đồ…':'Diagram palette…',
+  'Dạng cây':'Tree layout',
+  'Cây đứng':'Vertical tree',
+  'Cây ngang':'Horizontal tree',
+  'Dải thời gian':'Lifespan timeline',
+  'Bản đồ lan tỏa':'Geographic map',
+  '3D':'3D Space',
+  'Danh mục':'Directories',
+  'Bảng thành viên':'Member table',
+  'Danh mục Chùa':'Temples directory',
+  'Danh mục Tịnh thất / Niệm Phật Đường':'Hermitages / Practice Halls',
+  'Danh mục Quê Quán':'Hometowns directory',
+  'Danh sách cộng trú':'Resident monastics',
+  'Danh sách trụ trì':'Abbot succession',
+  'Trình chiếu':'Presentation',
+  'Trình chiếu sơ đồ cây':'Present lineage tree',
+  'Dữ liệu và Vừa sửa':'Data and Recent Edits',
+  'Dữ liệu':'Data',
+  'Vừa sửa':'Recent',
+  'Xuất cây':'Export tree',
+  'Mời tham gia':'Invite collaborator',
+  'Chia sẻ dòng':'Share lineage',
+  'Nhân đôi dòng':'Duplicate lineage',
+  'Tạo bản sao của dòng đang mở':'Create a copy of the current lineage',
+  'Sao lưu / Nạp':'Backup / Import',
+  'Sao lưu Google Drive':'Google Drive Backup',
+  'So sánh / Gộp JSON':'Diff / Merge JSON',
+  'Nhập dòng JSON':'Import lineage JSON',
+  'Thao tác gần nhất':'Recent activity',
+  'Xóa':'Delete',
+  'Không tìm thấy công cụ khớp từ khóa.':'No tools match your search.',
+  'Chưa chọn vị trên sơ đồ':'No member selected on tree',
+  'Mạch truyền':'Lineage Path',
+  'Tắt mạch truyền':'Clear Path',
+  'Tắt làm nổi mạch truyền':'Turn off lineage path highlight',
+  'Làm nổi đường truyền từ Tổ đầu dòng đến vị đang chọn':'Highlight path from founder to selected member',
+  'Chọn một vị trên cây để làm nổi mạch truyền':'Select a member on the tree to highlight lineage path',
+  'Thu gọn cùng đời':'Fold Peers',
+  'Hiện cùng đời':'Show Peers',
+  'Chọn một vị để thu gọn các thành viên cùng đời':'Select a member to fold peers in the same generation',
+  'Thu gọn các thành viên cùng đời với vị đang chọn':'Fold peers in the same generation as selected member',
+  'Đang thu gọn thành viên cùng đời · nhấn để hiện lại':'Peers folded · click to show again',
+  'Toàn cảnh · kéo để di chuyển':'Overview · drag to pan',
+  'Thu gọn mini map':'Collapse mini-map',
+  'Ẩn mini map':'Hide mini-map',
+  'Hiện mini map':'Show mini-map',
+  'Mini map':'Mini-map',
+  'Chú giải sơ đồ':'Diagram Legend',
+  'Chú giải ký hiệu sơ đồ':'Diagram symbol legend',
+  'Thu gọn chú giải':'Collapse legend',
+  'Mở rộng chú giải':'Expand legend',
+  'Ẩn chú giải':'Hide legend',
+  'Hiện chú giải':'Show legend',
+  'Chú giải':'Legend',
+  'Tăng':'Monk (Tăng)',
+  '· nền đậm, viền liền':'· solid fill, solid border',
+  'Ni':'Nun (Ni)',
+  '· nền nhạt, viền đứt':'· light fill, dashed border',
+  'Đại đệ tử':'Lead disciple',
+  'Đệ tử kế thế':'Successor disciple',
+  'Mở rộng Pháp mạch':'Dharma expansion',
+  'Nét đứt · quan hệ Y Chỉ Sư':'Dashed line · Preceptor (Y Chỉ Sư)',
+  'Đứt quãng · đời hoặc nhánh bị ẩn':'Broken line · hidden generations or branch',
+  'Góp ý công cụ tại:':'Feedback & suggestions:',
+  'Giới thiệu nhanh về ứng dụng':'Quick overview of the app',
+  'About Me':'About',
+  'Bộ lọc':'Filters',
+  'Lọc nâng cao':'Advanced Filter',
+  'Mở rộng thanh lọc nhanh':'Expand filter bar',
+  'Mở rộng bộ lọc và thống kê':'Expand filter & stats bar',
+  'Thu gọn bộ lọc và thống kê':'Collapse filter & stats bar',
+  'Mở rộng lọc nâng cao':'Expand advanced filter',
+  'Thu gọn lọc nâng cao':'Collapse advanced filter',
+  'Ghim mở lọc nâng cao':'Pin advanced filter open',
+  'Từ đời':'From gen',
+  'Đến đời':'To gen',
+  'Đầu dòng':'Start',
+  'Cuối dòng':'End',
+  'Từ nhánh':'From branch',
+  'Toàn bộ cây':'Entire tree',
+  'VÀ':'AND',
+  'HOẶC':'OR',
+  'Đảo lọc':'Invert',
+  'Giữ Tổ':'Keep Ancestors',
+  'Chỉ khớp':'Matches Only',
+  '+Hậu duệ':'+Descendants',
+  'Xem bảng':'Table View',
+  'Sao chép':'Copy',
+  'Lưu mẫu':'Save Preset',
+  'Bỏ lọc':'Reset',
+  'Tất cả':'All',
+  'Cơ bản':'Basic',
+  'Tu học & Địa điểm':'Monastic & Places',
+  'Niên đại & Tư liệu':'Dates & Records',
+  'Lưu':'Save',
+  'Hủy':'Cancel',
+  'Từ khóa tự do':'Keyword',
+  'Pháp danh, thế danh, hiệu, chùa, ghi chú…':'Dharma name, secular name, title, temple, notes…',
+  'Đời (đơn hoặc từ – đến)':'Generation (single or range)',
+  'Đến… (đơn)':'To… (single)',
+  'Giới tính':'Gender',
+  'Cư sĩ / Khác':'Layperson / Other',
+  'Chưa ghi':'Not recorded',
+  'Tình trạng':'Status',
+  'Còn trụ thế':'Living',
+  'Đã viên tịch':'Deceased',
+  'Giới phẩm':'Ordination Rank',
+  'Học vị':'Academic Degree',
+  'Nhánh truyền thừa':'Lineage Branch',
+  'Tông phái / chùa':'Sect / Temple',
+  'Vai trò & kế thừa':'Role & Succession',
+  'Trụ trì / Viện chủ':'Abbot / Prior',
+  'Khai sơn':'Founder',
+  'Đại đệ tử / Kế thế / Mở rộng':'Lead / Successor / Expansion',
+  'Có đệ tử':'Has disciples',
+  'Chưa có đệ tử':'No disciples yet',
+  'Có liên kết phụ (Y chỉ / Truyền pháp…)':'Has secondary links',
+  'Sự kiện đời tu':'Monastic Events',
+  'Có ít nhất 1 sự kiện':'At least 1 event',
+  'Chưa ghi sự kiện':'No events recorded',
+  'Quốc gia':'Country',
+  'Tỉnh / địa điểm hành chính':'Province / Administrative location',
+  'Năm sinh (từ – đến)':'Birth year (from – to)',
+  'Năm viên tịch (từ – đến)':'Passing year (from – to)',
+  'Từ năm':'From year',
+  'Đến năm':'To year',
+  'Độ tin cậy tư liệu':'Source Reliability',
+  'Đã có tư liệu':'Documented',
+  'Theo truyền thuyết, chưa kiểm chứng':'Oral / unverified',
+  'Chưa đánh giá':'Unrated',
+  'Mức độ hồ sơ':'Profile Completeness',
+  'Đầy đủ (≥ 80%)':'Complete (≥ 80%)',
+  'Trung bình (45–79%)':'Moderate (45–79%)',
+  'Cần bổ sung (< 45%)':'Needs info (< 45%)',
+  'Thiếu năm sinh':'Missing birth year',
+  'Thiếu nguồn tư liệu':'Missing source',
+  'Có điểm cần rà soát':'Has audit items',
+  'Ảnh & tư liệu':'Photos & Evidence',
+  'Có ảnh chân dung':'Has portrait',
+  'Chưa có ảnh':'No portrait',
+  'Có dẫn chứng cấu trúc':'Has structured citations',
+  'Có ghi chú / cống hiến':'Has notes / contributions',
+  'Tất cả quốc gia':'All countries',
+  'Tất cả giới phẩm':'All ranks',
+  'Tất cả học vị':'All degrees',
+  'Tất cả nhánh':'All branches',
+  'Tất cả tông phái / chùa':'All sects / temples',
+  'Tất cả địa điểm hành chính':'All administrative areas',
+  '← Trước':'← Prev',
+  'Tiếp →':'Next →',
+  'Thoát · Esc':'Exit · Esc',
+  'Đóng':'Close',
+  'Đóng (Esc)':'Close (Esc)',
+  'Cài đặt & Kế hoạch sao lưu':'Settings & Backup Plan',
+  'Thiết lập lịch sao lưu định kỳ theo ngày/tuần/tháng và tùy chỉnh hiển thị toàn ứng dụng.':'Configure scheduled backups (daily/weekly/monthly) and customize app-wide display preferences.',
+  'Hướng dẫn thao tác':'Interactive Guidance',
+  'Hướng dẫn tạo mới':'New Lineage Guide',
+  'Tự động hiện mũi tên & chỉ dẫn từng bước khi tạo dòng truyền thừa mới (chế độ mặc định: Bật).':'Automatically show arrows and step-by-step guidance when creating a new lineage (default: On).',
+  '▶ Bắt đầu hướng dẫn A–Z':'▶ Start A–Z Tour',
+  'Kế hoạch sao lưu định kỳ':'Scheduled Backup Plan',
+  'Chu kỳ nhắc tải .json':'.json download reminder cycle',
+  'Hằng ngày':'Daily',
+  'Hằng tuần (khuyên dùng)':'Weekly (recommended)',
+  'Hằng tháng':'Monthly',
+  'Không nhắc':'No reminder',
+  'Ngày trong tuần':'Day of week',
+  'Chủ nhật':'Sunday',
+  'Thứ hai':'Monday',
+  'Thứ Hai':'Monday',
+  'Thứ ba':'Tuesday',
+  'Thứ Ba':'Tuesday',
+  'Thứ tư':'Wednesday',
+  'Thứ Tư':'Wednesday',
+  'Thứ năm':'Thursday',
+  'Thứ Năm':'Thursday',
+  'Thứ sáu':'Friday',
+  'Thứ Sáu':'Friday',
+  'Thứ bảy':'Saturday',
+  'Thứ Bảy':'Saturday',
+  'Ngày trong tháng':'Day of month',
+  'Chu kỳ tự tạo điểm khôi phục ngầm':'Auto background recovery interval',
+  'Mỗi 15 phút':'Every 15 minutes',
+  'Mỗi 30 phút':'Every 30 minutes',
+  'Mỗi 1 giờ':'Every 1 hour',
+  'Mỗi 3 giờ':'Every 3 hours',
+  'Tự tạo điểm khôi phục khi đến kỳ':'Auto-create recovery point when due',
+  'Nhắc chuông tải file .json ngoài máy':'Remind to download external .json file',
+  'Tự sao lưu ngầm khi có thay đổi':'Auto background backup on changes',
+  'Chưa từng tải .json':'Never downloaded .json',
+  'Chưa có':'None yet',
+  'Tải .json gần nhất:':'Latest .json download:',
+  '· Điểm khôi phục gần nhất:':'· Latest recovery point:',
+  '· Kỳ tới:':'· Next due:',
+  '· Gửi Drive gần nhất:':'· Latest Drive backup:',
+  'Tải file .json ngay':'Download .json now',
+  'Sao lưu Google Drive…':'Google Drive Backup…',
+  'Tạo điểm khôi phục':'Create recovery point',
+  'Điểm khôi phục…':'Recovery points…',
+  'Đã lưu bền':'Persistent storage granted',
+  'Yêu cầu lưu bền':'Request persistent storage',
+  'Giao diện & Sơ đồ cây':'Appearance & Lineage Tree',
+  'Giao diện ứng dụng':'Application theme',
+  'old (ấm áp, dịu mắt)':'old (warm, soft paper)',
+  'mint (thanh nhã, dịu mắt)':'mint (calm sage)',
+  'clean (tối giản, nhẹ mượt)':'clean (minimal, crisp)',
+  'Kiểu nối nhánh sơ đồ':'Tree connector style',
+  'Kích thước thẻ thành viên':'Member card size',
+  'Tự động theo zoom':'Auto by zoom',
+  'Gọn':'Compact',
+  'Có ảnh':'With photo',
+  'Chi tiết':'Detailed',
+  'Gom nhóm đệ tử khi vượt':'Group disciples when exceeding',
+  'Ghim mốc đời bên trái':'Pin generation labels on left',
+  'Hiện chú giải ký hiệu':'Show symbol legend',
+  'Hiện mini map toàn cảnh':'Show overview mini-map',
+  'Mở sẵn thanh Bộ lọc đáy':'Keep bottom Filters bar open',
+  'Mở sẵn thanh Lọc nâng cao đáy':'Keep bottom Advanced Filter open',
+  'Hiện nguồn dẫn chứng':'Show citation sources',
+  'Bảng màu nhánh & đời…':'Branch & generation palette…',
+  'Ảnh, Dung lượng & Bảo mật':'Photos, Storage & Security',
+  'Mức nén ảnh chân dung mới':'New portrait compression size',
+  '128 px · nhỏ nhẹ nhất':'128 px · smallest',
+  '160 px · cân bằng (mặc định)':'160 px · balanced (default)',
+  '240 px · rõ nét hơn':'240 px · sharper',
+  'Tối ưu ảnh dòng này':'Optimize photos in this lineage',
+  'Đặt mật khẩu dòng…':'Set lineage password…',
+  'Đổi / gỡ mật khẩu…':'Change / remove password…',
+  'Mở khóa mật khẩu…':'Unlock with password…',
+  'Kiểm tra dung lượng & dọn cache…':'Check storage & clear cache…',
+  'Tổng quan truyền thừa':'Lineage Workspace Overview',
+  'Độ đầy đủ hồ sơ':'Profile Completeness',
+  'Dòng truyền thừa':'Lineages',
+  'Hồ sơ thành viên':'Member Profiles',
+  'Chùa · Tịnh thất':'Temples · Hermitages',
+  'Sao lưu JSON':'JSON Backup',
+  'Đang quản lý':'Active',
+  'Chưa có dòng':'No lineages yet',
+  'Chưa có hồ sơ':'No profiles yet',
+  'Dòng đang mở':'Unlocked lineages',
+  'Tiếp tục gần đây':'Recently Edited',
+  'Chưa có thao tác':'No recent activity',
+  'Khôi phục / Nhập JSON':'Restore / Import JSON',
+  'Ghi chú gần đây':'Recent Notes',
+  '+ Ghi chú':'+ Note',
+  '+ Tạo ghi chú':'+ Create note',
+  'Nhắc':'Reminder',
+  'Chưa có nội dung':'No content yet',
+  'Chưa có ghi chú nào ở các dòng đang mở.':'No notes in unlocked lineages yet.',
+  'Sự kiện sắp tới':'Upcoming Events',
+  'Húy kỵ':'Memorials',
+  'Sinh nhật':'Birthdays',
+  'Nhắc · Mốc':'Notes · Milestones',
+  'An toàn dữ liệu & Rà soát':'Data Health & Review',
+  'An toàn':'Health',
+  'Chi tiết ›':'Details ›',
+  'Sao lưu & Đồng bộ':'Backup & Sync',
+  'Toàn vẹn & Rà soát':'Integrity & Review',
+  'Ổn định':'Healthy',
+  'Đã kết nối Drive':'Drive Connected',
+  'Drive sẵn sàng':'Drive Ready',
+  'Chưa tải .json':'No .json yet',
+  'Đến hạn sao lưu':'Backup Due',
+  'Cần kết nối lại':'Reconnect Required',
+  'Lỗi lưu cục bộ':'Local Storage Error',
+  'Tải .json ngay':'Download .json now',
+  'Sao lưu Drive':'Back up to Drive',
+  'Kết nối Drive':'Connect Drive',
+  'Cài đặt Drive':'Drive Settings',
+  'Lưu trữ & khôi phục':'Storage & Recovery',
+  'Xem & xử lý':'Review & Fix',
+  'Xem lưu trữ':'View Storage',
+  'Tạo dòng truyền thừa mới':'Create a new lineage here',
+  '+ Tạo mới':'+ New Lineage',
+  'Băng chuyền':'Carousel',
+  'Lưới':'Grid',
+  'Gần đây':'Recent',
+  'Số thành viên':'Member count',
+  'Tên A–Z':'Name A–Z',
+  'Cần rà soát':'Needs review',
+  'Lọc dòng…':'Filter lineages…',
+  'Hiện tất cả':'Show all',
+  'Không có dòng truyền thừa nào khớp từ khóa lọc.':'No lineages match the filter.',
+  'Chưa có thành viên':'No members yet',
+  'Mở khóa':'Unlock',
+  'Đã mở':'Unlocked',
+  'Sửa':'Edit',
+  'Chia sẻ':'Share',
+  'Nhân đôi':'Duplicate',
+  'Đặt mật khẩu':'Set Password',
+  'Đổi / Gỡ mật khẩu':'Change / Remove Password',
+  'Khóa':'Lock',
+  'Sao lưu dữ liệu':'Data Backup & Import',
+  'Sao lưu & Xuất':'Backup & Export',
+  'Tải file .json':'Download .json',
+  'Tải file .md':'Download .md',
+  'Lưu / chia sẻ tệp sao lưu':'Save / share backup file',
+  'Nạp dữ liệu':'Import Data',
+  'Chọn file…':'Choose file…',
+  'Mẫu tông môn (Học cách nhập liệu)':'Sample Lineage Templates',
+  'Tải mẫu .json':'Download sample .json',
+  'Xem trong khung JSON':'Preview in JSON box',
+  'Công cụ & Khôi phục':'Tools & Recovery',
+  'Điểm khôi phục / lịch sử':'Recovery points / history',
+  'Dọn dữ liệu share cũ':'Clean stale share cache',
+  'Dữ liệu mẫu':'Load sample data',
+  'Bảng màu sơ đồ':'Diagram Color Palette',
+  'Theo nhánh':'By branch',
+  'Theo đời':'By generation',
+  'Tự động phân màu':'Auto-assign colors',
+  'Bỏ hết màu':'Clear all colors',
+  'Chọn nhánh hiển thị':'Choose Display Branch',
+  'Nhánh Bổn Sư':'Primary Master Branch',
+  'Quay lại chỉnh sửa':'Back to editing',
+  'Nhập liệu hồ sơ thành viên':'Import Member Profile',
+  'Phân tích & Điền vào hồ sơ':'Parse & Fill Profile',
+  'Xóa nội dung':'Clear text',
+  'Kiểm tra thông tin':'Review Information',
+  'Chọn đệ tử':'Select Disciple',
+  'Sắp xếp danh sách':'Sort list',
+  'Thu gọn khoảng đời':'Collapse Generation Ranges',
+  'Các khoảng đời':'Generation ranges',
+  'Áp dụng':'Apply',
+  'Mở tất cả khoảng đã thu gọn':'Expand all collapsed ranges',
+  'Ngày giỗ / ngày viên tịch':'Memorials & Birthdays',
+  'Ngày giỗ':'Memorials',
+  'Tháng này · Dương lịch':'This month · Solar',
+  'Tháng này · Âm lịch':'This month · Lunar',
+  'Ngày giỗ sắp tới':'Upcoming memorials',
+  'Tất cả tháng':'All months',
+  'Loại lịch':'Calendar',
+  'Tất cả lịch':'All calendars',
+  'Dương lịch':'Solar calendar',
+  'Âm lịch':'Lunar calendar',
+  'Tháng':'Month',
+  'Năm viên tịch (nếu có)':'Passing year (if known)',
+  'Tất cả năm':'All years',
+  'Sắp xếp':'Sort by',
+  'Ngày sắp tới':'Upcoming date',
+  'Tháng / ngày':'Month / day',
+  'Tên thành viên':'Member name',
+  'Sắp tới trong tháng':'Later this month',
+  'Cả tháng':'Full month',
+  'Tháng Âm lịch':'Lunar month',
+  'Tháng tới':'Next month',
+  'Loại sự kiện':'Event type',
+  'Tất cả loại':'All types',
+  'Niên biểu dòng truyền thừa':'Lineage Timeline',
+  'Loại mốc':'Milestone type',
+  'Tất cả mốc':'All milestones',
+  'Thứ tự':'Order',
+  'Cũ đến mới':'Oldest first',
+  'Mới đến cũ':'Newest first',
+  'Tra quan hệ giữa hai vị':'Compare Two Members',
+  'Vị thứ nhất':'First member',
+  'Vị thứ hai':'Second member',
+  'Tham khảo · Đổi lịch & Can Chi':'Calendar Converter & Stem-Branch',
+  'Dương lịch → Âm lịch':'Solar → Lunar',
+  'Âm lịch → Dương lịch':'Lunar → Solar',
+  'Ngày':'Day',
+  'Năm':'Year',
+  'Tháng nhuận':'Leap month',
+  'Sao chép kết quả':'Copy result',
+  'Hôm nay':'Today',
+  'Chuyển đổi Hán Việt':'Sino-Vietnamese Converter',
+  'Tự động':'Auto',
+  'Chữ Hán':'Hanzi',
+  'Hán Việt':'Sino-Viet',
+  'Kiểm tra tính đầy đủ & độ tin cậy':'Completeness & Reliability Audit',
+  'Nhóm hồ sơ':'Filter group',
+  'Cảnh báo toàn vẹn dữ liệu':'Data Integrity Alerts',
+  'Chọn tất cả':'Select all',
+  'Bỏ chọn':'Clear selection',
+  'Áp dụng các mục đã chọn':'Apply selected fixes',
+  'Giữ nguyên (Đóng)':'Keep as is (Close)',
+  'Tên dòng':'Lineage name',
+  'Mô tả (tông phái, nguồn gốc…)':'Description (tradition, origin…)',
+  'Chùa / Địa điểm':'Temple / Location',
+  'Lưu thông tin địa điểm':'Save location',
+  'Thêm Quê quán':'Add Hometown',
+  'Lưu Quê quán':'Save Hometown',
+  'Điểm khôi phục':'Recovery Points',
+  'Tự động sao lưu':'Auto backup',
+  'Tạo bản sao ngay':'Create snapshot now',
+  'Sao lưu lên Google Drive':'Google Drive Backup',
+  'Các bản sao lưu trên Google Drive':'Backups on Google Drive',
+  'Làm mới danh sách':'Refresh list',
+  'Xác nhận thao tác Google Drive':'Confirm Google Drive Action',
+  'Xác nhận':'Confirm',
+  'Mật khẩu dòng truyền thừa':'Lineage Password',
+  'Mật khẩu hiện tại':'Current password',
+  'Mật khẩu mới':'New password',
+  'Nhập lại mật khẩu mới':'Confirm new password',
+  'Gỡ mật khẩu':'Remove password',
+  'Lịch sử thay đổi':'Changelog',
+  'Giới thiệu ứng dụng':'About the Application',
+  'Chức năng chính':'Core Capabilities',
+  'Hướng dẫn sử dụng hiệu quả':'Interactive User Guide',
+  'Thông báo lưu trữ & sao lưu':'Storage & Backup Alerts',
+  'Dọn dẹp dữ liệu tạm & cache':'Temporary Data & Cache Cleanup',
+  'Xóa cache trung gian':'Clear intermediate cache',
+  'Xuất bản & in ấn':'Export & Print',
+  'Phạm vi xuất':'Export scope',
+  'Nhánh từ vị đang chọn':'Branch from selected member',
+  'Danh sách thành viên':'Selected members',
+  'Phạm vi in tiểu sử / tộc phả':'Biography / Chronicle print scope',
+  'Tất cả (mặc định)':'All (default)',
+  'Từ đời … đến đời …':'From generation … to …',
+  'Từ nhánh (kèm các nhánh con liên quan)':'From branch (including sub-branches)',
+  'Loại dẫn chứng':'Citation detail',
+  'Chi tiết cho từng trường thông tin':'Detailed per field',
+  'Chỉ hiển thị nguồn dẫn chứng':'Source titles only',
+  'Vị trí xuất hiện':'Citation placement',
+  'Xuất hiện ngay dưới thành viên':'Inline below each member',
+  'Bảng Index (cuối danh sách thành viên)':'Index appendix (at end)',
+  'Không xuất hiện':'Hidden',
+  'Xem trước bản xuất':'Export Preview',
+  'In / Lưu PDF':'Print / Save PDF',
+  'Tải file HTML':'Download HTML',
+  'So sánh / Gộp hai file JSON':'Compare / Merge JSON Files',
+  '1. File gốc':'1. Original JSON',
+  '2. File đã chỉnh sửa':'2. Edited JSON',
+  'So sánh khác biệt':'Compare differences',
+  'Gộp thay đổi an toàn':'Merge safe changes',
+  'Tự lưu trên thiết bị này':'Auto-saved on this device',
+  'Đã lưu trên thiết bị này':'Saved on this device',
+  'Đang khóa · chỉ xem':'Locked · read-only',
+  'Mốc kỷ niệm của dòng':'Lineage Milestones',
+  'Thêm mốc':'Add milestone',
+  'Thư viện tư liệu của dòng':'Lineage Source Library',
+  'Thêm tư liệu':'Add source',
+  'Mời tham gia chỉnh sửa':'Invite Collaborator',
+  'Địa chỉ Gmail':'Gmail address',
+  'Tải file và soạn thư Gmail':'Download file & compose Gmail',
+  'Thẻ hồ sơ cá nhân':'Member Profile Card',
+  'Sửa thông tin':'Edit Profile',
+  'Thêm đệ tử':'Add Disciple',
+  'Thẻ':'Card',
+  'Định vị cây':'Locate on tree',
+  'Lọc nhánh':'Filter branch',
+  'Đang lọc nhánh':'Branch filtered',
+  'Chép tiểu sử':'Copy bio',
+  'Pháp mạch':'Lineage',
+  'Tư liệu':'Records',
+  'Định danh & Trú xứ':'Identity & Residence',
+  'Niên biểu hành trạng':'Biographical Timeline',
+  'Mạng lưới truyền thừa':'Lineage Network',
+  'Hành trạng, Tư liệu & Rà soát':'Contributions, Sources & Review',
+  'Bổn sư':'Primary Master',
+  'Đệ tử':'Disciples',
+  'Đồng môn':'Dharma Peers',
+  'Thế thứ':'Generation',
+  'Niên đại':'Lifespan',
+  'Hạ lạp':'Vassa Years',
+  'Cống hiến':'Contributions',
+  'Lưu hồ sơ':'Save Profile',
+  'Không gian 3D':'3D Lineage Space',
+  'Quay lại cây':'Back to Tree',
+  'Quay lại sơ đồ cây':'Back to Tree',
+  'Xem hồ sơ':'View Profile',
+  'Mở hồ sơ':'Open Profile',
+  'Xem vị này':'View Member',
+  'Phân bổ dung lượng':'Storage Allocation',
+  'Chưa rõ':'Unknown',
+  'Đã chuyển giao diện sang Tiếng Việt':'Switched interface language to Vietnamese',
+  'Đã sao chép':'Copied to clipboard',
+  'Đã tạo điểm khôi phục':'Recovery point created',
+  'Đã xóa':'Deleted',
+  'Đã xóa dòng':'Lineage deleted',
+  'Đã bật Hướng dẫn tạo mới':'New Lineage Guide enabled',
+  'Đã tắt Hướng dẫn tạo mới':'New Lineage Guide disabled',
+  'Đã kết nối':'Connected',
+  'Chưa kết nối':'Not connected',
+  'Không khả dụng ở trình duyệt này':'Unavailable in this browser',
+  'Không khả dụng ở phiên bản này':'Unavailable in this build',
+  'Đời phải có số thứ tự hợp lệ':'Generation must be a valid number',
+  'Đời phải từ 1 trở lên':'Generation must be 1 or higher',
+  'Vui lòng kiểm tra lại mục Độ tin cậy trước khi lưu':'Please review Source Reliability before saving',
+  'Mở một dòng truyền thừa trước':'Open a lineage first',
+  'Đã thu gọn nhánh đã chọn':'Selected branch collapsed',
+  'Đã khóa dòng truyền thừa':'Lineage locked',
+  'Đã gỡ mật khẩu':'Password removed',
+  'Đã đổi mật khẩu':'Password changed',
+  'Đã đặt mật khẩu; dòng hiện đã khóa':'Password set; lineage is now locked',
+  'Mật khẩu chưa đúng':'Incorrect password',
+  'Mật khẩu hiện tại chưa đúng':'Current password is incorrect',
+  'Mật khẩu cần có ít nhất 6 ký tự':'Password must be at least 6 characters',
+  'Hai lần nhập mật khẩu chưa khớp':'Passwords do not match',
+  'Không thể xử lý mật khẩu':'Could not process password',
+  'Đang lưu…':'Saving…'
+};
+function translateUiStr(raw){
+  if(raw==null)return '';
+  const s=String(raw);
+  if(appLang!=='en'||!s)return s;
+  const lead=(s.match(/^\s*/)||[''])[0],trail=(s.match(/\s*$/)||[''])[0],t=s.trim();
+  if(!t)return s;
+  if(Object.prototype.hasOwnProperty.call(UI_I18N_EN,t))return lead+UI_I18N_EN[t]+trail;
+  const norm=t.replace(/\s+/g,' ');
+  if(norm!==t&&Object.prototype.hasOwnProperty.call(UI_I18N_EN,norm))return lead+UI_I18N_EN[norm]+trail;
+  let m;
+  if((m=t.match(/^Đời(?:\s+thứ)?\s+(\d+)$/i)))return `${lead}Gen ${m[1]}${trail}`;
+  if((m=t.match(/^(\d+)\s+đệ tử$/i)))return `${lead}${m[1]} disciples${trail}`;
+  if((m=t.match(/^(\d+)\s+vị\s*·\s*(\d+)\s+đời(?:\s*·\s*(\d+)\s+vị phù hợp)?(?:\s*·\s*(\d+)\s+kết quả)?$/i))){
+    return lead+`${m[1]} members · ${m[2]} gens`+(m[3]?` · ${m[3]} matches`:'')+(m[4]?` · ${m[4]} results`:'')+trail;
+  }
+  if((m=t.match(/^(\d+)\s+vị\s*·\s*(\d+)\s+đời(\s*·\s*\d+\s+viên tịch)?(\s*·\s*\d+%\s+hồ sơ)?$/i))){
+    return lead+`${m[1]} members · ${m[2]} gens`+(m[3]?m[3].replace(/viên tịch/i,'deceased'):'')+(m[4]?m[4].replace(/hồ sơ/i,'complete'):'')+trail;
+  }
+  if((m=t.match(/^(\d+)\s+vị$/i)))return `${lead}${m[1]} members${trail}`;
+  if((m=t.match(/^(\d+)\s+đời$/i)))return `${lead}${m[1]} gens${trail}`;
+  if((m=t.match(/^(\d+)\s+dòng$/i)))return `${lead}${m[1]} lineages${trail}`;
+  if((m=t.match(/^(\d+)\s*\/\s*(\d+)\s+dòng$/i)))return `${lead}${m[1]} / ${m[2]} lineages${trail}`;
+  if((m=t.match(/^(\d+)\s+ngày$/i)))return `${lead}${m[1]} days${trail}`;
+  if((m=t.match(/^Còn\s+(\d+)\s+ngày$/i)))return `${lead}In ${m[1]} days${trail}`;
+  if((m=t.match(/^Sắp tới\s*\((\d+)(?:\s+ngày)?\)$/i)))return `${lead}Upcoming (${m[1]})${trail}`;
+  if((m=t.match(/^Ghi chú\s*\((\d+)\)$/i)))return `${lead}Notes (${m[1]})${trail}`;
+  if((m=t.match(/^(\d+)\s+ghi chú$/i)))return `${lead}${m[1]} notes${trail}`;
+  if((m=t.match(/^(\d+)\s+mục$/i)))return `${lead}${m[1]} items${trail}`;
+  if((m=t.match(/^(\d+)\s*\/\s*(\d+)\s+mục$/i)))return `${lead}${m[1]}/${m[2]} items${trail}`;
+  if((m=t.match(/^(\d+)\s+mốc$/i)))return `${lead}${m[1]} milestones${trail}`;
+  if((m=t.match(/^(\d+)\s+bản$/i)))return `${lead}${m[1]} points${trail}`;
+  if((m=t.match(/^(\d+)\s+rà soát$/i)))return `${lead}${m[1]} to review${trail}`;
+  if((m=t.match(/^(\d+)\s+mục mới nhất$/i)))return `${lead}${m[1]} latest items${trail}`;
+  if((m=t.match(/^(\d+)\s+cảnh báo cấu trúc$/i)))return `${lead}${m[1]} integrity alerts${trail}`;
+  if((m=t.match(/^(\d+)\s+hồ sơ thiếu mục$/i)))return `${lead}${m[1]} incomplete profiles${trail}`;
+  if((m=t.match(/^Tháng\s+(\d{1,2})$/i)))return `${lead}Month ${m[1]}${trail}`;
+  if((m=t.match(/^Ngày\s+(\d{1,2})$/i)))return `${lead}Day ${m[1]}${trail}`;
+  if((m=t.match(/^Đã chọn\s+(\d+)\s+mục$/i)))return `${lead}${m[1]} selected${trail}`;
+  if((m=t.match(/^Đang chọn:\s*(.+)$/i)))return `${lead}Selected: ${m[1]}${trail}`;
+  if((m=t.match(/^Tổ đầu dòng:\s*(.+)$/i)))return `${lead}Founding masters: ${m[1]}${trail}`;
+  if((m=t.match(/^Đời\s+(\d+)\s*\((\d+)\)$/i)))return `${lead}Gen ${m[1]} (${m[2]})${trail}`;
+  if((m=t.match(/^([^·]+)·\s*đời\s+(\d+)(\s*\(\d+\s*vị\))?$/i))){
+    return `${lead}${m[1].trim()} · Gen ${m[2]}${m[3]?m[3].replace(/vị/i,'members'):''}${trail}`;
+  }
+  if((m=t.match(/^\+\s*(\d+)\s+đệ tử\s+(.+)$/i)))return `${lead}+ ${m[1]} ${m[2]} disciples${trail}`;
+  if((m=t.match(/^Nhánh Bổn Sư:\s*(.+)$/i)))return `${lead}Master branch: ${m[1]}${trail}`;
+  if((m=t.match(/^Nhánh Y Chỉ Sư:\s*(.+)$/i)))return `${lead}Preceptor branch: ${m[1]}${trail}`;
+  if((m=t.match(/^Gửi Drive gần nhất:\s*(.+)$/i)))return `${lead}Latest Drive backup: ${m[1]}${trail}`;
+  if((m=t.match(/^Kỳ tới:\s*(.+)$/i)))return `${lead}Next due: ${m[1]}${trail}`;
+  if((m=t.match(/^Dọn dữ liệu share cũ(?:\s*\((\d+)\))?$/i)))return `${lead}Clean stale share cache${m[1]?` (${m[1]})`:''}${trail}`;
+  if((m=t.match(/^Ảnh\s*&\s*Media\s*\((\d+)\s+ảnh\)$/i)))return `${lead}Photos & Media (${m[1]} photos)${trail}`;
+  if((m=t.match(/^Đã tạo bản sao\s+“(.+)”$/i)))return `${lead}Duplicated “${m[1]}”${trail}`;
+  if((m=t.match(/^Đã mở nhánh\s+(.+)$/i)))return `${lead}Expanded branch ${m[1]}${trail}`;
+  if((m=t.match(/^Đã mở khóa\s+“(.+)”$/i)))return `${lead}Unlocked “${m[1]}”${trail}`;
+  if((m=t.match(/^Không tạo được điểm khôi phục:\s*(.+)$/i)))return `${lead}Could not create recovery point: ${m[1]}${trail}`;
+  if((m=t.match(/^Ẩn\s+(\d+)\s+mục$/i)))return `${lead}Hide ${m[1]} items${trail}`;
+  if((m=t.match(/^Hiện\s+(\d+)\s+mục$/i)))return `${lead}Show ${m[1]} items${trail}`;
+  if((m=t.match(/^Giao diện\s+(.+?)\s*·\s*nhấn để chuyển sang\s+(.+)$/i))){const lbl=v=>(String(v).trim()==='Mặc định'?'Default':String(v).trim());return `${lead}Theme: ${lbl(m[1])} · click to switch to ${lbl(m[2])}${trail}`}
+  return s;
+}
+function ttUiText(vi,en){return appLang==='en'?(en!==undefined?en:translateUiStr(vi)):vi}
+function isI18nProtectedNode(node){
+  if(!node)return true;
+  const el=node.nodeType===1?node:node.parentElement;
+  if(!el)return true;
+  const tag=el.tagName;
+  if(tag==='SCRIPT'||tag==='STYLE'||tag==='NOSCRIPT'||tag==='CODE'||tag==='PRE'||tag==='TEXTAREA')return true;
+  if(el.closest&&el.closest('[data-no-i18n],.settings-lang-btn,[contenteditable="true"],#cv svg .node,.mini,.card .cn,.card > .note,.pn-name,.pn-subtitle,.pn-prose,.hm-resume-name,.hm-note-title,.hm-note-excerpt,.hm-note-line,.temple-entity-head h3,.abbot-info h4,.home-feedback-link,.hv-grid,.hv-syl-list,.hv-chars-grid,.hv-sample-btn,#hvTargetText,#hvAltText'))return true;
+  return false;
+}
+function translateTextNode(node){
+  if(!node||node.nodeType!==3||!_i18nOrigText||isI18nProtectedNode(node))return;
+  const curVal=node.nodeValue||'';
+  if(appLang==='en'){
+    if(!_i18nOrigText.has(node)){
+      if(!curVal.trim())return;
+      _i18nOrigText.set(node,curVal);
+    }
+    let orig=_i18nOrigText.get(node);
+    let next=translateUiStr(orig);
+    if(curVal===next)return;
+    if(curVal!==orig){
+      _i18nOrigText.set(node,curVal);
+      orig=curVal;
+      next=translateUiStr(curVal);
+    }
+    if(next!==curVal)node.nodeValue=next;
+  }else if(_i18nOrigText.has(node)){
+    const orig=_i18nOrigText.get(node);
+    if(curVal!==orig)node.nodeValue=orig;
+  }
+}
+const I18N_ATTRS=['placeholder','title','aria-label','data-ph'];
+function translateElementAttrs(el){
+  if(!el||el.nodeType!==1||!_i18nOrigAttrs||isI18nProtectedNode(el))return;
+  if(appLang==='en'){
+    let map=_i18nOrigAttrs.get(el);
+    for(let i=0;i<I18N_ATTRS.length;i++){
+      const attr=I18N_ATTRS[i];
+      if(!el.hasAttribute(attr))continue;
+      const curVal=el.getAttribute(attr)||'';
+      if(!map){map={};_i18nOrigAttrs.set(el,map)}
+      if(!Object.prototype.hasOwnProperty.call(map,attr))map[attr]=curVal;
+      let orig=map[attr],next=translateUiStr(orig);
+      if(curVal===next)continue;
+      if(curVal!==orig){
+        map[attr]=curVal;
+        orig=curVal;
+        next=translateUiStr(curVal);
+      }
+      if(next!==curVal)el.setAttribute(attr,next);
+    }
+  }else if(_i18nOrigAttrs.has(el)){
+    const map=_i18nOrigAttrs.get(el);
+    Object.keys(map).forEach(attr=>{
+      if(el.hasAttribute(attr)&&el.getAttribute(attr)!==map[attr])el.setAttribute(attr,map[attr]);
+    });
+  }
+}
+function translateDomSubtree(root){
+  if(!root||typeof document==='undefined')return;
+  if(root.nodeType===3){translateTextNode(root);return}
+  if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;
+  const start=root.nodeType===9?root.body:root;
+  if(!start)return;
+  if(start.nodeType===1)translateElementAttrs(start);
+  const walker=document.createTreeWalker(start,5,null);
+  let curNode;
+  while((curNode=walker.nextNode())){
+    if(curNode.nodeType===1)translateElementAttrs(curNode);
+    else if(curNode.nodeType===3)translateTextNode(curNode);
+  }
+}
+function syncI18nObserver(){
+  if(typeof MutationObserver==='undefined'||typeof document==='undefined'||!document.body)return;
+  if(appLang==='en'){
+    if(!_i18nObserver){
+      _i18nObserver=new MutationObserver(mutations=>{
+        if(appLang!=='en')return;
+        for(let i=0;i<mutations.length;i++){
+          const mut=mutations[i];
+          if(mut.type==='childList'){
+            mut.addedNodes.forEach(n=>{if(n.nodeType===1||n.nodeType===3)_i18nPendingRoots.add(n)});
+          }else if(mut.type==='characterData'||mut.type==='attributes'){
+            if(mut.target)_i18nPendingRoots.add(mut.target);
+          }
+        }
+        if(_i18nPendingRoots.size&&!_i18nRaf){
+          const flush=()=>{
+            _i18nRaf=0;
+            if(appLang!=='en'||!_i18nPendingRoots.size)return;
+            const roots=[..._i18nPendingRoots];
+            _i18nPendingRoots.clear();
+            _i18nObserver.disconnect();
+            try{roots.forEach(r=>translateDomSubtree(r))}finally{if(appLang==='en'&&document.body)_i18nObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS})}
+          };
+          _i18nRaf=typeof requestAnimationFrame==='function'?requestAnimationFrame(flush):setTimeout(flush,0);
+        }
+      });
+    }
+    _i18nObserver.disconnect();
+    _i18nObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
+  }else if(_i18nObserver){
+    _i18nObserver.disconnect();
+    _i18nPendingRoots.clear();
+  }
+}
+function applyAppLanguage(root){
+  if(typeof document==='undefined')return;
+  if(document.documentElement)document.documentElement.lang=appLang;
+  document.title=appLang==='en'?'Monastic Lineage Studio':'Truyền thừa tông môn';
+  if(_i18nObserver)_i18nObserver.disconnect();
+  try{translateDomSubtree(root||document.body)}finally{syncI18nObserver()}
+}
+function setAppLang(nextLang){
+  const normalized=nextLang==='en'?'en':'vi';
+  appLang=normalized;
+  try{localStorage.setItem(APP_LANG_KEY,appLang)}catch(e){}
+  if(typeof ttdOn==='function'&&ttdOn())ttdFlush(true);
+  if(typeof document!=='undefined'&&document.documentElement)document.documentElement.lang=appLang;
+  syncAppTheme();
+  if(typeof syncTreeBottomBarState==='function')syncTreeBottomBarState();
+  if(typeof syncCurrentLineLockUI==='function')syncCurrentLineLockUI();
+  if(typeof syncProgressToggle==='function')syncProgressToggle();
+  if(typeof syncEvidenceToggle==='function')syncEvidenceToggle();
+  if(typeof updatePathButton==='function')updatePathButton();
+  if(typeof syncSidebarContextUI==='function'){_lastSidebarCtxSig='';syncSidebarContextUI()}
+  if(typeof syncAppVersionUI==='function')syncAppVersionUI();
+  if(typeof $==='function'){
+    if($('#settingm')?.classList.contains('open')&&typeof renderSettingsModal==='function')renderSettingsModal();
+    if($('#notifm')?.classList.contains('open')&&typeof renderNotifModal==='function')renderNotifModal();
+    if($('#guidem')?.classList.contains('open')&&typeof renderGuideModal==='function')renderGuideModal($('#guideSearchInput')?.value||'');
+    if($('#audm')?.classList.contains('open')&&typeof renderAudit==='function')renderAudit();
+    if($('#tm')?.classList.contains('open')&&typeof renderTimeline==='function')renderTimeline();
+    if($('#rm')?.classList.contains('open')){
+      if(typeof updateDeathList==='function')updateDeathList();
+      if(typeof renderAnnualReminders==='function')renderAnnualReminders();
+      if(typeof renderMilestones==='function')renderMilestones();
+    }
+    if($('#cm')?.classList.contains('open')&&typeof renderColorModal==='function')renderColorModal();
+    if(document.body?.classList.contains('home')){
+      if(typeof setHomeHeading==='function')setHomeHeading();
+      if(typeof _homeCardCache!=='undefined'&&_homeCardCache?.clear)_homeCardCache.clear();
+      if(typeof bumpHomeDataRev==='function')bumpHomeDataRev();
+      if(typeof homeDraw==='function')homeDraw();
+    }else if(cur){
+      if(typeof draw==='function')draw();
+      if(typeof panel==='function')panel();
+      if(typeof updateSearchHighlights==='function')updateSearchHighlights({hideResults:true});
+    }
+  }
+  applyAppLanguage(typeof document!=='undefined'?document.body:null);
+  if(typeof toast==='function')toast(appLang==='en'?'Interface language switched to English':'Đã chuyển giao diện sang Tiếng Việt');
+}
+
 function presentationLifeText(person){return [person.born?String(person.born).replace(/\s*\([^)]*\)/g,''):'',person.died?String(person.died).replace(/\s*\([^)]*\)/g,''):'nay'].filter(Boolean).join(' – ')}
 function renderPresentationControls(){const person=presentationPeople[presentationIndex];if(!person)return;const events=normalizedMonasticEvents(person).slice().sort((a,b)=>(yearFromEntry(a.from)||99999)-(yearFromEntry(b.from)||99999)).slice(0,3).map(event=>{const year=yearFromEntry(event.from);return `${year?year+': ':''}${event.type||'Sự kiện'}`}),teacher=by(person.teacher)?.name,meta=[`Đời ${gen(person)+1}`,presentationLifeText(person),teacher?`Bổn sư: ${teacher}`:'',events.length?events.join(' · '):''].filter(Boolean).join(' · ');$('#presentationName').textContent=(person.rank?person.rank+' ':'')+(person.name||'');$('#presentationMeta').textContent=meta;$('#presentationCounter').textContent=`${presentationIndex+1} / ${presentationPeople.length}`;const previous=$('[data-a="presentPrev"]'),next=$('[data-a="presentNext"]');if(previous)previous.disabled=presentationIndex<=0;if(next)next.disabled=presentationIndex>=presentationPeople.length-1}
 function focusPresentationPerson(){const person=presentationPeople[presentationIndex];if(!person)return;requestAnimationFrame(()=>{const cv=$('#cv'),node=cv?.querySelector(`.node[data-id="${CSS.escape(String(person.id))}"]`);if(node)node.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});else{const c=pos[person.id];if(cv&&c){const ri=rowOfGen.get(c.d)??c.d;cv.scrollTo({left:(L+c.cx)*zoom-cv.clientWidth/2,top:(20+ri*(H+GY))*zoom-cv.clientHeight/3,behavior:'smooth'})}}})}
@@ -5361,17 +6202,73 @@ function activeAdvancedFilterCount(){
   ['gender','liveness','rank','degree','country','site','admin','branch','roleType','eventType','reliability','completeness','media'].forEach(k=>{if(advFilter[k])n++});
   return n;
 }
-let treeSidebarPeek=false,treeBottomBarPeek=false,advBottomBarPeek=false;
+let treeSidebarPeek=false,advBottomBarPeek=false;
 let _sbPeekShowTimer=null,_sbPeekHideTimer=null,_sbPeekCloseTimer=null;
-let _bottomPeekShowTimer=null,_bottomPeekHideTimer=null,_bottomPeekCloseTimer=null;
-let _bottomPeekClosingOverlay=false;
-let _sbPeekSuppressed=false,_bottomPeekSuppressed=false,_advPeekSuppressed=false;
-let _sbSelectInteracting=false,_bottomSelectInteracting=false;
+let _advPeekShowTimer=null,_advPeekHideTimer=null,_advPeekCloseTimer=null;
+let _advPeekClosingOverlay=false;
+let _sbPeekSuppressed=false,_advPeekSuppressed=false;
+let _sbSelectInteracting=false,_advSelectInteracting=false;
 const _lastHoverPtr={x:-1,y:-1,mouse:false};
-function syncTreeBottomBarState(){const dock=$('#treeBottomDock'),bar=$('#treeBottomBar'),body=$('#treeBottomBarBody'),toggle=$('#treeBottomBarToggle'),advBar=$('#advBottomBar'),advBody=$('#advBottomBarBody'),advToggle=$('#advBottomBarToggle'),advBadge=$('#advBottomToggleBadge'),advCount=activeAdvancedFilterCount();const bottomShown=!!(treeBottomBarOpen||treeBottomBarPeek),advShown=!!(advBottomBarOpen||advBottomBarPeek),anyPinned=!!(treeBottomBarOpen||advBottomBarOpen),anyPeek=!!((treeBottomBarPeek&&!treeBottomBarOpen)||(advBottomBarPeek&&!advBottomBarOpen)),closingOverlay=!!(_bottomPeekClosingOverlay&&!anyPinned&&!anyPeek),peekOverlay=(anyPeek&&!anyPinned)||closingOverlay;if(dock){dock.classList.toggle('is-dock-open',bottomShown||advShown||closingOverlay);dock.classList.toggle('is-peek-overlay',peekOverlay);dock.classList.toggle('is-peek-closing',closingOverlay)}if(bar){bar.classList.toggle('is-collapsed',!bottomShown);bar.classList.toggle('is-hover-peek',!!(treeBottomBarPeek&&!treeBottomBarOpen))}if(body){body.setAttribute('aria-hidden',String(!bottomShown));if('inert' in body)body.inert=!bottomShown}if(toggle){toggle.setAttribute('aria-expanded',String(bottomShown));toggle.classList.toggle('is-hover-peek',!!(treeBottomBarPeek&&!treeBottomBarOpen));const label=treeBottomBarOpen?'Thu gọn bộ lọc và thống kê':(treeBottomBarPeek?'Ghim mở bộ lọc và thống kê':'Mở rộng bộ lọc và thống kê');toggle.setAttribute('aria-label',label);toggle.title=label;const hasFilter=!!(generationWindow.from||generationWindow.to||branchWindowId);toggle.classList.toggle('has-active-filter',hasFilter)}if(advBar){advBar.classList.toggle('is-collapsed',!advShown);advBar.classList.toggle('is-hover-peek',!!(advBottomBarPeek&&!advBottomBarOpen))}if(advBody){advBody.setAttribute('aria-hidden',String(!advShown));if('inert' in advBody)advBody.inert=!advShown}if(advToggle){advToggle.setAttribute('aria-expanded',String(advShown));advToggle.classList.toggle('is-hover-peek',!!(advBottomBarPeek&&!advBottomBarOpen));const advLabel=advBottomBarOpen?'Thu gọn lọc nâng cao':(advBottomBarPeek?'Ghim mở lọc nâng cao':'Mở rộng lọc nâng cao');advToggle.setAttribute('aria-label',advLabel);advToggle.title=advLabel;advToggle.classList.toggle('has-active-filter',advCount>0)}if(advBadge){advBadge.textContent=String(advCount);advBadge.hidden=advCount<=0}syncTreeBottomBarMetrics();scheduleTreeBottomBarMetrics()}
-function setTreeBottomBarOpen(open){clearBottomPeekTimers();_bottomPeekClosingOverlay=false;treeBottomBarOpen=!!open;treeBottomBarPeek=false;if(!treeBottomBarOpen)_bottomPeekSuppressed=true;try{localStorage.setItem(TREE_BOTTOM_BAR_KEY,treeBottomBarOpen?'1':'0')}catch(e){}syncTreeBottomBarState()}
+function syncTreeBottomBarState(){
+  const dock=$('#treeBottomDock'),bar=$('#treeBottomBar'),body=$('#treeBottomBarBody'),toggle=$('#treeBottomBarToggle');
+  const advBar=$('#advBottomBar'),advBody=$('#advBottomBarBody'),advToggle=$('#advBottomBarToggle'),advBadge=$('#advBottomToggleBadge'),advCount=activeAdvancedFilterCount();
+  const bottomShown=!!treeBottomBarOpen;
+  const advPeeking=!!(advBottomBarPeek&&!advBottomBarOpen);
+  const advShown=!!(advBottomBarOpen||advPeeking);
+  const anyPinned=!!(treeBottomBarOpen||advBottomBarOpen);
+  const closingOverlay=!!(_advPeekClosingOverlay&&!advBottomBarOpen&&!advPeeking);
+  const dockOverlay=(advPeeking&&!anyPinned)||(closingOverlay&&!anyPinned);
+  const advStandalone=!!((advPeeking||closingOverlay)&&treeBottomBarOpen&&!advBottomBarOpen);
+  if(dock){
+    dock.classList.toggle('is-dock-open',bottomShown||advShown||closingOverlay);
+    dock.classList.toggle('is-peek-overlay',dockOverlay);
+    dock.classList.toggle('is-peek-closing',closingOverlay&&!anyPinned);
+  }
+  if(bar){
+    bar.classList.toggle('is-collapsed',!bottomShown);
+    bar.classList.remove('is-hover-peek');
+  }
+  if(body){
+    body.setAttribute('aria-hidden',String(!bottomShown));
+    if('inert' in body)body.inert=!bottomShown;
+  }
+  if(toggle){
+    toggle.setAttribute('aria-expanded',String(bottomShown));
+    toggle.classList.remove('is-hover-peek');
+    const label=treeBottomBarOpen?'Thu gọn bộ lọc và thống kê':'Mở rộng bộ lọc và thống kê';
+    toggle.setAttribute('aria-label',label);
+    toggle.title=label;
+    const hasFilter=!!(generationWindow.from||generationWindow.to||branchWindowId);
+    toggle.classList.toggle('has-active-filter',hasFilter);
+  }
+  if(advBar){
+    advBar.classList.toggle('is-collapsed',!advShown);
+    advBar.classList.toggle('is-hover-peek',advPeeking||advStandalone);
+    advBar.classList.toggle('is-peek-standalone',advStandalone);
+    advBar.classList.toggle('is-peek-closing',closingOverlay&&treeBottomBarOpen);
+  }
+  if(advBody){
+    advBody.setAttribute('aria-hidden',String(!advShown));
+    if('inert' in advBody)advBody.inert=!advShown;
+  }
+  if(advToggle){
+    advToggle.setAttribute('aria-expanded',String(advShown));
+    advToggle.classList.toggle('is-hover-peek',advPeeking);
+    const advLabel=advBottomBarOpen?'Thu gọn lọc nâng cao':(advPeeking?'Ghim mở lọc nâng cao':'Mở rộng lọc nâng cao');
+    advToggle.setAttribute('aria-label',advLabel);
+    advToggle.title=advLabel;
+    advToggle.classList.toggle('has-active-filter',advCount>0);
+  }
+  if(advBadge){
+    advBadge.textContent=String(advCount);
+    advBadge.hidden=advCount<=0;
+  }
+  syncTreeBottomBarMetrics();
+  scheduleTreeBottomBarMetrics();
+}
+function setTreeBottomBarOpen(open){if(advBottomBarPeek||_advPeekClosingOverlay||_advPeekShowTimer||_advPeekHideTimer||_advPeekCloseTimer){clearAdvPeekTimers();_advPeekClosingOverlay=false;advBottomBarPeek=false}treeBottomBarOpen=!!open;try{localStorage.setItem(TREE_BOTTOM_BAR_KEY,treeBottomBarOpen?'1':'0')}catch(e){}syncTreeBottomBarState()}
 function toggleTreeBottomBar(){setTreeBottomBarOpen(!treeBottomBarOpen)}
-function setAdvBottomBarOpen(open){clearBottomPeekTimers();_bottomPeekClosingOverlay=false;advBottomBarOpen=!!open;advBottomBarPeek=false;if(!advBottomBarOpen)_advPeekSuppressed=true;try{localStorage.setItem(ADV_BOTTOM_BAR_KEY,advBottomBarOpen?'1':'0')}catch(e){}if(advBottomBarOpen&&typeof syncAdvancedFilterControls==='function')syncAdvancedFilterControls(true);syncTreeBottomBarState()}
+function setAdvBottomBarOpen(open){clearAdvPeekTimers();_advPeekClosingOverlay=false;advBottomBarOpen=!!open;advBottomBarPeek=false;if(!advBottomBarOpen)_advPeekSuppressed=true;try{localStorage.setItem(ADV_BOTTOM_BAR_KEY,advBottomBarOpen?'1':'0')}catch(e){}if(advBottomBarOpen&&typeof syncAdvancedFilterControls==='function')syncAdvancedFilterControls(true);syncTreeBottomBarState()}
 function toggleAdvBottomBar(){setAdvBottomBarOpen(!advBottomBarOpen)}
 let _lastChromeMetricsSig='',_chromeMetricsRaf=0;
 function scheduleTreeBottomBarMetrics(){if(_chromeMetricsRaf)return;_chromeMetricsRaf=requestAnimationFrame(()=>{_chromeMetricsRaf=0;syncTreeBottomBarMetrics()})}
@@ -5433,31 +6330,18 @@ function shouldHoverPeekSidebarZone(state){
   return 'hide';
 }
 function resolveBottomDockHoverTarget(state){
-  if(!state||!state.active||state.modalOpen||state.dragging||(state.bottomOpen&&state.advOpen))return 'none';
-  if(state.onBToggle&&!state.bottomOpen&&!state.bottomSuppressed)return 'bottom';
-  if(state.onAToggle&&!state.advOpen&&!state.advSuppressed)return 'adv';
-  if(state.inBBar&&!state.bottomOpen)return 'bottom';
-  if(state.inABar&&!state.advOpen)return 'adv';
-  if(state.inBottomProximity){
-    if(state.currentPeek==='bottom'&&!state.bottomOpen&&!state.bottomSuppressed)return 'bottom';
-    if(state.currentPeek==='adv'&&!state.advOpen&&!state.advSuppressed)return 'adv';
-    const wantBottom=!state.bottomOpen&&!state.bottomSuppressed;
-    const wantAdv=!state.advOpen&&!state.advSuppressed;
-    if(wantBottom&&wantAdv)return state.preferSide==='adv'?'adv':'bottom';
-    if(wantBottom)return 'bottom';
-    if(wantAdv)return 'adv';
-  }
+  if(!state||!state.active||state.modalOpen||state.dragging||state.advOpen||state.onBasicZone||state.onBToggle||state.inBBar)return 'none';
+  if((state.onAToggle||state.inABar||state.inAdvProximity)&&!state.advSuppressed)return 'adv';
   return 'none';
 }
 function resolvePeekPromotionTarget(state){
   if(!state)return 'none';
   if(state.hitSidebar&&state.isDesktop&&state.sidebarPeek&&!state.sidebarOpen)return 'sidebar';
-  if(state.hitBottomBar&&state.bottomPeek&&!state.bottomOpen)return 'bottom';
   if(state.hitAdvBar&&state.advPeek&&!state.advOpen)return 'adv';
   return 'none';
 }
 function clearSidebarPeekTimers(){if(_sbPeekShowTimer){clearTimeout(_sbPeekShowTimer);_sbPeekShowTimer=null}if(_sbPeekHideTimer){clearTimeout(_sbPeekHideTimer);_sbPeekHideTimer=null}if(_sbPeekCloseTimer){clearTimeout(_sbPeekCloseTimer);_sbPeekCloseTimer=null}}
-function clearBottomPeekTimers(){if(_bottomPeekShowTimer){clearTimeout(_bottomPeekShowTimer);_bottomPeekShowTimer=null}if(_bottomPeekHideTimer){clearTimeout(_bottomPeekHideTimer);_bottomPeekHideTimer=null}if(_bottomPeekCloseTimer){clearTimeout(_bottomPeekCloseTimer);_bottomPeekCloseTimer=null}}
+function clearAdvPeekTimers(){if(_advPeekShowTimer){clearTimeout(_advPeekShowTimer);_advPeekShowTimer=null}if(_advPeekHideTimer){clearTimeout(_advPeekHideTimer);_advPeekHideTimer=null}if(_advPeekCloseTimer){clearTimeout(_advPeekCloseTimer);_advPeekCloseTimer=null}}
 function applySidebarHoverPeek(open,immediate=false){
   const sidebar=$('#treeLeftSidebar'),toggle=$('#treeSidebarToggle');
   const canPeek=isTreeChromeActive()&&window.innerWidth>760&&!treeSidebarOpen&&!hasBlockingModalForPeek();
@@ -5485,55 +6369,58 @@ function applySidebarHoverPeek(open,immediate=false){
     else{_sbPeekCloseTimer=setTimeout(()=>{_sbPeekCloseTimer=null;if(!treeSidebarOpen&&!treeSidebarPeek){sidebar.hidden=true;sidebar.classList.remove('is-hover-peek')}},275)}
   }
 }
-function applyBottomHoverPeek(target,immediate=false){
+function applyAdvHoverPeek(open,immediate=false){
   const active=isTreeChromeActive()&&!hasBlockingModalForPeek();
-  const nextBottom=!!(active&&target==='bottom'&&!treeBottomBarOpen);
-  const nextAdv=!!(active&&target==='adv'&&!advBottomBarOpen);
-  const dock=$('#treeBottomDock');
-  if(nextBottom===treeBottomBarPeek&&nextAdv===advBottomBarPeek){
-    if(!nextBottom&&!nextAdv&&immediate&&_bottomPeekClosingOverlay){
-      if(_bottomPeekCloseTimer){clearTimeout(_bottomPeekCloseTimer);_bottomPeekCloseTimer=null}
-      _bottomPeekClosingOverlay=false;
+  const nextAdv=!!(active&&open&&!advBottomBarOpen);
+  const dock=$('#treeBottomDock'),aBar=$('#advBottomBar');
+  if(nextAdv===advBottomBarPeek){
+    if(!nextAdv&&immediate&&_advPeekClosingOverlay){
+      if(_advPeekCloseTimer){clearTimeout(_advPeekCloseTimer);_advPeekCloseTimer=null}
+      _advPeekClosingOverlay=false;
       syncTreeBottomBarState();
     }
     return;
   }
-  const wasPeeking=treeBottomBarPeek||advBottomBarPeek;
+  const wasPeeking=advBottomBarPeek;
   const advJustOpened=nextAdv&&!advBottomBarPeek;
-  if(_bottomPeekCloseTimer){clearTimeout(_bottomPeekCloseTimer);_bottomPeekCloseTimer=null}
-  if((nextBottom||nextAdv)&&!treeBottomBarOpen&&!advBottomBarOpen){
-    _bottomPeekClosingOverlay=false;
-    if(dock&&!dock.classList.contains('is-peek-overlay')){
+  if(_advPeekCloseTimer){clearTimeout(_advPeekCloseTimer);_advPeekCloseTimer=null}
+  if(nextAdv){
+    _advPeekClosingOverlay=false;
+    if(treeBottomBarOpen){
+      if(aBar&&!aBar.classList.contains('is-peek-standalone')){
+        aBar.classList.add('is-hover-peek','is-peek-standalone');
+        void aBar.offsetHeight;
+      }
+    }else if(dock&&!dock.classList.contains('is-peek-overlay')){
       dock.classList.add('is-peek-overlay');
       void dock.offsetHeight;
     }
-  }else if(!nextBottom&&!nextAdv&&wasPeeking&&!treeBottomBarOpen&&!advBottomBarOpen){
+  }else if(wasPeeking){
     if(immediate){
-      _bottomPeekClosingOverlay=false;
+      _advPeekClosingOverlay=false;
     }else{
-      _bottomPeekClosingOverlay=true;
-      _bottomPeekCloseTimer=setTimeout(()=>{
-        _bottomPeekCloseTimer=null;
-        _bottomPeekClosingOverlay=false;
+      _advPeekClosingOverlay=true;
+      _advPeekCloseTimer=setTimeout(()=>{
+        _advPeekCloseTimer=null;
+        _advPeekClosingOverlay=false;
         syncTreeBottomBarState();
       },275);
     }
   }else{
-    _bottomPeekClosingOverlay=false;
+    _advPeekClosingOverlay=false;
   }
-  treeBottomBarPeek=nextBottom;
   advBottomBarPeek=nextAdv;
   if(advJustOpened&&typeof syncAdvancedFilterControls==='function')syncAdvancedFilterControls(true);
   syncTreeBottomBarState();
 }
 function closeAllHoverPeeks(immediate=false){
   clearSidebarPeekTimers();
-  if(_bottomPeekShowTimer){clearTimeout(_bottomPeekShowTimer);_bottomPeekShowTimer=null}
-  if(_bottomPeekHideTimer){clearTimeout(_bottomPeekHideTimer);_bottomPeekHideTimer=null}
+  if(_advPeekShowTimer){clearTimeout(_advPeekShowTimer);_advPeekShowTimer=null}
+  if(_advPeekHideTimer){clearTimeout(_advPeekHideTimer);_advPeekHideTimer=null}
   _sbSelectInteracting=false;
-  _bottomSelectInteracting=false;
+  _advSelectInteracting=false;
   if(treeSidebarPeek)applySidebarHoverPeek(false,immediate);
-  if(treeBottomBarPeek||advBottomBarPeek||(_bottomPeekClosingOverlay&&immediate))applyBottomHoverPeek('none',immediate);
+  if(advBottomBarPeek||(_advPeekClosingOverlay&&immediate))applyAdvHoverPeek(false,immediate);
 }
 function scheduleSidebarPeekHide(delay=200){
   if(_sbPeekShowTimer){clearTimeout(_sbPeekShowTimer);_sbPeekShowTimer=null}
@@ -5545,35 +6432,30 @@ function scheduleSidebarPeekHide(delay=200){
     applySidebarHoverPeek(false);
   },delay);
 }
-function scheduleBottomPeekHide(delay=200){
-  if(_bottomPeekShowTimer){clearTimeout(_bottomPeekShowTimer);_bottomPeekShowTimer=null}
-  if((!treeBottomBarPeek&&!advBottomBarPeek)||_bottomPeekHideTimer)return;
-  _bottomPeekHideTimer=setTimeout(()=>{
-    _bottomPeekHideTimer=null;
-    const bBar=$('#treeBottomBar'),aBar=$('#advBottomBar');
-    if(_bottomSelectInteracting||isEditableFieldFocused(bBar)||isEditableFieldFocused(aBar))return;
-    applyBottomHoverPeek('none');
+function scheduleAdvPeekHide(delay=200){
+  if(_advPeekShowTimer){clearTimeout(_advPeekShowTimer);_advPeekShowTimer=null}
+  if(!advBottomBarPeek||_advPeekHideTimer)return;
+  _advPeekHideTimer=setTimeout(()=>{
+    _advPeekHideTimer=null;
+    const aBar=$('#advBottomBar');
+    if(_advSelectInteracting||isEditableFieldFocused(aBar))return;
+    applyAdvHoverPeek(false);
   },delay);
 }
 function promoteHoverPeekFromTarget(target){
   if(!target)return false;
   const hitSidebar=!!target.closest?.('#treeLeftSidebar');
-  const hitBottomBar=!!target.closest?.('#treeBottomBar');
   const hitAdvBar=!!target.closest?.('#advBottomBar');
   const kind=resolvePeekPromotionTarget({
     sidebarPeek:treeSidebarPeek,
     sidebarOpen:treeSidebarOpen,
     isDesktop:window.innerWidth>760,
-    bottomPeek:treeBottomBarPeek,
-    bottomOpen:treeBottomBarOpen,
     advPeek:advBottomBarPeek,
     advOpen:advBottomBarOpen,
     hitSidebar,
-    hitBottomBar,
     hitAdvBar
   });
   if(kind==='sidebar'){setTreeSidebarOpen(true,true);return true}
-  if(kind==='bottom'){setTreeBottomBarOpen(true);return true}
   if(kind==='adv'){setAdvBottomBarOpen(true);return true}
   return false;
 }
@@ -5607,37 +6489,32 @@ function evaluateHoverPeekAtPoint(clientX,clientY,target,buttons=0){
     if(_sbPeekShowTimer){clearTimeout(_sbPeekShowTimer);_sbPeekShowTimer=null}
     if(treeSidebarPeek&&!_sbSelectInteracting&&!isEditableFieldFocused(sidebar))scheduleSidebarPeekHide();
   }
-  const dock=$('#treeBottomDock'),bBar=$('#treeBottomBar'),aBar=$('#advBottomBar'),rail=$('#treeBottomToggleRail'),bToggle=$('#treeBottomBarToggle'),aToggle=$('#advBottomBarToggle');
-  if(!dock||dock.hidden||(treeBottomBarOpen&&advBottomBarOpen))return;
-  const bToggleRect=bToggle?.getBoundingClientRect(),aToggleRect=aToggle?.getBoundingClientRect(),railRect=rail?.getBoundingClientRect();
+  const dock=$('#treeBottomDock'),bBar=$('#treeBottomBar'),aBar=$('#advBottomBar'),bToggle=$('#treeBottomBarToggle'),aToggle=$('#advBottomBarToggle');
+  if(!dock||dock.hidden||advBottomBarOpen)return;
+  const bToggleRect=bToggle?.getBoundingClientRect(),aToggleRect=aToggle?.getBoundingClientRect();
   const bBarRect=bBar&&!bBar.classList.contains('is-collapsed')?bBar.getBoundingClientRect():null;
   const aBarRect=aBar&&!aBar.classList.contains('is-collapsed')?aBar.getBoundingClientRect():null;
   const onEdgeRestore=!!target?.closest?.('#legendRestore,#treeLegend,#miniMapRestore,#navMap');
-  const onBToggle=isPointInRect(clientX,clientY,bToggleRect,8,2,14,14);
-  const onAToggle=isPointInRect(clientX,clientY,aToggleRect,8,14,14,2);
-  const inBBar=!onEdgeRestore&&!!(treeBottomBarPeek&&isPointInRect(clientX,clientY,bBarRect,4,0,4,0));
-  const inABar=!onEdgeRestore&&!!(advBottomBarPeek&&isPointInRect(clientX,clientY,aBarRect,4,0,4,0));
-  const currentPeek=treeBottomBarPeek?'bottom':(advBottomBarPeek?'adv':'none');
-  const railPadX=currentPeek==='none'?32:6,railPadTop=currentPeek==='none'?12:6;
-  const nearRail=isPointInRect(clientX,clientY,railRect,railPadTop,railPadX,16,railPadX);
-  const nearBottomCenter=currentPeek==='none'&&!!railRect&&clientY>=window.innerHeight-18&&clientX>=railRect.left-56&&clientX<=railRect.right+56;
-  const inBottomProximity=!onEdgeRestore&&(nearRail||nearBottomCenter);
-  if(!onBToggle&&!inBBar&&!inBottomProximity)_bottomPeekSuppressed=false;
-  if(!onAToggle&&!inABar&&!inBottomProximity)_advPeekSuppressed=false;
-  const bCenter=bToggleRect?(bToggleRect.left+bToggleRect.width/2):0,aCenter=aToggleRect?(aToggleRect.left+aToggleRect.width/2):Infinity;
-  const preferSide=Math.abs(clientX-aCenter)<Math.abs(clientX-bCenter)?'adv':'bottom';
-  const desired=resolveBottomDockHoverTarget({active,bottomOpen:treeBottomBarOpen,advOpen:advBottomBarOpen,bottomSuppressed:_bottomPeekSuppressed,advSuppressed:_advPeekSuppressed,onBToggle,onAToggle,inBBar,inABar,inBottomProximity,currentPeek,preferSide});
-  if(desired!=='none'){
-    if(_bottomPeekHideTimer){clearTimeout(_bottomPeekHideTimer);_bottomPeekHideTimer=null}
-    if(desired!==currentPeek){
-      const immediateSwitch=currentPeek!=='none';
-      if(_bottomPeekShowTimer){clearTimeout(_bottomPeekShowTimer);_bottomPeekShowTimer=null}
-      if(immediateSwitch){applyBottomHoverPeek(desired)}
-      else{_bottomPeekShowTimer=setTimeout(()=>{_bottomPeekShowTimer=null;applyBottomHoverPeek(desired)},45)}
+  const hitInsideAdv=!!target?.closest?.('#advBottomBar');
+  const onBasicToggle=!hitInsideAdv&&isPointInRect(clientX,clientY,bToggleRect,8,2,8,14);
+  const onBasicBar=!advBottomBarPeek&&!!bBarRect&&isPointInRect(clientX,clientY,bBarRect,4,0,4,0);
+  const onBasicZone=onBasicToggle||onBasicBar;
+  const onAdvToggle=!onEdgeRestore&&!onBasicZone&&!hitInsideAdv&&isPointInRect(clientX,clientY,aToggleRect,8,14,14,2);
+  const inAdvBar=!onEdgeRestore&&!onBasicZone&&!!(advBottomBarPeek&&isPointInRect(clientX,clientY,aBarRect,0,0,4,0));
+  const advNearEdge=advBottomBarPeek
+    ?isPointInRect(clientX,clientY,aToggleRect,6,6,14,2)
+    :(isPointInRect(clientX,clientY,aToggleRect,12,28,16,2)||(!!aToggleRect&&clientY>=window.innerHeight-18&&clientX>=aToggleRect.left-2&&clientX<=aToggleRect.right+44));
+  const inAdvProximity=!onEdgeRestore&&!onBasicZone&&advNearEdge;
+  if(!onAdvToggle&&!inAdvBar&&!inAdvProximity)_advPeekSuppressed=false;
+  const desired=resolveBottomDockHoverTarget({active,modalOpen,dragging:isDrag,advOpen:advBottomBarOpen,advSuppressed:_advPeekSuppressed,onBasicZone,onAToggle:onAdvToggle,inABar:inAdvBar,inAdvProximity});
+  if(desired==='adv'){
+    if(_advPeekHideTimer){clearTimeout(_advPeekHideTimer);_advPeekHideTimer=null}
+    if(!advBottomBarPeek&&!_advPeekShowTimer){
+      _advPeekShowTimer=setTimeout(()=>{_advPeekShowTimer=null;applyAdvHoverPeek(true)},45);
     }
   }else{
-    if(_bottomPeekShowTimer){clearTimeout(_bottomPeekShowTimer);_bottomPeekShowTimer=null}
-    if((treeBottomBarPeek||advBottomBarPeek)&&!_bottomSelectInteracting&&!isEditableFieldFocused(bBar)&&!isEditableFieldFocused(aBar))scheduleBottomPeekHide();
+    if(_advPeekShowTimer){clearTimeout(_advPeekShowTimer);_advPeekShowTimer=null}
+    if(advBottomBarPeek&&!_advSelectInteracting&&!isEditableFieldFocused(aBar))scheduleAdvPeekHide();
   }
 }
 document.addEventListener('pointermove',e=>{
@@ -5648,16 +6525,16 @@ document.addEventListener('pointermove',e=>{
 document.addEventListener('mouseleave',()=>{
   _lastHoverPtr.mouse=false;
   if(treeSidebarPeek&&!_sbSelectInteracting&&!isEditableFieldFocused($('#treeLeftSidebar')))scheduleSidebarPeekHide();
-  if((treeBottomBarPeek||advBottomBarPeek)&&!_bottomSelectInteracting&&!isEditableFieldFocused($('#treeBottomBar'))&&!isEditableFieldFocused($('#advBottomBar')))scheduleBottomPeekHide();
+  if(advBottomBarPeek&&!_advSelectInteracting&&!isEditableFieldFocused($('#advBottomBar')))scheduleAdvPeekHide();
 });
 $('#treeLeftSidebar')?.addEventListener('click',e=>{promoteHoverPeekFromTarget(e.target)},true);
 $('#treeLeftSidebar')?.addEventListener('pointerdown',e=>{if(e.target?.closest?.('select'))_sbSelectInteracting=true},true);
 $('#treeLeftSidebar')?.addEventListener('change',e=>{if(e.target?.matches?.('select'))_sbSelectInteracting=false;if(e.target?.matches?.('select,input,textarea'))promoteHoverPeekFromTarget(e.target)},true);
 $('#treeLeftSidebar')?.addEventListener('focusout',()=>{setTimeout(()=>{if(!treeSidebarPeek)return;if(!$('#treeLeftSidebar')?.contains(document.activeElement))_sbSelectInteracting=false;if(_lastHoverPtr.mouse)evaluateHoverPeekAtPoint(_lastHoverPtr.x,_lastHoverPtr.y,document.elementFromPoint(_lastHoverPtr.x,_lastHoverPtr.y),0);else if(!isEditableFieldFocused($('#treeLeftSidebar'))&&!_sbSelectInteracting)scheduleSidebarPeekHide()},0)});
 $('#treeBottomDock')?.addEventListener('click',e=>{promoteHoverPeekFromTarget(e.target)},true);
-$('#treeBottomDock')?.addEventListener('pointerdown',e=>{if(e.target?.closest?.('select'))_bottomSelectInteracting=true},true);
-$('#treeBottomDock')?.addEventListener('change',e=>{if(e.target?.matches?.('select'))_bottomSelectInteracting=false;if(e.target?.matches?.('select,input,textarea'))promoteHoverPeekFromTarget(e.target)},true);
-$('#treeBottomDock')?.addEventListener('focusout',()=>{setTimeout(()=>{if(!treeBottomBarPeek&&!advBottomBarPeek)return;if(!$('#treeBottomDock')?.contains(document.activeElement))_bottomSelectInteracting=false;if(_lastHoverPtr.mouse)evaluateHoverPeekAtPoint(_lastHoverPtr.x,_lastHoverPtr.y,document.elementFromPoint(_lastHoverPtr.x,_lastHoverPtr.y),0);else if(!_bottomSelectInteracting&&!isEditableFieldFocused($('#treeBottomBar'))&&!isEditableFieldFocused($('#advBottomBar')))scheduleBottomPeekHide()},0)});
+$('#treeBottomDock')?.addEventListener('pointerdown',e=>{if(advBottomBarPeek&&e.target?.closest?.('#advBottomBar select'))_advSelectInteracting=true},true);
+$('#treeBottomDock')?.addEventListener('change',e=>{if(e.target?.matches?.('#advBottomBar select'))_advSelectInteracting=false;if(e.target?.matches?.('#advBottomBar select,#advBottomBar input,#advBottomBar textarea'))promoteHoverPeekFromTarget(e.target)},true);
+$('#treeBottomDock')?.addEventListener('focusout',()=>{setTimeout(()=>{if(!advBottomBarPeek)return;if(!$('#advBottomBar')?.contains(document.activeElement))_advSelectInteracting=false;if(_lastHoverPtr.mouse)evaluateHoverPeekAtPoint(_lastHoverPtr.x,_lastHoverPtr.y,document.elementFromPoint(_lastHoverPtr.x,_lastHoverPtr.y),0);else if(!_advSelectInteracting&&!isEditableFieldFocused($('#advBottomBar')))scheduleAdvPeekHide()},0)});
 syncTreeBottomBarState();
 if(window.ResizeObserver){const chromeRo=new ResizeObserver(scheduleTreeBottomBarMetrics);if($('#treeBottomDock'))chromeRo.observe($('#treeBottomDock'));if($('#treeBottomBar'))chromeRo.observe($('#treeBottomBar'));if($('#advBottomBar'))chromeRo.observe($('#advBottomBar'));if($('#treeLeftSidebar'))chromeRo.observe($('#treeLeftSidebar'));if($('#pn'))chromeRo.observe($('#pn'))}
 window.addEventListener('resize',scheduleTreeBottomBarMetrics,{passive:true});
@@ -7905,11 +8782,24 @@ function setNewLineGuideEnabled(enabled){
 
 function renderSettingsModal(){
   const body=$('#settingBody');if(!body)return;
+  const lang=(typeof appLang==='string'&&appLang==='en')?'en':'vi';
   const plan=loadBackupPlan(),ab=abCfg(),nextDt=nextScheduledDate(plan),locked=cur&&isLineLocked(cur),protectedLine=cur&&lineHasPassword(cur),newLineGuideOn=isNewLineGuideEnabled();
   const lastDlText=plan.lastDownloadAt?recoveryDate(plan.lastDownloadAt):'Chưa từng tải .json';
   const lastSnapTs=Math.max(plan.lastSnapshotAt||0,ttdS.abLast||0);
   const lastSnapText=lastSnapTs?recoveryDate(lastSnapTs):'Chưa có';
   body.innerHTML=`
+    <section class="settings-group settings-lang-group">
+      <div class="settings-lang-row">
+        <div class="settings-lang-copy">
+          <h3 class="settings-group-title" style="margin:0">${lang==='en'?'Interface Language / Ngôn ngữ':'Ngôn ngữ giao diện / Interface Language'}</h3>
+          <div class="settings-check-sub">${lang==='en'?'Switch the application interface between Vietnamese and English. User-entered lineage data remains unchanged.':'Chuyển đổi ngôn ngữ giao diện giữa Tiếng Việt và English. Dữ liệu truyền thừa và hồ sơ đã nhập vẫn được giữ nguyên.'}</div>
+        </div>
+        <div class="settings-lang-switch" id="settingAppLangToggle" role="group" aria-label="${lang==='en'?'Interface language':'Ngôn ngữ giao diện'}">
+          <button type="button" id="settingLangViBtn" class="settings-lang-btn${lang==='vi'?' is-active':''}" data-a="setAppLang" data-lang="vi" aria-pressed="${lang==='vi'}">Tiếng Việt</button>
+          <button type="button" id="settingLangEnBtn" class="settings-lang-btn${lang==='en'?' is-active':''}" data-a="setAppLang" data-lang="en" aria-pressed="${lang==='en'}">English</button>
+        </div>
+      </div>
+    </section>
     <section class="settings-group">
       <h3 class="settings-group-title">Hướng dẫn thao tác</h3>
       <div class="settings-checks settings-checks-single">
@@ -7956,7 +8846,7 @@ function renderSettingsModal(){
         <label class="settings-check"><input type="checkbox" id="settingPlanRemindDl" ${plan.remindDownload?'checked':''}> Nhắc chuông tải file .json ngoài máy</label>
         <label class="settings-check"><input type="checkbox" id="settingAbOn" ${ab.on?'checked':''}> Tự sao lưu ngầm khi có thay đổi</label>
       </div>
-      <div class="settings-inline-note">Tải .json gần nhất: <b>${esc(lastDlText)}</b> · Điểm khôi phục gần nhất: <b>${esc(lastSnapText)}</b>${nextDt?` · Kỳ tới: <b>${esc(nextDt.toLocaleDateString('vi-VN'))}</b>`:''}</div>
+      <div class="settings-inline-note">Tải .json gần nhất: <b>${esc(lastDlText)}</b> · Điểm khôi phục gần nhất: <b>${esc(lastSnapText)}</b>${nextDt?` · Kỳ tới: <b>${esc(nextDt.toLocaleDateString(lang==='en'?'en-US':'vi-VN'))}</b>`:''}</div>
       ${gdHasCloudServer()?`<div class="settings-inline-note" style="margin-top:4px">Google Drive: <b>${esc(gdStatusBadgeInfo().label)}${gdIsConnected()&&loadGDrivePrefs().accountEmail?' ('+loadGDrivePrefs().accountEmail+')':''}</b>${loadGDrivePrefs().lastBackupAt?` · Gửi Drive gần nhất: <b>${esc(recoveryDate(loadGDrivePrefs().lastBackupAt))}</b>`:''}</div>`:''}
       <div class="btns" style="margin-top:10px">
         <button type="button" class="pri" data-a="notifDownloadBackup">Tải file .json ngay</button>
@@ -8033,6 +8923,7 @@ function renderSettingsModal(){
         <button type="button" data-a="openNotifs">Kiểm tra dung lượng &amp; dọn cache…</button>
       </div>
     </section>`;
+  if(typeof applyAppLanguage==='function')applyAppLanguage($('#settingm')||body);
 }
 function openSettingsModal(){
   closeProfileSheetOnMobile(false);
@@ -8354,14 +9245,14 @@ const AZ_TOUR_STEPS=[
     id:'info_and_backup',
     badge:'Bước 7 / 7 · Hoàn thiện & An toàn',
     title:'Ghi Thông tin dòng & Xuất file sao lưu',
-    desc:'Cây đã khởi tạo xong! Nhấn nút “Xuất cây” (góc trên phải) để tải file .json sao lưu định kỳ, hoặc mở mục Thông tin trong nút “+”.',
+    desc:'Cây đã khởi tạo xong! Mở nút Lưu ở thanh công cụ bên trái để tải file .json, sao lưu Drive hoặc Xuất/In cây, hoặc mở mục Thông tin trong nút “+”.',
     tip:'Dữ liệu được lưu trên trình duyệt — nên tải .json giữ một bản dự phòng ngoài máy.',
     prepare(){
       if(!cur)return false;
       if(ed){ed=null;panel()}
     },
     resolve(){
-      return {target:$('#headerExportBtn')||$('#quickCreateBtn')};
+      return {target:(sidebarSaveOpen&&$('#headerExportBtn'))||(treeSidebarOpen&&$('#sidebarSaveBtn'))||$('#treeSidebarToggle')||$('#quickCreateBtn')};
     }
   }
 ];
@@ -13924,7 +14815,7 @@ function lr(l,ex){const rawTo=String(l?.to||'').trim(),known=!!rawTo&&P.some(o=>
 function open(id){delArm=false;sel=id;ed=null;photo=null;if(presentationMode){draw();const i=presentationPeople.findIndex(person=>String(person.id)===String(id));if(i>=0)presentationIndex=i;renderPresentationControls();focusPresentationPerson();return}const isTreeMode=pathMode||['tree','horizontal','fan'].includes(visualizationMode);if(isTreeMode)draw();else if(visualizationMode==='graph3d')syncGraph3DHighlight();else{document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));const node=[...document.querySelectorAll('#cv .node')].find(n=>n.dataset.id===id);if(node)node.classList.add('sel');applyRelationHighlight()}panel();updatePathButton();updateNavMap(!isTreeMode);const c=pos[id];if(c){const cv=$('#cv'),node=cv.querySelector(`.node[data-id="${CSS.escape(String(id))}"]`);if(visualizationMode==='horizontal'||visualizationMode==='fan')node?.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});else if(visualizationMode==='tree'){const ri=rowOfGen.get(c.d)??c.d;cv.scrollTo({left:(L+c.cx)*zoom-cv.clientWidth/2,top:(20+ri*(H+GY))*zoom-cv.clientHeight/3,behavior:'smooth'})}}}
 let delArm=false;
 let toastTimer=null;
-function toast(msg,type){const t=$('#toast');t.textContent=msg;t.className='show'+(type==='err'?' err':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className=''},2400)}
+function toast(msg,type){const t=$('#toast');t.textContent=typeof ttUiText==='function'?ttUiText(msg):msg;t.className='show'+(type==='err'?' err':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className=''},2400)}
 let infoSaveTimer=null;
 function saveInfo(){if(!cur||isLineLocked())return;const line=LN.find(x=>x.id===cur),body=$('#infoBody');if(!line||!body)return;const nextHtml=sanitize(body.innerHTML),changed=(line.infoHtml||'')!==nextHtml;line.infoHtml=nextHtml;save();if(changed)recordRecentEdit({action:'edit',kind:'info',verb:'Sửa',entityType:'info',entityName:'Thông tin dòng',detail:line.name||''});$('#infoSaveState').textContent='Đã lưu trên thiết bị này'}
 function queueInfoSave(){if(!cur||isLineLocked())return;$('#infoSaveState').textContent='Đang lưu…';clearTimeout(infoSaveTimer);infoSaveTimer=setTimeout(()=>{infoSaveTimer=null;saveInfo()},500)}
@@ -16215,6 +17106,7 @@ else if(a==='azTourClose'){stopAZTour(true)}
 else if(a==='openNotifs'){setHomeToolsOpen(false);openNotifModal()}
 else if(a==='closeNotifs'){$('#notifm')?.classList.remove('open');scheduleAZTourSync()}
 else if(a==='openSettings'){setHomeToolsOpen(false);openSettingsModal()}
+else if(a==='setAppLang'){setAppLang(b.dataset.lang)}
 else if(a==='closeSettings'){$('#settingm')?.classList.remove('open');scheduleAZTourSync()}
 else if(a==='notifDownloadBackup'){if(cur)save();downloadJSON()}
 else if(a==='notifCreateSnapshot'){createRecoveryPoint('Bản sao lưu thủ công').then(()=>{toast('Đã tạo điểm khôi phục');if($('#notifm')?.classList.contains('open'))renderNotifModal();if($('#settingm')?.classList.contains('open'))renderSettingsModal()}).catch(err=>toast('Không tạo được điểm khôi phục: '+err.message,'err'))}
@@ -16546,7 +17438,7 @@ else if(a==='printAbbotList'){printAbbotSuccession(b.dataset.id||selectedTempleI
 else if(a==='al'){$('#ls').insertAdjacentHTML('beforeend',lr({},new Set()))}
 else if(a==='rl'){b.parentElement.remove()}
 else if(a==='sv'||a==='svForce'){const forceStatus=a==='svForce';if(forceStatus&&ed){ed.statusTouched=true;ed.statusWarned=false}const d=ed.d,f={};document.querySelectorAll('[data-f]').forEach(i=>f[i.dataset.f]=i.value.trim());const hasTempleEditor=!!$('#templeStayList'),hasHometownEditor=!!$('#hometownStayList');f.dateDetails=readDateDetails();f.monasticEvents=readMonasticEventForm();f.templeStays=readTempleStayForm();f.place=hasTempleEditor?(f.templeStays[0]?.temple||''):String(d.place||'').trim();f.hometownStays=readHometownStayForm();const parentsData=typeof readParentsForm==='function'?readParentsForm():{};if(parentsData.father!==undefined)f.father=parentsData.father;if(parentsData.mother!==undefined)f.mother=parentsData.mother;if($('#contribEventList'))f.contributions=readContribEventForm();const primaryHometown=primaryHometownStay(f.hometownStays);if(primaryHometown){f.country=primaryHometown.country||detectAdminCountryCode(primaryHometown.location||primaryHometown.detail,primaryHometown.adminPath,primaryHometown.countryName)||'';f.countryName=primaryHometown.countryName||canonicalCountryDisplay(f.country,f.country)||f.country||'';f.adminPath=Array.isArray(primaryHometown.adminPath)?primaryHometown.adminPath:[]}else if(hasHometownEditor){f.country='';f.countryName='';f.adminPath=[]}else{f.country=d.country||'';f.countryName=d.countryName||f.country;f.adminPath=Array.isArray(d.adminPath)?d.adminPath:[]}const curLine=LN.find(x=>x.id===cur);if(curLine&&Array.isArray(f.templeStays)){f.templeStays.forEach(s=>{if(s.temple)autoRegisterTemple(s.temple,curLine)})}if(f.place&&curLine){autoRegisterTemple(f.place,curLine)}const teacherChoice=f.teacher;if(teacherChoice==='__teacher_unknown'){f.teacher='';f.teacherStatus='unknown'}else if(teacherChoice==='__teacher_other_line'){f.teacher='';f.teacherStatus='other-line'}else{f.teacherStatus=''}f.contrib=contribVal();f.notes=noteVal();if(f.country){const c=(adminCountries||[]).find(x=>x.code===f.country);f.countryName=f.countryName||c?.name||d.countryName||f.country;if(!Array.isArray(f.adminPath)||!f.adminPath.length){const path=collectAdminPath();if(path!==null&&path.length)f.adminPath=path;else if(!hasHometownEditor)f.adminPath=Array.isArray(d.adminPath)?d.adminPath:[]}const last=[...(f.adminPath||[])].reverse().find(x=>x&&x.lat!==null&&x.lon!==null&&x.lat!==undefined&&x.lon!==undefined);if(last){f.lat=last.lat;f.lon=last.lon}else if(!(d.lat!==undefined&&d.lon!==undefined&&f.adminPath?.length&&f.adminPath?.length&&String(f.adminPath[f.adminPath.length-1]?.id||'')===String(d.adminPath[d.adminPath.length-1]?.id||''))){delete f.lat;delete f.lon}else{f.lat=d.lat;f.lon=d.lon}}else{f.countryName='';f.adminPath=[];delete f.lat;delete f.lon}
-const genText=String(f.generation||'').trim(),genMatch=genText.match(/^(?:đời\s*(?:thứ\s*)?)?(\d+)$/i),assignedGeneration=genMatch?Number(genMatch[1]):null;
+const genText=String(f.generation||'').trim(),genMatch=genText.match(/^(?:(?:đời\s*(?:thứ\s*)?)|(?:gen(?:eration)?\s*))?(\d+)$/i),assignedGeneration=genMatch?Number(genMatch[1]):null;
 if(genText&&!genMatch){setPnEditTab('identity');$('[data-f=generation]')?.focus();toast('Đời phải có số thứ tự hợp lệ','err');return}
 if(assignedGeneration!==null&&assignedGeneration<1){setPnEditTab('identity');$('[data-f=generation]')?.focus();toast('Đời phải từ 1 trở lên','err');return}
 if(assignedGeneration===null)delete f.generation;else f.generation=assignedGeneration;
@@ -17667,7 +18559,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');
   if(!b)return;
   const a=b.dataset.a;
-  if(a==='ex'){setQuickCreateOpen(false,true);openExportMenu();preparePrintScopeOptions()}
+  if(a==='ex'){setQuickCreateOpen(false,true);if(sidebarSaveOpen)setSidebarSaveOpen(false,true);openExportMenu();preparePrintScopeOptions()}
   else if(a==='ec'){$('#em').classList.remove('open')}
   else if(a==='exPNG'){$('#em').classList.remove('open');exportPNG()}
   else if(a==='exPDF'){$('#em').classList.remove('open');exportPDF()}
@@ -17775,7 +18667,7 @@ document.addEventListener('keydown',e=>{
   if(searchBox&&!searchBox.hidden){searchBox.hidden=true;return}
   if(searchOpen){e.preventDefault();setSearchOpen(false);$('#searchToggleBtn')?.focus();return}
   if(treeSidebarOpen&&window.innerWidth<=760){e.preventDefault();setTreeSidebarOpen(false);return}
-  if(treeSidebarPeek||treeBottomBarPeek||advBottomBarPeek){e.preventDefault();closeAllHoverPeeks(true);return}
+  if(treeSidebarPeek||advBottomBarPeek){e.preventDefault();closeAllHoverPeeks(true);return}
   if($('#pn')?.classList.contains('open')){e.preventDefault();if(ed)ed=null;else sel=null;photo=null;draw();panel();updateNavMap();scheduleAZTourSync()}
 });
 /* ============ /EXPORT HANDLERS ============ */
@@ -17942,7 +18834,8 @@ $('#hm')?.addEventListener('scroll',()=>{if(azTourState.active)scheduleAZTourSyn
 ttdInit();gdInit();startShareLease();syncAppVersionUI();
 (function restore(){try{const z=parseFloat(localStorage.getItem('tt-zoom'));if(z>=.3&&z<=2)zoom=z}catch(x){}syncMiniMapToggle();updateZoom();
   try{const last=readStoredValue('tt-last',null)||window.__TRUYENTHUA_SHARE_LINE_ID__;if(last&&LN.some(l=>l.id===last))openLine(last);else{homeDraw();azTourHandleAppChange('go_home')}}catch(x){homeDraw()}
-  if(dataIntegrityReport.issues.length)setTimeout(()=>notifyDataIntegrityIssues({openModal:true}),120)})();
+  if(dataIntegrityReport.issues.length)setTimeout(()=>notifyDataIntegrityIssues({openModal:true}),120);
+  if(appLang==='en'&&typeof applyAppLanguage==='function')applyAppLanguage(document.body)})();
 window.addEventListener('beforeunload',()=>{if(infoSaveTimer){clearTimeout(infoSaveTimer);infoSaveTimer=null;saveInfo()}try{localStorage.setItem('tt-zoom',zoom)}catch(x){}});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{invalidateIndex();cur?draw():homeDraw()});updateStorageUsage();scheduleNotifBadgeRefresh();setInterval(refreshNotifBadge,300000);if(!ttdOn()){warnStorage(localStorageBytes());setTimeout(maybeRunScheduledBackup,3500)}
 // Fallback trực tiếp cho các thao tác cây trọng yếu: không phụ thuộc vào các bộ xử lý click/change dạng bubble.
