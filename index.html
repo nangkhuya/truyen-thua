@@ -773,11 +773,6 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
 .sidebar-notif-dot{position:absolute;top:4px;right:calc(50% - 11px);width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1.5px var(--card);pointer-events:none}
 .sidebar-notif-dot.is-danger{background:#c63b2d}
 .sidebar-notif-dot[hidden]{display:none!important}
-.sb-context-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0;min-height:24px}
-.sb-context-stats{min-width:0;font-size:11.5px;font-weight:600;line-height:1.25;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#treeLeftSidebar button.sb-close-btn{flex:none;width:24px;height:24px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;box-shadow:none;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .14s ease,color .14s ease,border-color .14s ease}
-#treeLeftSidebar button.sb-close-btn:hover{background:var(--soft);border-color:var(--line);color:var(--ink)}
-#treeLeftSidebar button.sb-close-btn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .tree-left-sidebar .header-canvas-tools{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
 .tree-left-sidebar .header-canvas-tools .header-gdrive-btn{flex:0 0 auto;height:32px;padding:0 8px;gap:4px;font-size:12px;font-weight:500;border-radius:8px;white-space:nowrap}
 .tree-left-sidebar .zoom-controls{flex:1 1 0;min-width:0;width:auto;justify-content:space-between;gap:1px;padding:2px 3px}
@@ -1932,6 +1927,14 @@ body.home button.theme-picker-btn{font-size:12.5px}
 .notif-card-body{font-size:12.5px;color:var(--mute);line-height:1.45}
 .notif-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .notif-card-actions button{font-size:12px;padding:5px 10px}
+.notif-maint-card{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-top:10px;background:color-mix(in srgb,var(--bg) 38%,var(--card))}
+.notif-maint-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.notif-maint-copy{flex:1 1 250px;min-width:0;display:grid;gap:3px}
+.notif-maint-title{font-weight:600;font-size:13px;line-height:1.3;color:var(--ink)}
+.notif-maint-note{font-size:11.5px;line-height:1.45;color:var(--mute);font-variant-numeric:tabular-nums}
+.notif-maint-note .is-warn{color:var(--gold)}
+.notif-maint-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto}
+.notif-maint-actions button{font-size:12px;padding:6px 12px;white-space:nowrap}
 .settings-groups{display:grid;gap:12px;margin-top:10px}
 .settings-group{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:color-mix(in srgb,var(--bg) 38%,var(--card))}
 .settings-group-title{margin:0 0 8px;font:700 14px/1.3 "Noto Serif",Georgia,serif;color:var(--moss)}
@@ -2654,7 +2657,8 @@ body.old-mode #exportPreview>div{
 }
 body.old-mode .guide-section,
 body.old-mode .settings-group,
-body.old-mode .notif-stat-card{
+body.old-mode .notif-stat-card,
+body.old-mode .notif-maint-card{
   border-radius:12px;
   background:color-mix(in srgb,var(--old-cream) 45%,var(--card));
 }
@@ -3159,7 +3163,8 @@ body.mint-mode .person-card-style-switch button{border-radius:999px;box-shadow:n
 body.mint-mode .person-card-style-switch button.is-active{background:linear-gradient(155deg,#5B8366,#476C52);color:#FAFBF6}
 body.mint-mode .guide-section,
 body.mint-mode .settings-group,
-body.mint-mode .notif-stat-card{
+body.mint-mode .notif-stat-card,
+body.mint-mode .notif-maint-card{
   border-radius:15px;
   background:color-mix(in srgb,#E9EEE6 46%,var(--card));
   box-shadow:var(--mint-inset);
@@ -3713,7 +3718,8 @@ body.clean-mode .person-card-style-switch button{border-radius:999px;box-shadow:
 body.clean-mode .person-card-style-switch button.is-active{background:var(--clean-pill);color:#FFFFFF}
 body.clean-mode .guide-section,
 body.clean-mode .settings-group,
-body.clean-mode .notif-stat-card{
+body.clean-mode .notif-stat-card,
+body.clean-mode .notif-maint-card{
   border-radius:15px;
   background:var(--clean-panel);
 }
@@ -3851,6 +3857,11 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
   .anniv-tabs{display:flex;width:100%}
   .info-title{font-size:26px;margin-top:20px}
   .abbot-order-pill{min-width:0;padding:4px 10px}
+  .notif-maint-card{padding:10px 11px}
+  .notif-maint-head{flex-direction:column;align-items:stretch;gap:9px}
+  .notif-maint-copy{flex:none}
+  .notif-maint-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+  .notif-maint-actions button{width:100%;min-height:36px;padding:6px 8px;justify-content:center;text-align:center}
 }
 @media(max-width:520px){
   .generation-rail-label{max-width:104px;font-size:10px;left:3px;padding:2px 4px}
@@ -3877,6 +3888,7 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
   .tree-bottom-bar .header-generation-range{gap:5px}
   .tree-bottom-bar .header-generation-range label{gap:4px;font-size:11px}
   .tree-bottom-bar .header-generation-range select{height:30px;padding:0 14px 0 6px;font-size:11.5px}
+  .notif-maint-actions{grid-template-columns:1fr}
 }
 
 /* === ĐỒNG BỘ NÚT TRÒN (HÌNH 1) & NÚT VUÔNG (HÌNH 2) TOÀN ỨNG DỤNG === */
@@ -4489,10 +4501,6 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
 <input id="lineFile" type="file" accept="application/json,.json,image/*" multiple hidden>
 </header>
 <main><div id="treeSidebarBackdrop" class="tree-sidebar-backdrop" data-a="closeTreeSidebar" hidden></div><aside id="treeLeftSidebar" class="tree-left-sidebar ln" aria-label="Công cụ cây truyền thừa" hidden><div id="treeSidebarBody" class="tree-sidebar-body">
-  <div class="sb-context-head">
-    <span id="sbContextStats" class="sb-context-stats">0 vị · 0 đời</span>
-    <button type="button" id="sbCloseBtn" class="sb-close-btn" data-a="closeTreeSidebar" aria-label="Thu gọn thanh công cụ" title="Thu gọn thanh công cụ (Ctrl+\)"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg></button>
-  </div>
   <div class="header-canvas-tools">
     <button type="button" id="headerGDriveBtn" class="header-gdrive-btn" data-a="openGDriveBackup" title="Sao lưu lên Google Drive" aria-label="Sao lưu lên Google Drive">
       <span class="gdrive-cloud-icon" aria-hidden="true"><svg class="tt-drive-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#tt-ico-drive"/></svg></span>
@@ -4768,7 +4776,7 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
 <div id="changelogm" role="dialog" aria-modal="true" aria-labelledby="changelogTitle"><div><button type="button" class="modal-close-x" data-a="closeChangelog" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="changelogTitle" class="serif" style="font-size:18px">Lịch sử thay đổi</b><p class="note">Phiên bản hiện tại: <strong id="changelogCurrentVersion"></strong> <span id="changelogUpdatedAt"></span></p><div id="changelogList" class="changelog-list"></div></div></div>
 <div id="aboutm" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div><button type="button" class="modal-close-x" data-a="closeAboutMe" aria-label="Đóng" title="Đóng (Esc)">×</button><div class="about-hero"><div class="about-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.2v7.6M12 14.2v7.6M2.2 12h7.6M14.2 12h7.6M5.1 5.1l5.3 5.3M13.6 13.6l5.3 5.3M18.9 5.1l-5.3 5.3M10.4 13.6l-5.3 5.3"/></svg></div><div class="about-hero-copy"><div class="about-kicker">Giới thiệu ứng dụng</div><h2 id="aboutTitle" class="serif about-app-name">Truyền thừa tông môn</h2></div></div><div class="about-meta-row"><span class="about-tag-pill">Hoạt động ngoại tuyến · Dữ liệu lưu trên thiết bị</span></div><p class="about-lead">Công cụ hỗ trợ nghiên cứu, biên tập và lưu giữ dòng chảy truyền thừa tông môn – pháp phái một cách khoa học, trực quan và lâu dài.</p><div class="about-section-label">Chức năng chính</div><div class="about-features"><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4" r="2.2"/><circle cx="5" cy="15.5" r="2"/><circle cx="15" cy="15.5" r="2"/><path d="M10 6.2v3.3M10 9.5H5v4M10 9.5h5v4"/></svg></div><div><h3>Nghiên cứu &amp; biên tập truyền thừa có hệ thống</h3><p>Xây dựng và trình bày dòng chảy truyền thừa từng tông môn, pháp phái (cây đứng, cây ngang, không gian 3D, dải thời gian, bản đồ lan tỏa) cùng đầy đủ quan hệ Bổn sư – Đệ tử, Y Chỉ Sư, Truyền pháp, Ấn khả và Khai sơn.</p></div></article><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.3 12.3 4.2 4.2"/><path d="M6.5 8.5h4M8.5 6.5v4"/></svg></div><div><h3>Quản lý &amp; tra cứu nhanh thông tin</h3><p>Quản lý hồ sơ chi tiết (pháp danh, thế danh, hành trạng, chùa/trú xứ, quê quán, nguồn tư liệu, ghi chú, ngày giỗ &amp; lịch Âm–Dương); hỗ trợ tìm kiếm tức thì, lọc nâng cao, tra vai vế hai vị và kiểm tra độ đầy đủ dữ liệu.</p></div></article><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9.5M6.5 9.2 10 12.7l3.5-3.5"/><path d="M4 13.5v1.8A1.7 1.7 0 0 0 5.7 17h8.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></div><div><h3>Xuất dữ liệu &amp; sao lưu an toàn</h3><p>Xuất sơ đồ và hồ sơ đa định dạng (PNG, SVG, PDF, DOC, Excel, Tộc phả/Tiểu sử, lịch <code>.ics</code>), sao lưu/khôi phục JSON và đồng bộ dự phòng lên Google Drive cá nhân.</p></div></article></div><div class="about-foot"><span class="note" id="aboutUpdatedAt"></span><div class="about-foot-actions"><button type="button" data-a="aboutToChangelog">Lịch sử thay đổi</button><button type="button" class="pri" id="aboutCloseBtn" data-a="closeAboutMe">Đóng</button></div></div></div></div>
 <div id="guidem" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div><button type="button" class="modal-close-x" data-a="closeGuide" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="guideTitle" class="serif" style="font-size:18px">Hướng dẫn sử dụng hiệu quả</b><p class="note">Tổng hợp quy trình làm việc dành cho người mới. Nhấn vào bất kỳ mục nào dưới đây để đi thẳng tới tính năng tương ứng trên ứng dụng.</p><div class="guide-search-row"><input id="guideSearchInput" type="search" placeholder="Tìm nhanh hướng dẫn (vd: thêm vị, Y Chỉ Sư, 3D, ngày giỗ, sao lưu…)" aria-label="Tìm nhanh hướng dẫn"></div><div id="guideSections" class="guide-sections"></div></div></div>
-<div id="notifm" role="dialog" aria-modal="true" aria-labelledby="notifTitle"><div><button type="button" class="modal-close-x" data-a="closeNotifs" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="notifTitle" class="serif" style="font-size:18px">Thông báo lưu trữ &amp; sao lưu</b><p class="note">Theo dõi dung lượng trình duyệt, độ lớn ảnh nhúng và lịch sao lưu định kỳ để bảo toàn dữ liệu.</p><div id="notifStorageViz" class="notif-storage-viz" aria-live="polite"></div><div id="notifStats" class="notif-stats-grid"></div><div id="notifBody" class="notif-list"></div></div></div>
+<div id="notifm" role="dialog" aria-modal="true" aria-labelledby="notifTitle"><div><button type="button" class="modal-close-x" data-a="closeNotifs" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="notifTitle" class="serif" style="font-size:18px">Thông báo lưu trữ &amp; sao lưu</b><p class="note">Theo dõi dung lượng trình duyệt, độ lớn ảnh nhúng và lịch sao lưu định kỳ để bảo toàn dữ liệu.</p><div id="notifStorageViz" class="notif-storage-viz" aria-live="polite"></div><div id="notifStats" class="notif-stats-grid"></div><div id="notifBody" class="notif-list"></div><section id="notifMaintenance" class="notif-maint-card" aria-label="Dọn dẹp dữ liệu tạm và cache"></section></div></div>
 <div id="settingm" role="dialog" aria-modal="true" aria-labelledby="settingTitle"><div><button type="button" class="modal-close-x" data-a="closeSettings" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="settingTitle" class="serif" style="font-size:18px">Cài đặt &amp; Kế hoạch sao lưu</b><p class="note">Thiết lập lịch sao lưu định kỳ theo ngày/tuần/tháng và tùy chỉnh hiển thị toàn ứng dụng.</p><div id="settingBody" class="settings-groups"></div></div></div>
 <div id="em"><div><button type="button" class="modal-close-x" data-a="ec" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Xuất bản &amp; in ấn</b>
 <p class="note">Chọn toàn cây, một nhánh từ vị đang chọn hoặc danh sách thành viên. Phạm vi này áp dụng cho sơ đồ, DOC, Markdown (.md), JSON và bản kê in.</p>
@@ -6933,9 +6941,48 @@ function formatIntermediateCacheNote(info){
   }
   return `Cache trung gian hiện có <b>${esc(formatBytes(data.persistentBytes))}</b> cục bộ (${data.persistentKeys} mục) · <b>${data.memoryItems}</b> mục đệm sơ đồ/tìm kiếm. Không xóa hồ sơ, ảnh chân dung hay điểm khôi phục.`;
 }
+function formatNotifMaintenanceNote(info,stale){
+  const data=info||inspectIntermediateCache();
+  const staleData=stale||staleShareKeysInfo();
+  if(staleData.count>0){
+    return `Có <b class="is-warn">${staleData.count} mục share cũ (${esc(formatBytes(staleData.bytes))})</b> · Cache trung gian: <b>${esc(formatBytes(data.persistentBytes))}</b> cục bộ (${data.persistentKeys} mục) · <b>${data.memoryItems}</b> mục đệm.`;
+  }
+  return formatIntermediateCacheNote(data);
+}
+function renderNotifMaintenance(info,stale){
+  const host=typeof $==='function'?$('#notifMaintenance'):null;
+  if(!host)return;
+  const data=info||inspectIntermediateCache();
+  const staleData=stale||staleShareKeysInfo();
+  host.innerHTML=`
+    <div class="notif-maint-head">
+      <div class="notif-maint-copy">
+        <div class="notif-maint-title">Dọn dẹp dữ liệu tạm &amp; cache</div>
+        <div id="notifCacheStatus" class="notif-maint-note" aria-live="polite">${formatNotifMaintenanceNote(data,staleData)}</div>
+      </div>
+      <div class="notif-maint-actions">
+        <button type="button" id="notifCleanupSharesBtn" class="${staleData.count>0?'pri':''}" data-a="notifCleanupShares">Dọn dữ liệu share cũ${staleData.count>0?` (${staleData.count})`:''}</button>
+        <button type="button" id="notifClearCacheBtn" data-a="settingClearCache">Xóa cache trung gian</button>
+      </div>
+    </div>`;
+}
 function syncSettingsCacheStatus(){
-  const el=typeof $==='function'?$('#settingCacheStatus'):null;
-  if(el)el.innerHTML=formatIntermediateCacheNote(inspectIntermediateCache());
+  if(typeof $!=='function')return;
+  const info=inspectIntermediateCache(),stale=staleShareKeysInfo();
+  const maintHost=$('#notifMaintenance');
+  if(maintHost&&!maintHost.innerHTML){
+    renderNotifMaintenance(info,stale);
+  }else{
+    const el=$('#notifCacheStatus');
+    if(el)el.innerHTML=formatNotifMaintenanceNote(info,stale);
+    const cleanupBtn=$('#notifCleanupSharesBtn');
+    if(cleanupBtn){
+      cleanupBtn.classList.toggle('pri',stale.count>0);
+      cleanupBtn.textContent=stale.count>0?`Dọn dữ liệu share cũ (${stale.count})`:'Dọn dữ liệu share cũ';
+    }
+  }
+  const legacyEl=$('#settingCacheStatus');
+  if(legacyEl)legacyEl.innerHTML=formatIntermediateCacheNote(info);
 }
 async function clearIntermediateCaches(){
   const beforeInfo=inspectIntermediateCache();
@@ -7272,9 +7319,11 @@ function renderNotifStorageViz(d){
 async function renderNotifModal(){
   const stats=$('#notifStats'),body=$('#notifBody');
   if(!stats||!body)return;
+  renderNotifMaintenance(inspectIntermediateCache(),staleShareKeysInfo());
   body.innerHTML='<div class="note">Đang kiểm tra dung lượng và lịch sao lưu…</div>';
   const d=await collectStorageDiagnostics();
   renderNotifStorageViz(d);
+  renderNotifMaintenance(inspectIntermediateCache(),d.stale);
   const mainUsed=d.idbActive?(d.estimate?.usage||d.fp.dataBytes):d.lsBytes;
   const mainPct=d.idbActive&&d.estimate?.quota?Math.round((d.estimate.usage||0)*100/d.estimate.quota):Math.round(d.lsRatio*100);
   const storeCls=(ttdS.err||mainPct>=90)?'is-danger':mainPct>=72?'is-warn':'is-ok';
@@ -7459,12 +7508,9 @@ function renderSettingsModal(){
       </div>
       <div class="btns" style="margin-top:10px">
         <button type="button" data-a="notifCompressPhotos" ${cur&&!locked?'':'disabled'}>Tối ưu ảnh dòng này</button>
-        <button type="button" data-a="notifCleanupShares">Dọn dữ liệu share cũ</button>
-        <button type="button" id="settingClearCacheBtn" data-a="settingClearCache">Xóa cache trung gian</button>
         ${cur?`<button type="button" data-a="settingManageLock">${protectedLine?(locked?'Mở khóa mật khẩu…':'Đổi / gỡ mật khẩu…'):'Đặt mật khẩu dòng…'}</button>`:''}
-        <button type="button" data-a="openNotifs">Kiểm tra dung lượng</button>
+        <button type="button" data-a="openNotifs">Kiểm tra dung lượng &amp; dọn cache…</button>
       </div>
-      <div id="settingCacheStatus" class="settings-inline-note" aria-live="polite">${formatIntermediateCacheNote(inspectIntermediateCache())}</div>
     </section>`;
 }
 function openSettingsModal(){
@@ -8384,16 +8430,14 @@ function syncRecentEditsUI(forceOpen){
 function toggleRecentEdits(){setSidebarGroupTab('dataRecent','recent',{toggle:true})}
 let _lastSidebarCtxSig='';
 function syncSidebarContextUI(){
-  const statsEl=$('#sbContextStats'),selEl=$('#sbContextSel'),foldBtn=$('[data-a="foldPeers"]');
-  if(!statsEl&&!selEl&&!foldBtn)return;
-  const count=P.length,dm=count?getIndex().maxGen:0;
+  const selEl=$('#sbContextSel'),foldBtn=$('[data-a="foldPeers"]');
+  if(!selEl&&!foldBtn)return;
   const p=sel?by(sel):null;
   const selLife=p?(gen(p)+1):0;
   const peerFoldActive=!!(p&&peerFolds[selLife]===p.id);
-  const sig=`${cur||''}|${count}|${dm}|${p?p.id:''}|${p?p.name:''}|${selLife}|${peerFoldActive}|${!!pathMode}`;
+  const sig=`${cur||''}|${p?p.id:''}|${p?p.name:''}|${selLife}|${peerFoldActive}|${!!pathMode}`;
   if(sig===_lastSidebarCtxSig)return;
   _lastSidebarCtxSig=sig;
-  if(statsEl)statsEl.textContent=count?`${count} vị · ${dm+1} đời`:'Chưa có vị nào';
   if(selEl){
     if(p)selEl.innerHTML=`Đang chọn: <strong>${esc(clip(p.name||'Chưa rõ',22))}</strong> · Đời ${selLife}`;
     else selEl.textContent='Chưa chọn vị trên sơ đồ';

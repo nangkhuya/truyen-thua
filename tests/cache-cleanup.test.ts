@@ -69,8 +69,9 @@ interface CacheTestEnv {
     memoryItemsCleared: number;
     cacheStorageDeleted: number;
   }>;
+  renderNotifMaintenance: () => void;
   renderSettingsModal: () => void;
-  elements: Record<string, { innerHTML: string; classList: { contains: (cls: string) => boolean } }>;
+  elements: Record<string, { innerHTML: string; textContent?: string; classList: { contains: (cls: string) => boolean; toggle: (cls: string, force?: boolean) => void } }>;
 }
 
 function createCacheTestEnv(initialStorage: Record<string, string> = {}): CacheTestEnv {
@@ -111,11 +112,13 @@ function createCacheTestEnv(initialStorage: Record<string, string> = {}): CacheT
     ttdFlushAuxOnly: 0,
   };
 
-  const elements: Record<string, { innerHTML: string; classList: { contains: (cls: string) => boolean } }> = {
-    '#settingBody': { innerHTML: '', classList: { contains: () => false } },
-    '#settingCacheStatus': { innerHTML: '', classList: { contains: () => false } },
-    '#exportPreview': { innerHTML: '', classList: { contains: () => false } },
-    '#notifm': { innerHTML: '', classList: { contains: () => false } },
+  const elements: Record<string, { innerHTML: string; textContent?: string; classList: { contains: (cls: string) => boolean; toggle: (cls: string, force?: boolean) => void } }> = {
+    '#settingBody': { innerHTML: '', classList: { contains: () => false, toggle: () => {} } },
+    '#notifMaintenance': { innerHTML: '', classList: { contains: () => false, toggle: () => {} } },
+    '#notifCacheStatus': { innerHTML: '', classList: { contains: () => false, toggle: () => {} } },
+    '#notifCleanupSharesBtn': { innerHTML: '', textContent: '', classList: { contains: () => false, toggle: () => {} } },
+    '#exportPreview': { innerHTML: '', classList: { contains: () => false, toggle: () => {} } },
+    '#notifm': { innerHTML: '', classList: { contains: () => false, toggle: () => {} } },
   };
 
   const webCaches = new Map<string, boolean>([
@@ -237,7 +240,7 @@ function createCacheTestEnv(initialStorage: Record<string, string> = {}): CacheT
       formatBytesSlice,
       cacheHelpersSlice,
       settingsSlice,
-      `this.__exports = { inspectIntermediateCache, clearIntermediateCaches, renderSettingsModal };`,
+      `this.__exports = { inspectIntermediateCache, clearIntermediateCaches, renderNotifMaintenance, renderSettingsModal };`,
     ].join('\n'),
     ctx,
   );
@@ -245,6 +248,7 @@ function createCacheTestEnv(initialStorage: Record<string, string> = {}): CacheT
   const exp = ctx.__exports as {
     inspectIntermediateCache: CacheTestEnv['inspectIntermediateCache'];
     clearIntermediateCaches: CacheTestEnv['clearIntermediateCaches'];
+    renderNotifMaintenance: CacheTestEnv['renderNotifMaintenance'];
     renderSettingsModal: CacheTestEnv['renderSettingsModal'];
   };
 
@@ -256,6 +260,7 @@ function createCacheTestEnv(initialStorage: Record<string, string> = {}): CacheT
     elements,
     inspectIntermediateCache: exp.inspectIntermediateCache,
     clearIntermediateCaches: exp.clearIntermediateCaches,
+    renderNotifMaintenance: exp.renderNotifMaintenance,
     renderSettingsModal: exp.renderSettingsModal,
   };
 }
@@ -320,13 +325,22 @@ async function runTests() {
     assert.equal(before.breakdown.transientProps, 2);
     assert.equal(before.memoryItems, 15);
 
-    // Settings modal renders the button and inline cache status note
+    // Settings modal no longer duplicates the two cleanup buttons; links to #notifm instead
     env.renderSettingsModal();
     const settingsHtml = env.elements['#settingBody'].innerHTML;
-    assert.ok(settingsHtml.includes('data-a="settingClearCache"'), 'Mục cài đặt phải có nút data-a="settingClearCache"');
-    assert.ok(settingsHtml.includes('Xóa cache trung gian'), 'Nút phải hiển thị nhãn Xóa cache trung gian');
-    assert.ok(settingsHtml.includes('id="settingCacheStatus"'), 'Phải có ghi chú trạng thái cache trung gian');
-    assert.ok(settingsHtml.includes('15</b> mục đệm'), 'Ghi chú phải hiển thị đúng số mục đệm hiện có');
+    assert.equal(settingsHtml.includes('data-a="settingClearCache"'), false, 'Nút Xóa cache trung gian đã được chuyển khỏi Cài đặt');
+    assert.equal(settingsHtml.includes('data-a="notifCleanupShares"'), false, 'Nút Dọn dữ liệu share cũ đã được chuyển khỏi Cài đặt');
+    assert.ok(settingsHtml.includes('data-a="openNotifs"'), 'Cài đặt vẫn có lối tắt mở modal Thông báo lưu trữ & sao lưu');
+
+    // Notification modal renders both cleanup buttons and live cache status
+    env.renderNotifMaintenance();
+    const notifMaintHtml = env.elements['#notifMaintenance'].innerHTML;
+    assert.ok(notifMaintHtml.includes('data-a="notifCleanupShares"'), 'Modal thông báo phải có nút data-a="notifCleanupShares"');
+    assert.ok(notifMaintHtml.includes('Dọn dữ liệu share cũ (3)'), 'Nút phải hiển thị số lượng dữ liệu share cũ khi có mục quá hạn');
+    assert.ok(notifMaintHtml.includes('data-a="settingClearCache"'), 'Modal thông báo phải có nút data-a="settingClearCache"');
+    assert.ok(notifMaintHtml.includes('Xóa cache trung gian'), 'Nút phải hiển thị nhãn Xóa cache trung gian');
+    assert.ok(notifMaintHtml.includes('id="notifCacheStatus"'), 'Phải có ghi chú trạng thái cache trung gian trong modal thông báo');
+    assert.ok(notifMaintHtml.includes('15</b> mục đệm'), 'Ghi chú phải hiển thị đúng số mục đệm hiện có');
 
     const result = await env.clearIntermediateCaches();
     assert.equal(result.clearedKeys, 5, 'Phải xóa đúng 5 khóa cache trung gian');
@@ -381,7 +395,8 @@ async function runTests() {
     assert.equal(env.calls.updateStorageUsage, 1);
     assert.equal(env.calls.scheduleNotifBadgeRefresh, 1);
     assert.equal(env.calls.ttdFlushAuxOnly, 1);
-    assert.ok(env.elements['#settingCacheStatus'].innerHTML.includes('đang sạch'), 'Trạng thái cache trong modal cài đặt phải cập nhật ngay');
+    assert.ok(env.elements['#notifCacheStatus'].innerHTML.includes('đang sạch'), 'Trạng thái cache trong modal thông báo phải cập nhật ngay');
+    assert.equal(env.elements['#notifCleanupSharesBtn'].textContent, 'Dọn dữ liệu share cũ', 'Nhãn nút Dọn dữ liệu share cũ phải trở về mặc định khi đã sạch');
     assert.ok(env.toasts[0]?.includes('Đã xóa cache trung gian'));
 
     // Second run should be a clean no-op
@@ -400,7 +415,7 @@ async function runTests() {
     const env = createCacheTestEnv({});
     env.ctx.cur = 'l1';
     env.ctx.visualizationMode = 'tree';
-    env.elements['#exportPreview'].classList = { contains: (cls: string) => cls === 'open' };
+    env.elements['#exportPreview'].classList = { contains: (cls: string) => cls === 'open', toggle: () => {} };
     env.ctx.exportPreviewHTML = '<html>active preview</html>';
 
     await env.clearIntermediateCaches();

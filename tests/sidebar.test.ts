@@ -100,9 +100,9 @@ function runTests(): void {
     }
     assert.equal(sbHtml.includes('is-dashed'), false);
 
-    // Có đầy đủ bộ phận nâng cấp: header ngữ cảnh, tìm công cụ, dock ngữ cảnh dưới đáy
-    assert.equal(sbHtml.includes('id="sbContextStats"'), true);
-    assert.equal(sbHtml.includes('id="sbCloseBtn"'), true);
+    // Đã bỏ dòng thống kê vị/đời và nút < trong sidebar; giữ bộ lọc công cụ và dock ngữ cảnh
+    assert.equal(sbHtml.includes('id="sbContextStats"'), false);
+    assert.equal(sbHtml.includes('id="sbCloseBtn"'), false);
     assert.equal(sbHtml.includes('id="sbToolFilter"'), true);
     assert.equal(sbHtml.includes('id="sbToolEmpty"'), true);
     assert.equal(sbHtml.includes('id="sbContextSel"'), true);
@@ -116,10 +116,10 @@ function runTests(): void {
     assert.equal(notesSlice.includes('data-a="notes"'), true);
     assert.equal(notesSlice.includes('openHanViet'), false);
 
-    // CSS chuẩn contain + tabular-nums + không còn border-left dày 2.5px/3px ở submenu/recent
+    // CSS chuẩn contain + không còn border-left dày 2.5px/3px ở submenu/recent
     assert.match(html, /\.tree-left-sidebar\{[^}]*contain:layout style/);
     assert.match(html, /\.tree-sidebar-body\{[^}]*contain:layout style/);
-    assert.match(html, /\.sb-context-stats\{[^}]*font-variant-numeric:tabular-nums/);
+    assert.equal(html.includes('.sb-context-stats'), false);
     assert.doesNotMatch(html, /#treeLeftSidebar \.tool-submenu-panel\{[^}]*border-left:2\.5px/);
     assert.doesNotMatch(html, /\.sidebar-recent-panel\{[^}]*border-left:3px/);
   });
@@ -214,7 +214,7 @@ function runTests(): void {
     const ctxEnd = src.indexOf('function computeSidebarFilterMatches(', ctxStart);
     const ctxSlice = src.slice(ctxStart, ctxEnd);
     assert.equal(ctxSlice.includes('_lastSidebarCtxSig'), true);
-    assert.equal(ctxSlice.includes('#sbContextStats'), true);
+    assert.equal(ctxSlice.includes('#sbContextStats'), false);
     assert.equal(ctxSlice.includes('#sbContextSel'), true);
   });
 
