@@ -61,63 +61,74 @@ main{flex:1;display:flex;min-height:0;overflow:hidden}
 #cv svg{display:block}
 aside{width:350px;min-height:0;border-left:1px solid var(--line);background:var(--card);overflow:auto;padding:16px;display:none}
 aside.open{display:block}
-aside#pn{width:clamp(384px,29vw,456px);padding:0;scroll-behavior:smooth;box-shadow:-4px 0 24px color-mix(in srgb,var(--ink) 6%,transparent)}
+aside#pn{width:clamp(400px,31vw,492px);padding:0;scroll-behavior:smooth;box-shadow:-6px 0 28px color-mix(in srgb,var(--ink) 7%,transparent)}
+aside#pn :is(button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid color-mix(in srgb,var(--moss) 70%,transparent);outline-offset:2px}
 aside#pn .pn-sheet-grabber{display:none}
-aside#pn .pn-topbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--card) 93%,var(--bg));backdrop-filter:blur(10px)}
+aside#pn .pn-topbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--card) 94%,var(--bg));backdrop-filter:blur(10px)}
 aside#pn .pn-context-crumb{display:flex;align-items:center;gap:4px;min-width:0;flex:1 1 auto;overflow:hidden;font-size:11.5px;color:var(--mute)}
 aside#pn .pn-crumb-gen{flex:none;font-weight:600;color:var(--pn-accent,var(--moss));font-variant-numeric:tabular-nums}
 aside#pn .pn-crumb-sep{opacity:.55;flex:none}
-aside#pn .pn-crumb-link{min-width:0;max-width:128px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;padding:1px 4px;border-radius:4px;font-size:11.5px;color:var(--mute);cursor:pointer;text-align:left}
+aside#pn .pn-crumb-link{min-width:0;max-width:136px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;padding:2px 5px;border-radius:5px;font-size:11.5px;color:var(--mute);cursor:pointer;text-align:left;transition:background-color .14s ease,color .14s ease}
 aside#pn .pn-crumb-link:hover{background:var(--soft);color:var(--ink)}
 aside#pn .pn-top-nav{display:inline-flex;align-items:center;gap:4px;flex:none}
-aside#pn .pn-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--mute);font-size:13px;line-height:1;cursor:pointer}
+aside#pn .pn-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;padding:0;border:1px solid color-mix(in srgb,var(--line) 88%,transparent);border-radius:7px;background:var(--card);color:var(--mute);font-size:13.5px;line-height:1;cursor:pointer;transition:border-color .14s ease,background-color .14s ease,color .14s ease}
 aside#pn .pn-icon-btn:hover:not(:disabled){border-color:var(--moss);background:var(--soft);color:var(--ink)}
 aside#pn .pn-icon-btn:disabled{opacity:.35;cursor:not-allowed}
-aside#pn .pn-hero{display:block;width:100%;position:relative;padding:14px 16px 11px;border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--pn-accent,var(--moss)) 6%,var(--card)) 0%,var(--card) 100%)}
-aside#pn .pn-hero-main{display:flex;gap:13px;align-items:flex-start}
-aside#pn .ph{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;background:color-mix(in srgb,var(--pn-accent,var(--moss)) 14%,var(--soft));display:flex;align-items:center;justify-content:center;font:700 27px "Noto Serif",Georgia,serif;color:color-mix(in srgb,var(--pn-accent,var(--moss)) 84%,var(--ink));border:2px solid color-mix(in srgb,var(--pn-accent,var(--moss)) 46%,var(--line));box-shadow:0 0 0 3px var(--card),0 2px 10px color-mix(in srgb,var(--ink) 8%,transparent)}
+aside#pn .pn-hero{display:block;width:100%;position:relative;padding:16px 18px 12px;border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--pn-accent,var(--moss)) 5%,var(--card)) 0%,var(--card) 100%)}
+aside#pn .pn-hero-main{display:flex;gap:14px;align-items:flex-start}
+aside#pn .ph{width:74px;height:74px;flex:none;border-radius:50%;object-fit:cover;background:color-mix(in srgb,var(--pn-accent,var(--moss)) 13%,var(--soft));display:flex;align-items:center;justify-content:center;font:700 28px "Noto Serif",Georgia,serif;color:color-mix(in srgb,var(--pn-accent,var(--moss)) 84%,var(--ink));border:2px solid color-mix(in srgb,var(--pn-accent,var(--moss)) 46%,var(--line));box-shadow:0 0 0 3px var(--card),0 4px 14px color-mix(in srgb,var(--ink) 9%,transparent)}
 aside#pn .pn-hero-text{min-width:0;flex:1}
-aside#pn .pn-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:11.5px;font-weight:500;color:var(--mute);line-height:1.35;margin-bottom:2px;font-variant-numeric:tabular-nums}
+aside#pn .pn-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;font-size:11.5px;font-weight:500;color:var(--mute);line-height:1.35;margin-bottom:3px;font-variant-numeric:tabular-nums}
 aside#pn .pn-kicker-rank{color:var(--pn-accent,var(--moss));font-weight:600}
-aside#pn .pn-name{font:700 20px/1.22 "Noto Serif",Georgia,serif;color:var(--ink);margin:0;overflow-wrap:anywhere;letter-spacing:-.01em}
-aside#pn .pn-subtitle{margin-top:3px;font-size:12.5px;color:var(--mute);line-height:1.4;overflow-wrap:anywhere}
-aside#pn .pn-progress-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+aside#pn .pn-name{font:700 21px/1.22 "Noto Serif",Georgia,serif;color:var(--ink);margin:0;overflow-wrap:anywhere;letter-spacing:-.012em;text-wrap:balance}
+aside#pn .pn-subtitle{margin-top:4px;font-size:12.5px;color:var(--mute);line-height:1.45;overflow-wrap:anywhere}
+aside#pn .pn-progress-row{display:flex;align-items:center;gap:8px;margin-top:8px}
 aside#pn .pn-progress-row .profile-prog{flex:1 1 auto;margin:0}
-aside#pn .pn-fill-cta{flex:none;border:0;background:transparent;padding:2px 4px;border-radius:4px;font-size:11.5px;font-weight:600;color:var(--moss);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+aside#pn .pn-fill-cta{flex:none;border:0;background:transparent;padding:2px 5px;border-radius:5px;font-size:11.5px;font-weight:600;color:var(--moss);text-decoration:underline;text-underline-offset:2px;cursor:pointer;transition:background-color .14s ease,color .14s ease}
 aside#pn .pn-fill-cta:hover{color:var(--ink);background:var(--soft)}
-aside#pn .pn-stat-strip{display:grid;width:100%;grid-template-columns:minmax(0,.92fr) minmax(0,1.38fr) minmax(0,.9fr) minmax(0,.8fr);align-items:stretch;margin-top:11px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding-top:9px}
+aside#pn .pn-stat-strip{display:grid;width:100%;grid-template-columns:minmax(0,.92fr) minmax(0,1.38fr) minmax(0,.9fr) minmax(0,.8fr);align-items:stretch;margin-top:12px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding-top:10px}
 aside#pn .pn-stat-cell{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:1px 10px;border-left:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 aside#pn .pn-stat-cell:first-child{padding-left:0;border-left:0}
 aside#pn .pn-stat-cell:last-child{padding-right:0}
 aside#pn .pn-stat-label{display:block;font-size:11px;font-weight:500;color:var(--mute);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 aside#pn .pn-stat-val{display:block;font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 aside#pn .pn-stat-val.is-muted{color:var(--mute);font-weight:600}
-aside#pn .pn-action-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 16px;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);background:color-mix(in srgb,var(--bg) 38%,var(--card))}
-aside#pn .pn-action-bar button{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:31px;padding:0 8px;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:7px}
-aside#pn .pn-action-sub{display:flex;align-items:center;flex-wrap:wrap;gap:5px;grid-column:1/-1;padding-top:2px}
-aside#pn .pn-action-sub button{flex:1 1 auto;height:27px;font-size:11.5px;color:var(--mute);background:var(--card)}
+aside#pn .pn-action-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 18px;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);background:color-mix(in srgb,var(--bg) 38%,var(--card))}
+aside#pn .pn-action-bar button{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 8px;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:7px;transition:border-color .14s ease,background-color .14s ease,color .14s ease}
+aside#pn .pn-action-bar button.pri{font-weight:600}
+aside#pn .pn-action-sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px;grid-column:1/-1;padding-top:2px}
+aside#pn .pn-action-sub button{flex:1 1 auto;height:28px;font-size:11.5px;color:var(--mute);background:var(--card)}
 aside#pn .pn-action-sub button:hover:not(:disabled){color:var(--ink)}
 aside#pn .pn-action-sub button[aria-pressed="true"]{background:var(--soft);border-color:var(--moss);color:var(--moss);font-weight:600}
-aside#pn .pn-tabs{position:sticky;top:46px;z-index:8;display:flex;align-items:stretch;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 96%,var(--bg));overflow-x:auto;scrollbar-width:none}
+aside#pn .pn-tabs{position:sticky;top:47px;z-index:8;display:flex;align-items:stretch;gap:2px;padding:0 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 96%,var(--bg));overflow-x:auto;scrollbar-width:none}
 aside#pn .pn-tabs::-webkit-scrollbar{display:none}
-aside#pn .pn-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 8px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--mute);font-size:12px;font-weight:500;white-space:nowrap;box-shadow:none}
+aside#pn .pn-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 8px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--mute);font-size:12px;font-weight:500;white-space:nowrap;box-shadow:none;transition:color .14s ease,background-color .14s ease}
 aside#pn .pn-tab:hover{background:color-mix(in srgb,var(--soft) 55%,transparent);color:var(--ink);border-color:transparent}
 aside#pn .pn-tab.is-active{color:var(--moss);font-weight:600;border-bottom-color:var(--moss);background:transparent}
 aside#pn .pn-tab-count{font-size:10.5px;color:var(--mute);font-variant-numeric:tabular-nums;opacity:.88}
 aside#pn .pn-tab.is-active .pn-tab-count{color:var(--moss);opacity:1}
-aside#pn .pn-body{padding:14px 16px 24px;display:grid;gap:14px}
-aside#pn .pn-sec{display:grid;gap:9px;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--line) 74%,transparent)}
+aside#pn .pn-body{padding:16px 18px 28px;display:grid;gap:16px}
+aside#pn .pn-sec{display:grid;gap:10px;padding-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--line) 74%,transparent)}
 aside#pn .pn-sec:last-child{padding-bottom:0;border-bottom:0}
 aside#pn .pn-sec[hidden]{display:none!important}
 aside#pn .pn-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-aside#pn .pn-sec-title{font:700 13.5px/1.3 "Noto Serif",Georgia,serif;color:var(--ink);margin:0}
+aside#pn .pn-sec-head-right{display:inline-flex;align-items:baseline;gap:8px;flex:none}
+aside#pn .pn-sec-title{font:700 14px/1.3 "Noto Serif",Georgia,serif;color:var(--ink);margin:0;letter-spacing:-.005em}
 aside#pn .pn-sec-meta{font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+aside#pn .pn-sec-edit-btn{border:0;background:transparent;padding:1px 5px;border-radius:4px;font-size:11.5px;font-weight:500;color:var(--mute);cursor:pointer;transition:color .14s ease,background-color .14s ease}
+aside#pn .pn-sec-edit-btn:hover{color:var(--moss);background:var(--soft)}
 aside#pn .pn-dl{display:grid;gap:8px;margin:0}
-aside#pn .pn-dl-row{display:grid;grid-template-columns:108px minmax(0,1fr);gap:4px 10px;align-items:baseline}
+aside#pn .pn-dl-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 12px;align-items:baseline}
 aside#pn .pn-dl-row dt{font-size:12px;color:var(--mute);font-weight:500;line-height:1.45}
 aside#pn .pn-dl-row dd{margin:0;font-size:13px;color:var(--ink);line-height:1.5;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 aside#pn .pn-dl-row dd p{margin:0;white-space:pre-wrap}
-aside#pn .pn-chrono{position:relative;margin:2px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+aside#pn .pn-parents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+aside#pn .pn-parents-grid.is-single{grid-template-columns:minmax(0,1fr)}
+aside#pn .pn-parent-card{padding:9px 11px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);border-radius:9px;background:color-mix(in srgb,var(--bg) 40%,var(--card));display:grid;gap:3px;min-width:0}
+aside#pn .pn-parent-role{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+aside#pn .pn-parent-name{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+aside#pn .pn-parent-meta{font-size:12px;color:var(--mute);line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+aside#pn .pn-chrono{position:relative;margin:2px 0 0;padding:0;list-style:none;display:grid;gap:11px}
 aside#pn .pn-chrono::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:color-mix(in srgb,var(--line) 90%,transparent)}
 aside#pn .pn-chrono-item{position:relative;padding-left:22px;display:grid;gap:2px}
 aside#pn .pn-chrono-dot{position:absolute;left:3px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--moss)}
@@ -126,15 +137,24 @@ aside#pn .pn-chrono-item[data-kind="birth"] .pn-chrono-dot{border-color:var(--mu
 aside#pn .pn-chrono-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 aside#pn .pn-chrono-date{font-size:12px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 aside#pn .pn-chrono-age{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
-aside#pn .pn-chrono-title{font-size:13px;font-weight:500;color:var(--ink);line-height:1.4}
-aside#pn .pn-chrono-sub{font-size:12px;color:var(--mute);line-height:1.4}
+aside#pn .pn-chrono-title{font-size:13px;font-weight:600;color:var(--ink);line-height:1.4}
+aside#pn .pn-chrono-sub{font-size:12px;color:var(--mute);line-height:1.45;overflow-wrap:anywhere}
 aside#pn .pn-place-list{display:grid;gap:8px}
-aside#pn .pn-place-card{padding:9px 11px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);border-radius:8px;background:color-mix(in srgb,var(--bg) 42%,var(--card))}aside#pn .pn-place-card-meta{margin-top:4px;font-size:12px;color:var(--mute);line-height:1.45}
+aside#pn .pn-place-card{padding:9px 11px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);border-radius:9px;background:color-mix(in srgb,var(--bg) 40%,var(--card));transition:border-color .14s ease}
+aside#pn .pn-place-card:hover{border-color:color-mix(in srgb,var(--moss) 42%,var(--line))}
+aside#pn .pn-place-card-meta{margin-top:4px;font-size:12px;color:var(--mute);line-height:1.45}
 aside#pn .pn-place-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 aside#pn .pn-place-link{border:0;background:transparent;padding:0;font-size:13px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;box-shadow:none}
 aside#pn .pn-place-link:hover{color:var(--moss);text-decoration:underline}
 aside#pn .pn-place-btn{padding:2px 8px;font-size:11px;border-radius:6px}
 aside#pn .pn-place-roles{margin:6px 0 0;padding-left:16px;display:grid;gap:4px;font-size:12.5px}
+aside#pn .pn-contrib-list{display:grid;gap:8px}
+aside#pn .pn-contrib-item{padding:9px 11px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);border-radius:9px;background:color-mix(in srgb,var(--bg) 40%,var(--card));display:grid;gap:3px}
+aside#pn .pn-contrib-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+aside#pn .pn-contrib-type{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--moss)}
+aside#pn .pn-contrib-time{font-size:11.5px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+aside#pn .pn-contrib-title{font-size:13px;font-weight:600;color:var(--ink);line-height:1.42;overflow-wrap:anywhere}
+aside#pn .pn-contrib-note{font-size:12px;color:var(--mute);line-height:1.45;overflow-wrap:anywhere;white-space:pre-line}
 aside#pn .pn-rel-block{display:grid;gap:6px}
 aside#pn .pn-rel-label{font-size:12px;font-weight:500;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:8px}
 aside#pn .pn-rel-list{display:flex;flex-wrap:wrap;gap:5px}
@@ -155,38 +175,49 @@ aside#pn .pn-role-picker button{flex:none;height:28px;padding:0 9px;font-size:11
 aside#pn .pn-prose{font-size:13.5px;line-height:1.68;color:var(--ink)}
 aside#pn .pn-prose p{margin:.3em 0}
 aside#pn .pn-audit-list{display:grid;gap:6px}
-aside#pn .pn-audit-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);border-radius:7px;background:color-mix(in srgb,var(--bg) 48%,var(--card));font-size:12px}
+aside#pn .pn-audit-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);border-radius:8px;background:color-mix(in srgb,var(--bg) 48%,var(--card));font-size:12px}
 aside#pn .pn-audit-item.is-warn{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:color-mix(in srgb,var(--gold) 8%,var(--card))}
 aside#pn .pn-audit-item.is-low{border-color:color-mix(in srgb,#b3392b 45%,var(--line));background:color-mix(in srgb,#b3392b 7%,var(--card))}
 aside#pn .pn-audit-item button{flex:none;padding:3px 8px;font-size:11.5px}
 aside#pn .pn-form-shell{display:flex;flex-direction:column;min-height:100%}
-aside#pn .pn-edit-tabs{position:sticky;top:49px;z-index:5;display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 96%,var(--bg));overflow-x:auto;scrollbar-width:none}
+aside#pn .pn-edit-tabs{position:sticky;top:49px;z-index:5;display:flex;gap:2px;padding:0 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 96%,var(--bg));overflow-x:auto;scrollbar-width:none}
 aside#pn .pn-edit-tabs::-webkit-scrollbar{display:none}
 aside#pn .pn-edit-tab{flex:0 0 auto;padding:8px 9px 7px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--mute);font-size:12px;font-weight:500;white-space:nowrap;box-shadow:none}
 aside#pn .pn-edit-tab:hover{background:color-mix(in srgb,var(--soft) 50%,transparent);color:var(--ink)}
 aside#pn .pn-edit-tab.is-active{color:var(--moss);font-weight:600;border-bottom-color:var(--moss)}
-aside#pn .pn-form-body{padding:12px 16px 18px;flex:1 1 auto}
-aside#pn .pn-form-sec{padding:4px 0 14px;border-bottom:1px solid color-mix(in srgb,var(--line) 74%,transparent);margin-bottom:12px}
+aside#pn .pn-form-body{padding:14px 18px 20px;flex:1 1 auto}
+aside#pn .pn-form-sec{padding:4px 0 16px;border-bottom:1px solid color-mix(in srgb,var(--line) 74%,transparent);margin-bottom:14px}
 aside#pn .pn-form-sec:last-of-type{border-bottom:0;margin-bottom:4px}
 aside#pn .pn-form-sec[hidden]{display:none!important}
-aside#pn .pn-form-sec-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;font:700 13.5px/1.3 "Noto Serif",Georgia,serif;color:var(--ink)}
+aside#pn .pn-form-sec-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px;font:700 14px/1.3 "Noto Serif",Georgia,serif;color:var(--ink)}
 aside#pn .pn-form-sec-sub{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:11px;font-weight:500;color:var(--mute)}
 aside#pn .pn-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
 aside#pn .pn-grid-2>div{min-width:0}
 aside#pn .pn-grid-2 label{margin-top:6px}
-aside#pn .pn-photo-row{display:flex;align-items:center;gap:12px;margin:4px 0 8px;padding:9px 10px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:9px;background:color-mix(in srgb,var(--bg) 42%,var(--card))}
+aside#pn .pn-photo-row{display:flex;align-items:center;gap:12px;margin:4px 0 8px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bg) 42%,var(--card))}
 aside#pn .pn-photo-controls{flex:1;min-width:0;display:grid;gap:5px}
 aside#pn .pn-photo-controls input[type="file"]{font-size:12px;padding:4px 6px}
+aside#pn .parents-panel,aside#pn .contrib-event-panel{margin:12px 0;padding:11px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--bg) 32%,var(--card))}
+aside#pn .parents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}
+aside#pn .parent-card-edit{padding:9px 10px;border:1px solid color-mix(in srgb,var(--line) 88%,transparent);border-radius:8px;background:var(--card);display:grid;gap:6px;min-width:0}
+aside#pn .parent-card-edit-title{font-size:12px;font-weight:700;color:var(--ink);padding-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
+aside#pn .parent-card-edit label{margin:2px 0 2px;font-size:11px;color:var(--mute)}
+aside#pn .parent-card-edit input{width:100%;min-width:0;padding:6px 8px;font-size:12px}
+aside#pn .contrib-event-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px 10px;border:1px solid color-mix(in srgb,var(--line) 88%,transparent);border-radius:8px;background:var(--card)}
+aside#pn .contrib-event-entry label{font-size:11px;color:var(--mute);margin:0}
+aside#pn .contrib-event-entry input,aside#pn .contrib-event-entry textarea{width:100%;min-width:0;padding:6px 8px;font-size:12px}
+aside#pn .contrib-event-entry .wide{grid-column:1/-1}
 aside#pn .pn-logic-banner{margin:6px 0 8px;padding:7px 10px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:7px;background:color-mix(in srgb,var(--gold) 10%,var(--card));font-size:12px;color:var(--ink);line-height:1.45}
 aside#pn .pn-logic-banner[hidden]{display:none!important}
-aside#pn .pn-dirty-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:99px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));background:color-mix(in srgb,var(--gold) 14%,var(--card));color:var(--ink);font-size:11px;font-weight:600;white-space:nowrap}
+aside#pn .pn-dirty-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));background:color-mix(in srgb,var(--gold) 14%,var(--card));color:var(--ink);font-size:11px;font-weight:600;white-space:nowrap}
 aside#pn .pn-dirty-badge[hidden]{display:none!important}
-aside#pn .pn-form-footer{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 96%,var(--bg));backdrop-filter:blur(8px)}
+aside#pn .pn-form-footer{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 96%,var(--bg));backdrop-filter:blur(8px)}
 aside#pn .pn-form-footer-btns{display:flex;align-items:center;gap:7px;flex:1}
 aside#pn .pn-form-footer-btns button.pri{flex:1.4;font-weight:600}
 aside#pn .pn-form-footer-btns button{flex:1;height:34px}
 aside#pn .pn-form-footer-hint{font-size:11px;color:var(--mute);white-space:nowrap}
-@media (max-width:760px){aside#pn .pn-hero{padding:12px 14px 10px}aside#pn .pn-hero-main{gap:11px}aside#pn .ph{width:60px;height:60px;font-size:23px}aside#pn .pn-name{font-size:18.5px}aside#pn .pn-stat-strip{margin-top:9px;padding-top:8px}aside#pn .pn-stat-cell{padding:1px 7px}aside#pn .pn-stat-val{font-size:13px}}
+@media (max-width:760px){aside#pn .pn-hero{padding:12px 14px 10px}aside#pn .pn-hero-main{gap:11px}aside#pn .ph{width:60px;height:60px;font-size:23px}aside#pn .pn-name{font-size:18.5px}aside#pn .pn-stat-strip{margin-top:9px;padding-top:8px}aside#pn .pn-stat-cell{padding:1px 7px}aside#pn .pn-stat-val{font-size:13px}aside#pn .pn-body{padding:14px 14px 24px}aside#pn .pn-action-bar{padding:10px 14px}aside#pn .pn-form-body{padding:12px 14px 18px}aside#pn .pn-form-footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:520px){aside#pn .parents-grid,aside#pn .contrib-event-entry,aside#pn .pn-parents-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){aside#pn .pn-dl-row{grid-template-columns:1fr;gap:2px}aside#pn .pn-grid-2{grid-template-columns:1fr}aside#pn .pn-form-footer-hint{display:none}}
 @media (max-width:340px){aside#pn .pn-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}aside#pn .pn-stat-cell{padding:0 8px}aside#pn .pn-stat-cell:nth-child(odd){padding-left:0;border-left:0}aside#pn .pn-stat-cell:nth-child(even){padding-right:0}aside#pn .pn-stat-cell:nth-child(n+3){padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 62%,transparent)}}
 .row{margin:0 0 10px}.row b{display:block;font-weight:500;font-size:12px;color:var(--mute)}
@@ -8190,7 +8221,7 @@ function isFoldedGeneration(g){const life=g+1;return foldRanges.some(([a,b])=>li
 const nz=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLocaleLowerCase('vi');
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const dn=s=>nz(s).replace(/(\d)[-.](?=\d)/g,'$1/');
-function searchFields(person){const noteText=String(person.notes||'').replace(/<[^>]*>/g,' '),contribText=String(person.contrib||'').replace(/<[^>]*>/g,' '),links=personDisplayRelations(person,P,by).flatMap(rel=>[rel.type,rel.other?.name||'']);return [person.name,person.secular,person.hao,person.place,person.countryName,person.country,adminPathLabel(person.adminPath),person.sect,person.role,person.born,structuredDateText(person.born,person.dateDetails?.born),person.died,structuredDateText(person.died,person.dateDetails?.died),person.gender,person.rank,person.degree,person.skill,person.xg,person.tg,person.tp,person.founding,structuredDateText(person.founding,person.dateDetails?.founding),monasticEventSummary(person),JSON.stringify(person.dateDetails||{} ),contribText,person.source,noteText,...links].map(value=>dn(value).replace(/\s+/g,' ').trim()).filter(Boolean)}
+function searchFields(person){const noteText=String(person.notes||'').replace(/<[^>]*>/g,' '),contribText=String(person.contrib||'').replace(/<[^>]*>/g,' '),contribListText=typeof contribEventSummary==='function'?contribEventSummary(person):'',parentText=[person.father?.name,person.father?.years,person.father?.hometown,person.mother?.name,person.mother?.years,person.mother?.hometown].filter(Boolean).join(' '),links=personDisplayRelations(person,P,by).flatMap(rel=>[rel.type,rel.other?.name||'']);return [person.name,person.secular,person.hao,person.place,person.countryName,person.country,adminPathLabel(person.adminPath),person.sect,person.role,person.born,structuredDateText(person.born,person.dateDetails?.born),person.died,structuredDateText(person.died,person.dateDetails?.died),person.gender,person.rank,person.degree,person.skill,person.xg,person.tg,person.tp,person.founding,structuredDateText(person.founding,person.dateDetails?.founding),monasticEventSummary(person),JSON.stringify(person.dateDetails||{} ),parentText,contribListText,contribText,person.source,noteText,...links].map(value=>dn(value).replace(/\s+/g,' ').trim()).filter(Boolean)}
 function match(p){if(!_queryCache){const text=dn(q).replace(/\s+/g,' ').trim();_queryCache={text,terms:text?text.split(/\s+/):[]}}const {text,terms}=_queryCache;if(!text)return false;let fields=_searchIndex.get(p.id);if(!fields){fields=searchFields(p);_searchIndex.set(p.id,fields)}if(fields.some(field=>field.includes(text)))return true;if(terms.length!==1)return false;const term=terms[0];if(/\d/.test(term)||term.length<4)return false;return fields.some(field=>field.split(/[\s,.;()]+/).some(token=>{if(Math.abs(token.length-term.length)>1)return false;return lev(term,token)<=1||term.length>=5&&token.length>=term.length&&lev(term,token.slice(0,term.length))<=1}))}
 function isDirectIdentityMatch(person){const text=dn(q).replace(/\s+/g,' ').trim();if(!text)return false;return [person.name,person.secular,person.hao].some(value=>dn(value).replace(/\s+/g,' ').includes(text))}
 function searchResultGroups(){const candidates=P.filter(match),direct=candidates.filter(isDirectIdentityMatch).sort((a,b)=>gen(a)-gen(b)||exportTreeCompare(a,b)),directIds=new Set(direct.map(person=>person.id)),otherMatches=candidates.filter(person=>!directIds.has(person.id)).sort((a,b)=>gen(a)-gen(b)||exportTreeCompare(a,b)),categories={teachers:new Map(),fellows:new Map(),disciples:new Map(),other:new Map()};const add=(group,person,reason)=>{if(!person||directIds.has(person.id))return;const item=group.get(person.id)||{person,reasons:[]};if(reason&&!item.reasons.includes(reason))item.reasons.push(reason);group.set(person.id,item)};direct.forEach(person=>{const teacher=by(person.teacher);add(categories.teachers,teacher,'Sư phụ');if(teacher)kids(teacher.id).filter(sibling=>sibling.id!==person.id).forEach(sibling=>add(categories.fellows,sibling,'Đồng môn'));kids(person.id).forEach(child=>add(categories.disciples,child,'Đệ tử'));personDisplayRelations(person,P,by).forEach(rel=>add(categories.other,rel.other,rel.type||'Quan hệ khác'))});const sortItems=group=>[...group.values()].sort((a,b)=>gen(a.person)-gen(b.person)||exportTreeCompare(a.person,b.person)),relatedGroups={teachers:sortItems(categories.teachers),fellows:sortItems(categories.fellows),disciples:sortItems(categories.disciples),other:sortItems(categories.other)},related=[...new Map(Object.values(relatedGroups).flat().map(item=>[item.person.id,item])).values()].sort((a,b)=>gen(a.person)-gen(b.person)||exportTreeCompare(a.person,b.person)),total=direct.length+otherMatches.length+related.length;return {direct,otherMatches,relatedGroups,related,total}}
@@ -8214,9 +8245,11 @@ function personMatchesKeyword(p,terms){
   const hay=dn([
     p.name,p.secular,p.hao,p.sect,p.place,p.role,p.rank,p.degree,p.born,p.died,p.source,
     adminPathLabel(p.adminPath),canonicalCountryDisplay(p.countryName||p.country,p.country),legacyHometown(p),
+    p.father?.name,p.father?.years,p.father?.hometown,p.mother?.name,p.mother?.years,p.mother?.hometown,
     ...getPersonTempleStays(p).map(s=>`${s.temple||''} ${s.role||''}`),
     ...(Array.isArray(p.hometownStays)?p.hometownStays.map(s=>`${hometownStayLocationLabel(s)} ${s.detail||''} ${s.location||''} ${(s.oldAddresses||[]).join(' ')} ${s.notes||''}`):[]),
-    ...normalizedMonasticEvents(p).map(ev=>`${ev.type||''} ${ev.temple||''} ${ev.notes||''}`),
+    ...normalizedMonasticEvents(p).map(ev=>`${ev.type||''} ${ev.temple||''} ${ev.preceptor||''} ${ev.ordainArena||''} ${ev.notes||''}`),
+    ...(typeof normalizedContributions==='function'?normalizedContributions(p).map(c=>`${c.type||''} ${c.time||''} ${c.title||''} ${c.note||''}`):[]),
     String(p.contrib||'').replace(/<[^>]*>/g,' '),
     String(p.notes||'').replace(/<[^>]*>/g,' ')
   ].filter(Boolean).join(' ')).replace(/\s+/g,' ');
@@ -9679,7 +9712,7 @@ function profileCompletion(p){
     ['Chùa / Trú xứ',!!(String(p.place||'').trim()||(Array.isArray(p.templeStays)&&p.templeStays.some(s=>s&&String(s.temple||'').trim())))],
     ['Quê quán',!!(String(p.country||'').trim()||(Array.isArray(p.adminPath)&&p.adminPath.length)||(Array.isArray(p.hometownStays)&&p.hometownStays.some(s=>s&&(String(s.location||'').trim()||String(s.detail||'').trim()||String(s.country||'').trim()||(Array.isArray(s.adminPath)&&s.adminPath.length)||(Array.isArray(s.oldAddresses)&&s.oldAddresses.length)||String(s.notes||'').trim())))||(typeof legacyHometown==='function'&&legacyHometown(p)))],
     ['Sự kiện đời tu / Chức vụ',!!((typeof normalizedMonasticEvents==='function'&&normalizedMonasticEvents(p).length)||String(p.role||'').trim()||(Array.isArray(p.templeStays)&&p.templeStays.some(s=>s&&String(s.role||'').trim())))],
-    ['Cống hiến / Ghi chú / Ảnh',!!(String(p.contrib||'').replace(/<[^>]*>/g,' ').trim()||String(p.notes||'').replace(/<[^>]*>/g,' ').trim()||String(p.photo||'').trim())],
+    ['Cống hiến / Ghi chú / Ảnh',!!(String(p.contrib||'').replace(/<[^>]*>/g,' ').trim()||(Array.isArray(p.contributions)&&p.contributions.some(c=>c&&(c.type||c.time||c.title||c.note)))||String(p.notes||'').replace(/<[^>]*>/g,' ').trim()||String(p.photo||'').trim())],
     ['Nguồn tư liệu / Dẫn chứng',!!(String(p.source||'').trim()||(Array.isArray(p.evidence)&&p.evidence.length)||(p.dateDetails&&Object.values(p.dateDetails).some(d=>d&&(d.sourceId||String(d.sourceNote||'').trim())))||(Array.isArray(p.monasticEvents)&&p.monasticEvents.some(e=>e&&(e.sourceId||String(e.sourceNote||'').trim()))))]
   ];
   let filled=0;const missing=[];
@@ -11227,14 +11260,14 @@ function pnChronologyData(person){
   };
   if(String(person.born||'').trim()){
     const dateHtml=formatDateCalSupHtml(structuredDateText(person.born,person.dateDetails?.born));
-    pushItem({kind:'birth',dateRaw:person.born,meta:person.dateDetails?.born,dateHtml,title:'Đản sanh',sub:legacyHometown(person)||''});
+    pushItem({kind:'birth',dateRaw:person.born,meta:person.dateDetails?.born,dateHtml,title:'Ra đời',sub:legacyHometown(person)||''});
   }
   const events=normalizedMonasticEvents(person);
   events.forEach(ev=>{
     const dateStr=monasticEventDate(ev);
     const isOrdain=ev.type==='Thọ cụ túc';
     const src=showEvidence&&ev.sourceId?lineSources().find(s=>String(s.id)===String(ev.sourceId)):null;
-    const sub=[ev.temple||'',src?.title?`Nguồn: ${src.title}`:'',showEvidence&&ev.sourceNote?ev.sourceNote:''].filter(Boolean).join(' · ');
+    const sub=[ev.temple||'',ev.preceptor?`HT truyền giới: ${ev.preceptor}`:'',ev.ordainArena?`Tại Giới đàn: ${ev.ordainArena}`:'',src?.title?`Nguồn: ${src.title}`:'',showEvidence&&ev.sourceNote?ev.sourceNote:''].filter(Boolean).join(' · ');
     pushItem({kind:isOrdain?'ordain':'event',dateRaw:ev.from||ev.to||'',meta:{calendar:ev.calendar,certainty:ev.certainty},dateHtml:dateStr?formatDateCalSupHtml(dateStr):'Chưa rõ niên đại',title:monasticEventLabel(ev),sub});
   });
   const stays=getPersonTempleStays(person);
@@ -11336,9 +11369,17 @@ function pnBioSummaryText(person){
   const homeFallback=[adminPathLabel(person.adminPath),canonicalCountryDisplay(person.countryName||person.country,person.country)].filter(Boolean).join(' · ')||legacyHometown(person);
   const homeLabel=homes[0]||homeFallback;
   if(homeLabel)lines.push(`Quê quán: ${homeLabel}`);
+  if(typeof normalizedParents==='function'){
+    const {father,mother}=normalizedParents(person);
+    const fMeta=[father.name,father.years,father.hometown].filter(Boolean).join(' · ');
+    const mMeta=[mother.name,mother.years,mother.hometown].filter(Boolean).join(' · ');
+    if(fMeta)lines.push(`Thân Phụ: ${fMeta}`);
+    if(mMeta)lines.push(`Thân Mẫu: ${mMeta}`);
+  }
   if(children.length)lines.push(`Đệ tử (${children.length}): ${children.map(k=>k.name).join(', ')}`);
+  const contribListTxt=typeof contribEventSummary==='function'?contribEventSummary(person):'';
   const contribTxt=richPlain(person.contrib);
-  if(contribTxt)lines.push(`Cống hiến: ${contribTxt}`);
+  if(contribListTxt||contribTxt)lines.push(`Cống hiến: ${[contribListTxt,contribTxt].filter(Boolean).join('\n')}`);
   return lines.join('\n');
 }
 function pnSwitchViewTab(tab){
@@ -11418,7 +11459,7 @@ function panel(){
       label:'Còn thiếu: '+m,
       kind:'info',
       tab:/tự|danh|giới|phái|quê|chùa/i.test(m)?'identity':/niên đại|sự kiện/i.test(m)?'chronology':'records',
-      field:/tự/i.test(m)?'hao':/giới/i.test(m)?'gender':/phái/i.test(m)?'sect':/niên đại/i.test(m)?'born':''
+      field:/tự/i.test(m)?'hao':/giới tính/i.test(m)?'gender':/phái/i.test(m)?'sect':/niên đại/i.test(m)?'born':/sự kiện/i.test(m)?'monasticEvents':/cống hiến/i.test(m)?'contrib':''
     }))
   ];
   const canAssignChildren=!locked&&children.length>0;
@@ -11431,6 +11472,8 @@ function panel(){
   };
   const initials=(p.name||'?').trim().split(/\s+/).pop()?.[0]||'?';
   const showSec=key=>pnViewTab==='all'||pnViewTab===key?'':' hidden';
+  const hasContribItems=normalizedContributions(p).length>0,hasContribProse=!!(p.contrib&&String(p.contrib).trim());
+  const secEdit=(tab)=>!locked?`<button type="button" class="pn-sec-edit-btn" data-a="pnJumpEdit" data-edit-tab="${tab}">Sửa</button>`:'';
   a.className='open';
   a.innerHTML=`<div class="pn-sheet-grabber" aria-hidden="true"></div>
   <div class="pn-topbar">
@@ -11482,7 +11525,7 @@ function panel(){
   </div>
   <div class="pn-body">
     <section class="pn-sec" data-pn-sec="overview"${showSec('overview')}>
-      <div class="pn-sec-head"><h3 class="pn-sec-title">Định danh &amp; Trú xứ</h3><span class="pn-sec-meta">${comp.filled}/${comp.total} mục</span></div>
+      <div class="pn-sec-head"><h3 class="pn-sec-title">Định danh &amp; Trú xứ</h3><div class="pn-sec-head-right"><span class="pn-sec-meta">${comp.filled}/${comp.total} mục</span>${secEdit('identity')}</div></div>
       <dl class="pn-dl">
         ${dlRow('Pháp tự – hiệu',formattedHao,'hao')}
         ${dlRow('Thế danh',p.secular,'secular')}
@@ -11497,13 +11540,14 @@ function panel(){
       </dl>
       ${panelTempleStaysMarkup(p)}
       ${panelHometownStaysMarkup(p)}
+      ${panelParentsMarkup(p)}
     </section>
     <section class="pn-sec" data-pn-sec="chronology"${showSec('chronology')}>
-      <div class="pn-sec-head"><h3 class="pn-sec-title">Niên biểu hành trạng</h3><span class="pn-sec-meta">${chrono.items.length} mốc</span></div>
+      <div class="pn-sec-head"><h3 class="pn-sec-title">Niên biểu hành trạng</h3><div class="pn-sec-head-right"><span class="pn-sec-meta">${chrono.items.length} mốc</span>${secEdit('chronology')}</div></div>
       ${chrono.items.length?`<ol class="pn-chrono">${chrono.items.map(item=>`<li class="pn-chrono-item" data-kind="${esc(item.kind)}"><span class="pn-chrono-dot" aria-hidden="true"></span><div class="pn-chrono-head"><span class="pn-chrono-date">${item.dateHtml}</span>${item.ageNote?`<span class="pn-chrono-age">${esc(item.ageNote)}</span>`:''}</div><div class="pn-chrono-title">${esc(item.title)}</div>${item.sub?`<div class="pn-chrono-sub">${esc(item.sub)}</div>`:''}</li>`).join('')}</ol>`:`<p class="note">Chưa ghi nhận mốc hành trạng cụ thể.${!locked?' <button type="button" class="pn-fill-cta" data-a="pnJumpEdit" data-edit-tab="chronology" data-focus-field="born">Thêm niên biểu</button>':''}</p>`}
     </section>
     <section class="pn-sec" data-pn-sec="lineage"${showSec('lineage')}>
-      <div class="pn-sec-head"><h3 class="pn-sec-title">Mạng lưới truyền thừa</h3><span class="pn-sec-meta">${children.length} đệ tử</span></div>
+      <div class="pn-sec-head"><h3 class="pn-sec-title">Mạng lưới truyền thừa</h3><div class="pn-sec-head-right"><span class="pn-sec-meta">${children.length} đệ tử</span>${secEdit('lineage')}</div></div>
       <div class="pn-rel-block">
         <div class="pn-rel-label"><span>Bổn sư</span></div>
         ${t?`<div class="pn-rel-list"><span class="pn-rel-token chip" data-id="${t.id}">${esc(t.name)}</span></div>`:`<p class="note" style="margin:0">${esc(teacherStatusLabel||'Chưa có (vị tổ đầu dòng)')}</p>`}
@@ -11522,8 +11566,8 @@ function panel(){
       ${yishiStudents.length?`<div class="pn-rel-block"><div class="pn-rel-label"><span>Đệ tử y chỉ (${yishiStudents.length})</span></div><div class="pn-rel-list">${yishiStudents.map(k=>`<span class="pn-rel-token chip" data-id="${k.id}">${esc(k.name)}</span>`).join('')}</div></div>`:''}
     </section>
     <section class="pn-sec" data-pn-sec="records"${showSec('records')}>
-      <div class="pn-sec-head"><h3 class="pn-sec-title">Hành trạng, Tư liệu &amp; Rà soát</h3><span class="pn-sec-meta">${comp.pct}%</span></div>
-      ${p.contrib&&String(p.contrib).trim()?`<div class="pn-rel-block"><div class="pn-rel-label"><span>Cống hiến</span></div><div class="nt pn-prose">${nhtml(p.contrib)}</div>${evidenceInlineMarkup(p,'contrib')}</div>`:''}
+      <div class="pn-sec-head"><h3 class="pn-sec-title">Hành trạng, Tư liệu &amp; Rà soát</h3><div class="pn-sec-head-right"><span class="pn-sec-meta">${comp.pct}%</span>${secEdit('records')}</div></div>
+      ${(hasContribItems||hasContribProse)?`<div class="pn-rel-block"><div class="pn-rel-label"><span>Cống hiến</span></div>${panelContribEventsMarkup(p)}${hasContribProse?`<div class="nt pn-prose">${nhtml(p.contrib)}</div>`:''}${evidenceInlineMarkup(p,'contrib')}</div>`:(!locked?`<div class="pn-rel-block"><div class="pn-rel-label"><span>Cống hiến</span><button type="button" class="pn-fill-cta" data-a="pnJumpEdit" data-edit-tab="records" data-focus-field="contrib">＋ Thêm cống hiến</button></div></div>`:'')}
       ${rn(p.notes)}
       ${p.source&&String(p.source).trim()?`<div class="pn-rel-block"><div class="pn-rel-label"><span>Nguồn cũ / chưa phân loại</span></div><p class="note" style="margin:0;color:var(--ink)">${esc(p.source)}</p></div>`:''}
       ${evidenceSummaryMarkup(p)}
@@ -11750,7 +11794,7 @@ function monasticEventLabel(event){return event.type==='Tấn phong'&&event.rank
 function monasticEventDate(event){const start=structuredDateText(event.from,{calendar:event.calendar,certainty:event.certainty,end:event.certainty==='range'?event.to:''}),end=event.certainty==='range'?'':String(event.to||'').trim();let date=start+(end?' – '+structuredDateText(end,{calendar:event.toCalendar||event.calendar,certainty:event.toCertainty||'unknown'}):'');if(event.type==='Trụ trì'&&start&&!end)date+=' – nay';return date}
 function monasticEventSummary(person,includeSources=showEvidence){const events=normalizedMonasticEvents(person).sort((a,b)=>{const ay=yearFromEntry(a.from),byear=yearFromEntry(b.from);if(ay&&byear&&ay!==byear)return ay-byear;if(ay&&!byear)return -1;if(!ay&&byear)return 1;return monasticEventLabel(a).localeCompare(monasticEventLabel(b),'vi')});return events.map(event=>monasticEventSummaryItem(event,includeSources,person)).join('\n')}
 function monasticEvidenceValue(person,type){return normalizedMonasticEvents(person).filter(event=>event.type===type).map(event=>monasticEventSummaryItem(event)).join(' · ')}
-function monasticEventSummaryItem(event,includeSource=showEvidence,person=null){const source=lineSources().find(item=>String(item.id)===String(event.sourceId||'')),citation=[source?.title,event.sourceNote].filter(Boolean).join(' · '),tenures=person?normalizedMonasticEvents(person).filter(item=>item.type==='Trụ trì').length:0,roleLabel=event.type==='Trụ trì'&&tenures===1&&/trụ trì/i.test(person?.role||'')?person.role.trim():monasticEventLabel(event),date=monasticEventDate(event);return (date?date+': ':'')+roleLabel+(event.temple?' · '+event.temple:'')+(includeSource&&citation?' · Nguồn: '+citation:'')}
+function monasticEventSummaryItem(event,includeSource=showEvidence,person=null){const source=lineSources().find(item=>String(item.id)===String(event.sourceId||'')),citation=[source?.title,event.sourceNote].filter(Boolean).join(' · '),tenures=person?normalizedMonasticEvents(person).filter(item=>item.type==='Trụ trì').length:0,roleLabel=event.type==='Trụ trì'&&tenures===1&&/trụ trì/i.test(person?.role||'')?person.role.trim():monasticEventLabel(event),date=monasticEventDate(event);return (date?date+': ':'')+roleLabel+(event.temple?' · '+event.temple:'')+(event.preceptor?' · HT truyền giới: '+event.preceptor:'')+(event.ordainArena?' · Tại Giới đàn: '+event.ordainArena:'')+(includeSource&&citation?' · Nguồn: '+citation:'')}
 function monasticEventYear(person,type){const event=normalizedMonasticEvents(person).find(x=>x.type===type&&yearFromEntry(x.from));return event?yearFromEntry(event.from):null}
 function estimatedHala(person){
   const years=normalizedMonasticEvents(person).filter(event=>event.type==='Thọ cụ túc').map(event=>yearFromEntry(event.from)).filter(Boolean);
@@ -11830,13 +11874,13 @@ function bioAgeSummary(person,displayedBornText){
   return noteParts.length?`${info.yearAge} tuổi (${noteParts.join(' · ')})`:`${info.yearAge} tuổi`;
 }
 function monasticSourceOptions(selected=''){return '<option value="">— Chưa gắn tư liệu —</option>'+lineSources().map(x=>`<option value="${esc(x.id)}" ${String(x.id)===String(selected)?'selected':''}>${esc(x.title||'Tư liệu')}</option>`).join('')}
-function monasticEventRow(event={},index=0){const type=MONASTIC_EVENT_TYPES.includes(event.type)?event.type:'Xuất gia',rank=event.rank||'',needsRank=type==='Tấn phong',needsTemple=type==='Trụ trì';return `<div class="monastic-event-entry" data-event-row><div class="monastic-event-title"><b>Sự kiện ${index+1}</b><button type="button" class="dng" data-a="monasticEventRemove">Xóa</button></div><div><label>Loại sự kiện</label><select data-event-field="type">${MONASTIC_EVENT_TYPES.map(x=>`<option ${x===type?'selected':''}>${x}</option>`).join('')}</select></div><div class="event-extra event-rank" ${needsRank?'':'hidden'}><label>Tấn phong</label><select data-event-field="rank"><option value="">— Chọn —</option>${['TT','HT','CM'].map(x=>`<option ${x===rank?'selected':''}>${x}</option>`).join('')}</select></div><div class="event-extra event-temple wide" ${needsTemple?'':'hidden'}><label>Chùa / nơi trụ trì</label><input data-event-field="temple" value="${esc(event.temple||'')}" placeholder="Tên chùa"></div><div><label>Từ ngày / năm</label><input data-event-field="from" value="${esc(event.from||'')}" placeholder="Ví dụ: 1970"></div><div><label>Đến ngày / năm (nếu có)</label><input data-event-field="to" value="${esc(event.to||'')}" placeholder="Để trống nếu chưa rõ / còn tiếp tục"></div><div><label>Lịch</label><select data-event-field="calendar">${DATE_CALENDARS.map(([v,t])=>`<option value="${v}" ${(event.calendar||'unknown')===v?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Độ chắc chắn</label><select data-event-field="certainty">${DATE_CERTAINTIES.map(([v,t])=>`<option value="${v}" ${(event.certainty||'unknown')===v?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Nguồn trong thư viện</label><select data-event-field="sourceId">${monasticSourceOptions(event.sourceId||'')}</select></div><div class="wide"><label>Ghi chú nguồn / tư liệu</label><input data-event-field="sourceNote" value="${esc(event.sourceNote||'')}" placeholder="Trang, bia, trích đoạn…"></div></div>`}
+function monasticEventRow(event={},index=0){const type=MONASTIC_EVENT_TYPES.includes(event.type)?event.type:'Xuất gia',rank=event.rank||'',needsRank=type==='Tấn phong',needsTemple=type==='Trụ trì',needsOrdination=type==='Thọ Sa di'||type==='Thọ cụ túc';return `<div class="monastic-event-entry" data-event-row data-event-id="${esc(event.id||'')}"><div class="monastic-event-title"><b>Sự kiện ${index+1}</b><button type="button" class="dng" data-a="monasticEventRemove">Xóa</button></div><div><label>Loại sự kiện</label><select data-event-field="type">${MONASTIC_EVENT_TYPES.map(x=>`<option ${x===type?'selected':''}>${x}</option>`).join('')}</select></div><div class="event-extra event-rank" ${needsRank?'':'hidden'}><label>Tấn phong</label><select data-event-field="rank"><option value="">— Chọn —</option>${['TT','HT','CM'].map(x=>`<option ${x===rank?'selected':''}>${x}</option>`).join('')}</select></div><div class="event-extra event-temple wide" ${needsTemple?'':'hidden'}><label>Chùa / nơi trụ trì</label><input data-event-field="temple" value="${esc(event.temple||'')}" placeholder="Tên chùa"></div><div class="event-extra event-preceptor" ${needsOrdination?'':'hidden'}><label>HT truyền giới</label><input data-event-field="preceptor" value="${esc(event.preceptor||'')}" placeholder="Hòa thượng truyền giới"></div><div class="event-extra event-arena" ${needsOrdination?'':'hidden'}><label>Tại Giới đàn</label><input data-event-field="ordainArena" value="${esc(event.ordainArena||'')}" placeholder="Tên giới đàn / địa điểm"></div><div><label>Từ ngày / năm</label><input data-event-field="from" value="${esc(event.from||'')}" placeholder="Ví dụ: 1970"></div><div><label>Đến ngày / năm (nếu có)</label><input data-event-field="to" value="${esc(event.to||'')}" placeholder="Để trống nếu chưa rõ / còn tiếp tục"></div><div><label>Lịch</label><select data-event-field="calendar">${DATE_CALENDARS.map(([v,t])=>`<option value="${v}" ${(event.calendar||'unknown')===v?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Độ chắc chắn</label><select data-event-field="certainty">${DATE_CERTAINTIES.map(([v,t])=>`<option value="${v}" ${(event.certainty||'unknown')===v?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Nguồn trong thư viện</label><select data-event-field="sourceId">${monasticSourceOptions(event.sourceId||'')}</select></div><div class="wide"><label>Ghi chú nguồn / tư liệu</label><input data-event-field="sourceNote" value="${esc(event.sourceNote||'')}" placeholder="Trang, bia, trích đoạn…"></div></div>`}
 function monasticEventEditor(person){const events=normalizedMonasticEvents(person);return `<section class="monastic-event-panel"><div class="monastic-event-head"><b>Sự kiện đời tu &amp; nhiệm kỳ</b><button type="button" data-a="monasticEventAdd">＋ Thêm sự kiện</button></div><p class="note">Các mốc cũ xuất gia, thọ giới, tấn phong được chuyển vào danh sách khi lưu hồ sơ.</p><div id="monasticEventList" class="monastic-event-list">${events.map((event,i)=>monasticEventRow(event,i)).join('')||'<div class="monastic-event-empty">Chưa có sự kiện đời tu.</div>'}</div></section>`}
-function readMonasticEventForm(){return [...document.querySelectorAll('[data-event-row]')].map(row=>{const value=field=>row.querySelector(`[data-event-field="${field}"]`)?.value?.trim()||'';return {id:row.dataset.eventId||'me-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),type:value('type'),rank:value('rank'),temple:value('temple'),from:value('from'),to:value('to'),calendar:value('calendar')||'unknown',certainty:value('certainty')||'unknown',sourceId:value('sourceId'),sourceNote:value('sourceNote')}}).filter(event=>event.from||event.to||event.temple||event.rank)}
+function readMonasticEventForm(){return [...document.querySelectorAll('[data-event-row]')].map(row=>{const value=field=>row.querySelector(`[data-event-field="${field}"]`)?.value?.trim()||'';return {id:row.dataset.eventId||'me-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),type:value('type'),rank:value('rank'),temple:value('temple'),preceptor:value('preceptor'),ordainArena:value('ordainArena'),from:value('from'),to:value('to'),calendar:value('calendar')||'unknown',certainty:value('certainty')||'unknown',sourceId:value('sourceId'),sourceNote:value('sourceNote')}}).filter(event=>event.from||event.to||event.temple||event.rank||event.preceptor||event.ordainArena||event.sourceId||event.sourceNote)}
 function readDateDetails(){const details={};document.querySelectorAll('.date-meta[data-date-key]').forEach(box=>{const read=key=>box.querySelector(`[data-date-field="${key}"]`)?.value?.trim()||'';const calendar=read('calendar')||'unknown',leap=calendar==='lunar'&&!!box.querySelector('[data-date-field="leap"]')?.checked;details[box.dataset.dateKey]={calendar,leap,certainty:read('certainty')||'unknown',end:read('end'),sourceId:read('sourceId'),sourceNote:read('sourceNote')}});return details}
 function renderStructuredDateField(key,label,person){const ph=key==='founding'?' placeholder="Ví dụ: 1924 hoặc 15/03"':' placeholder="Ví dụ: 12/03/1945 hoặc 19/01/ÂL"';if(key==='born'||key==='died'){const quickId=key==='born'?'kdQuickBorn':'kdQuickDied';return `<label>${label}</label><div class="kd-date-row"><input data-f="${key}" value="${esc(person[key])}"${ph}><button type="button" class="kd-inline-btn" data-a="openReferenceForField" data-field="${key}" title="Tham khảo Âm–Dương, Can Chi, Nạp Âm" aria-label="Mở bảng tham khảo cho ${esc(label)}">☯</button></div><div id="${quickId}" class="kd-quick-box" aria-live="polite"></div>${dateMetadataEditor(key,person)}`}return `<label>${label}</label><input data-f="${key}" value="${esc(person[key])}"${ph}>${dateMetadataEditor(key,person)}`}
 function dateMetaForPerson(person,key){return person.dateDetails?.[key]||{}}
-function syncEventExtras(row){const type=row.querySelector('[data-event-field="type"]')?.value;const rank=row.querySelector('.event-rank'),temple=row.querySelector('.event-temple');if(rank)rank.hidden=type!=='Tấn phong';if(temple)temple.hidden=type!=='Trụ trì'}
+function syncEventExtras(row){const type=row.querySelector('[data-event-field="type"]')?.value;const rank=row.querySelector('.event-rank'),temple=row.querySelector('.event-temple'),preceptor=row.querySelector('.event-preceptor'),arena=row.querySelector('.event-arena'),isOrd=type==='Thọ Sa di'||type==='Thọ cụ túc';if(rank)rank.hidden=type!=='Tấn phong';if(temple)temple.hidden=type!=='Trụ trì';if(preceptor)preceptor.hidden=!isOrd;if(arena)arena.hidden=!isOrd}
 const F1=[['name','Pháp danh *'],['hao','Pháp Tự - Pháp Hiệu']];
 const F2=[['sect','Tông phái, pháp phái, hệ phái'],['born','Ngày sinh (ngày/tháng/năm)'],['died','Ngày viên tịch (nếu đã viên tịch)']];
 const F3=[['founding','Năm khai sơn / lập chùa']];
@@ -12107,7 +12151,7 @@ async function initHometownPlacePicker(row,defaults={}){
 }
 async function initAdminForm(){const d=ed&&ed.d;if(!d)return;await getCountries();if(!ed||ed.d!==d)return;for(const row of document.querySelectorAll('[data-hometown-stay-row]'))await initHometownPlacePicker(row)}
 async function loadCountryChoices(code){if(!ed)return;ed.d.country=code;ed.d.countryName='';ed.d.adminPath=[];delete ed.d.lat;delete ed.d.lon;const c=(adminCountries||[]).find(x=>x.code===code);if(c)ed.d.countryName=c.name;const search=$('#countrySearch');if(search)search.value=c?countryLabel(c):'';renderCountryChoices('',false);const box=$('#adminSelectors');if(!code){box.innerHTML='<div class="note">Chọn quốc gia để tải danh mục tỉnh/thành và đơn vị hành chính.</div>';return}box.innerHTML='<div class="note">Đang tải danh mục địa giới…</div>';const data=await getAdminData(code);if(ed&&ed.d.country===code)renderAdminChoices(data,[])}
-const EVIDENCE_FIELDS=[['all','Tất cả thông tin'],['name','Pháp danh'],['hao','Pháp tự / pháp hiệu'],['secular','Thế danh'],['born','Ngày / năm sinh'],['died','Ngày / năm viên tịch'],['teacher','Bổn Sư'],['yishi','Y Chỉ Sư'],['rank','Giới phẩm'],['degree','Học vị'],['sect','Tông phái / pháp phái'],['role','Chức vụ'],['xg','Năm xuất gia (dữ liệu cũ)'],['tg','Năm thọ cụ túc (dữ liệu cũ)'],['tp','Năm tấn phong (dữ liệu cũ)'],['monasticEvents','Sự kiện đời tu & nhiệm kỳ'],['founding','Năm khai sơn / lập chùa'],['place','Nơi cư trú / trụ xứ'],['country','Quốc gia'],['contrib','Cống hiến']];
+const EVIDENCE_FIELDS=[['all','Tất cả thông tin'],['name','Pháp danh'],['hao','Pháp tự / pháp hiệu'],['secular','Thế danh'],['born','Ngày / năm sinh'],['died','Ngày / năm viên tịch'],['teacher','Bổn Sư'],['yishi','Y Chỉ Sư'],['rank','Giới phẩm'],['degree','Học vị'],['sect','Tông phái / pháp phái'],['role','Chức vụ'],['xg','Năm xuất gia (dữ liệu cũ)'],['tg','Năm thọ cụ túc (dữ liệu cũ)'],['tp','Năm tấn phong (dữ liệu cũ)'],['monasticEvents','Sự kiện đời tu & nhiệm kỳ'],['founding','Năm khai sơn / lập chùa'],['place','Nơi cư trú / trụ xứ'],['country','Quốc gia'],['parents','Thân Phụ & Thân Mẫu'],['contrib','Cống hiến']];
 const EVIDENCE_STATES=[['unreviewed','Chưa rà soát'],['supports','Ủng hộ dữ kiện'],['contradicts','Phản bác dữ kiện'],['disputed','Còn tranh luận']];
 const SOURCE_TYPES={book:'Sách / kỷ yếu',document:'Văn bản / hồ sơ',inscription:'Bia / minh văn',archive:'Lưu trữ',web:'Trang web',oral:'Lời kể / truyền khẩu',other:'Khác'},SOURCE_RELIABILITY={unknown:'Chưa đánh giá',high:'Độ tin cậy cao',medium:'Độ tin cậy vừa',low:'Độ tin cậy thấp'};
 const EVIDENCE_STATE_LABEL=Object.fromEntries(EVIDENCE_STATES);
@@ -12118,7 +12162,7 @@ function evidenceInlineMarkup(person,field){if(!showEvidence)return '';const fie
 function syncProgressToggle(){const button=document.querySelector('[data-a="toggleProgress"]');if(!button)return;button.textContent='Ẩn/hiện tiến độ';button.setAttribute('aria-pressed',String(showProgress));button.title=showProgress?'Đang hiện tiến độ · nhấn để ẩn tiến độ hoàn thành hồ sơ':'Đang ẩn tiến độ · nhấn để hiện tiến độ hoàn thành hồ sơ'}
 syncProgressToggle();
 function syncEvidenceToggle(){const button=document.querySelector('[data-a="toggleEvidence"]');if(!button)return;button.textContent='Ẩn/hiện nguồn';button.setAttribute('aria-pressed',String(showEvidence));button.title=showEvidence?'Đang hiện nguồn · nhấn để ẩn dẫn chứng':'Đang ẩn nguồn · nhấn để hiện dẫn chứng'}
-function evidenceCurrentValue(person,field){if(field==='contrib'){const ce=$('#ce');return ce?ce.innerText.trim():richPlain(person.contrib)}if(field==='xg')return monasticEvidenceValue(person,'Xuất gia')||person.xg||'';if(field==='tg')return monasticEvidenceValue(person,'Thọ cụ túc')||person.tg||'';if(field==='tp')return monasticEvidenceValue(person,'Tấn phong')||person.tp||'';if(field==='monasticEvents')return monasticEventSummary(person);if(field==='born'||field==='died'||field==='founding')return structuredDateWithSource(person[field],person.dateDetails?.[field]);if(field==='all'){const entries=EVIDENCE_FIELDS.filter(([key])=>key!=='all').map(([key,label])=>[label,evidenceCurrentValue(person,key)]).filter(([,value])=>String(value||'').trim());const genderInput=document.querySelector('[data-f="gender"]'),skillInput=document.querySelector('[data-f="skill"]'),statusInput=document.querySelector('[data-f="status"]'),notesEditor=$('#ne'),notes=notesEditor?notesEditor.innerText.trim():new DOMParser().parseFromString(String(person.notes||''),'text/html').body.textContent.trim(),adminPath=collectAdminPath()||person.adminPath;entries.push(['Giới tính',genderInput?genderInput.value:person.gender],['Chuyên môn / sở trường',skillInput?skillInput.value:person.skill],['Địa giới',adminPathLabel(adminPath)],['Ghi chú',notes],['Nguồn cũ / chưa phân loại',person.source],['Tình trạng tư liệu',statusInput?(statusInput.value==='legend'?'Theo truyền thuyết / chưa kiểm chứng':'Đã có tư liệu'):(person.status==='legend'?'Theo truyền thuyết / chưa kiểm chứng':'Đã có tư liệu')]);return entries.filter(([,value])=>String(value||'').trim()).map(([label,value])=>`${label}: ${String(value).trim()}`).join('\n')}const allowed=EVIDENCE_FIELDS.some(item=>item[0]===field),input=allowed?document.querySelector(`[data-f="${field}"]`):null;let value=input?input.value:person[field];if(field==='teacher'){if(value==='__teacher_unknown')return 'Chưa Rõ';if(value==='__teacher_other_line')return 'Thuộc dòng khác';return by(value)?.name||''}if(field==='yishi'){const rows=[...document.querySelectorAll('.lrow')].filter(row=>row.querySelector('[data-lt]')?.value==='Y Chỉ Sư');const ids=rows.length?rows.map(row=>row.querySelector('[data-lp]')?.value):(person.links||[]).filter(link=>link.t==='Y Chỉ Sư').map(link=>link.to);return ids.map(id=>by(id)?.name).filter(Boolean).join(' · ')}if(field==='rank'){const gender=document.querySelector('[data-f="gender"]')?.value||person.gender;const raw=input?value:person.rank;return rankTxt({gender,rank:raw})}if(field==='degree'){const raw=input?value:person.degree;return degTxt({degree:raw})}if(field==='country'){const selected=document.querySelector('[data-hometown-country]')?.value;return (adminCountries||[]).find(country=>country.code===selected)?.name||person.countryName||person.country||''}return String(value??'').trim()}
+function evidenceCurrentValue(person,field){if(field==='contrib'){const ce=$('#ce'),prose=ce?ce.innerText.trim():richPlain(person.contrib),items=$('#contribEventList')?readContribEventForm().map(c=>[c.type,c.time,c.title,c.note].filter(Boolean).join(' · ')).join('\n'):(typeof contribEventSummary==='function'?contribEventSummary(person):'');return [items,prose].filter(Boolean).join('\n')}if(field==='parents'){const pd=$('#pn [data-parent-who]')?readParentsForm():(typeof normalizedParents==='function'?normalizedParents(person):{father:person.father,mother:person.mother});const fmt=(lbl,x)=>x&&(x.name||x.years||x.hometown)?`${lbl}: ${[x.name,x.years,x.hometown].filter(Boolean).join(' · ')}`:'';return [fmt('Thân Phụ',pd.father),fmt('Thân Mẫu',pd.mother)].filter(Boolean).join('\n')}if(field==='xg')return monasticEvidenceValue(person,'Xuất gia')||person.xg||'';if(field==='tg')return monasticEvidenceValue(person,'Thọ cụ túc')||person.tg||'';if(field==='tp')return monasticEvidenceValue(person,'Tấn phong')||person.tp||'';if(field==='monasticEvents')return monasticEventSummary(person);if(field==='born'||field==='died'||field==='founding')return structuredDateWithSource(person[field],person.dateDetails?.[field]);if(field==='all'){const entries=EVIDENCE_FIELDS.filter(([key])=>key!=='all').map(([key,label])=>[label,evidenceCurrentValue(person,key)]).filter(([,value])=>String(value||'').trim());const genderInput=document.querySelector('[data-f="gender"]'),skillInput=document.querySelector('[data-f="skill"]'),statusInput=document.querySelector('[data-f="status"]'),notesEditor=$('#ne'),notes=notesEditor?notesEditor.innerText.trim():new DOMParser().parseFromString(String(person.notes||''),'text/html').body.textContent.trim(),adminPath=collectAdminPath()||person.adminPath;entries.push(['Giới tính',genderInput?genderInput.value:person.gender],['Chuyên môn / sở trường',skillInput?skillInput.value:person.skill],['Địa giới',adminPathLabel(adminPath)],['Ghi chú',notes],['Nguồn cũ / chưa phân loại',person.source],['Tình trạng tư liệu',statusInput?(statusInput.value==='legend'?'Theo truyền thuyết / chưa kiểm chứng':'Đã có tư liệu'):(person.status==='legend'?'Theo truyền thuyết / chưa kiểm chứng':'Đã có tư liệu')]);return entries.filter(([,value])=>String(value||'').trim()).map(([label,value])=>`${label}: ${String(value).trim()}`).join('\n')}const allowed=EVIDENCE_FIELDS.some(item=>item[0]===field),input=allowed?document.querySelector(`[data-f="${field}"]`):null;let value=input?input.value:person[field];if(field==='teacher'){if(value==='__teacher_unknown')return 'Chưa Rõ';if(value==='__teacher_other_line')return 'Thuộc dòng khác';return by(value)?.name||''}if(field==='yishi'){const rows=[...document.querySelectorAll('.lrow')].filter(row=>row.querySelector('[data-lt]')?.value==='Y Chỉ Sư');const ids=rows.length?rows.map(row=>row.querySelector('[data-lp]')?.value):(person.links||[]).filter(link=>link.t==='Y Chỉ Sư').map(link=>link.to);return ids.map(id=>by(id)?.name).filter(Boolean).join(' · ')}if(field==='rank'){const gender=document.querySelector('[data-f="gender"]')?.value||person.gender;const raw=input?value:person.rank;return rankTxt({gender,rank:raw})}if(field==='degree'){const raw=input?value:person.degree;return degTxt({degree:raw})}if(field==='country'){const selected=document.querySelector('[data-hometown-country]')?.value;return (adminCountries||[]).find(country=>country.code===selected)?.name||person.countryName||person.country||''}return String(value??'').trim()}
 function renderEvidenceList(person,fields){const list=$('#evidenceList'),sourceOptions=lineSources(),selected=new Set(Array.isArray(fields)?fields:[fields]);if(!list)return;const items=(Array.isArray(person.evidence)?person.evidence:[]).map((item,index)=>({item,index})).filter(({item})=>selected.has(item.field));if(!items.length){list.innerHTML='<div class="evidence-empty">Chưa gắn dẫn chứng cho trường đang chọn.</div>';return}const byField=new Map();items.forEach(entry=>{if(!byField.has(entry.item.field))byField.set(entry.item.field,[]);byField.get(entry.item.field).push(entry)});list.innerHTML=[...byField].map(([field,entries])=>`<section class="evidence-field-group">${selected.size>1?`<b class="evidence-field-title">${esc(evidenceFieldLabel(field))}</b>`:''}${entries.map(({item,index})=>{const source=sourceOptions.find(record=>String(record.id)===String(item.sourceId)),current=evidenceCurrentValue(person,field),saved=String(item.value||'').trim(),stale=Object.prototype.hasOwnProperty.call(item,'value')&&saved!==String(current??'').trim(),sources='<option value="">— Chưa chọn tư liệu —</option>'+sourceOptions.map(record=>`<option value="${esc(record.id)}" ${String(record.id)===String(item.sourceId)?'selected':''}>${esc(record.title)}</option>`).join('');return `<article class="evidence-item"><div class="evidence-item-head"><b>${esc(source?.title||'Tư liệu chưa có trong thư viện')}</b><span class="evidence-status">${esc(EVIDENCE_STATE_LABEL[item.status]||'Chưa rà soát')}</span></div><div class="evidence-item-grid"><div><label>Tư liệu</label><select data-evidence-index="${index}" data-evidence-prop="sourceId">${sources}</select></div><div><label>Trạng thái dẫn chứng</label><select data-evidence-index="${index}" data-evidence-prop="status">${EVIDENCE_STATES.map(([value,label])=>`<option value="${value}" ${(item.status||'unreviewed')===value?'selected':''}>${label}</option>`).join('')}</select></div><div><label>Trang / bia / vị trí</label><input data-evidence-index="${index}" data-evidence-prop="locator" value="${esc(item.locator||'')}" placeholder="Ví dụ: tr. 42; mặt sau, dòng 3"></div><div><label>Ngày tra cứu</label><input type="date" data-evidence-index="${index}" data-evidence-prop="accessedAt" value="${esc(item.accessedAt||'')}"></div><div class="wide"><label>Trích đoạn / nội dung liên quan</label><textarea rows="2" data-evidence-index="${index}" data-evidence-prop="excerpt">${esc(item.excerpt||'')}</textarea></div></div><div class="evidence-current ${stale?'evidence-stale':''}">${stale?`Dữ kiện đã đổi · khi ghi nhận: ${esc(saved)} · hiện tại: ${esc(current)}`:`Dữ kiện được ghi nhận: ${esc(saved||current||'Chưa có giá trị')}`}</div><button type="button" class="dng" data-a="evidenceRemove" data-index="${index}">Bỏ dẫn chứng</button></article>`}).join('')}</section>`).join('')}
 function selectedEvidenceFields(){const select=$('#evidenceField'),values=select?[...select.selectedOptions].map(option=>option.value):[];if(values.includes('all'))return ['all'];return values.filter(Boolean)}
 function renderEvidenceEditor(person){const box=$('#evidenceEditor');if(!box)return;const locked=isLineLocked(),previous=selectedEvidenceFields(),selected=previous.length?previous:['name'],selectedSet=new Set(selected),fields=EVIDENCE_FIELDS.map(([value,label])=>`<option value="${value}" ${selectedSet.has(value)?'selected':''}>${esc(label)}</option>`).join(''),sources=lineSources();box.innerHTML=`<div class="evidence-editor-head"><div><label for="evidenceField">Gắn dẫn chứng cho dữ kiện</label><select id="evidenceField" multiple size="5" aria-describedby="evidenceFieldHelp">${fields}</select><p class="note" id="evidenceFieldHelp">Chọn một hoặc nhiều trường; giữ Ctrl (Windows) hoặc Command (Mac) để chọn thêm. “Tất cả thông tin” được gắn riêng.</p></div><button type="button" data-a="openSourceLibraryFromMember">Quản lý thư viện tư liệu</button></div><div id="evidenceList" class="evidence-list"></div><div class="evidence-add-row"><select id="evidenceSourceSelect"><option value="">— Chọn tư liệu để gắn —</option>${sources.map(source=>`<option value="${esc(source.id)}">${esc(source.title)}</option>`).join('')}</select><button type="button" class="pri" data-a="evidenceAdd" ${locked||!sources.length?'disabled':''}>Gắn tư liệu vào ${selected.length>1?'các trường đã chọn':'dữ kiện'}</button></div>${!sources.length?'<p class="note">Hãy thêm tư liệu trong mục Thông tin của dòng trước.</p>':''}`;renderEvidenceList(person,selected)}
@@ -12128,6 +12172,102 @@ function openSourceForm(source=null){if(isLineLocked()){toast('Dòng đang khóa
 function unsavedEvidenceRefs(sourceId){if(!ed||!Array.isArray(ed.d.evidence))return 0;const saved=ed.id&&ALL.find(person=>String(person.id)===String(ed.id)),known=new Set((saved?.evidence||[]).map(item=>String(item.id)));return ed.d.evidence.filter(item=>String(item.sourceId)===String(sourceId)&&!known.has(String(item.id))).length}
 function safeSourceHref(value){try{const url=new URL(String(value||''));return ['http:','https:'].includes(url.protocol)?url.href:''}catch(e){return ''}}
 function refreshEvidenceEditor(){if(ed)renderEvidenceEditor(ed.d)}
+function normalizedParentEntry(raw){
+  if(!raw||typeof raw!=='object')return {name:'',years:'',hometown:''};
+  return {
+    name:String(raw.name||'').trim(),
+    years:String(raw.years||'').trim(),
+    hometown:String(raw.hometown||'').trim()
+  };
+}
+function normalizedParents(person){
+  return {
+    father:normalizedParentEntry(person?.father),
+    mother:normalizedParentEntry(person?.mother)
+  };
+}
+function parentsEditor(person){
+  const {father,mother}=normalizedParents(person);
+  const card=(who,title,data)=>`<div class="parent-card-edit" data-parent-who="${who}">
+    <div class="parent-card-edit-title">${title}</div>
+    <div><label>Họ tên</label><input data-parent-field="name" value="${esc(data.name)}" placeholder="Ví dụ: Nguyễn Văn…"></div>
+    <div><label>Năm sinh / mất</label><input data-parent-field="years" value="${esc(data.years)}" placeholder="Ví dụ: 1920 – 1995"></div>
+    <div><label>Quê quán</label><input data-parent-field="hometown" value="${esc(data.hometown)}" placeholder="Ví dụ: Thừa Thiên Huế"></div>
+  </div>`;
+  return `<section class="parents-panel"><div class="monastic-event-head"><b>Thân Phụ &amp; Thân Mẫu</b></div><p class="note" style="margin-top:2px">Thông tin gia đình thế tục của cha và mẹ (tên, năm sinh/mất, quê quán).</p><div class="parents-grid">${card('father','Thân Phụ',father)}${card('mother','Thân Mẫu',mother)}</div></section>`;
+}
+function readParentsForm(){
+  const read=who=>{
+    const box=document.querySelector(`#pn [data-parent-who="${who}"]`);
+    if(!box)return undefined;
+    const val=field=>box.querySelector(`[data-parent-field="${field}"]`)?.value?.trim()||'';
+    const entry={name:val('name'),years:val('years'),hometown:val('hometown')};
+    return (entry.name||entry.years||entry.hometown)?entry:null;
+  };
+  return {father:read('father'),mother:read('mother')};
+}
+function panelParentsMarkup(person){
+  const {father,mother}=normalizedParents(person);
+  const hasFather=!!(father.name||father.years||father.hometown);
+  const hasMother=!!(mother.name||mother.years||mother.hometown);
+  if(!hasFather&&!hasMother)return '';
+  const card=(role,data)=>{
+    const meta=[data.years,data.hometown].filter(Boolean).join(' · ');
+    return `<article class="pn-parent-card"><span class="pn-parent-role">${role}</span><span class="pn-parent-name">${esc(data.name||'Chưa rõ tên')}</span>${meta?`<span class="pn-parent-meta">${esc(meta)}</span>`:''}</article>`;
+  };
+  const singleClass=(hasFather&&hasMother)?'':' is-single';
+  return `<div class="pn-rel-block"><div class="pn-rel-label"><span>Thân Phụ &amp; Thân Mẫu</span></div><div class="pn-parents-grid${singleClass}">${hasFather?card('Thân Phụ',father):''}${hasMother?card('Thân Mẫu',mother):''}</div></div>`;
+}
+const CONTRIB_TYPE_SUGGESTIONS=['Giảng dạy','Biên soạn / Dịch thuật','Xây dựng / Trùng tu','Hoằng pháp','Từ thiện / An sinh','Truyền giới / Giáo hóa','Tổ chức Đại giới đàn','Thành lập đạo tràng'];
+function normalizedContributions(person){
+  const list=Array.isArray(person?.contributions)?person.contributions:[];
+  return list.filter(x=>x&&typeof x==='object').map(x=>({
+    id:String(x.id||''),
+    type:String(x.type||'').trim(),
+    time:String(x.time||'').trim(),
+    title:String(x.title||'').trim(),
+    note:String(x.note||'').trim()
+  })).filter(x=>x.type||x.time||x.title||x.note);
+}
+function contribEventSummary(person){
+  return normalizedContributions(person).map(item=>{
+    const head=[item.type,item.time].filter(Boolean).join(' · ');
+    const body=[item.title,item.note].filter(Boolean).join(' — ');
+    return [head,body].filter(Boolean).join(': ');
+  }).filter(Boolean).join('\n');
+}
+function contribEventRow(item={},index=0){
+  return `<div class="contrib-event-entry" data-contrib-row data-contrib-id="${esc(item.id||'')}">
+    <div class="monastic-event-title"><b>Cống hiến ${index+1}</b><button type="button" class="dng" data-a="contribEventRemove">Xóa</button></div>
+    <div><label>Loại sự kiện / hạng mục</label><input data-contrib-field="type" list="contribTypeSuggestions" value="${esc(item.type||'')}" placeholder="Tự nhập loại sự kiện…"></div>
+    <div><label>Thời gian / Năm</label><input data-contrib-field="time" value="${esc(item.time||'')}" placeholder="Ví dụ: 1995 hoặc 1990–2005"></div>
+    <div class="wide"><label>Nội dung / Tên công trình, sự kiện</label><input data-contrib-field="title" value="${esc(item.title||'')}" placeholder="Ví dụ: Trùng tu chánh điện, dịch bộ kinh…"></div>
+    <div class="wide"><label>Địa điểm / Chi tiết bổ sung</label><textarea rows="2" data-contrib-field="note" placeholder="Địa điểm, vai trò hoặc ghi chú thêm…">${esc(item.note||'')}</textarea></div>
+  </div>`;
+}
+function contribEventEditor(person){
+  const items=normalizedContributions(person);
+  const existingTypes=new Set(CONTRIB_TYPE_SUGGESTIONS);
+  P.forEach(m=>normalizedContributions(m).forEach(c=>{if(c.type)existingTypes.add(c.type)}));
+  return `<section class="contrib-event-panel"><div class="monastic-event-head"><b>Cống hiến theo sự kiện &amp; hạng mục</b><button type="button" data-a="contribEventAdd">＋ Thêm cống hiến</button></div><p class="note" style="margin-top:2px">Thêm từng mốc hoặc hạng mục cống hiến cụ thể; có thể tự nhập bất kỳ loại sự kiện nào.</p><datalist id="contribTypeSuggestions">${[...existingTypes].map(t=>`<option value="${esc(t)}">`).join('')}</datalist><div id="contribEventList" class="monastic-event-list">${items.map((item,i)=>contribEventRow(item,i)).join('')||'<div class="monastic-event-empty">Chưa có hạng mục cống hiến. Bấm “＋ Thêm cống hiến” để bổ sung.</div>'}</div></section>`;
+}
+function readContribEventForm(){
+  return [...document.querySelectorAll('#pn [data-contrib-row]')].map(row=>{
+    const val=field=>row.querySelector(`[data-contrib-field="${field}"]`)?.value?.trim()||'';
+    return {
+      id:row.dataset.contribId||('ce-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)),
+      type:val('type'),
+      time:val('time'),
+      title:val('title'),
+      note:val('note')
+    };
+  }).filter(item=>item.type||item.time||item.title||item.note);
+}
+function panelContribEventsMarkup(person){
+  const items=normalizedContributions(person);
+  if(!items.length)return '';
+  return `<div class="pn-contrib-list">${items.map(item=>`<article class="pn-contrib-item">${(item.type||item.time)?`<div class="pn-contrib-head"><span class="pn-contrib-type">${esc(item.type||'Cống hiến')}</span>${item.time?`<span class="pn-contrib-time">${esc(item.time)}</span>`:''}</div>`:''}${item.title?`<div class="pn-contrib-title">${esc(item.title)}</div>`:''}${item.note?`<div class="pn-contrib-note">${esc(item.note)}</div>`:''}</article>`).join('')}</div>`;
+}
 function setPnEditTab(tab){
   const valid=['all','identity','chronology','lineage','records'];
   const next=valid.includes(tab)?tab:'all';
@@ -12233,7 +12373,7 @@ function form(){
       ${fi(F2.filter(([k])=>k!=='place'&&k!=='sect'),p)}
       <div id="chronologyEstimate" class="note">${esc(chronologySummary(p))}</div>
       <div id="pnFormLogicBanner" class="pn-logic-banner" role="status" hidden></div>
-      ${monasticEventEditor(p)}${templeStayEditor(p)}${hometownStayEditor(p)}${fi(F3,p)}
+      ${monasticEventEditor(p)}${templeStayEditor(p)}${hometownStayEditor(p)}${parentsEditor(p)}${fi(F3,p)}
     </section>
     <section class="pn-form-sec" data-edit-sec="lineage"${showSec('lineage')}>
       <div class="pn-form-sec-title"><span>3. Pháp mạch &amp; Quan hệ</span><span class="pn-form-sec-sub">Bổn sư &amp; song song</span></div>
@@ -12243,6 +12383,7 @@ function form(){
     <section class="pn-form-sec" data-edit-sec="records"${showSec('records')}>
       <div class="pn-form-sec-title"><span>4. Hành trạng, Tư liệu &amp; Kiểm chứng</span><span class="pn-form-sec-sub">Dẫn chứng &amp; ghi chú</span></div>
       <div class="ed ed-shared" id="memberRichEditor"><div class="tb">${TB}</div><div class="ed-shared-status"><span>Công cụ soạn thảo chung · đang chọn:</span><strong id="memberRichActiveLabel">Cống hiến</strong></div><div class="ed-shared-pane is-active-pane" data-ed-pane="ce"><div class="ed-shared-head"><label class="ed-shared-label" data-ed-label="ce">Cống hiến</label><button type="button" class="hv-pane-btn" data-a="openHanVietForTarget" data-hv-target="ce" title="Tra cứu &amp; chuyển đổi Hán Việt cho trường Cống hiến">漢 Hán Việt</button></div><div id="ce" class="nt rich-editor-content is-active-ed" contenteditable="true" data-ed-name="Cống hiến" data-ph="Gõ / để chọn kiểu khối hoặc nhập cống hiến, hành trạng…">${nhtml(p.contrib)}</div></div><div class="ed-shared-pane" data-ed-pane="ne"><div class="ed-shared-head"><label class="ed-shared-label" data-ed-label="ne">Ghi chú</label><button type="button" class="hv-pane-btn" data-a="openHanVietForTarget" data-hv-target="ne" title="Tra cứu &amp; chuyển đổi Hán Việt cho trường Ghi chú">漢 Hán Việt</button></div><div id="ne" class="nt rich-editor-content" contenteditable="true" data-ed-name="Ghi chú" data-ph="Gõ / để chọn kiểu khối: tiêu đề, danh sách, việc cần làm…">${nhtml(p.notes)}</div></div></div>
+      ${contribEventEditor(p)}
       <label>Nguồn cũ / chưa phân loại (giữ nguyên văn bản cũ)</label><input data-f="source" value="${esc(p.source)}"><p class="note">Trường nguồn tự do cũ được giữ nguyên. Để dẫn chứng cho từng dữ kiện, hãy dùng thư viện tư liệu bên dưới.</p>
       <div class="member-status-wrap" id="memberStatusWrap"><label for="memberStatusSelect">Độ tin cậy</label><select id="memberStatusSelect" data-f="status" class="${ed.statusWarned&&!ed.statusTouched?'is-status-remind':''}"><option value="ok">Đã có tư liệu</option><option value="legend" ${p.status==='legend'?'selected':''}>Theo truyền thuyết, chưa kiểm chứng</option></select><div id="statusRemindNote" class="status-remind-note" role="alert"${ed.statusWarned&&!ed.statusTouched?'':' hidden'}><span>Bạn chưa kiểm tra mục <b>Độ tin cậy</b>. Vui lòng chọn hoặc xác nhận lại trước khi lưu.</span><button type="button" class="status-remind-save" data-a="svForce">Giữ nguyên &amp; Lưu</button></div></div>
       <section class="evidence-editor" id="evidenceEditor"></section>
@@ -12982,6 +13123,9 @@ function personBiographyMarkdown(p,lookup,scopePeople,sourceIndex,evidenceOption
   const sub=[p.secular?`Thế danh: ${p.secular}`:'',roles.length?roles.join(' · '):'',dates].filter(Boolean).join(' · ');
   if(sub)lines.push(`*${sub}*`);
   const hasFormalRank=!!(p.rank&&p.rank!=='ts'&&rankTxt(p));
+  const {father:pFather,mother:pMother}=typeof normalizedParents==='function'?normalizedParents(p):{father:{},mother:{}};
+  const pFatherTxt=[pFather.name,pFather.years,pFather.hometown].filter(Boolean).join(' · ');
+  const pMotherTxt=[pMother.name,pMother.years,pMother.hometown].filter(Boolean).join(' · ');
   const fields=[
     ['Pháp tự / Pháp hiệu',p.hao],
     ['Giới tính',hasFormalRank?'':p.gender],
@@ -12990,6 +13134,8 @@ function personBiographyMarkdown(p,lookup,scopePeople,sourceIndex,evidenceOption
     ['Hạ lạp',estimatedHala(p)!==null?estimatedHala(p)+' Hạ lạp':''],
     ['Học vị',degTxt(p)],
     ['Tông phái / Trú xứ / Quốc gia',location],
+    ['Thân Phụ',pFatherTxt],
+    ['Thân Mẫu',pMotherTxt],
     ['Chức vụ',p.role],
     ['Sự kiện đời tu & nhiệm kỳ',monasticEventSummary(p,false)],
     ['Khai sơn / lập chùa',structuredDateText(p.founding,p.dateDetails?.founding)],
@@ -12998,7 +13144,8 @@ function personBiographyMarkdown(p,lookup,scopePeople,sourceIndex,evidenceOption
     ['Độ tin cậy tư liệu',p.status==='legend'?'Theo truyền thuyết, chưa kiểm chứng':p.status&&p.status!=='ok'?p.status:'Đã có tư liệu']
   ].filter(([,v])=>String(v||'').trim());
   if(fields.length)lines.push(fields.map(([k,v])=>`- **${k}:** ${v}`).join('\n'));
-  const contribMd=htmlToMarkdown(p.contrib||'');
+  const contribListTxt=typeof contribEventSummary==='function'?contribEventSummary(p):'';
+  const contribMd=[contribListTxt,htmlToMarkdown(p.contrib||'')].filter(Boolean).join('\n\n');
   if(contribMd)lines.push(`**Cống hiến:**\n\n${contribMd}`);
   const notesMd=htmlToMarkdown(p.notes||'');
   if(notesMd)lines.push(`**Ghi chú:**\n\n${notesMd}`);
@@ -13015,7 +13162,11 @@ function memberReportMarkdown(scope,evidenceOptions){
     const teacher=lookup.get(String(p.teacher||'')),roles=showRole?discipleRoleLabels(p):[];
     const nm=[rankPrefix(p)+(p.name||''),p.secular?`Thế danh: ${p.secular}`:'',roles.length?`(${roles.join(' · ')})`:'',p.status==='legend'?'Truyền thuyết / chưa kiểm chứng':''].filter(Boolean).join('\n');
     const relText=personDisplayRelations(p,scope.people,id=>lookup.get(String(id)),{excludePrimaryTreeYishi:true}).map(r=>`${r.type}: ${r.other?.name||''}`).filter(Boolean).join(' · ');
-    const noteBits=[monasticEventSummary(p,false)?`Đời tu: ${monasticEventSummary(p,false)}`:'',relText?`Quan hệ khác: ${relText}`:'',richPlain(p.contrib)?`Cống hiến: ${richPlain(p.contrib)}`:'',richPlain(p.notes)?`Ghi chú: ${richPlain(p.notes)}`:''].filter(Boolean).join('\n');
+    const {father:pFather,mother:pMother}=typeof normalizedParents==='function'?normalizedParents(p):{father:{},mother:{}};
+    const pFatherTxt=[pFather.name,pFather.years,pFather.hometown].filter(Boolean).join(' · ');
+    const pMotherTxt=[pMother.name,pMother.years,pMother.hometown].filter(Boolean).join(' · ');
+    const contribFull=[typeof contribEventSummary==='function'?contribEventSummary(p).replace(/\n+/g,'; '):'',richPlain(p.contrib)].filter(Boolean).join(' · ');
+    const noteBits=[pFatherTxt?`Thân Phụ: ${pFatherTxt}`:'',pMotherTxt?`Thân Mẫu: ${pMotherTxt}`:'',monasticEventSummary(p,false)?`Đời tu: ${monasticEventSummary(p,false)}`:'',relText?`Quan hệ khác: ${relText}`:'',contribFull?`Cống hiến: ${contribFull}`:'',richPlain(p.notes)?`Ghi chú: ${richPlain(p.notes)}`:''].filter(Boolean).join('\n');
     return [ordinal?String(ordinal):'—',nm,`Đời ${gen(p)+1}`,teacher?.name||(p.teacherStatus==='unknown'?'Chưa Rõ':p.teacherStatus==='other-line'?'Thuộc dòng khác':'—'),[structuredDateText(p.born,p.dateDetails?.born)||'?',structuredDateText(p.died,p.dateDetails?.died)||(p.born?'nay':'?')].join(' – '),degTxt(p)||'—',exportSectResidenceCountry(p)||'—',p.source||'—',noteBits||'—'];
   };
   branches.forEach((g,i)=>{
@@ -13056,7 +13207,7 @@ function lineageBookMarkdown(scope,evidenceOptions){
 }
 function printMemberReport(){
   const scope=getPrintScope();if(!scope)return;const evidenceOptions=getPrintEvidenceOptions(),line=LN.find(x=>x.id===cur),lookup=new Map(P.map(p=>[String(p.id),p])),sourceIndex=new Map((line?.sources||[]).map(source=>[String(source.id),source])),branches=exportBranchGroups(scope.people),plain=v=>String(v||'').includes('<')?new DOMParser().parseFromString(String(v),'text/html').body.textContent:String(v||'');
-  const renderRow=(p,ordinal,showRole=true)=>{const teacher=lookup.get(String(p.teacher||'')),evidence=evidenceOptions.placement==='member'?evidenceExportMarkup(p,sourceIndex,evidenceOptions.detail):'',relText=personDisplayRelations(p,scope.people,id=>lookup.get(String(id)),{excludePrimaryTreeYishi:true}).map(r=>`${r.type}: ${r.other?.name||''}`).filter(Boolean).join(' · '),extras=[monasticEventSummary(p,false)?`<b>Sự kiện đời tu / nhiệm kỳ:</b> ${formatDateCalSupHtml(monasticEventSummary(p,false))}`:'',relText?`<b>Quan hệ khác:</b> ${esc(relText)}`:'',p.contrib?`<b>Cống hiến:</b> ${esc(plain(p.contrib))}`:'',p.notes?`<b>Ghi chú:</b> ${esc(plain(p.notes))}`:'',evidence?`<b>Dẫn chứng theo trường:</b> ${evidence}`:''].filter(Boolean),hasExtras=extras.length>0,legacySource=p.source?`Nguồn cũ / chưa phân loại: ${plain(p.source)}`:'—';return `<tr><td class="student-order"${hasExtras?' rowspan="2"':''}>${ordinal||'—'}</td><td><b>${esc(rankPrefix(p)+(p.name||''))}</b><div class="muted">${esc([p.secular,p.status==='legend'?'Truyền thuyết / chưa kiểm chứng':''].filter(Boolean).join(' · '))}</div>${showRole?discipleRoleMarkup(p):''}</td><td class="generation">Đời ${gen(p)+1}</td><td>${esc(teacher?.name||(p.teacherStatus==='unknown'?'Chưa Rõ':p.teacherStatus==='other-line'?'Thuộc dòng khác':'—'))}</td><td>${formatDateCalSupHtml([structuredDateText(p.born,p.dateDetails?.born)||'?',structuredDateText(p.died,p.dateDetails?.died)||(p.born?'nay':'?')].join(' – ')||'')}</td><td>${esc(degTxt(p)||'—')}</td><td>${esc(exportSectResidenceCountry(p)||'—')}</td><td>${esc(legacySource)}</td></tr>${hasExtras?`<tr class="detail"><td colspan="7">${extras.join(' · ')}</td></tr>`:''}`};
+  const renderRow=(p,ordinal,showRole=true)=>{const teacher=lookup.get(String(p.teacher||'')),evidence=evidenceOptions.placement==='member'?evidenceExportMarkup(p,sourceIndex,evidenceOptions.detail):'',relText=personDisplayRelations(p,scope.people,id=>lookup.get(String(id)),{excludePrimaryTreeYishi:true}).map(r=>`${r.type}: ${r.other?.name||''}`).filter(Boolean).join(' · '),{father:pFather,mother:pMother}=typeof normalizedParents==='function'?normalizedParents(p):{father:{},mother:{}},pFatherTxt=[pFather.name,pFather.years,pFather.hometown].filter(Boolean).join(' · '),pMotherTxt=[pMother.name,pMother.years,pMother.hometown].filter(Boolean).join(' · '),contribFull=[typeof contribEventSummary==='function'?contribEventSummary(p).replace(/\n+/g,'; '):'',p.contrib?plain(p.contrib):''].filter(Boolean).join(' · '),extras=[pFatherTxt?`<b>Thân Phụ:</b> ${esc(pFatherTxt)}`:'',pMotherTxt?`<b>Thân Mẫu:</b> ${esc(pMotherTxt)}`:'',monasticEventSummary(p,false)?`<b>Sự kiện đời tu / nhiệm kỳ:</b> ${formatDateCalSupHtml(monasticEventSummary(p,false))}`:'',relText?`<b>Quan hệ khác:</b> ${esc(relText)}`:'',contribFull?`<b>Cống hiến:</b> ${esc(contribFull)}`:'',p.notes?`<b>Ghi chú:</b> ${esc(plain(p.notes))}`:'',evidence?`<b>Dẫn chứng theo trường:</b> ${evidence}`:''].filter(Boolean),hasExtras=extras.length>0,legacySource=p.source?`Nguồn cũ / chưa phân loại: ${plain(p.source)}`:'—';return `<tr><td class="student-order"${hasExtras?' rowspan="2"':''}>${ordinal||'—'}</td><td><b>${esc(rankPrefix(p)+(p.name||''))}</b><div class="muted">${esc([p.secular,p.status==='legend'?'Truyền thuyết / chưa kiểm chứng':''].filter(Boolean).join(' · '))}</div>${showRole?discipleRoleMarkup(p):''}</td><td class="generation">Đời ${gen(p)+1}</td><td>${esc(teacher?.name||(p.teacherStatus==='unknown'?'Chưa Rõ':p.teacherStatus==='other-line'?'Thuộc dòng khác':'—'))}</td><td>${formatDateCalSupHtml([structuredDateText(p.born,p.dateDetails?.born)||'?',structuredDateText(p.died,p.dateDetails?.died)||(p.born?'nay':'?')].join(' – ')||'')}</td><td>${esc(degTxt(p)||'—')}</td><td>${esc(exportSectResidenceCountry(p)||'—')}</td><td>${esc(legacySource)}</td></tr>${hasExtras?`<tr class="detail"><td colspan="7">${extras.join(' · ')}</td></tr>`:''}`};
   const rows=branches.map((g,i)=>{const heading=g.marked?`Nhánh khai sơn · ${g.root.name||''}`:g.isRoot?`Dòng chính · ${g.root.name||''}`:`Nhánh · ${g.root.name||''}`,groups=exportDiscipleGroups(g),memberRows=renderRow(g.root,0,false)+groups.map(group=>`<tr class="branch-subheading"><td colspan="8">${esc(group.label)} (${group.people.length} vị)</td></tr>${group.people.map((person,index)=>renderRow(person,index+1)).join('')}`).join('');return `<tr class="branch-heading"><td colspan="8">${i+1}. ${esc(heading)} · ${g.people.length} hồ sơ</td></tr>${memberRows}`}).join(''),evidenceIndex=evidenceOptions.placement==='index'?evidenceIndexMarkup(scope.people,sourceIndex,evidenceOptions.detail):'';
   const html=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(scope.title)}</title><style>@page{size:A4 landscape;margin:14mm}body{font:11pt Arial,sans-serif;color:#202727}.cal-sup{font-size:.5em;vertical-align:super;line-height:0;margin-left:0;letter-spacing:0}h1{text-align:center;font:700 20pt Georgia;margin:0 0 4mm}.meta{text-align:center;color:#555;margin:0 0 8mm}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #9aa39d;padding:5pt 6pt;text-align:left;vertical-align:top}th:first-child,td:first-child{padding-left:2pt;padding-right:2pt}.generation{white-space:nowrap;min-width:66px}th{background:#e8ece7}.muted{font-size:9pt;color:#666}.disciple-role{font-size:9pt;font-weight:400;color:#667276;margin-top:2pt}.detail td{background:#fafaf7;font-size:10pt}.detail b{font-weight:700}.evidence-export{margin-top:5pt;padding-left:9pt;border-left:2px solid #b8c5b8;font-size:9pt}.evidence-citation{margin:3pt 0;white-space:pre-wrap}.evidence-citation blockquote{margin:3pt 0 3pt 8pt;padding-left:7pt;border-left:2px solid #c7d0c7;color:#505a52}.evidence-citation a{color:#355d44;overflow-wrap:anywhere}.evidence-index{margin-top:24pt;break-before:page}.evidence-index h2{font:700 16pt Georgia;border-bottom:1px solid #9aa39d;padding-bottom:5pt}.evidence-index-columns{column-count:3;column-gap:15pt;column-rule:1px solid #c8d0c8}.evidence-index-person{display:inline-block;width:100%;margin:0 0 9pt;break-inside:avoid;vertical-align:top}.evidence-index-person h3{font-size:9pt;line-height:1.35;margin:2pt 0}.evidence-index-person h3 span{color:#526d58}.evidence-index .evidence-export{font-size:8pt}.student-order{text-align:center;font-weight:700;color:#536b57;white-space:nowrap}.branch-heading td{background:#dfe8df;font-size:12pt;font-weight:700;border-top:2px solid #697d6b;padding:8pt}.branch-subheading td{background:#f0f3ef;color:#45594b;font-size:10pt;font-weight:700;padding:6pt 8pt}thead{display:table-header-group}tr{break-inside:avoid}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><h1>${esc(line?.name||'Dòng truyền thừa')}</h1><p class="meta">${esc(scope.label)} · ${scope.people.length} hồ sơ · In ngày ${new Date().toLocaleDateString('vi-VN')}</p><table><colgroup><col style="width:6%"><col style="width:22%"><col style="width:8%"><col style="width:15%"><col style="width:10%"><col style="width:12%"><col style="width:17%"><col style="width:10%"></colgroup><thead><tr><th>STT đệ tử</th><th>Giới phẩm / Pháp danh / thế danh</th><th>Đời</th><th>Bổn sư</th><th>Sinh – viên tịch</th><th>Học vị</th><th>Tông phái/ Trú xứ / Quốc gia</th><th>Nguồn cũ / chưa phân loại</th></tr></thead><tbody>${rows}</tbody></table>${evidenceIndex}</body></html>`;openExportPreview(html,scopeFileName(scope,'html'),'Bảng kê tiểu sử / tư liệu',memberReportMarkdown(scope,evidenceOptions));toast('Bản xem trước đã sẵn sàng · thành viên được nhóm theo nhánh và đời')
 }
@@ -13072,7 +13223,7 @@ function exportLineageBook(){
   const branchIndex=branches.map((g,i)=>`<li><a href="#branch-${i+1}">${esc(g.root.name||'Nhánh chưa đặt tên')}</a> · ${g.people.length} vị</li>`).join('');
   const branchHtml=branches.map((g,i)=>{
     const root=g.root,heading=g.marked?`Nhánh khai sơn · ${root.name||''}`:g.isRoot?`Dòng chính · ${root.name||''}`:`Nhánh · ${root.name||''}`,groups=exportDiscipleGroups(g);
-    const renderPerson=(p,ordinal=0)=>{const teacher=byId.get(String(p.teacher||'')),dates=[structuredDateText(p.born,p.dateDetails?.born),structuredDateText(p.died,p.dateDetails?.died)].filter(Boolean).join(' – ')||'Chưa ghi';const location=exportSectResidenceCountry(p),relText=personDisplayRelations(p,people,id=>byId.get(String(id)),{excludePrimaryTreeYishi:true}).map(r=>`${r.type}: ${r.other?.name||''}`).filter(Boolean).join(' · ');const details=[['Pháp Tự - Pháp Hiệu',p.hao],['Bổn sư',teacher?.name||(p.teacherStatus==='unknown'?'Chưa Rõ':p.teacherStatus==='other-line'?'Thuộc dòng khác':'')],['Học vị',degTxt(p)],['Tông phái / Trú xứ / Quốc gia',location],['Chức vụ',p.role],['Sự kiện đời tu & nhiệm kỳ',monasticEventSummary(p,false),true],['Khai sơn / lập chùa',structuredDateText(p.founding,p.dateDetails?.founding),true],['Cống hiến',plain(p.contrib)],['Ghi chú',plain(p.notes)],['Nguồn cũ / chưa phân loại',p.source],['Độ tin cậy tư liệu',p.status==='legend'?'Theo truyền thuyết, chưa kiểm chứng':p.status&&p.status!=='ok'?p.status:''],['Quan hệ khác',relText]].filter(([,v])=>v),evidence=evidenceOptions.placement==='member'?evidenceExportMarkup(p,sourceIndex,evidenceOptions.detail):'';return `<article class="person" id="${anchor(p)}"><h3><span class="life">Đời ${life(p)}</span> ${ordinal?`${ordinal}. `:''}${esc(rankPrefix(p)+p.name)}</h3>${p.secular?`<p class="person-secular">${esc(p.secular)}</p>`:''}${String(p.id)===String(root.id)?'':discipleRoleMarkup(p)}<p class="dates">${formatDateCalSupHtml(dates)}</p>${details.map(([label,value,isDate])=>`<p><b>${esc(label)}:</b> ${isDate?formatDateCalSupHtml(value):esc(value)}</p>`).join('')}${evidence?`<div class="evidence-export"><b>Dẫn chứng theo trường:</b>${evidence}</div>`:''}</article>`};
+    const renderPerson=(p,ordinal=0)=>{const teacher=byId.get(String(p.teacher||'')),dates=[structuredDateText(p.born,p.dateDetails?.born),structuredDateText(p.died,p.dateDetails?.died)].filter(Boolean).join(' – ')||'Chưa ghi';const location=exportSectResidenceCountry(p),relText=personDisplayRelations(p,people,id=>byId.get(String(id)),{excludePrimaryTreeYishi:true}).map(r=>`${r.type}: ${r.other?.name||''}`).filter(Boolean).join(' · '),{father:pFather,mother:pMother}=typeof normalizedParents==='function'?normalizedParents(p):{father:{},mother:{}},pFatherTxt=[pFather.name,pFather.years,pFather.hometown].filter(Boolean).join(' · '),pMotherTxt=[pMother.name,pMother.years,pMother.hometown].filter(Boolean).join(' · '),contribFull=[typeof contribEventSummary==='function'?contribEventSummary(p).replace(/\n+/g,' · '):'',plain(p.contrib)].filter(Boolean).join(' · ');const details=[['Pháp Tự - Pháp Hiệu',p.hao],['Bổn sư',teacher?.name||(p.teacherStatus==='unknown'?'Chưa Rõ':p.teacherStatus==='other-line'?'Thuộc dòng khác':'')],['Học vị',degTxt(p)],['Tông phái / Trú xứ / Quốc gia',location],['Thân Phụ',pFatherTxt],['Thân Mẫu',pMotherTxt],['Chức vụ',p.role],['Sự kiện đời tu & nhiệm kỳ',monasticEventSummary(p,false),true],['Khai sơn / lập chùa',structuredDateText(p.founding,p.dateDetails?.founding),true],['Cống hiến',contribFull],['Ghi chú',plain(p.notes)],['Nguồn cũ / chưa phân loại',p.source],['Độ tin cậy tư liệu',p.status==='legend'?'Theo truyền thuyết, chưa kiểm chứng':p.status&&p.status!=='ok'?p.status:''],['Quan hệ khác',relText]].filter(([,v])=>v),evidence=evidenceOptions.placement==='member'?evidenceExportMarkup(p,sourceIndex,evidenceOptions.detail):'';return `<article class="person" id="${anchor(p)}"><h3><span class="life">Đời ${life(p)}</span> ${ordinal?`${ordinal}. `:''}${esc(rankPrefix(p)+p.name)}</h3>${p.secular?`<p class="person-secular">${esc(p.secular)}</p>`:''}${String(p.id)===String(root.id)?'':discipleRoleMarkup(p)}<p class="dates">${formatDateCalSupHtml(dates)}</p>${details.map(([label,value,isDate])=>`<p><b>${esc(label)}:</b> ${isDate?formatDateCalSupHtml(value):esc(value)}</p>`).join('')}${evidence?`<div class="evidence-export"><b>Dẫn chứng theo trường:</b>${evidence}</div>`:''}</article>`};
     const entries=renderPerson(root)+groups.map(group=>`<section class="disciple-group"><h3>${esc(group.label)} (${group.people.length} vị)</h3><div class="disciple-group-entries">${group.people.map((person,index)=>renderPerson(person,index+1)).join('')}</div></section>`).join('');
     return `<section class="branch" id="branch-${i+1}"><h2>${esc(heading)}</h2><p class="branch-meta">Vị gốc nhánh: ${esc(root.name||'') } · ${g.people.length} hồ sơ</p>${entries}</section>`
   }).join('');
@@ -13354,8 +13505,12 @@ function personCardData(person){
   const fullName=(rankPrefix(person)+(person.name||'Chưa rõ pháp danh')).trim();
   const initial=((person.name||'?').trim().split(/\s+/).pop()||'?')[0]||'?';
   const mainTemple=stays[0]?.temple||person.place||'';
+  const {father:pFather,mother:pMother}=typeof normalizedParents==='function'?normalizedParents(person):{father:{},mother:{}};
+  const fatherSummary=[pFather.name,pFather.years,pFather.hometown].filter(Boolean).join(' · ');
+  const motherSummary=[pMother.name,pMother.years,pMother.hometown].filter(Boolean).join(' · ');
   const notesPlain=personCardPlainText(person.notes);
-  const contribPlain=personCardPlainText(person.contrib);
+  const contribListPlain=typeof contribEventSummary==='function'?contribEventSummary(person).replace(/\n+/g,' · '):'';
+  const contribPlain=[contribListPlain,personCardPlainText(person.contrib)].filter(Boolean).join(' · ');
   const bioParts=[];
   if(contribPlain)bioParts.push(contribPlain);
   if(notesPlain&&notesPlain!==contribPlain){
@@ -13375,7 +13530,7 @@ function personCardData(person){
     gender:String(person.gender||'').trim(),rankFull,degreeFull,
     roleText:String(person.role||'').trim(),
     sect:String(person.sect||'').trim(),lifeDates,ageText,hala,
-    teacherText,hometown,mainTemple,stays,events,children,roles,
+    teacherText,hometown,fatherSummary,motherSummary,mainTemple,stays,events,children,roles,
     lead,successor,expansion,relList,contribPlain,
     skill:String(person.skill||'').trim(),
     founding:structuredDateText(person.founding,person.dateDetails?.founding),
@@ -13584,7 +13739,8 @@ function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=
   });
   const eventItems=d.events.slice(0,4).map(ev=>{
     const dt=monasticEventDate(ev);
-    return `<li><b>${esc(monasticEventLabel(ev))}</b>${dt?`: ${formatDateCalSupHtml(dt)}`:''}${ev.temple?` · ${esc(ev.temple)}`:''}</li>`;
+    const meta=[ev.temple?esc(ev.temple):'',ev.preceptor?`HT truyền giới: ${esc(ev.preceptor)}`:'',ev.ordainArena?`Tại Giới đàn: ${esc(ev.ordainArena)}`:''].filter(Boolean).join(' · ');
+    return `<li><b>${esc(monasticEventLabel(ev))}</b>${dt?`: ${formatDateCalSupHtml(dt)}`:''}${meta?` · ${meta}`:''}</li>`;
   });
   const relGroupsMap=new Map();
   d.relList.forEach(x=>{
@@ -13625,7 +13781,8 @@ function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=
       return true;
     }).slice(0,4).map(ev=>{
       const dt=monasticEventDate(ev);
-      return `<div class="pcard-ed-timeline-item"><b>${esc(monasticEventLabel(ev))}</b><span>${dt||ev.temple?[dt?formatDateCalSupHtml(dt):'',ev.temple?esc(ev.temple):''].filter(Boolean).join(' · '):'Đã ghi nhận'}</span></div>`;
+      const subParts=[dt?formatDateCalSupHtml(dt):'',ev.temple?esc(ev.temple):'',ev.preceptor?`HT truyền giới: ${esc(ev.preceptor)}`:'',ev.ordainArena?`Tại Giới đàn: ${esc(ev.ordainArena)}`:''].filter(Boolean);
+      return `<div class="pcard-ed-timeline-item"><b>${esc(monasticEventLabel(ev))}</b><span>${subParts.length?subParts.join(' · '):'Đã ghi nhận'}</span></div>`;
     });
     const edHeroSub=[d.hao?formatHaoSubtitle(d.hao):'',d.secular?`Thế danh: ${d.secular}`:'',rankDeg].filter(Boolean).join(' · ');
     const edDisciples=[];
@@ -13643,7 +13800,7 @@ function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=
       d.roles.length?{ico:'lineage',text:d.roles.join(' · ')}:null,
       {ico:'calendar',text:`Trích xuất ${new Date().toLocaleDateString('vi-VN')}`}
     ].filter(Boolean).slice(0,4);
-    const hasLeftNienDai=!!(d.lifeDates||d.ageText||teacherDisplay||d.hometown||d.founding);
+    const hasLeftNienDai=!!(d.lifeDates||d.ageText||teacherDisplay||d.hometown||d.fatherSummary||d.motherSummary||d.founding);
     const hasLeftStays=edStays.length>0;
     const hasLeftCol=hasLeftNienDai||hasLeftStays;
     const hasRightDharma=d.edBadges.length>0||edDisciples.length>0;
@@ -13684,6 +13841,8 @@ function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=
                 ${d.ageText?`<div><b>${d.deceased?'Thế thọ':'Tuổi'}:</b> ${esc(d.ageText)}</div>`:''}
                 ${teacherDisplay?`<div><b>Bổn sư:</b> ${esc(teacherDisplay)}</div>`:''}
                 ${d.hometown?`<div><b>Quê quán:</b> ${esc(d.hometown)}</div>`:''}
+                ${d.fatherSummary?`<div><b>Thân Phụ:</b> ${esc(d.fatherSummary)}</div>`:''}
+                ${d.motherSummary?`<div><b>Thân Mẫu:</b> ${esc(d.motherSummary)}</div>`:''}
                 ${d.founding?`<div><b>Khai sơn / lập chùa:</b> ${formatDateCalSupHtml(d.founding)}</div>`:''}
               </div>`:''}
               ${hasLeftStays?`<h3 class="pcard-ed-sec-title"${hasLeftNienDai?' style="margin-top:6px"':''}>Trú xứ &amp; Hành đạo</h3>
@@ -13711,6 +13870,8 @@ function buildPersonCardMarkup(d,styleKey='split',forExport=false,photoOverride=
     d.lifeDates?{ico:'calendar',lbl:d.deceased?'Sinh – Viên tịch':'Sinh',val:[d.lifeDates,d.ageText].filter(Boolean).join(' · '),isDate:true}:null,
     teacherDisplay?{ico:'teacher',lbl:'Bổn sư',val:teacherDisplay}:null,
     d.hometown?{ico:'pin',lbl:'Quê quán',val:d.hometown}:null,
+    d.fatherSummary?{ico:'teacher',lbl:'Thân Phụ',val:d.fatherSummary}:null,
+    d.motherSummary?{ico:'teacher',lbl:'Thân Mẫu',val:d.motherSummary}:null,
     d.sect?{ico:'temple',lbl:'Tông phái / Pháp phái',val:d.sect}:null
   ].filter(Boolean);
   if(!stayItems.length&&d.mainTemple){
@@ -14255,12 +14416,15 @@ function personCardMarkdown(d){
     ['Bổn sư',d.teacherText],
     ...[...d.relList.reduce((m,x)=>{const lbl=String(x.type||'Quan hệ khác').trim()||'Quan hệ khác';if(!m.has(lbl))m.set(lbl,[]);m.get(lbl).push(rankPrefix(x.other)+(x.other.name||''));return m},new Map()).entries()].map(([k,names])=>[k,names.join(', ')]),
     d.hometown?['Quê quán',d.hometown]:null,
+    d.fatherSummary?['Thân Phụ',d.fatherSummary]:null,
+    d.motherSummary?['Thân Mẫu',d.motherSummary]:null,
     d.stays.length?['Trú xứ & Nhiệm kỳ',d.stays.map(s=>`${s.temple}${s.role?' ('+s.role+')':''}${s.from||s.to?' · '+(s.from||'?')+' – '+(s.to||(!d.deceased?'nay':'?')):''}`).join('\n')]:null,
     d.events.length?['Mốc đời tu',d.events.map(ev=>monasticEventSummaryItem(ev,false,d.person)).join('\n')]:null,
     d.source?['Nguồn tư liệu',d.source]:null
   ].filter(Boolean);
   const parts=[`# ${d.fullName}`,`*${[d.lineName,`Đời thứ ${d.generation}`,d.statusLabel].filter(Boolean).join(' · ')}*`,mdTable(['Mục','Thông tin'],rows)];
-  const contribMd=htmlToMarkdown(d.person?.contrib||'');
+  const contribListMd=typeof contribEventSummary==='function'?contribEventSummary(d.person):'';
+  const contribMd=[contribListMd,htmlToMarkdown(d.person?.contrib||'')].filter(Boolean).join('\n\n');
   if(contribMd)parts.push(`## Cống hiến & Hành trạng\n\n${contribMd}`);
   const notesMd=htmlToMarkdown(d.person?.notes||'');
   if(notesMd)parts.push(`## Ghi chú\n\n${notesMd}`);
@@ -14343,6 +14507,8 @@ function personCardMarkdown(d){
       ['Bổn sư',d.teacherText],
       ...[...d.relList.reduce((m,x)=>{const lbl=String(x.type||'Quan hệ khác').trim()||'Quan hệ khác';if(!m.has(lbl))m.set(lbl,[]);m.get(lbl).push(rankPrefix(x.other)+(x.other.name||''));return m},new Map()).entries()].map(([k,names])=>[k,names.join(', ')]),
       d.hometown?['Quê quán',d.hometown]:null,
+      d.fatherSummary?['Thân Phụ',d.fatherSummary]:null,
+      d.motherSummary?['Thân Mẫu',d.motherSummary]:null,
       d.stays.length?['Trú xứ & Nhiệm kỳ',d.stays.map(s=>`${s.temple}${s.role?' ('+s.role+')':''}${s.from||s.to?' · '+(s.from||'?')+' – '+(s.to||(!d.deceased?'nay':'?')):''}`).join('; ')]:null,
       d.events.length?['Mốc đời tu',d.events.map(ev=>monasticEventSummaryItem(ev,false,d.person)).join('; ')]:null,
       d.contribPlain?['Cống hiến & Hành trạng',d.contribPlain]:null,
@@ -14474,7 +14640,7 @@ async function applyImport(text){
   try{await createRecoveryPoint('Trước khi thay thế toàn bộ dữ liệu')}catch(error){toast('Đã hủy nạp; dữ liệu chưa thay đổi vì chưa tạo được điểm khôi phục. '+(error.message||''),'err');return false}
   try{applyImportedData(data);toast('Đã nạp '+ALL.length+' vị · đã lưu điểm khôi phục trước khi thay thế');return true}catch(error){toast('Không thể áp dụng file dữ liệu: '+(error.message||''),'err');return false}
 }
-function commitEditedMemberSave(d,f){Object.assign(d,f);delete d.xg;delete d.tg;delete d.tp;delete d.abbotFrom;delete d.abbotTo;if(!d.teacherStatus)delete d.teacherStatus;if(!(d.links||[]).some(link=>link.t==='Y Chỉ Sư')){delete d.yishiPlacement;delete d.yishiPlacementTargetId}else if(d.yishiPlacement!=='yishi')delete d.yishiPlacementTargetId;delete d._srch;delete d._srt;d.photo=photo||d.photo;photo=null;const isNewMember=!ed.id;pushUndo();if(!ed.id){d.id=generateUniquePersonId([d]);P.push(d);ed.id=d.id}else{const i=P.findIndex(o=>o.id===ed.id);P[i]=d}sel=ed.id;ed=null;invalidateIndex();save();refreshDataIntegrityReport({prompt:false});const placeRef=resolvePlaceRef(d.place||(Array.isArray(d.templeStays)&&d.templeStays[0]?.temple)||'');recordRecentEdit({action:isNewMember?'create':'edit',kind:'member',verb:isNewMember?'Thêm':'Sửa',entityType:'member',entityId:d.id,entityName:d.name||'Thành viên',placeType:placeRef?.placeType||'',placeId:placeRef?.placeId||'',placeName:placeRef?.placeName||'',detail:'Đời '+(gen(d)+1)});draw();panel();open(sel);toast('Đã lưu');if(isNewMember)azTourHandleAppChange('member_saved')}
+function commitEditedMemberSave(d,f){Object.assign(d,f);delete d.xg;delete d.tg;delete d.tp;delete d.abbotFrom;delete d.abbotTo;if(!d.teacherStatus)delete d.teacherStatus;if(!d.father)delete d.father;if(!d.mother)delete d.mother;if(!Array.isArray(d.contributions)||!d.contributions.length)delete d.contributions;if(!(d.links||[]).some(link=>link.t==='Y Chỉ Sư')){delete d.yishiPlacement;delete d.yishiPlacementTargetId}else if(d.yishiPlacement!=='yishi')delete d.yishiPlacementTargetId;delete d._srch;delete d._srt;d.photo=photo||d.photo;photo=null;const isNewMember=!ed.id;pushUndo();if(!ed.id){d.id=generateUniquePersonId([d]);P.push(d);ed.id=d.id}else{const i=P.findIndex(o=>o.id===ed.id);P[i]=d}sel=ed.id;ed=null;invalidateIndex();save();refreshDataIntegrityReport({prompt:false});const placeRef=resolvePlaceRef(d.place||(Array.isArray(d.templeStays)&&d.templeStays[0]?.temple)||'');recordRecentEdit({action:isNewMember?'create':'edit',kind:'member',verb:isNewMember?'Thêm':'Sửa',entityType:'member',entityId:d.id,entityName:d.name||'Thành viên',placeType:placeRef?.placeType||'',placeId:placeRef?.placeId||'',placeName:placeRef?.placeName||'',detail:'Đời '+(gen(d)+1)});draw();panel();open(sel);toast('Đã lưu');if(isNewMember)azTourHandleAppChange('member_saved')}
 document.addEventListener('click',e=>{const choice=e.target.closest&&e.target.closest('[data-yishi-choice]');if(!choice)return;const value=choice.dataset.yishiChoice;if(value==='cancel'){pendingYishiSave=null;$('#yishiPlacementModal').classList.remove('open');return}const pending=pendingYishiSave;if(!pending)return;if(value==='yishi'){pending.f.yishiPlacement='yishi';pending.f.yishiPlacementTargetId=choice.dataset.yishiTarget||''}else{pending.f.yishiPlacement='teacher';delete pending.f.yishiPlacementTargetId}pendingYishiSave=null;$('#yishiPlacementModal').classList.remove('open');commitEditedMemberSave(pending.d,pending.f)});
 document.addEventListener('click',e=>{
 const peerLabel=e.target.closest('[data-peer-open]');if(peerLabel){delete peerFolds[peerLabel.dataset.peerOpen];savePeerFoldState();draw();toast('Đã hiện lại thành viên cùng đời');return}
@@ -14537,7 +14703,7 @@ else if(a==='pnFilterBranch'){if(!p)return;const bid=String(p.id);branchWindowId
 else if(a==='pnCopyBio'){if(!p)return;const txt=pnBioSummaryText(p);const fallback=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();toast(ok?'Đã sao chép tiểu sử':'Không thể tự động sao chép',ok?undefined:'err')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>toast('Đã sao chép tiểu sử'),fallback);else fallback()}
 else if(a==='pnViewTab'){pnSwitchViewTab(b.dataset.tab||'all')}
 else if(a==='pnEditTab'){setPnEditTab(b.dataset.tab||'all')}
-else if(a==='pnFillMissing'||a==='pnJumpEdit'){if(!p||!requireLineUnlocked())return;const targetTab=b.dataset.editTab||'all',focusField=b.dataset.focusField||'';ed={id:sel,tab:targetTab,dirty:false,statusTouched:false,statusWarned:false,d:JSON.parse(JSON.stringify(p))};photo=null;panel();if(focusField){const el=$(`#pn [data-f="${focusField}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true})}}}
+else if(a==='pnFillMissing'||a==='pnJumpEdit'){if(!p||!requireLineUnlocked())return;const targetTab=b.dataset.editTab||'all',focusField=b.dataset.focusField||'';ed={id:sel,tab:targetTab,dirty:false,statusTouched:false,statusWarned:false,d:JSON.parse(JSON.stringify(p))};photo=null;panel();if(focusField){const el=focusField==='father'?$('#pn [data-parent-who="father"] [data-parent-field="name"]'):focusField==='mother'?$('#pn [data-parent-who="mother"] [data-parent-field="name"]'):focusField==='contrib'?($('#pn [data-contrib-field="type"]')||$('#ce')):focusField==='monasticEvents'?$('#pn [data-event-field="type"]'):$(`#pn [data-f="${focusField}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true})}}}
 else if(a==='pnAssignRole'){if(!p||!requireLineUnlocked())return;const childId=$('#pnRoleChildSelect')?.value,kind=$('#pnRoleKindSelect')?.value,child=childId?by(childId):null;if(!child||child.teacher!==p.id)return;let changed=false,label='';if(kind==='lead'&&p.leadDisciple!==child.id){pushUndo();p.leadDisciple=child.id;changed=true;label='Đại đệ tử'}else if(kind==='successor'&&p.successorDisciple!==child.id){pushUndo();p.successorDisciple=child.id;changed=true;label='Đệ tử kế thế'}else if(kind==='expansion'){const ids=Array.isArray(p.dharmaExpansionDisciples)?p.dharmaExpansionDisciples:[];if(!ids.includes(child.id)){pushUndo();p.dharmaExpansionDisciples=[...ids,child.id];changed=true;label='Đệ tử mở rộng Pháp mạch'}}if(changed){invalidateIndex();save();recordRecentEdit({action:'edit',kind:'role',verb:'Gán',entityType:'member',entityId:child.id,entityName:child.name||'Thành viên',detail:label});draw();panel();toast('Đã thêm '+child.name+' · '+label)}else toast('Vị này đã được gán vai trò này')}
 else if(a==='infoClose')closeInfo()
 else if(a==='advanced')openAdvanced()
@@ -14799,20 +14965,22 @@ else if(a==='x'){if(ed)ed=null;else sel=null;photo=null;draw();panel();updateNav
 else if(a==='undo'){undo()}
 else if(a==='redo'){redo()}
 else if(a==='zf'){fitZoom()}
-else if(a==='rmphoto'){photo=null;if(ed)ed.d.photo=null;panel()}
+else if(a==='rmphoto'){photo=null;if(ed){Object.assign(ed.d,collect());ed.d.photo=null;markPnFormDirty()}panel()}
 else if(a==='del'){if(!p||!requireLineUnlocked())return;if(!delArm){delArm=true;b.textContent='Bấm lần nữa để xóa';setTimeout(()=>{delArm=false},3000);return}
 delArm=false;const delName=p.name||'Thành viên',delPlace=resolvePlaceRef(p.place||(Array.isArray(p.templeStays)&&p.templeStays[0]?.temple)||''),delGen=gen(p)+1;pushUndo();kids(p.id).forEach(k=>k.teacher=p.teacher||'');P.forEach(o=>o.links=(o.links||[]).filter(l=>l.to!==p.id));P=P.filter(o=>o.id!==p.id);sel=null;invalidateIndex();save();refreshDataIntegrityReport({prompt:false});recordRecentEdit({action:'delete',kind:'member',verb:'Xóa',entityType:'member',entityName:delName,placeType:delPlace?.placeType||'',placeId:delPlace?.placeId||'',placeName:delPlace?.placeName||'',detail:'Đời '+delGen});draw();panel();toast('Đã xóa')}
-else if(a==='monasticEventAdd'){const list=$('#monasticEventList');if(list){list.querySelector('.monastic-event-empty')?.remove();list.insertAdjacentHTML('beforeend',monasticEventRow({},list.querySelectorAll('[data-event-row]').length));const row=list.lastElementChild;syncEventExtras(row);row.querySelector('[data-event-field=type]')?.focus()}}
-else if(a==='monasticEventRemove'){const row=b.closest('[data-event-row]'),list=$('#monasticEventList');row?.remove();if(list){const rows=[...list.querySelectorAll('[data-event-row]')];if(!rows.length)list.innerHTML='<div class="monastic-event-empty">Chưa có sự kiện đời tu.</div>';rows.forEach((item,i)=>{const title=item.querySelector('.monastic-event-title b');if(title)title.textContent='Sự kiện '+(i+1)})}}
-else if(a==='templeStayAdd'){const list=$('#templeStayList');if(list){list.querySelector('.temple-stay-empty')?.remove();list.insertAdjacentHTML('beforeend',templeStayRow({},list.querySelectorAll('[data-stay-row]').length));list.lastElementChild?.querySelector('[data-stay-field=temple]')?.focus()}}
-else if(a==='templeStayRemove'){const row=b.closest('[data-stay-row]'),list=$('#templeStayList');row?.remove();if(list){const rows=[...list.querySelectorAll('[data-stay-row]')];if(!rows.length)list.innerHTML='<div class="temple-stay-empty">Chưa có nơi gắn bó nào. Bấm “Thêm nơi gắn bó” để thêm chùa.</div>';rows.forEach((item,i)=>{const title=item.querySelector('.temple-stay-title b');if(title)title.textContent='Nơi gắn bó '+(i+1)})}}
-else if(a==='templeRoleAdd'){const list=b.closest('[data-stay-row]')?.querySelector('[data-stay-role-list]');if(list){list.insertAdjacentHTML('beforeend',templeStayRoleRow({}));list.lastElementChild?.querySelector('[data-stay-field=role]')?.focus()}}
-else if(a==='templeRoleRemove'){const item=b.closest('[data-stay-role-row]'),place=item?.closest('[data-stay-row]'),roles=place?.querySelector('[data-stay-role-list]');item?.remove();if(roles&&!roles.querySelector('[data-stay-role-row]')){const list=$('#templeStayList');place.remove();if(list&&!list.querySelector('[data-stay-row]'))list.innerHTML='<div class="temple-stay-empty">Chưa có nơi gắn bó nào. Bấm “Thêm nơi gắn bó” để thêm chùa.</div>'}}
-else if(a==='hometownStayAdd'){const list=$('#hometownStayList');if(list){list.querySelector('.temple-stay-empty')?.remove();const activeHometown=primaryHometownStay(readHometownStayForm()),currentCountry=activeHometown?.country||ed?.d?.country||'',currentCountryInfo=(adminCountries||[]).find(country=>country.code===currentCountry),currentPath=activeHometown?.adminPath||ed?.d?.adminPath||[],defaults={country:currentCountry,countryName:activeHometown?.countryName||currentCountryInfo?.name||ed?.d?.countryName||canonicalCountryDisplay(currentCountry,currentCountry),adminPath:Array.isArray(currentPath)?currentPath:[]};list.insertAdjacentHTML('beforeend',hometownStayRow(defaults,list.querySelectorAll('[data-hometown-stay-row]').length));const row=list.lastElementChild;initHometownPlacePicker(row,defaults);row?.querySelector('[data-hometown-country-search]')?.focus()}}
-else if(a==='hometownQuickVn'){const row=b.closest('[data-hometown-stay-row]'),select=row?.querySelector('[data-hometown-country]');if(select){row.dataset.hometownCountry='vn';row.dataset.hometownCountryName='Việt Nam';if(select.value!=='vn'){if(![...select.options].some(o=>o.value==='vn'))select.insertAdjacentHTML('beforeend','<option value="vn">Việt Nam (Vietnam)</option>');select.value='vn';select.dispatchEvent(new Event('change',{bubbles:true}))}else syncHometownPlace(row);row?.querySelector('[data-hometown-admin-search]')?.focus()}}
-else if(a==='hometownStayRemove'){const row=b.closest('[data-hometown-stay-row]'),list=$('#hometownStayList');row?.remove();if(list){const rows=[...list.querySelectorAll('[data-hometown-stay-row]')];if(!rows.length)list.innerHTML='<div class="temple-stay-empty">Chưa có quê quán theo thời gian. Bấm “Thêm Quê quán” để bổ sung.</div>';rows.forEach((item,i)=>{const title=item.querySelector('.temple-stay-title b');if(title)title.textContent='Quê quán '+(i+1)})}}
-else if(a==='hometownAddressAdd'){const row=b.closest('[data-hometown-stay-row]'),list=row?.querySelector('.hometown-address-list');if(list){list.insertAdjacentHTML('beforeend',hometownAddressRow(''));list.lastElementChild?.querySelector('input')?.focus()}}
-else if(a==='hometownAddressRemove'){const item=b.closest('.hometown-address-item'),list=item?.parentElement;item?.remove();if(list&&!list.children.length)list.innerHTML=hometownAddressRow('')} 
+else if(a==='monasticEventAdd'){const list=$('#monasticEventList');if(list){list.querySelector('.monastic-event-empty')?.remove();list.insertAdjacentHTML('beforeend',monasticEventRow({},list.querySelectorAll('[data-event-row]').length));const row=list.lastElementChild;syncEventExtras(row);markPnFormDirty();row.querySelector('[data-event-field=type]')?.focus()}}
+else if(a==='monasticEventRemove'){const row=b.closest('[data-event-row]'),list=$('#monasticEventList');row?.remove();if(list){const rows=[...list.querySelectorAll('[data-event-row]')];if(!rows.length)list.innerHTML='<div class="monastic-event-empty">Chưa có sự kiện đời tu.</div>';rows.forEach((item,i)=>{const title=item.querySelector('.monastic-event-title b');if(title)title.textContent='Sự kiện '+(i+1)})}markPnFormDirty()}
+else if(a==='contribEventAdd'){const list=$('#contribEventList');if(list){list.querySelector('.monastic-event-empty')?.remove();list.insertAdjacentHTML('beforeend',contribEventRow({},list.querySelectorAll('[data-contrib-row]').length));markPnFormDirty();list.lastElementChild?.querySelector('[data-contrib-field=type]')?.focus()}}
+else if(a==='contribEventRemove'){const row=b.closest('[data-contrib-row]'),list=$('#contribEventList');row?.remove();if(list){const rows=[...list.querySelectorAll('[data-contrib-row]')];if(!rows.length)list.innerHTML='<div class="monastic-event-empty">Chưa có hạng mục cống hiến. Bấm “＋ Thêm cống hiến” để bổ sung.</div>';rows.forEach((item,i)=>{const title=item.querySelector('.monastic-event-title b');if(title)title.textContent='Cống hiến '+(i+1)})}markPnFormDirty()}
+else if(a==='templeStayAdd'){const list=$('#templeStayList');if(list){list.querySelector('.temple-stay-empty')?.remove();list.insertAdjacentHTML('beforeend',templeStayRow({},list.querySelectorAll('[data-stay-row]').length));markPnFormDirty();list.lastElementChild?.querySelector('[data-stay-field=temple]')?.focus()}}
+else if(a==='templeStayRemove'){const row=b.closest('[data-stay-row]'),list=$('#templeStayList');row?.remove();if(list){const rows=[...list.querySelectorAll('[data-stay-row]')];if(!rows.length)list.innerHTML='<div class="temple-stay-empty">Chưa có nơi gắn bó nào. Bấm “Thêm nơi gắn bó” để thêm chùa.</div>';rows.forEach((item,i)=>{const title=item.querySelector('.temple-stay-title b');if(title)title.textContent='Nơi gắn bó '+(i+1)})}markPnFormDirty()}
+else if(a==='templeRoleAdd'){const list=b.closest('[data-stay-row]')?.querySelector('[data-stay-role-list]');if(list){list.insertAdjacentHTML('beforeend',templeStayRoleRow({}));markPnFormDirty();list.lastElementChild?.querySelector('[data-stay-field=role]')?.focus()}}
+else if(a==='templeRoleRemove'){const item=b.closest('[data-stay-role-row]'),place=item?.closest('[data-stay-row]'),roles=place?.querySelector('[data-stay-role-list]');item?.remove();if(roles&&!roles.querySelector('[data-stay-role-row]')){const list=$('#templeStayList');place.remove();if(list&&!list.querySelector('[data-stay-row]'))list.innerHTML='<div class="temple-stay-empty">Chưa có nơi gắn bó nào. Bấm “Thêm nơi gắn bó” để thêm chùa.</div>'}markPnFormDirty()}
+else if(a==='hometownStayAdd'){const list=$('#hometownStayList');if(list){list.querySelector('.temple-stay-empty')?.remove();const activeHometown=primaryHometownStay(readHometownStayForm()),currentCountry=activeHometown?.country||ed?.d?.country||'',currentCountryInfo=(adminCountries||[]).find(country=>country.code===currentCountry),currentPath=activeHometown?.adminPath||ed?.d?.adminPath||[],defaults={country:currentCountry,countryName:activeHometown?.countryName||currentCountryInfo?.name||ed?.d?.countryName||canonicalCountryDisplay(currentCountry,currentCountry),adminPath:Array.isArray(currentPath)?currentPath:[]};list.insertAdjacentHTML('beforeend',hometownStayRow(defaults,list.querySelectorAll('[data-hometown-stay-row]').length));const row=list.lastElementChild;initHometownPlacePicker(row,defaults);markPnFormDirty();row?.querySelector('[data-hometown-country-search]')?.focus()}}
+else if(a==='hometownQuickVn'){const row=b.closest('[data-hometown-stay-row]'),select=row?.querySelector('[data-hometown-country]');if(select){row.dataset.hometownCountry='vn';row.dataset.hometownCountryName='Việt Nam';if(select.value!=='vn'){if(![...select.options].some(o=>o.value==='vn'))select.insertAdjacentHTML('beforeend','<option value="vn">Việt Nam (Vietnam)</option>');select.value='vn';select.dispatchEvent(new Event('change',{bubbles:true}))}else syncHometownPlace(row);markPnFormDirty();row?.querySelector('[data-hometown-admin-search]')?.focus()}}
+else if(a==='hometownStayRemove'){const row=b.closest('[data-hometown-stay-row]'),list=$('#hometownStayList');row?.remove();if(list){const rows=[...list.querySelectorAll('[data-hometown-stay-row]')];if(!rows.length)list.innerHTML='<div class="temple-stay-empty">Chưa có quê quán theo thời gian. Bấm “Thêm Quê quán” để bổ sung.</div>';rows.forEach((item,i)=>{const title=item.querySelector('.temple-stay-title b');if(title)title.textContent='Quê quán '+(i+1)})}markPnFormDirty()}
+else if(a==='hometownAddressAdd'){const row=b.closest('[data-hometown-stay-row]'),list=row?.querySelector('.hometown-address-list');if(list){list.insertAdjacentHTML('beforeend',hometownAddressRow(''));markPnFormDirty();list.lastElementChild?.querySelector('input')?.focus()}}
+else if(a==='hometownAddressRemove'){const item=b.closest('.hometown-address-item'),list=item?.parentElement;item?.remove();if(list&&!list.children.length)list.innerHTML=hometownAddressRow('');markPnFormDirty()}
 else if(a==='openTempleHub'){setVisualizationMode('temple')}
 else if(a==='templeAdd'){openTempleModal(null)}
 else if(a==='templeEdit'){openTempleModal(findTempleByIdOrName(b.dataset.id))}
@@ -14827,7 +14995,7 @@ else if(a==='viewTempleAbbots'){const t=b.dataset.id?findTempleByIdOrName(b.data
 else if(a==='printAbbotList'){printAbbotSuccession(b.dataset.id||selectedTempleId)}
 else if(a==='al'){$('#ls').insertAdjacentHTML('beforeend',lr({},new Set()))}
 else if(a==='rl'){b.parentElement.remove()}
-else if(a==='sv'||a==='svForce'){const forceStatus=a==='svForce';if(forceStatus&&ed){ed.statusTouched=true;ed.statusWarned=false}const d=ed.d,f={};document.querySelectorAll('[data-f]').forEach(i=>f[i.dataset.f]=i.value.trim());const hasTempleEditor=!!$('#templeStayList'),hasHometownEditor=!!$('#hometownStayList');f.dateDetails=readDateDetails();f.monasticEvents=readMonasticEventForm();f.templeStays=readTempleStayForm();f.place=hasTempleEditor?(f.templeStays[0]?.temple||''):String(d.place||'').trim();f.hometownStays=readHometownStayForm();const primaryHometown=primaryHometownStay(f.hometownStays);if(primaryHometown){f.country=primaryHometown.country||detectAdminCountryCode(primaryHometown.location||primaryHometown.detail,primaryHometown.adminPath,primaryHometown.countryName)||'';f.countryName=primaryHometown.countryName||canonicalCountryDisplay(f.country,f.country)||f.country||'';f.adminPath=Array.isArray(primaryHometown.adminPath)?primaryHometown.adminPath:[]}else if(hasHometownEditor){f.country='';f.countryName='';f.adminPath=[]}else{f.country=d.country||'';f.countryName=d.countryName||f.country;f.adminPath=Array.isArray(d.adminPath)?d.adminPath:[]}const curLine=LN.find(x=>x.id===cur);if(curLine&&Array.isArray(f.templeStays)){f.templeStays.forEach(s=>{if(s.temple)autoRegisterTemple(s.temple,curLine)})}if(f.place&&curLine){autoRegisterTemple(f.place,curLine)}const teacherChoice=f.teacher;if(teacherChoice==='__teacher_unknown'){f.teacher='';f.teacherStatus='unknown'}else if(teacherChoice==='__teacher_other_line'){f.teacher='';f.teacherStatus='other-line'}else{f.teacherStatus=''}f.contrib=contribVal();f.notes=noteVal();if(f.country){const c=(adminCountries||[]).find(x=>x.code===f.country);f.countryName=f.countryName||c?.name||d.countryName||f.country;if(!Array.isArray(f.adminPath)||!f.adminPath.length){const path=collectAdminPath();if(path!==null&&path.length)f.adminPath=path;else if(!hasHometownEditor)f.adminPath=Array.isArray(d.adminPath)?d.adminPath:[]}const last=[...(f.adminPath||[])].reverse().find(x=>x&&x.lat!==null&&x.lon!==null&&x.lat!==undefined&&x.lon!==undefined);if(last){f.lat=last.lat;f.lon=last.lon}else if(!(d.lat!==undefined&&d.lon!==undefined&&f.adminPath?.length&&d.adminPath?.length&&String(f.adminPath[f.adminPath.length-1]?.id||'')===String(d.adminPath[d.adminPath.length-1]?.id||''))){delete f.lat;delete f.lon}else{f.lat=d.lat;f.lon=d.lon}}else{f.countryName='';f.adminPath=[];delete f.lat;delete f.lon}
+else if(a==='sv'||a==='svForce'){const forceStatus=a==='svForce';if(forceStatus&&ed){ed.statusTouched=true;ed.statusWarned=false}const d=ed.d,f={};document.querySelectorAll('[data-f]').forEach(i=>f[i.dataset.f]=i.value.trim());const hasTempleEditor=!!$('#templeStayList'),hasHometownEditor=!!$('#hometownStayList');f.dateDetails=readDateDetails();f.monasticEvents=readMonasticEventForm();f.templeStays=readTempleStayForm();f.place=hasTempleEditor?(f.templeStays[0]?.temple||''):String(d.place||'').trim();f.hometownStays=readHometownStayForm();const parentsData=typeof readParentsForm==='function'?readParentsForm():{};if(parentsData.father!==undefined)f.father=parentsData.father;if(parentsData.mother!==undefined)f.mother=parentsData.mother;if($('#contribEventList'))f.contributions=readContribEventForm();const primaryHometown=primaryHometownStay(f.hometownStays);if(primaryHometown){f.country=primaryHometown.country||detectAdminCountryCode(primaryHometown.location||primaryHometown.detail,primaryHometown.adminPath,primaryHometown.countryName)||'';f.countryName=primaryHometown.countryName||canonicalCountryDisplay(f.country,f.country)||f.country||'';f.adminPath=Array.isArray(primaryHometown.adminPath)?primaryHometown.adminPath:[]}else if(hasHometownEditor){f.country='';f.countryName='';f.adminPath=[]}else{f.country=d.country||'';f.countryName=d.countryName||f.country;f.adminPath=Array.isArray(d.adminPath)?d.adminPath:[]}const curLine=LN.find(x=>x.id===cur);if(curLine&&Array.isArray(f.templeStays)){f.templeStays.forEach(s=>{if(s.temple)autoRegisterTemple(s.temple,curLine)})}if(f.place&&curLine){autoRegisterTemple(f.place,curLine)}const teacherChoice=f.teacher;if(teacherChoice==='__teacher_unknown'){f.teacher='';f.teacherStatus='unknown'}else if(teacherChoice==='__teacher_other_line'){f.teacher='';f.teacherStatus='other-line'}else{f.teacherStatus=''}f.contrib=contribVal();f.notes=noteVal();if(f.country){const c=(adminCountries||[]).find(x=>x.code===f.country);f.countryName=f.countryName||c?.name||d.countryName||f.country;if(!Array.isArray(f.adminPath)||!f.adminPath.length){const path=collectAdminPath();if(path!==null&&path.length)f.adminPath=path;else if(!hasHometownEditor)f.adminPath=Array.isArray(d.adminPath)?d.adminPath:[]}const last=[...(f.adminPath||[])].reverse().find(x=>x&&x.lat!==null&&x.lon!==null&&x.lat!==undefined&&x.lon!==undefined);if(last){f.lat=last.lat;f.lon=last.lon}else if(!(d.lat!==undefined&&d.lon!==undefined&&f.adminPath?.length&&f.adminPath?.length&&String(f.adminPath[f.adminPath.length-1]?.id||'')===String(d.adminPath[d.adminPath.length-1]?.id||''))){delete f.lat;delete f.lon}else{f.lat=d.lat;f.lon=d.lon}}else{f.countryName='';f.adminPath=[];delete f.lat;delete f.lon}
 const genText=String(f.generation||'').trim(),genMatch=genText.match(/^(?:đời\s*(?:thứ\s*)?)?(\d+)$/i),assignedGeneration=genMatch?Number(genMatch[1]):null;
 if(genText&&!genMatch){setPnEditTab('identity');$('[data-f=generation]')?.focus();toast('Đời phải có số thứ tự hợp lệ','err');return}
 if(assignedGeneration!==null&&assignedGeneration<1){setPnEditTab('identity');$('[data-f=generation]')?.focus();toast('Đời phải từ 1 trở lên','err');return}
@@ -14957,7 +15125,7 @@ document.addEventListener('change',async e=>{
   }catch(x){toast('Không đọc được ảnh','err')}
   e.target.value='';
 });
-function collect(){const f={};document.querySelectorAll('[data-f]').forEach(i=>f[i.dataset.f]=i.value);f.contrib=contribVal();f.notes=noteVal();f.links=[...document.querySelectorAll('.lrow')].map(r=>({t:r.querySelector('[data-lt]').value,to:r.querySelector('[data-lp]').value})).filter(l=>l.to);return f}
+function collect(){const f={};document.querySelectorAll('[data-f]').forEach(i=>f[i.dataset.f]=i.value);f.contrib=contribVal();f.notes=noteVal();f.links=[...document.querySelectorAll('.lrow')].map(r=>({t:r.querySelector('[data-lt]').value,to:r.querySelector('[data-lp]').value})).filter(l=>l.to);if(document.querySelector('#pn .date-meta[data-date-key]'))f.dateDetails=readDateDetails();if($('#monasticEventList'))f.monasticEvents=readMonasticEventForm();if($('#templeStayList'))f.templeStays=readTempleStayForm();if($('#hometownStayList'))f.hometownStays=readHometownStayForm();if($('#pn [data-parent-who]')){const pd=readParentsForm();if(pd.father!==undefined)f.father=pd.father;if(pd.mother!==undefined)f.mother=pd.mother}if($('#contribEventList'))f.contributions=readContribEventForm();return f}
 let si=0,searchTimer=null;
 $('#q').addEventListener('input',e=>{const v=e.target.value;syncSearchToggleState();clearTimeout(searchTimer);searchTimer=setTimeout(()=>{q=v;_queryCache=null;si=0;syncSearchToggleState();updateSearchHighlights()},120)});
 document.addEventListener('click',e=>{const close=e.target.closest('[data-search-close]');if(close){$('#searchResults').hidden=true;return}const profile=e.target.closest('[data-search-profile]');if(profile){e.preventDefault();e.stopPropagation();openSearchProfile(profile.dataset.searchProfile);return}const show=e.target.closest('[data-search-show]');if(show){e.preventDefault();e.stopPropagation();showSearchPerson(show.dataset.searchShow)}});
