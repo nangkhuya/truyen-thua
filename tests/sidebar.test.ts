@@ -15,8 +15,11 @@ function loadSidebarModules() {
   const filterStart = src.indexOf('function computeSidebarFilterMatches(');
   const filterEnd = src.indexOf('let _sbToolCache=null', filterStart);
 
+  const peekStart = src.indexOf('function shouldHoverPeekSidebarZone(');
+  const peekEnd = src.indexOf('function clearSidebarPeekTimers(', peekStart);
+
   assert.ok(
-    prefsStart >= 0 && prefsEnd > prefsStart && filterStart >= 0 && filterEnd > filterStart,
+    prefsStart >= 0 && prefsEnd > prefsStart && filterStart >= 0 && filterEnd > filterStart && peekStart >= 0 && peekEnd > peekStart,
     'Không tìm thấy khối hàm Sidebar trong #tt-main'
   );
 
@@ -42,7 +45,8 @@ function loadSidebarModules() {
   const code = [
     src.slice(prefsStart, prefsEnd),
     src.slice(filterStart, filterEnd),
-    'this.api = { SIDEBAR_PREFS_KEY, SB_TAB_SPEC, createDefaultSidebarTabsState, loadSidebarPrefs, saveSidebarPrefs, sidebarPrefs, sbTabsState, computeSidebarFilterMatches };'
+    src.slice(peekStart, peekEnd),
+    'this.api = { SIDEBAR_PREFS_KEY, SB_TAB_SPEC, createDefaultSidebarTabsState, loadSidebarPrefs, saveSidebarPrefs, sidebarPrefs, sbTabsState, computeSidebarFilterMatches, shouldHoverPeekSidebarZone, resolveBottomDockHoverTarget };'
   ].join('\n');
 
   vm.runInContext(code, ctx);
@@ -70,6 +74,31 @@ function loadSidebarModules() {
         items: Array<{ label?: string; title?: string; keywords?: string; searchNorm?: string }>,
         rawQuery: string
       ) => { active: boolean; terms: string[]; matchedIndexes: Set<number> };
+      shouldHoverPeekSidebarZone: (state: {
+        active: boolean;
+        isDesktop: boolean;
+        pinnedOpen: boolean;
+        suppressed: boolean;
+        inSidebar: boolean;
+        inToggle: boolean;
+        inEdgeZone: boolean;
+        dragging: boolean;
+        modalOpen: boolean;
+      }) => 'show' | 'keep' | 'hide';
+      resolveBottomDockHoverTarget: (state: {
+        active: boolean;
+        bottomOpen: boolean;
+        advOpen: boolean;
+        bottomSuppressed: boolean;
+        advSuppressed: boolean;
+        onBToggle: boolean;
+        onAToggle: boolean;
+        inBBar: boolean;
+        inABar: boolean;
+        inBottomProximity: boolean;
+        currentPeek: 'none' | 'bottom' | 'adv';
+        preferSide: 'bottom' | 'adv';
+      }) => 'none' | 'bottom' | 'adv';
     }
   };
 }
@@ -243,6 +272,78 @@ function runTests(): void {
       );
     }
     assert.match(src, /function openReminders\(tab='annual'\)\{return openAnniversaries\(tab==='milestone'\?'milestone':'annual'\)\}/);
+  });
+
+  test('8. Hover auto-reveal / auto-hide kiểu Cốc Cốc cho Sidebar trái và 2 thanh lọc đáy', () => {
+    // CSS lớp phủ & không làm giật layout canvas
+    assert.equal(html.includes('.tree-left-sidebar.is-hover-peek'), true);
+    assert.equal(html.includes('.tree-left-sidebar.is-hover-peek.is-peek-visible'), true);
+    assert.equal(html.includes('.tree-bottom-dock.is-peek-overlay'), true);
+
+    const metricsStart = src.indexOf('function syncTreeBottomBarMetrics(');
+    const metricsEnd = src.indexOf('function setTreeSidebarOpen(', metricsStart);
+    const metricsSlice = src.slice(metricsStart, metricsEnd);
+    assert.equal(metricsSlice.includes("!dock.classList.contains('is-peek-overlay')"), true);
+    assert.equal(metricsSlice.includes("!sb.classList.contains('is-hover-peek')"), true);
+
+    // Sidebar trái: hiện khi rê mép trái hoặc nút toggle ở desktop lúc chưa ghim
+    const baseSb = {
+      active: true,
+      isDesktop: true,
+      pinnedOpen: false,
+      suppressed: false,
+      inSidebar: false,
+      inToggle: false,
+      inEdgeZone: false,
+      dragging: false,
+      modalOpen: false
+    };
+    assert.equal(api.shouldHoverPeekSidebarZone({ ...baseSb, inEdgeZone: true }), 'show');
+    assert.equal(api.shouldHoverPeekSidebarZone({ ...baseSb, inToggle: true }), 'show');
+    assert.equal(api.shouldHoverPeekSidebarZone({ ...baseSb, inSidebar: true }), 'keep');
+    assert.equal(api.shouldHoverPeekSidebarZone({ ...baseSb, inEdgeZone: true, suppressed: true }), 'hide');
+    assert.equal(api.shouldHoverPeekSidebarZone({ ...baseSb, inEdgeZone: true, isDesktop: false }), 'hide');
+    assert.equal(api.shouldHoverPeekSidebarZone({ ...baseSb, inEdgeZone: true, pinnedOpen: true }), 'hide');
+    assert.equal(api.shouldHoverPeekSidebarZone({ ...baseSb, inEdgeZone: true, dragging: true }), 'hide');
+    assert.equal(api.shouldHoverPeekSidebarZone({ ...baseSb, inEdgeZone: true, modalOpen: true }), 'hide');
+
+    // Thanh lọc đáy (Bộ lọc & Lọc nâng cao)
+    const baseDock = {
+      active: true,
+      bottomOpen: false,
+      advOpen: false,
+      bottomSuppressed: false,
+      advSuppressed: false,
+      onBToggle: false,
+      onAToggle: false,
+      inBBar: false,
+      inABar: false,
+      inBottomProximity: false,
+      currentPeek: 'none' as const,
+      preferSide: 'bottom' as const
+    };
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onBToggle: true }), 'bottom');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onAToggle: true }), 'adv');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, onBToggle: true, bottomSuppressed: true }), 'none');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, inBBar: true, currentPeek: 'bottom' }), 'bottom');
+    assert.equal(api.resolveBottomDockHoverTarget({ ...baseDock, inABar: true, currentPeek: 'adv' }), 'adv');
+    assert.equal(
+      api.resolveBottomDockHoverTarget({ ...baseDock, inBottomProximity: true, preferSide: 'adv' }),
+      'adv'
+    );
+    assert.equal(
+      api.resolveBottomDockHoverTarget({
+        ...baseDock,
+        bottomOpen: true,
+        inBottomProximity: true,
+        preferSide: 'bottom'
+      }),
+      'adv'
+    );
+    assert.equal(
+      api.resolveBottomDockHoverTarget({ ...baseDock, bottomOpen: true, advOpen: true, onBToggle: true }),
+      'none'
+    );
   });
 
   console.log(`\nTất cả ${passed} test Sidebar đều ĐẠT.`);
