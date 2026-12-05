@@ -134,6 +134,12 @@ function runTests(): void {
     assert.match(src, /function setAppTheme[^\n]*homeDraw\(\)/);
     assert.doesNotMatch(src, /class="card-created-at"[^>]*>🕒/);
     assert.doesNotMatch(html, /body\.(old|mint|clean)-mode \.line-lock-badge,/);
+    const ovStart = src.indexOf('function renderHomeOverviewCard(');
+    const ovEnd = src.indexOf('function renderHomeResumeCard(', ovStart);
+    const ovSlice = src.slice(ovStart, ovEnd);
+    assert.equal(ovSlice.includes('data-a="newl"'), false);
+    assert.equal(ovSlice.includes('data-a="importLine"'), false);
+    assert.equal(ovSlice.includes('data-a="bk"'), true);
   });
 
   const norm = <T>(v: T): T => JSON.parse(JSON.stringify(v));
