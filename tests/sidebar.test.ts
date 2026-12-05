@@ -399,11 +399,18 @@ function runTests(): void {
     const sbHtml = html.slice(sbStart, sbEnd);
 
     // 1. Nút Lưu chỉ có icon (không có nhãn chữ) và chứa Tải file -> Drive theo đúng thứ tự
-    const saveWrapStart = sbHtml.indexOf('id="sidebarSaveWrap"');
-    const zoomWrapStart = sbHtml.indexOf('id="sidebarZoomWrap"');
-    assert.ok(saveWrapStart >= 0 && zoomWrapStart > saveWrapStart, 'Thứ tự Lưu trước Zoom trong .header-canvas-tools');
+    const toolsBarStart = sbHtml.indexOf('<div class="header-canvas-tools">');
+    const navGroupsStart = sbHtml.indexOf('<nav class="tool-groups sb-groups');
+    assert.ok(toolsBarStart >= 0 && navGroupsStart > toolsBarStart, 'Thiếu .header-canvas-tools trước danh sách nhóm công cụ');
+    const toolsBarSlice = sbHtml.slice(toolsBarStart, navGroupsStart);
 
-    const saveSlice = sbHtml.slice(saveWrapStart, zoomWrapStart);
+    const saveWrapStart = toolsBarSlice.indexOf('id="sidebarSaveWrap"');
+    const zoomWrapStart = toolsBarSlice.indexOf('id="sidebarZoomWrap"');
+    const searchBoxStart = toolsBarSlice.indexOf('<div class="sb-tool-search">');
+    assert.ok(saveWrapStart >= 0 && zoomWrapStart > saveWrapStart, 'Thứ tự Lưu trước Zoom trong .header-canvas-tools');
+    assert.ok(searchBoxStart > zoomWrapStart, 'Thanh tìm kiếm .sb-tool-search phải nằm cùng hàng và ở cuối (bên phải) sau Lưu và Zoom');
+
+    const saveSlice = toolsBarSlice.slice(saveWrapStart, zoomWrapStart);
     const saveBtnStart = saveSlice.indexOf('<button type="button" id="sidebarSaveBtn"');
     const saveBtnEnd = saveSlice.indexOf('</button>', saveBtnStart);
     const saveBtnMarkup = saveSlice.slice(saveBtnStart, saveBtnEnd);
@@ -418,8 +425,8 @@ function runTests(): void {
     assert.match(saveMenuSlice.slice(dlIdx, driveIdx), /<svg[\s\S]*Tải file/);
     assert.match(saveMenuSlice.slice(driveIdx), /<svg[\s\S]*Drive/);
 
-    // 2. Nút Zoom chỉ có icon và vòng tròn chứa đủ Fit, +, %, −
-    const zoomSlice = sbHtml.slice(zoomWrapStart, sbHtml.indexOf('<div class="sb-tool-search">'));
+    // 2. Nút Zoom chỉ có icon và vòng tròn chứa đủ Fit, +, %, −; thanh tìm kiếm ở cuối hàng
+    const zoomSlice = toolsBarSlice.slice(zoomWrapStart, searchBoxStart);
     const zoomBtnStart = zoomSlice.indexOf('<button type="button" id="sidebarZoomBtn"');
     const zoomBtnMarkup = zoomSlice.slice(zoomBtnStart, zoomSlice.indexOf('</button>', zoomBtnStart));
     assert.equal(zoomBtnMarkup.includes('<svg'), true);
@@ -432,8 +439,13 @@ function runTests(): void {
       assert.equal(zoomMenuSlice.includes(token), true, `Thiếu điều khiển vòng tròn zoom: ${token}`);
     }
 
-    // 3. CSS vòng tròn & syncTreeToolsVisibility không kéo #headerGDriveBtn ra ngoài #sidebarSaveMenu
+    const searchSlice = toolsBarSlice.slice(searchBoxStart);
+    assert.equal(searchSlice.includes('id="sbToolFilter"'), true);
+    assert.equal(searchSlice.includes('id="sbToolFilterClear"'), true);
+
+    // 3. CSS vòng tròn, hàng công cụ flex + syncTreeToolsVisibility không kéo #headerGDriveBtn ra ngoài #sidebarSaveMenu
     assert.equal(html.includes('.sb-zoom-radial.is-open button.sb-zoom-orbit'), true);
+    assert.equal(html.includes('.tree-left-sidebar .sb-tool-search{position:relative;flex:1 1 0;min-width:0'), true);
     assert.equal(html.includes('border-radius:50%'), true);
     const syncStart = src.indexOf('function syncTreeToolsVisibility(');
     const syncEnd = src.indexOf('function isTreeChromeActive(', syncStart);
