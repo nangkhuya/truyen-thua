@@ -1220,6 +1220,7 @@ body:not(.home) .hm,body:not(.home) #hm{display:none}
 #hm{flex:1;display:flex;flex-direction:column;overflow:auto;padding:clamp(14px,2.2vh,22px) clamp(12px,2.6vw,26px)}
 .hm-stage{width:min(1340px,100%);margin:0 auto;display:flex;flex-direction:column;gap:18px;padding-bottom:12px}
 .hm-hero-grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.hm-hero-grid.is-single{grid-template-columns:minmax(0,1fr)}
 .hm-overview-card{background:#1b2023;color:#f4f6f4;border:1px solid #2b3337;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;justify-content:space-between;box-shadow:0 12px 28px rgba(17,22,25,.12)}
 .hm-overview-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
 .hm-overview-top>div{min-width:0;max-width:100%}
@@ -1290,12 +1291,12 @@ body.old-mode .hm-note-line{color:var(--gold)}
 .hm-row-arrow{flex:none;color:var(--mute);font-size:15px;line-height:1}
 .hm-empty-block{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;padding:6px 2px;color:var(--mute);font-size:12.5px;line-height:1.5}
 .hm-lineages-sec{display:flex;flex-direction:column;min-width:0}
-.hm-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
-.hm-head-copy{min-width:0;flex:1 1 220px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.hm-title{display:inline-flex;align-items:center;gap:8px;font-size:21px;font-weight:700}
+.hm-head{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.hm-head-copy{min-width:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hm-title{display:inline-flex;align-items:center;gap:8px;font-size:21px;font-weight:700;line-height:1.25}
 .hm-title-emblem{color:var(--gold);flex:none;opacity:.86}
 .hm-line-count{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.hm-head-tools{display:inline-flex;align-items:center;gap:8px;flex:wrap;max-width:100%}
+.hm-head-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;max-width:100%}
 .hm-line-filter-wrap{position:relative;display:inline-flex;align-items:center;width:clamp(155px,18vw,220px)}
 #hm input.hm-line-filter{width:100%;height:34px;margin:0;padding:0 28px 0 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--ink)}
 #hm input.hm-line-filter::-webkit-search-cancel-button{display:none}
@@ -1404,7 +1405,6 @@ body.clean-mode button.hm-att-tab,body.old-mode button.hm-att-tab,body.mint-mode
   .hm-upcoming-when{grid-column:1 / -1}
   .hm-health-row{flex-direction:column;align-items:stretch}
   .hm-health-btn{width:100%;height:34px}
-  .hm-head-tools{width:100%;justify-content:space-between}
   .hm-line-filter-wrap{flex:1 1 140px;width:auto}
 }
 @media(max-width:380px){
@@ -1462,7 +1462,7 @@ body.clean-mode button.hm-att-tab,body.old-mode button.hm-att-tab,body.mint-mode
   .about-foot-actions button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.home-about-btn{transition:none}}
-.hm-carousel-nav{display:inline-flex;align-items:center;gap:6px;flex:none}
+.hm-carousel-nav{display:inline-flex;align-items:center;gap:6px;flex:none;margin-left:auto}
 .hm-carousel-nav[hidden]{display:none!important}
 .hm-nav-btn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:19px;line-height:1;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .hm-nav-btn:hover:not(:disabled){border-color:var(--moss);background:var(--soft)}
@@ -20248,13 +20248,17 @@ function renderHomeOverviewCard(model){
   return `<section class="hm-overview-card" id="hmOverviewCard" aria-label="Tổng quan không gian làm việc"><div class="hm-overview-top"><div><h2 class="serif hm-overview-title">Tổng quan truyền thừa</h2><div class="hm-overview-date"><div class="hm-overview-date-wrap"><div class="hm-overview-date-main"><span class="hm-overview-date-solar">${esc(model.todaySolarLabel)}</span><span class="hm-overview-date-lunar">${esc(model.todayLunarLabel)}</span></div></div><div class="hm-overview-date-canchi">${esc(model.todayCanChiLabel)}</div></div></div>${progHtml}</div><div class="hm-stat-grid"><button type="button" class="hm-stat-cell" data-a="homeStatLines" title="Đi tới danh sách dòng truyền thừa"><div class="hm-stat-val">${t.lines}</div><div class="hm-stat-label">Dòng truyền thừa</div><div class="hm-stat-sub">${esc(subLines)}</div></button><button type="button" class="hm-stat-cell" data-a="homeStatPeople" title="Đi tới các dòng truyền thừa"><div class="hm-stat-val">${t.people}</div><div class="hm-stat-label">Hồ sơ thành viên</div><div class="hm-stat-sub">${esc(subPeople)}</div></button><button type="button" class="hm-stat-cell" data-a="homeStatPlaces" title="${model.firstUnlockedLineId?'Mở danh mục Chùa':'Xem danh sách chùa'}"><div class="hm-stat-val">${t.places}</div><div class="hm-stat-label">Chùa · Tịnh thất</div><div class="hm-stat-sub">${model.recentNotesTotal?model.recentNotesTotal+' ghi chú':'Dòng đang mở'}</div></button><button type="button" class="hm-stat-cell" data-a="homeStatUpcoming" title="Xem sự kiện sắp tới"><div class="hm-stat-val" id="hmStatUpcomingVal">${up.rangeTotal}</div><div class="hm-stat-label" id="hmStatUpcomingLabel">Sắp tới (${up.rangeDays} ngày)</div><div class="hm-stat-sub" id="hmStatUpcomingSub">${esc(up.breakdownText)}</div></button></div><div class="hm-overview-actions"><div class="hm-overview-actions-group"><button type="button" class="hm-overview-btn-sec" data-a="bk" title="Nhập / Sao lưu dữ liệu JSON" aria-label="Nhập / Sao lưu JSON">${jsonIcon}<span>Sao lưu JSON</span></button>${model.cloudReady?`<button type="button" class="hm-overview-btn-sec" data-a="openGDriveBackup" title="Đồng bộ Google Drive">${driveIcon}<span>Drive</span></button>`:''}</div></div></section>`;
 }
 function renderHomeResumeCard(model){
-  const rowsHtml=model.recentItems.length
-    ?`<div class="hm-resume-list">${model.recentItems.map(item=>{
-        const metaParts=[item.lineName,item.detail,item.placeName,item.ageText].filter(Boolean);
-        return `<button type="button" class="hm-resume-row" data-a="homeResume" data-line-id="${esc(item.lineId)}" data-entity-type="${esc(item.entityType)}" data-entity-id="${esc(item.entityId)}" data-entity-name="${esc(item.entityName)}"><span class="hm-resume-main"><span class="hm-resume-line1"><span class="hm-resume-verb">${esc(item.verb)}</span><span class="hm-resume-name">${esc(item.entityName)}</span></span><span class="hm-resume-meta">${esc(metaParts.join(' · '))}</span></span><span class="hm-row-arrow" aria-hidden="true">›</span></button>`;
-      }).join('')}</div>`
-    :`<div class="hm-empty-block"><div>Chưa có chỉnh sửa gần đây ở các dòng đang mở. Mở một dòng truyền thừa để bắt đầu biên tập hoặc khôi phục từ tệp sao lưu.</div><button type="button" class="hm-health-btn" data-a="bk">Khôi phục / Nhập JSON</button></div>`;
-  return `<section class="hm-resume-card" id="hmResumeCard" aria-label="Tiếp tục gần đây"><div class="hm-pane-head"><h3 class="serif hm-pane-title">Tiếp tục gần đây</h3><span class="hm-pane-sub">${model.recentItems.length?`${model.recentItems.length} mục mới nhất`:'Chưa có thao tác'}</span></div>${rowsHtml}</section>`;
+  const items=Array.isArray(model?.recentItems)?model.recentItems:[];
+  if(!items.length)return '';
+  const rowsHtml=`<div class="hm-resume-list">${items.map(item=>{
+    const metaParts=[item.lineName,item.detail,item.placeName,item.ageText].filter(Boolean);
+    return `<button type="button" class="hm-resume-row" data-a="homeResume" data-line-id="${esc(item.lineId)}" data-entity-type="${esc(item.entityType)}" data-entity-id="${esc(item.entityId)}" data-entity-name="${esc(item.entityName)}"><span class="hm-resume-main"><span class="hm-resume-line1"><span class="hm-resume-verb">${esc(item.verb)}</span><span class="hm-resume-name">${esc(item.entityName)}</span></span><span class="hm-resume-meta">${esc(metaParts.join(' · '))}</span></span><span class="hm-row-arrow" aria-hidden="true">›</span></button>`;
+  }).join('')}</div>`;
+  return `<section class="hm-resume-card" id="hmResumeCard" aria-label="Tiếp tục gần đây"><div class="hm-pane-head"><h3 class="serif hm-pane-title">Tiếp tục gần đây</h3><span class="hm-pane-sub">${items.length} mục mới nhất</span></div>${rowsHtml}</section>`;
+}
+function renderHomeHeroGridHtml(model){
+  const resumeHtml=renderHomeResumeCard(model);
+  return `<div class="hm-hero-grid${resumeHtml?'':' is-single'}" id="hmHeroGrid">${renderHomeOverviewCard(model)}${resumeHtml}</div>`;
 }
 function renderHomeRecentNotesPane(model){
   const items=Array.isArray(model.recentNotes)?model.recentNotes:[];
@@ -20305,8 +20309,12 @@ function refreshHomeDashboardPanels(){
   const prevKey=_homeDashCache.key;
   const model=getHomeDashboardModel();
   if(prevKey&&prevKey===_homeDashCache.key){updateHomeUpcomingInPlace();return}
-  const ov=$('#hmOverviewCard');if(ov)ov.outerHTML=renderHomeOverviewCard(model);
-  const res=$('#hmResumeCard');if(res)res.outerHTML=renderHomeResumeCard(model);
+  const hero=$('#hmHeroGrid');
+  if(hero){hero.outerHTML=renderHomeHeroGridHtml(model)}
+  else{
+    const ov=$('#hmOverviewCard');if(ov)ov.outerHTML=renderHomeOverviewCard(model);
+    const res=$('#hmResumeCard');if(res)res.outerHTML=renderHomeResumeCard(model);
+  }
   const att=$('#hmAttentionSec');if(att)att.outerHTML=renderHomeAttentionSection(model);
 }
 function applyHomeLineFilter(rawValue,syncInput=true){
@@ -20360,7 +20368,8 @@ function renderHomeLineagesSectionHtml(model,colorSig){
   const sortOptions=[['recent','Gần đây'],['members','Số thành viên'],['name','Tên A–Z'],['health','Cần rà soát']].map(([k,lbl])=>`<option value="${k}"${homeLineSort===k?' selected':''}>${lbl}</option>`).join('');
   const layoutSeg=showTools?`<div class="hm-seg" role="group" aria-label="Chế độ hiển thị dòng truyền thừa"><button type="button" class="${!isGrid?'is-active':''}" aria-pressed="${!isGrid}" data-a="homeLineLayout" data-layout="carousel">Băng chuyền</button><button type="button" class="${isGrid?'is-active':''}" aria-pressed="${isGrid}" data-a="homeLineLayout" data-layout="grid">Lưới</button></div>`:'';
   const navBtns=`<div class="hm-carousel-nav" aria-label="Điều hướng băng chuyền dòng truyền thừa" ${isGrid?'hidden':''}><button type="button" class="hm-nav-btn" data-hm-nav="-1" aria-label="Cuộn sang trái" title="Sang trái">‹</button><button type="button" class="hm-nav-btn" data-hm-nav="1" aria-label="Cuộn sang phải" title="Sang phải">›</button></div>`;
-  return `<section class="hm-lineages-sec" id="hmLineagesSec" aria-label="Các dòng truyền thừa"><div class="hm-head"><div class="hm-head-copy"><span class="serif hm-title"><span class="hm-title-emblem" aria-hidden="true">${personCardMotif('lotus-bud-crest').replace('<svg ','<svg width="22" height="15" ')}</span><span>Các dòng truyền thừa</span></span><span class="hm-line-count" id="hmLineCount">${LN.length} dòng</span></div><div class="hm-head-tools">${showTools?`<div class="hm-line-filter-wrap"><input type="search" id="hmLineSearch" class="hm-line-filter" value="${esc(homeLineFilter)}" placeholder="Lọc dòng…" aria-label="Lọc nhanh dòng truyền thừa"><button type="button" id="hmLineFilterClear" class="hm-line-filter-clear" data-a="homeClearFilter" aria-label="Xóa từ khóa lọc" ${homeLineFilter?'':'hidden'}>×</button></div><select id="hmLineSort" class="hm-line-sort" aria-label="Sắp xếp dòng truyền thừa">${sortOptions}</select>${layoutSeg}`:''}${navBtns}</div></div><div class="hm-carousel-wrap"><div class="${trackCls}" id="hmCarousel" role="region" aria-label="Danh sách các dòng truyền thừa"><div class="card card-new" aria-label="Tạo mới hoặc tải lên dòng truyền thừa"><span class="card-new-motif" aria-hidden="true">${personCardMotif('lotus-watermark')}</span><p class="card-new-hint">Tạo dòng truyền thừa mới<br>tại đây</p><div class="card-new-actions"><button type="button" class="card-new-btn" data-a="newl" title="Tạo mới" aria-label="Tạo mới">+ Tạo mới</button><button type="button" class="card-new-btn card-new-btn-sec" data-a="importLine" title="Upload JSON" aria-label="Upload JSON"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload JSON</span></button></div></div>${cardsHtml}</div><div class="hm-filter-empty" id="hmFilterEmpty" hidden><span>Không có dòng truyền thừa nào khớp từ khóa lọc.</span><button type="button" class="hm-health-btn" data-a="homeClearFilter">Hiện tất cả</button></div></div></section>`;
+  const toolsHtml=(showTools||!isGrid)?`<div class="hm-head-tools">${showTools?`<div class="hm-line-filter-wrap"><input type="search" id="hmLineSearch" class="hm-line-filter" value="${esc(homeLineFilter)}" placeholder="Lọc dòng…" aria-label="Lọc nhanh dòng truyền thừa"><button type="button" id="hmLineFilterClear" class="hm-line-filter-clear" data-a="homeClearFilter" aria-label="Xóa từ khóa lọc" ${homeLineFilter?'':'hidden'}>×</button></div><select id="hmLineSort" class="hm-line-sort" aria-label="Sắp xếp dòng truyền thừa">${sortOptions}</select>${layoutSeg}`:''}${navBtns}</div>`:'';
+  return `<section class="hm-lineages-sec" id="hmLineagesSec" aria-label="Các dòng truyền thừa"><div class="hm-head"><div class="hm-head-copy"><span class="serif hm-title"><span class="hm-title-emblem" aria-hidden="true">${personCardMotif('lotus-bud-crest').replace('<svg ','<svg width="22" height="15" ')}</span><span>Các dòng truyền thừa</span></span><span class="hm-line-count" id="hmLineCount">${LN.length} dòng</span></div>${toolsHtml}</div><div class="hm-carousel-wrap"><div class="${trackCls}" id="hmCarousel" role="region" aria-label="Danh sách các dòng truyền thừa"><div class="card card-new" aria-label="Tạo mới hoặc tải lên dòng truyền thừa"><span class="card-new-motif" aria-hidden="true">${personCardMotif('lotus-watermark')}</span><p class="card-new-hint">Tạo dòng truyền thừa mới<br>tại đây</p><div class="card-new-actions"><button type="button" class="card-new-btn" data-a="newl" title="Tạo mới" aria-label="Tạo mới">+ Tạo mới</button><button type="button" class="card-new-btn card-new-btn-sec" data-a="importLine" title="Upload JSON" aria-label="Upload JSON"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Upload JSON</span></button></div></div>${cardsHtml}</div><div class="hm-filter-empty" id="hmFilterEmpty" hidden><span>Không có dòng truyền thừa nào khớp từ khóa lọc.</span><button type="button" class="hm-health-btn" data-a="homeClearFilter">Hiện tất cả</button></div></div></section>`;
 }
 function rerenderHomeLineagesSection(){
   const sec=$('#hmLineagesSec');
@@ -20378,7 +20387,7 @@ function closeAboutMeModal(restoreFocus=true){const modal=$('#aboutm');if(!modal
 function homeDraw(){
   const prevTrack=$('#hmCarousel'),prevLeft=prevTrack?prevTrack.scrollLeft:0;
   const model=getHomeDashboardModel(),colorSig=homeThemeColorSig();
-  $('#hm').innerHTML=`<div class="hm-stage">${renderHomeLineagesSectionHtml(model,colorSig)}<div class="hm-hero-grid">${renderHomeOverviewCard(model)}${renderHomeResumeCard(model)}</div>${renderHomeAttentionSection(model)}</div>`;
+  $('#hm').innerHTML=`<div class="hm-stage">${renderHomeLineagesSectionHtml(model,colorSig)}${renderHomeHeroGridHtml(model)}${renderHomeAttentionSection(model)}</div>`;
   const nextTrack=$('#hmCarousel');if(nextTrack&&prevLeft>0&&homeLineLayout!=='grid')nextTrack.scrollLeft=prevLeft;
   if(homeLineFilter)applyHomeLineFilter(homeLineFilter,false);
   bindHomeCarousel();

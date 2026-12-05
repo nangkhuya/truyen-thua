@@ -279,12 +279,64 @@ function runTests(): void {
     assert.ok(drawStart >= 0 && drawEnd > drawStart);
     const drawSlice = src.slice(drawStart, drawEnd);
     assert.equal(
-      drawSlice.includes('<div class="hm-stage">${renderHomeLineagesSectionHtml(model,colorSig)}<div class="hm-hero-grid">${renderHomeOverviewCard(model)}${renderHomeResumeCard(model)}</div>${renderHomeAttentionSection(model)}</div>'),
+      drawSlice.includes('<div class="hm-stage">${renderHomeLineagesSectionHtml(model,colorSig)}${renderHomeHeroGridHtml(model)}${renderHomeAttentionSection(model)}</div>'),
       true
     );
     assert.equal(src.includes('renderHomeGlobalSearchBar'), false);
     assert.equal(src.includes('searchHomeGlobal'), false);
     assert.equal(src.includes('globalSearchItems'), false);
+  });
+
+  test('7. Header Các dòng truyền thừa tách 2 dòng và ẩn ô Tiếp tục gần đây khi trống', () => {
+    assert.match(html, /\.hm-head\{display:flex;flex-direction:column;align-items:stretch;gap:10px\}/);
+    assert.match(html, /\.hm-head-tools\{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;max-width:100%\}/);
+    assert.match(html, /\.hm-carousel-nav\{display:inline-flex;align-items:center;gap:6px;flex:none;margin-left:auto\}/);
+    assert.match(html, /\.hm-hero-grid\.is-single\{grid-template-columns:minmax\(0,1fr\)\}/);
+
+    const resumeStart = src.indexOf('function renderHomeResumeCard(');
+    const notesStart = src.indexOf('function renderHomeRecentNotesPane(', resumeStart);
+    assert.ok(resumeStart >= 0 && notesStart > resumeStart);
+    const resumeCtx = vm.createContext({
+      esc: (v: unknown) => String(v ?? ''),
+      renderHomeOverviewCard: () => '<section id="hmOverviewCard"></section>'
+    });
+    vm.runInContext(
+      src.slice(resumeStart, notesStart) +
+        '\nthis.resApi = { renderHomeResumeCard, renderHomeHeroGridHtml };',
+      resumeCtx
+    );
+    const resApi = resumeCtx.resApi as {
+      renderHomeResumeCard: (m: { recentItems: Array<Record<string, unknown>> }) => string;
+      renderHomeHeroGridHtml: (m: { recentItems: Array<Record<string, unknown>> }) => string;
+    };
+
+    assert.equal(resApi.renderHomeResumeCard({ recentItems: [] }), '');
+    const singleHero = resApi.renderHomeHeroGridHtml({ recentItems: [] });
+    assert.equal(singleHero.includes('class="hm-hero-grid is-single"'), true);
+    assert.equal(singleHero.includes('hmResumeCard'), false);
+
+    const filledModel = {
+      recentItems: [
+        {
+          lineId: 'l1',
+          lineName: 'Tổ đình Bảo Quốc',
+          verb: 'Sửa',
+          entityType: 'person',
+          entityId: 'p1',
+          entityName: 'HT. Thích Trừng Giác',
+          detail: 'Đời 42',
+          placeName: 'Chùa Linh Phong',
+          ageText: '5 phút trước'
+        }
+      ]
+    };
+    const resumeHtml = resApi.renderHomeResumeCard(filledModel);
+    assert.equal(resumeHtml.includes('id="hmResumeCard"'), true);
+    assert.equal(resumeHtml.includes('HT. Thích Trừng Giác'), true);
+    const doubleHero = resApi.renderHomeHeroGridHtml(filledModel);
+    assert.equal(doubleHero.includes('class="hm-hero-grid"'), true);
+    assert.equal(doubleHero.includes('is-single'), false);
+    assert.equal(doubleHero.includes('id="hmResumeCard"'), true);
   });
 
   console.log(`\nTất cả ${passed} test Home Dashboard đều ĐẠT.`);
