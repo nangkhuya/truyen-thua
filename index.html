@@ -164,9 +164,10 @@ aside#pn .pn-rel-type{font-size:11px;color:var(--mute);font-weight:500}
 aside#pn .pn-disciple-item{display:inline-flex;align-items:center;gap:5px;max-width:100%}
 aside#pn .pn-disciple-item .dc{display:inline-flex;align-items:center;gap:5px;margin:0;border-radius:6px;padding:4px 9px;font-size:12.5px;line-height:1.35;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
 aside#pn .pn-grip{font-size:11px;color:var(--mute);letter-spacing:-1px;opacity:.7;user-select:none}
-aside#pn .pn-role-tag{font-size:10.5px;font-weight:700;padding:0 4px;border-radius:4px;background:color-mix(in srgb,var(--gold) 20%,var(--card));color:var(--ink)}
-aside#pn .pn-role-tag.is-succ{background:color-mix(in srgb,var(--moss) 20%,var(--card));color:var(--moss)}
-aside#pn .pn-role-tag.is-exp{background:color-mix(in srgb,#3977a8 18%,var(--card));color:#3977a8}
+aside#pn .pn-role-tag{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;flex:none;border-radius:50%;font-size:10.5px;font-weight:800;line-height:1;background:#FDE047;color:#422006;border:1.5px solid var(--card);box-shadow:0 0 0 1px color-mix(in srgb,#713F12 28%,transparent)}
+aside#pn .pn-role-tag.is-succ{background:#6EE7B7;color:#064E3B;box-shadow:0 0 0 1px color-mix(in srgb,#064E3B 26%,transparent)}
+aside#pn .pn-role-tag.is-exp{background:#7DD3FC;color:#0C4A6E;box-shadow:0 0 0 1px color-mix(in srgb,#0C4A6E 26%,transparent)}
+aside#pn .pn-role-tag .role-slot-icon{width:13px;height:13px;color:currentColor;stroke-width:1.85}
 aside#pn .pn-quick-role{width:22px;height:24px;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--mute);font-size:11px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 aside#pn .pn-quick-role:hover{border-color:var(--moss);color:var(--ink);background:var(--soft)}
 aside#pn .pn-role-picker{display:inline-flex;align-items:center;gap:4px;margin-top:6px;width:100%}
@@ -226,7 +227,7 @@ aside#pn .pn-form-footer-hint{font-size:11px;color:var(--mute);white-space:nowra
 label{display:block;font-size:12px;color:var(--mute);margin:10px 0 3px}
 .ph{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--soft);display:flex;align-items:center;justify-content:center;font:700 30px "Noto Serif",serif;color:var(--moss)}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:1px 9px;margin:0 4px 4px 0;font-size:12px;cursor:pointer;background:var(--bg)}
-.dc{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.dc.drg{cursor:grabbing;border-color:var(--gold);box-shadow:0 2px 8px #0004}.lead-slot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:38px;margin:5px 0 8px;padding:7px 9px;border:1px dashed var(--gold);border-radius:8px;background:color-mix(in srgb,var(--gold) 5%,var(--card));color:var(--ink)}.lead-slot.drag-over{border-style:solid;border-width:2px;background:color-mix(in srgb,var(--gold) 16%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 20%,transparent)}.lead-slot-label{display:inline-flex;align-items:center;gap:6px;font-weight:600}.role-slot-icon{width:18px;height:18px;flex:none;color:var(--moss);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.lead-slot[data-slot-kind="expansion"] .role-slot-icon{color:#3977a8}.lead-slot button{padding:2px 8px;font-size:12px}.lead-badge,.role-badge{pointer-events:none}.lead-badge circle{fill:var(--gold);stroke:var(--card);stroke-width:2}.lead-badge text{fill:#fff;font:700 10px system-ui,sans-serif;text-anchor:middle}.role-badge circle{stroke:var(--card);stroke-width:2}.role-badge[data-kind="successor"] circle{fill:var(--moss)}.role-badge[data-kind="expansion"] circle{fill:#3977a8}.role-badge .role-icon{color:#fff;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dc{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.dc.drg{cursor:grabbing;border-color:var(--gold);box-shadow:0 2px 8px #0004}.lead-slot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:38px;margin:5px 0 8px;padding:7px 9px;border:1px dashed var(--gold);border-radius:8px;background:color-mix(in srgb,var(--gold) 5%,var(--card));color:var(--ink)}.lead-slot[data-slot-kind="lead"]{border-color:color-mix(in srgb,#CA8A04 72%,var(--line));background:color-mix(in srgb,#FDE047 11%,var(--card))}.lead-slot[data-slot-kind="successor"]{border-color:color-mix(in srgb,#059669 65%,var(--line));background:color-mix(in srgb,#6EE7B7 11%,var(--card))}.lead-slot[data-slot-kind="expansion"]{border-color:color-mix(in srgb,#0284C7 65%,var(--line));background:color-mix(in srgb,#7DD3FC 11%,var(--card))}.lead-slot.drag-over{border-style:solid;border-width:2px;background:color-mix(in srgb,var(--gold) 16%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 20%,transparent)}.lead-slot-label{display:inline-flex;align-items:center;gap:6px;font-weight:600}.role-slot-icon{width:14px;height:14px;flex:none;color:currentColor;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.role-slot-badge{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--card);font-size:10.5px;font-weight:800;line-height:1}.role-slot-badge.is-lead{background:#FDE047;color:#422006;box-shadow:0 0 0 1px color-mix(in srgb,#713F12 28%,transparent)}.role-slot-badge.is-succ{background:#6EE7B7;color:#064E3B;box-shadow:0 0 0 1px color-mix(in srgb,#064E3B 26%,transparent)}.role-slot-badge.is-exp{background:#7DD3FC;color:#0C4A6E;box-shadow:0 0 0 1px color-mix(in srgb,#0C4A6E 26%,transparent)}.lead-slot button{padding:2px 8px;font-size:12px}.lead-badge,.role-badge{pointer-events:none}.lead-badge circle{fill:#FDE047;stroke:var(--card);stroke-width:2.1}.lead-badge text{fill:#422006;font:800 10.5px "Be Vietnam Pro",system-ui,sans-serif;text-anchor:middle}.role-badge circle{stroke:var(--card);stroke-width:2.1}.role-badge[data-kind="successor"] circle{fill:#6EE7B7}.role-badge[data-kind="successor"] .role-icon{color:#064E3B;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.role-badge[data-kind="expansion"] circle{fill:#7DD3FC}.role-badge[data-kind="expansion"] .role-icon{color:#0C4A6E;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .lrow{display:flex;gap:6px;margin-bottom:6px}
 .node rect{fill:var(--card);stroke:var(--moss);stroke-width:1.3;transition:stroke-color .16s ease,fill .16s ease}
@@ -609,7 +610,7 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 .node.route rect{stroke:var(--gold);stroke-width:3;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--gold) 60%,transparent))}.edge.route{stroke:var(--gold)!important;stroke-width:3.5;stroke-dasharray:none}.edge.route.yishi-edge{stroke-dasharray:4 4}
 .node.dim{opacity:.22}.node.search-dim:not(.sel):not(.hit){opacity:.24}.sibling-group.search-dim{opacity:.24}.sibling-group.hit rect{stroke:var(--gold);stroke-width:2.6;stroke-dasharray:none;fill:color-mix(in srgb,var(--gold) 18%,var(--card));filter:drop-shadow(0 0 5px color-mix(in srgb,var(--gold) 55%,transparent))}.tg.is-folded.has-search-hit circle{stroke:var(--gold);stroke-width:2;fill:color-mix(in srgb,var(--gold) 22%,var(--card))}.tg.is-folded.has-search-hit text{fill:var(--gold);font-weight:700}.node.near:not(.sel) rect{stroke:var(--gold);stroke-width:2.4}.edge.relation-focus{stroke:var(--gold)!important;stroke-width:3.2;stroke-dasharray:none}.edge.relation-focus.yishi-edge{stroke-dasharray:4 4}.xl.relation-focus{stroke:var(--gold)!important;stroke-width:3;stroke-dasharray:none;filter:drop-shadow(0 0 2px color-mix(in srgb,var(--gold) 65%,transparent))}.edge.search-match,.xl.search-match{stroke:var(--gold)!important;stroke-width:2.8;opacity:1}.edge.dim,.xl.dim,.rel-label.dim{opacity:.12}.edge.search-dim,.xl.search-dim,.rel-label.search-dim{opacity:.14}
 #navMap{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px));z-index:6;width:196px;padding:8px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);border-radius:9px;box-shadow:0 4px 16px #0003;backdrop-filter:blur(8px);user-select:none}#navMapContents[hidden]{display:none!important}.nav-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.nav-actions{display:flex;gap:3px}.nav-actions button{min-width:24px;padding:0 5px;color:var(--mute);font-size:12px}
-#treeLegend[hidden],#legendRestore[hidden],#miniMapRestore[hidden]{display:none!important}.tree-legend{position:fixed;left:calc(14px + var(--tree-left-sidebar-w,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px));z-index:7;width:min(280px,calc(100vw - 28px - var(--tree-left-sidebar-w,0px)));max-height:min(52vh,calc(100vh - 130px - var(--tree-bottom-bar-h,0px)),440px);overflow:auto;padding:9px;background:color-mix(in srgb,var(--card) 96%,transparent);border:1px solid var(--line);border-radius:9px;box-shadow:0 4px 16px #0003;backdrop-filter:blur(8px);user-select:none}.tree-legend-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.tree-legend-head>div{display:flex;gap:4px}.tree-legend-head button{min-width:28px;padding:1px 7px;color:var(--mute)}.tree-legend-items{display:grid;gap:6px;margin-top:8px}#treeLegendItems[hidden]{display:none!important}.tree-legend-colors{display:grid;gap:5px;padding-bottom:7px;margin-bottom:2px;border-bottom:1px dashed color-mix(in srgb,var(--line) 85%,transparent)}.tree-legend-colors[hidden]{display:none!important}.tree-legend-section-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}.tree-legend-edit-btn{padding:1px 7px;font-size:10.5px;font-weight:600;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.tree-legend-edit-btn:hover{border-color:var(--moss);color:var(--moss)}.tree-legend-swatch-row{display:flex;flex-wrap:wrap;gap:4px}.tree-legend-swatch-btn{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2.5px 7px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:6px;background:color-mix(in srgb,var(--bg) 45%,var(--card));color:var(--ink);font-size:11px;line-height:1.25;cursor:pointer}.tree-legend-swatch-btn:hover{border-color:var(--moss);background:var(--soft)}.tree-legend-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--lc,var(--moss));box-shadow:0 0 0 1px color-mix(in srgb,#000 14%,transparent)}.tree-legend-label{max-width:165px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tree-legend-count{font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums}.tree-legend-row{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:8px;font-size:11px;line-height:1.35}.tree-legend-row b{font-weight:600}.legend-gender{display:block;width:24px;height:15px;border:2px solid var(--moss);border-radius:4px;background:color-mix(in srgb,var(--moss) 24%,var(--card))}.legend-gender.ni{border-width:1.5px;border-style:dashed;background:color-mix(in srgb,var(--moss) 8%,var(--card))}.legend-badge{display:grid;place-items:center;justify-self:center;width:19px;height:19px;border:1px solid var(--card);border-radius:50%;color:#fff;font-size:10px;line-height:1}.legend-badge.lead{background:var(--gold);font-weight:700}.legend-badge.successor{background:var(--moss);font-size:11px}.legend-badge.expansion{background:#3977a8}.legend-badge.expansion .role-slot-icon{width:14px;height:14px;color:#fff}.legend-line{display:block;justify-self:center;width:23px;height:2px;background:repeating-linear-gradient(to right,var(--gold) 0 4px,transparent 4px 7px)}.legend-line.gap{background:repeating-linear-gradient(to right,var(--moss) 0 6px,transparent 6px 10px)}
+#treeLegend[hidden],#legendRestore[hidden],#miniMapRestore[hidden]{display:none!important}.tree-legend{position:fixed;left:calc(14px + var(--tree-left-sidebar-w,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px));z-index:7;width:min(280px,calc(100vw - 28px - var(--tree-left-sidebar-w,0px)));max-height:min(52vh,calc(100vh - 130px - var(--tree-bottom-bar-h,0px)),440px);overflow:auto;padding:9px;background:color-mix(in srgb,var(--card) 96%,transparent);border:1px solid var(--line);border-radius:9px;box-shadow:0 4px 16px #0003;backdrop-filter:blur(8px);user-select:none}.tree-legend-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.tree-legend-head>div{display:flex;gap:4px}.tree-legend-head button{min-width:28px;padding:1px 7px;color:var(--mute)}.tree-legend-items{display:grid;gap:6px;margin-top:8px}#treeLegendItems[hidden]{display:none!important}.tree-legend-colors{display:grid;gap:5px;padding-bottom:7px;margin-bottom:2px;border-bottom:1px dashed color-mix(in srgb,var(--line) 85%,transparent)}.tree-legend-colors[hidden]{display:none!important}.tree-legend-section-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}.tree-legend-edit-btn{padding:1px 7px;font-size:10.5px;font-weight:600;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.tree-legend-edit-btn:hover{border-color:var(--moss);color:var(--moss)}.tree-legend-swatch-row{display:flex;flex-wrap:wrap;gap:4px}.tree-legend-swatch-btn{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2.5px 7px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:6px;background:color-mix(in srgb,var(--bg) 45%,var(--card));color:var(--ink);font-size:11px;line-height:1.25;cursor:pointer}.tree-legend-swatch-btn:hover{border-color:var(--moss);background:var(--soft)}.tree-legend-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--lc,var(--moss));box-shadow:0 0 0 1px color-mix(in srgb,#000 14%,transparent)}.tree-legend-label{max-width:165px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tree-legend-count{font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums}.tree-legend-row{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:8px;font-size:11px;line-height:1.35}.tree-legend-row b{font-weight:600}.legend-gender{display:block;width:24px;height:15px;border:2px solid var(--moss);border-radius:4px;background:color-mix(in srgb,var(--moss) 24%,var(--card))}.legend-gender.ni{border-width:1.5px;border-style:dashed;background:color-mix(in srgb,var(--moss) 8%,var(--card))}.legend-badge{display:grid;place-items:center;justify-self:center;width:20px;height:20px;border:1.5px solid var(--card);border-radius:50%;font-size:10.5px;line-height:1}.legend-badge.lead{background:#FDE047;color:#422006;font-weight:800;box-shadow:0 0 0 1px color-mix(in srgb,#713F12 28%,transparent)}.legend-badge.successor{background:#6EE7B7;color:#064E3B;box-shadow:0 0 0 1px color-mix(in srgb,#064E3B 26%,transparent)}.legend-badge.expansion{background:#7DD3FC;color:#0C4A6E;box-shadow:0 0 0 1px color-mix(in srgb,#0C4A6E 26%,transparent)}.legend-badge .role-slot-icon{width:13.5px;height:13.5px;color:currentColor;stroke-width:1.85}.legend-badge.cal{background:var(--soft);color:var(--ink);border-color:var(--line);font-size:9px;font-weight:700}.legend-line{display:block;justify-self:center;width:23px;height:2px;background:repeating-linear-gradient(to right,var(--gold) 0 4px,transparent 4px 7px)}.legend-line.gap{background:repeating-linear-gradient(to right,var(--moss) 0 6px,transparent 6px 10px)}
 .edge-peek-tab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--tree-bottom-bar-h,0px));z-index:7;display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 9px 0 7px;border:1px solid color-mix(in srgb,var(--line) 92%,transparent);background:color-mix(in srgb,var(--card) 86%,transparent);color:var(--mute);font-size:11.5px;font-weight:500;line-height:1;white-space:nowrap;box-shadow:0 2px 10px #0002;backdrop-filter:blur(8px);opacity:.88;transition:padding .18s ease,opacity .18s ease,color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,left .18s ease,right .18s ease}
 .edge-peek-tab svg{flex:none;opacity:.85}.edge-peek-tab .edge-tab-arrow{font-size:13px;line-height:1;opacity:.65;transition:transform .18s ease,opacity .18s ease}
 .edge-peek-tab:hover,.edge-peek-tab:focus-visible{opacity:1;color:var(--ink);background:var(--card);border-color:var(--moss);box-shadow:0 4px 16px #0003}
@@ -5005,7 +5006,7 @@ body.clean-mode button.node-ctx-tile:hover:not(:disabled),body.clean-mode button
     <div id="sbContextSel" class="sb-context-sel">Chưa chọn vị trên sơ đồ</div>
     <div class="header-context ln" aria-label="Thao tác với vị đang chọn"><button type="button" data-a="routeToggle" aria-pressed="false" title="Chọn một vị trên cây để làm nổi mạch truyền"><span class="sb-item-lbl">Mạch truyền</span></button><button type="button" data-a="foldPeers" aria-pressed="false" title="Chọn một vị để thu gọn các thành viên cùng đời"><span class="sb-item-lbl">Thu gọn cùng đời</span></button></div>
   </div>
-</div></aside><div id="hm"></div><section id="visualizationPanel" class="visualization-panel" hidden aria-live="polite"></section><div id="cv" title="Kéo nền để di chuyển · Ctrl/⌘ + cuộn để thu phóng · cảm ứng: kéo hoặc chụm"></div><aside id="pn"></aside><div id="navMap" hidden><div class="nav-head"><div class="nav-title">Toàn cảnh · kéo để di chuyển</div><div class="nav-actions"><button type="button" data-a="miniMapCollapse" aria-expanded="true" aria-controls="navMapContents" title="Thu gọn mini map">−</button><button type="button" data-a="miniMapHide" aria-label="Ẩn mini map" title="Ẩn mini map">×</button></div></div><div id="navMapContents"><svg id="navSvg" preserveAspectRatio="none" aria-label="Bản đồ thu nhỏ của cây"></svg></div></div><button type="button" id="miniMapRestore" class="mini-map-restore edge-peek-tab edge-peek-right" data-a="toggleMiniMap" aria-label="Hiện mini map" title="Hiện mini map" hidden><span class="edge-tab-arrow" aria-hidden="true">‹</span><span class="edge-tab-label">Mini map</span><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="2.5" width="12.4" height="11" rx="1.6"/><rect x="3.8" y="4.5" width="4.4" height="3.2" rx=".6" fill="currentColor" fill-opacity=".22"/><path d="M6 7.7v2.4M4.5 10.1h5.8M9.8 10.1v1.4"/></svg></button><section id="treeLegend" class="tree-legend" aria-label="Chú giải ký hiệu sơ đồ" hidden><div class="tree-legend-head"><strong>Chú giải sơ đồ</strong><div><button type="button" data-a="legendCollapse" aria-expanded="true" aria-controls="treeLegendItems" title="Thu gọn chú giải">−</button><button type="button" data-a="legendHide" aria-label="Ẩn chú giải" title="Ẩn chú giải">×</button></div></div><div id="treeLegendItems" class="tree-legend-items"><div id="treeLegendColors" class="tree-legend-colors" hidden></div><div class="tree-legend-row"><span class="legend-gender tang" aria-hidden="true"></span><span><b>Tăng</b> · nền đậm, viền liền</span></div><div class="tree-legend-row"><span class="legend-gender ni" aria-hidden="true"></span><span><b>Ni</b> · nền nhạt, viền đứt</span></div><div class="tree-legend-row"><span class="legend-badge lead" aria-hidden="true">1</span><span>Đại đệ tử</span></div><div class="tree-legend-row"><span class="legend-badge successor" aria-hidden="true">🏆</span><span>Đệ tử kế thế</span></div><div class="tree-legend-row"><span id="legendExpansionIcon" class="legend-badge expansion" aria-hidden="true"></span><span>Mở rộng Pháp mạch</span></div><div class="tree-legend-row"><span class="legend-line yishi" aria-hidden="true"></span><span>Nét đứt · quan hệ Y Chỉ Sư</span></div><div class="tree-legend-row"><span class="legend-line gap" aria-hidden="true"></span><span>Đứt quãng · đời hoặc nhánh bị ẩn</span></div><div class="tree-legend-row"><span class="legend-badge" aria-hidden="true">DL</span><span><b>DL</b> · Dương Lịch &nbsp; <b>ÂL</b> · Âm Lịch</span></div></div></section><button type="button" id="legendRestore" class="legend-restore edge-peek-tab edge-peek-left" data-a="toggleLegend" aria-label="Hiện chú giải" title="Hiện chú giải" hidden><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="4" height="3" rx=".8"/><path d="M8 4h6"/><rect x="2" y="7" width="4" height="3" rx=".8" stroke-dasharray="1.5 1"/><path d="M8 8.5h6"/><circle cx="4" cy="13" r="1.4"/><path d="M8 13h6"/></svg><span class="edge-tab-label">Chú giải</span><span class="edge-tab-arrow" aria-hidden="true">›</span></button></main>
+</div></aside><div id="hm"></div><section id="visualizationPanel" class="visualization-panel" hidden aria-live="polite"></section><div id="cv" title="Kéo nền để di chuyển · Ctrl/⌘ + cuộn để thu phóng · cảm ứng: kéo hoặc chụm"></div><aside id="pn"></aside><div id="navMap" hidden><div class="nav-head"><div class="nav-title">Toàn cảnh · kéo để di chuyển</div><div class="nav-actions"><button type="button" data-a="miniMapCollapse" aria-expanded="true" aria-controls="navMapContents" title="Thu gọn mini map">−</button><button type="button" data-a="miniMapHide" aria-label="Ẩn mini map" title="Ẩn mini map">×</button></div></div><div id="navMapContents"><svg id="navSvg" preserveAspectRatio="none" aria-label="Bản đồ thu nhỏ của cây"></svg></div></div><button type="button" id="miniMapRestore" class="mini-map-restore edge-peek-tab edge-peek-right" data-a="toggleMiniMap" aria-label="Hiện mini map" title="Hiện mini map" hidden><span class="edge-tab-arrow" aria-hidden="true">‹</span><span class="edge-tab-label">Mini map</span><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="2.5" width="12.4" height="11" rx="1.6"/><rect x="3.8" y="4.5" width="4.4" height="3.2" rx=".6" fill="currentColor" fill-opacity=".22"/><path d="M6 7.7v2.4M4.5 10.1h5.8M9.8 10.1v1.4"/></svg></button><section id="treeLegend" class="tree-legend" aria-label="Chú giải ký hiệu sơ đồ" hidden><div class="tree-legend-head"><strong>Chú giải sơ đồ</strong><div><button type="button" data-a="legendCollapse" aria-expanded="true" aria-controls="treeLegendItems" title="Thu gọn chú giải">−</button><button type="button" data-a="legendHide" aria-label="Ẩn chú giải" title="Ẩn chú giải">×</button></div></div><div id="treeLegendItems" class="tree-legend-items"><div id="treeLegendColors" class="tree-legend-colors" hidden></div><div class="tree-legend-row"><span class="legend-gender tang" aria-hidden="true"></span><span><b>Tăng</b> · nền đậm, viền liền</span></div><div class="tree-legend-row"><span class="legend-gender ni" aria-hidden="true"></span><span><b>Ni</b> · nền nhạt, viền đứt</span></div><div class="tree-legend-row"><span class="legend-badge lead" aria-hidden="true">1</span><span>Đại đệ tử</span></div><div class="tree-legend-row"><span id="legendSuccessorIcon" class="legend-badge successor" aria-hidden="true"></span><span>Đệ tử kế thế</span></div><div class="tree-legend-row"><span id="legendExpansionIcon" class="legend-badge expansion" aria-hidden="true"></span><span>Mở rộng Pháp mạch</span></div><div class="tree-legend-row"><span class="legend-line yishi" aria-hidden="true"></span><span>Nét đứt · quan hệ Y Chỉ Sư</span></div><div class="tree-legend-row"><span class="legend-line gap" aria-hidden="true"></span><span>Đứt quãng · đời hoặc nhánh bị ẩn</span></div><div class="tree-legend-row"><span class="legend-badge cal" aria-hidden="true">DL</span><span><b>DL</b> · Dương Lịch &nbsp; <b>ÂL</b> · Âm Lịch</span></div></div></section><button type="button" id="legendRestore" class="legend-restore edge-peek-tab edge-peek-left" data-a="toggleLegend" aria-label="Hiện chú giải" title="Hiện chú giải" hidden><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="4" height="3" rx=".8"/><path d="M8 4h6"/><rect x="2" y="7" width="4" height="3" rx=".8" stroke-dasharray="1.5 1"/><path d="M8 8.5h6"/><circle cx="4" cy="13" r="1.4"/><path d="M8 13h6"/></svg><span class="edge-tab-label">Chú giải</span><span class="edge-tab-arrow" aria-hidden="true">›</span></button></main>
 <footer id="homeBottomBar" class="home-bottom-bar hm" aria-label="Góp ý và giới thiệu ứng dụng">
   <div class="home-feedback">
     <svg class="home-feedback-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -13265,6 +13266,8 @@ const LOTUS=w=>`<g transform="translate(${w-22},34)"><title>Đã viên tịch</t
 const by=id=>{if(!_peopleById)_peopleById=new Map(P.map(p=>[p.id,p]));return _peopleById.get(id)};
 const roleIconPaths={successor:'<path d="M5 3h10v5a5 5 0 0 1-10 0V3ZM5 5H2.5v2a4 4 0 0 0 4 4M15 5h2.5v2a4 4 0 0 1-4 4M10 13v3M7 17h6"/>',expansion:'<path d="M10 2c-2 3-2.5 5-2 7 1.2-1.3 1.8-3.5 2-7ZM10 2c2 3 2.5 5 2 7-1.2-1.3-1.8-3.5-2-7ZM3 7c.5 4 2.5 6 7 8-1-3.2-3-5.8-7-8ZM17 7c-.5 4-2.5 6-7 8 1-3.2 3-5.8 7-8ZM5 13c1 3 3 4 5 4 0-2.5-1.7-4.5-5-4ZM15 13c-1 3-3 4-5 4 0-2.5 1.7-4.5 5-4ZM4 17q6 3 12 0"/>'};
 const roleSlotIcon=kind=>`<svg class="role-slot-icon" viewBox="0 0 20 20" aria-hidden="true">${roleIconPaths[kind]||''}</svg>`;
+const roleSlotBadge=kind=>`<span class="role-slot-badge ${kind==='lead'?'is-lead':kind==='successor'?'is-succ':'is-exp'}" aria-hidden="true">${kind==='lead'?'1':roleSlotIcon(kind)}</span>`;
+const legendSuccessorIcon=$('#legendSuccessorIcon');if(legendSuccessorIcon)legendSuccessorIcon.innerHTML=roleSlotIcon('successor');
 const legendExpansionIcon=$('#legendExpansionIcon');if(legendExpansionIcon)legendExpansionIcon.innerHTML=roleSlotIcon('expansion');
 const EMPTY_ARRAY=[],EMPTY_SET=new Set();
 const roleBadge=(kind,title,x)=>`<g class="role-badge" data-kind="${kind}" transform="translate(${x},10)"><circle r="9"/><g class="role-icon" transform="translate(-7,-7) scale(.7)">${roleIconPaths[kind]||''}</g><title>${title}</title></g>`;
@@ -13424,7 +13427,9 @@ function nw(p){
   const c=res?tw(res,'11px "Be Vietnam Pro",system-ui,sans-serif'):0;
   const minW=activeCardDensity==='compact'?148:activeCardDensity==='photo'?172:186;
   const maxW=activeCardDensity==='compact'?224:activeCardDensity==='photo'?256:286;
-  const pad=(activeCardDensity==='compact'?58:78)+(p.died?(activeCardDensity==='compact'?24:32):0);
+  const teacher=p&&p.teacher?by(p.teacher):null;
+  const badgeCnt=teacher?((teacher.leadDisciple===p.id?1:0)+(teacher.successorDisciple===p.id?1:0)+(Array.isArray(teacher.dharmaExpansionDisciples)&&teacher.dharmaExpansionDisciples.includes(p.id)?1:0)):0;
+  const pad=(activeCardDensity==='compact'?(badgeCnt>=3?68:(badgeCnt===2?62:58)):78)+(p.died?(activeCardDensity==='compact'?32:32):0);
   const w=Math.min(maxW,Math.max(minW,Math.ceil(Math.max(a,b,c))+pad));
   _widthCache.set(p.id,w);
   return w;
@@ -13974,13 +13979,13 @@ function renderVizNode(p,c,x,y,w=c.w,h=H,ctx={}){
   const density=activeCardDensity,isCompact=density==='compact',color=visualNodeColor(p,c.d),teacher=p.teacher?by(p.teacher):null,lead=!!(teacher&&teacher.leadDisciple===p.id),successor=!!(teacher&&teacher.successorDisciple===p.id),expansion=!!(teacher&&Array.isArray(teacher.dharmaExpansionDisciples)&&teacher.dharmaExpansionDisciples.includes(p.id));
   const isRootPatriarch=!visualParentMap.get(p.id),isBranchHead=treeColorMode==='branch'&&computeBranchAssignment().branchByKey.has(String(p.id));
   const badgeItems=[];
-  if(lead)badgeItems.push('<g class="lead-badge" transform="__POS__"><circle r="9"/><text y="3.5">1</text><title>Đại đệ tử</title></g>');
+  if(lead)badgeItems.push('<g class="lead-badge" transform="__POS__"><circle r="9"/><text y="3.6">1</text><title>Đại đệ tử</title></g>');
   if(successor)badgeItems.push(roleBadge('successor','Đệ tử kế thế',29).replace('transform="translate(29,10)"','transform="__POS__"'));
   if(expansion)badgeItems.push(roleBadge('expansion','Đệ tử mở rộng Pháp mạch',48).replace('transform="translate(48,10)"','transform="__POS__"'));
-  const badges=badgeItems.map((tpl,idx)=>isCompact?tpl.replace('__POS__',`translate(${10+idx*14},8.5) scale(.76)`):tpl.replace('__POS__',`translate(${10+idx*19},10)`)).join('');
+  const badges=badgeItems.map((tpl,idx)=>isCompact?tpl.replace('__POS__',`translate(${10+idx*14},9) scale(.74)`):tpl.replace('__POS__',`translate(${12+idx*19},11.5) scale(.92)`)).join('');
   const fullName=vizDisplayName(p),fullDates=yrs(p)||'',fullRes=density==='detail'?nodeResidence(p):'';
-  const textX=isCompact?(badgeItems.length>=3?48:badgeItems.length===2?43:40):56;
-  const rightPad=p.died?(isCompact?28:36):12,maxTextW=Math.max(40,w-textX-rightPad);
+  const textX=isCompact?(badgeItems.length>=3?50:badgeItems.length===2?42:39):56;
+  const rightPad=p.died?(isCompact?35:36):12,maxTextW=Math.max(40,w-textX-rightPad);
   const shownName=fitSvgText(fullName,'700 13px "Noto Serif",Georgia,serif',maxTextW);
   const shownDates=fitSvgText(fullDates,'11px "Be Vietnam Pro",system-ui,sans-serif',maxTextW);
   const shownRes=fullRes?fitSvgText(fullRes,'11px "Be Vietnam Pro",system-ui,sans-serif',maxTextW):'';
@@ -14508,6 +14513,11 @@ function horizontalMetaLines(p,density,maxW,metaFont,maxLines){
   if(!raw)return [];
   return wrapSvgLines(raw,metaFont,maxW,maxLines);
 }
+function countPersonRoleBadges(p){
+  const t=p&&p.teacher?by(p.teacher):null;
+  if(!t)return 0;
+  return (t.leadDisciple===p.id?1:0)+(t.successorDisciple===p.id?1:0)+(Array.isArray(t.dharmaExpansionDisciples)&&t.dharmaExpansionDisciples.includes(p.id)?1:0);
+}
 function measureHorizontalNode(item,ri,profile,showProg){
   const spec=profile.tiers[ri===0?0:(ri===1?1:2)];
   if(item.isAggregate){
@@ -14533,9 +14543,15 @@ function measureHorizontalNode(item,ri,profile,showProg){
   const pillW=Math.min(maxTextW,Math.max(56,Math.ceil(tw(pillText,pillFont)+20)));
   const metaLines=horizontalMetaLines(item,profile.density,maxTextW,metaFont,spec.metaLines);
   const nameLineH=Math.round(spec.nameSize*1.22),metaLineH=Math.round(spec.metaSize*1.32);
+  const roleCount=countPersonRoleBadges(item);
   if(ri===0){
+    const badgeScale=0.90,br=9*badgeScale,bStep=19,lastBx=12+Math.max(0,roleCount-1)*bStep;
+    const dyAv=Math.max(0,spec.outerR-6),needDxAv=roleCount>0?Math.sqrt(Math.max(0,Math.pow(spec.outerR+br+3,2)-dyAv*dyAv)):0;
+    const minWForBadges=roleCount>0?Math.ceil((lastBx+needDxAv)*2):0;
+    const dyLotus=Math.max(0,spec.outerR-15),needDxLotus=item.died?Math.sqrt(Math.max(0,Math.pow(spec.outerR+12,2)-dyLotus*dyLotus)):0;
+    const minWForDied=item.died?Math.ceil((13+needDxLotus)*2):0;
     const contentW=Math.max(spec.outerR*2,pillW,...nameLines.map(t=>tw(t,nameFont)),...metaLines.map(t=>tw(t,metaFont)));
-    const w=Math.ceil(Math.max(spec.outerR*2+12,Math.min(maxTextW,contentW)+16));
+    const w=Math.ceil(Math.max(spec.outerR*2+12,Math.min(maxTextW,contentW)+16,minWForBadges,minWForDied));
     const avCx=w/2,avCy=spec.outerR+6;
     const nameTop=avCy+spec.outerR+spec.gapBelowAv;
     const pillY=nameTop+nameLines.length*nameLineH+3;
@@ -14543,21 +14559,23 @@ function measureHorizontalNode(item,ri,profile,showProg){
     const progH=showProg?14:0;
     const bodyBottom=metaLines.length?(metaTop+(metaLines.length-1)*metaLineH+4):pillY+spec.pillH+4;
     const h=Math.ceil(bodyBottom+progH+8);
-    return {id:item.id,isAggregate:false,ri,tier:0,spec,avR:spec.avR,ringR:spec.ringR,arcR:spec.arcR,outerR:spec.outerR,w,h,avCx,avCy,anchorY:avCy,stemInRelX:Math.max(0,avCx-spec.outerR-5),stemOutRelX:avCx+spec.outerR+6,nameLines,nameLineH,nameTop,pillText,pillW,pillY,metaLines,metaLineH,metaTop,progY:bodyBottom+8,isRoot};
+    return {id:item.id,isAggregate:false,ri,tier:0,spec,avR:spec.avR,ringR:spec.ringR,arcR:spec.arcR,outerR:spec.outerR,w,h,avCx,avCy,anchorY:avCy,stemInRelX:Math.max(0,avCx-spec.outerR-5),stemOutRelX:avCx+spec.outerR+6,nameLines,nameLineH,nameTop,pillText,pillW,pillY,metaLines,metaLineH,metaTop,progY:bodyBottom+8,isRoot,roleCount};
   }
   const avCx=spec.outerR+5,textX=avCx+spec.outerR+spec.gapToText;
-  const contentW=Math.max(pillW,...nameLines.map(t=>tw(t,nameFont)),...metaLines.map(t=>tw(t,metaFont)));
-  const rightPad=item.died?14:8;
+  const badgeStep=spec.tier===2?17.5:19.5,badgeRowH=roleCount>0?(spec.tier===2?18:20):0,badgeRowW=roleCount>0?(roleCount*badgeStep+2):0;
+  const contentW=Math.max(pillW,badgeRowW,...nameLines.map(t=>tw(t,nameFont)),...metaLines.map(t=>tw(t,metaFont)));
+  const rightPad=item.died?28:8;
   const w=Math.ceil(textX+Math.min(maxTextW,Math.max(72,contentW))+rightPad);
   const progH=showProg?13:0;
-  const textBlockH=nameLines.length*nameLineH+4+spec.pillH+(metaLines.length?5+metaLines.length*metaLineH:0)+progH;
-  const h=Math.ceil(Math.max(spec.outerR*2+8,textBlockH+10));
+  const textBlockH=badgeRowH+nameLines.length*nameLineH+4+spec.pillH+(metaLines.length?5+metaLines.length*metaLineH:0)+progH;
+  const h=Math.ceil(Math.max(spec.outerR*2+8,textBlockH+10,item.died?40:0));
   const avCy=h/2,blockTop=Math.max(5,(h-textBlockH)/2);
-  const nameTop=blockTop+spec.nameSize*0.86;
+  const badgeY=blockTop+(spec.tier===2?8:9);
+  const nameTop=blockTop+badgeRowH+spec.nameSize*0.86;
   const pillY=nameTop+nameLines.length*nameLineH-spec.nameSize*0.55+4;
   const metaTop=pillY+spec.pillH+13;
   const progY=(metaLines.length?metaTop+(metaLines.length-1)*metaLineH+4:pillY+spec.pillH+4)+7;
-  return {id:item.id,isAggregate:false,ri,tier:spec.tier,spec,avR:spec.avR,ringR:spec.ringR,arcR:spec.arcR,outerR:spec.outerR,w,h,avCx,avCy,textX,anchorY:avCy,stemInRelX:0,stemOutRelX:w+5,nameLines,nameLineH,nameTop,pillText,pillW,pillY,metaLines,metaLineH,metaTop,progY,isRoot};
+  return {id:item.id,isAggregate:false,ri,tier:spec.tier,spec,avR:spec.avR,ringR:spec.ringR,arcR:spec.arcR,outerR:spec.outerR,w,h,avCx,avCy,textX,anchorY:avCy,stemInRelX:0,stemOutRelX:w+5,nameLines,nameLineH,nameTop,pillText,pillW,pillY,metaLines,metaLineH,metaTop,progY,isRoot,badgeY,roleCount};
 }
 function computeHorizontalTreeLayout(opts={}){
   const rows=opts.rows||displayRows,people=opts.shownPeople||shownPeople,groups=opts.aggregateGroups||aggregateGroups;
@@ -14669,12 +14687,14 @@ function renderHorizontalNode(p,c,g,ctx={}){
   const rawColor=visualNodeColor(p,c.d),accent=rawColor||theme.palette[m.tier]||theme.palette[0],pillFg=horizontalContrastText(accent,theme.pillDarkInk);
   const teacher=p.teacher?by(p.teacher):null,lead=!!(teacher&&teacher.leadDisciple===p.id),successor=!!(teacher&&teacher.successorDisciple===p.id),expansion=!!(teacher&&Array.isArray(teacher.dharmaExpansionDisciples)&&teacher.dharmaExpansionDisciples.includes(p.id));
   const badgeItems=[];
-  if(lead)badgeItems.push('<g class="lead-badge" transform="__POS__"><circle r="8.5"/><text y="3.5">1</text><title>Đại đệ tử</title></g>');
+  if(lead)badgeItems.push('<g class="lead-badge" transform="__POS__"><circle r="9"/><text y="3.6">1</text><title>Đại đệ tử</title></g>');
   if(successor)badgeItems.push(roleBadge('successor','Đệ tử kế thế',29).replace('transform="translate(29,10)"','transform="__POS__"'));
   if(expansion)badgeItems.push(roleBadge('expansion','Đệ tử mở rộng Pháp mạch',48).replace('transform="translate(48,10)"','transform="__POS__"'));
-  const badgeScale=m.tier===2?0.86:0.96;
+  const badgeScale=m.tier===0?0.90:(m.tier===2?0.84:0.92);
+  const badgeStep=m.tier===0?19:(m.tier===2?17.5:19.5);
   const badges=badgeItems.map((tpl,idx)=>{
-    const ang=(134-idx*32)*Math.PI/180,bx=m.avCx+(m.outerR+3)*Math.cos(ang),byPos=m.avCy+(m.outerR+3)*Math.sin(ang);
+    const bx=m.tier===0?(12+idx*badgeStep):(m.textX+9+idx*badgeStep);
+    const byPos=m.tier===0?12:(m.badgeY??12);
     return tpl.replace('__POS__',`translate(${bx.toFixed(1)},${byPos.toFixed(1)}) scale(${badgeScale})`);
   }).join('');
   const activeFilter=ctx.activeFilter!==undefined?ctx.activeFilter:hasAdvancedFilter(),near=(ctx.relationFocus||selectedRelationContext(sel)).ids.has(p.id),hasQuery=ctx.hasQuery!==undefined?ctx.hasQuery:!!q.trim(),hit=!!(hasQuery&&(ctx.hitIds?ctx.hitIds.has(String(p.id)):match(p))),searchDim=!!(hasQuery&&!hit&&String(sel||'')!==String(p.id)),filterMatch=!!ctx.filterMatches?.has(p.id),filterContext=activeFilter&&!filterMatch,route=!!ctx.routeIds?.has(p.id),dim=!!sel&&!activeFilter&&!near&&!route;
@@ -14727,8 +14747,8 @@ function renderHorizontalNode(p,c,g,ctx={}){
   }
   s+=badges;
   if(p.died){
-    const lx=(m.avCx+(m.outerR+1)*0.72)-8,ly=(m.avCy-(m.outerR+1)*0.72)-8;
-    s+=`<g class="hnode-lotus" transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) scale(0.76)">${LOTUS(22).replace(/translate\([^)]*\)/,'translate(0,0)')}</g>`;
+    const lx=m.w-13,ly=20;
+    s+=`<g class="hnode-lotus" transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) scale(0.72)">${LOTUS(22).replace(/translate\([^)]*\)/,'translate(0,0)')}</g>`;
   }
   s+='</g></g>';
   return s;
@@ -14823,8 +14843,23 @@ function measureSproutNode(item,ri,profile,showProg){
   const pillW=Math.min(maxTextW,Math.max(54,Math.ceil(tw(pillText,pillFont)+18)));
   const metaLines=horizontalMetaLines(item,profile.density,maxTextW,metaFont,spec.metaLines);
   const nameLineH=Math.round(spec.nameSize*1.22),metaLineH=Math.round(spec.metaSize*1.3);
+  const roleCount=countPersonRoleBadges(item);
+  const badgeScale=spec.tier===2?0.80:0.90,br=9*badgeScale,bStep=spec.tier===2?17:19;
+  let minWForBadges=0;
+  if(roleCount>0){
+    const lastBx=12+(roleCount-1)*bStep;
+    const needCxTg=lastBx+br+13;
+    const needDxAv=Math.sqrt(Math.max(0,Math.pow(spec.outerR+br+3,2)-Math.pow(spec.outerR,2)));
+    minWForBadges=Math.ceil(Math.max(needCxTg,lastBx+needDxAv)*2);
+  }
+  let minWForDied=0;
+  if(item.died){
+    const dyLotus=Math.max(0,spec.outerR-9);
+    const needDxLotus=Math.sqrt(Math.max(0,Math.pow(spec.outerR+12,2)-dyLotus*dyLotus));
+    minWForDied=Math.ceil(Math.max(38,13+needDxLotus)*2);
+  }
   const contentW=Math.max(spec.outerR*2,pillW,...nameLines.map(t=>tw(t,nameFont)),...metaLines.map(t=>tw(t,metaFont)));
-  const w=Math.ceil(Math.max(spec.outerR*2+16,Math.min(maxTextW,contentW)+16));
+  const w=Math.ceil(Math.max(spec.outerR*2+16,Math.min(maxTextW,contentW)+16,minWForBadges,minWForDied));
   const avCx=w/2,avCy=12+spec.outerR;
   const nameTop=avCy+spec.outerR+spec.gapBelowAv;
   const pillY=nameTop+nameLines.length*nameLineH+2;
@@ -14832,7 +14867,7 @@ function measureSproutNode(item,ri,profile,showProg){
   const progH=showProg?13:0;
   const bodyBottom=metaLines.length?(metaTop+(metaLines.length-1)*metaLineH+4):pillY+spec.pillH+4;
   const h=Math.ceil(bodyBottom+progH+7);
-  return {id:item.id,isAggregate:false,ri,tier:spec.tier,spec,avR:spec.avR,ringR:spec.ringR,arcR:spec.arcR,outerR:spec.outerR,w,h,avCx,avCy,stemTopRelY:Math.max(0,avCy-spec.outerR-3),stemBotRelY:h+1,nameLines,nameLineH,nameTop,pillText,pillW,pillY,metaLines,metaLineH,metaTop,progY:bodyBottom+8,isRoot};
+  return {id:item.id,isAggregate:false,ri,tier:spec.tier,spec,avR:spec.avR,ringR:spec.ringR,arcR:spec.arcR,outerR:spec.outerR,w,h,avCx,avCy,stemTopRelY:Math.max(0,avCy-spec.outerR-3),stemBotRelY:h+1,nameLines,nameLineH,nameTop,pillText,pillW,pillY,metaLines,metaLineH,metaTop,progY:bodyBottom+8,isRoot,roleCount};
 }
 function computeSproutTreeLayout(opts={}){
   const rows=opts.rows||displayRows,people=opts.shownPeople||shownPeople,groups=opts.aggregateGroups||aggregateGroups;
@@ -14999,12 +15034,12 @@ function renderSproutNode(p,c,g,ctx={}){
   const rawColor=visualNodeColor(p,c.d),accent=rawColor||theme.palette[m.tier]||theme.palette[0],pillFg=horizontalContrastText(accent,theme.pillDarkInk);
   const teacher=p.teacher?by(p.teacher):null,lead=!!(teacher&&teacher.leadDisciple===p.id),successor=!!(teacher&&teacher.successorDisciple===p.id),expansion=!!(teacher&&Array.isArray(teacher.dharmaExpansionDisciples)&&teacher.dharmaExpansionDisciples.includes(p.id));
   const badgeItems=[];
-  if(lead)badgeItems.push('<g class="lead-badge" transform="__POS__"><circle r="8.5"/><text y="3.5">1</text><title>Đại đệ tử</title></g>');
+  if(lead)badgeItems.push('<g class="lead-badge" transform="__POS__"><circle r="9"/><text y="3.6">1</text><title>Đại đệ tử</title></g>');
   if(successor)badgeItems.push(roleBadge('successor','Đệ tử kế thế',29).replace('transform="translate(29,10)"','transform="__POS__"'));
   if(expansion)badgeItems.push(roleBadge('expansion','Đệ tử mở rộng Pháp mạch',48).replace('transform="translate(48,10)"','transform="__POS__"'));
-  const badgeScale=m.tier===2?0.84:0.94;
+  const badgeScale=m.tier===2?0.80:0.90,badgeStep=m.tier===2?17:19;
   const badges=badgeItems.map((tpl,idx)=>{
-    const ang=(138-idx*34)*Math.PI/180,bx=m.avCx+(m.outerR+3)*Math.cos(ang),byPos=m.avCy+(m.outerR+3)*Math.sin(ang);
+    const bx=12+idx*badgeStep,byPos=12;
     return tpl.replace('__POS__',`translate(${bx.toFixed(1)},${byPos.toFixed(1)}) scale(${badgeScale})`);
   }).join('');
   const activeFilter=ctx.activeFilter!==undefined?ctx.activeFilter:hasAdvancedFilter(),near=(ctx.relationFocus||selectedRelationContext(sel)).ids.has(p.id),hasQuery=ctx.hasQuery!==undefined?ctx.hasQuery:!!q.trim(),hit=!!(hasQuery&&(ctx.hitIds?ctx.hitIds.has(String(p.id)):match(p))),searchDim=!!(hasQuery&&!hit&&String(sel||'')!==String(p.id)),filterMatch=!!ctx.filterMatches?.has(p.id),filterContext=activeFilter&&!filterMatch,route=!!ctx.routeIds?.has(p.id),dim=!!sel&&!activeFilter&&!near&&!route;
@@ -15045,8 +15080,8 @@ function renderSproutNode(p,c,g,ctx={}){
   }
   s+=badges;
   if(p.died){
-    const lx=(cx+(m.outerR+1)*0.72)-8,ly=(m.avCy-(m.outerR+1)*0.72)-8;
-    s+=`<g class="hnode-lotus" transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) scale(0.76)">${LOTUS(22).replace(/translate\([^)]*\)/,'translate(0,0)')}</g>`;
+    const lx=m.w-13,ly=21;
+    s+=`<g class="hnode-lotus" transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) scale(0.72)">${LOTUS(22).replace(/translate\([^)]*\)/,'translate(0,0)')}</g>`;
   }
   s+='</g></g>';
   return s;
@@ -15751,9 +15786,9 @@ function panel(){
   const canAssignChildren=!locked&&children.length>0;
   const childTags=k=>{
     const tags=[];
-    if(p.leadDisciple===k.id)tags.push('<span class="pn-role-tag" title="Đại đệ tử">1</span>');
-    if(p.successorDisciple===k.id)tags.push('<span class="pn-role-tag is-succ" title="Đệ tử kế thế">KT</span>');
-    if(expansionIds.includes(k.id))tags.push('<span class="pn-role-tag is-exp" title="Mở rộng Pháp mạch">MR</span>');
+    if(p.leadDisciple===k.id)tags.push('<span class="pn-role-tag is-lead" title="Đại đệ tử" aria-label="Đại đệ tử">1</span>');
+    if(p.successorDisciple===k.id)tags.push(`<span class="pn-role-tag is-succ" title="Đệ tử kế thế" aria-label="Đệ tử kế thế">${roleSlotIcon('successor')}</span>`);
+    if(expansionIds.includes(k.id))tags.push(`<span class="pn-role-tag is-exp" title="Mở rộng Pháp mạch" aria-label="Mở rộng Pháp mạch">${roleSlotIcon('expansion')}</span>`);
     return tags.join('');
   };
   const initials=(p.name||'?').trim().split(/\s+/).pop()?.[0]||'?';
@@ -15843,9 +15878,9 @@ function panel(){
       ${siblings.length?`<div class="pn-rel-block"><div class="pn-rel-label"><span>Đồng môn (${siblings.length})</span></div><div class="pn-rel-list">${siblings.map(k=>`<span class="pn-rel-token chip" data-id="${k.id}">${esc(k.name)}</span>`).join('')}</div></div>`:''}
       <div class="pn-rel-block" id="dz" data-parent="${p.id}">
         <div class="pn-rel-label"><span>Đệ tử (${children.length})${!locked&&children.length>1?' · kéo thả đổi thứ tự':''}</span></div>
-        <div class="lead-slot" id="leadDrop" data-lead-slot data-slot-kind="lead" data-parent="${p.id}" aria-label="Vùng thả Đại đệ tử"><span class="lead-slot-label">Đại đệ tử</span>${lead?`<span>${esc(lead.name)}</span><button type="button" data-a="clearLeadDisciple"${locked?' disabled':''}>Bỏ chọn</button>`:'<span class="note">Thả một đệ tử vào đây</span>'}</div>
-        <div class="lead-slot" id="successorDrop" data-lead-slot data-slot-kind="successor" data-parent="${p.id}" aria-label="Vùng thả Đệ tử kế thế"><span class="lead-slot-label">${roleSlotIcon('successor')}Đệ tử kế thế</span>${successor?`<span>${esc(successor.name)}</span><button type="button" data-a="clearSuccessorDisciple"${locked?' disabled':''}>Bỏ chọn</button>`:'<span class="note">Thả một vị vào đây</span>'}</div>
-        <div class="lead-slot" id="expansionDrop" data-lead-slot data-slot-kind="expansion" data-parent="${p.id}" aria-label="Vùng thả Đệ tử mở rộng Pháp mạch"><span class="lead-slot-label">${roleSlotIcon('expansion')}Đệ tử mở rộng Pháp mạch</span>${expansion.length?expansion.map(k=>`<span class="chip">${esc(k.name)} <button type="button" data-a="removeExpansionDisciple" data-id="${k.id}" aria-label="Bỏ ${esc(k.name)} khỏi danh sách"${locked?' disabled':''}>×</button></span>`).join(''):'<span class="note">Thả một hoặc nhiều vị vào đây</span>'}</div>
+        <div class="lead-slot" id="leadDrop" data-lead-slot data-slot-kind="lead" data-parent="${p.id}" aria-label="Vùng thả Đại đệ tử"><span class="lead-slot-label">${roleSlotBadge('lead')}Đại đệ tử</span>${lead?`<span>${esc(lead.name)}</span><button type="button" data-a="clearLeadDisciple"${locked?' disabled':''}>Bỏ chọn</button>`:'<span class="note">Thả một đệ tử vào đây</span>'}</div>
+        <div class="lead-slot" id="successorDrop" data-lead-slot data-slot-kind="successor" data-parent="${p.id}" aria-label="Vùng thả Đệ tử kế thế"><span class="lead-slot-label">${roleSlotBadge('successor')}Đệ tử kế thế</span>${successor?`<span>${esc(successor.name)}</span><button type="button" data-a="clearSuccessorDisciple"${locked?' disabled':''}>Bỏ chọn</button>`:'<span class="note">Thả một vị vào đây</span>'}</div>
+        <div class="lead-slot" id="expansionDrop" data-lead-slot data-slot-kind="expansion" data-parent="${p.id}" aria-label="Vùng thả Đệ tử mở rộng Pháp mạch"><span class="lead-slot-label">${roleSlotBadge('expansion')}Đệ tử mở rộng Pháp mạch</span>${expansion.length?expansion.map(k=>`<span class="chip">${esc(k.name)} <button type="button" data-a="removeExpansionDisciple" data-id="${k.id}" aria-label="Bỏ ${esc(k.name)} khỏi danh sách"${locked?' disabled':''}>×</button></span>`).join(''):'<span class="note">Thả một hoặc nhiều vị vào đây</span>'}</div>
         ${children.length?`<div class="pn-rel-list">${children.map(k=>`<span class="chip dc" data-id="${k.id}">${!locked?'<span class="pn-grip" aria-hidden="true">⋮⋮</span>':''}<span>${esc(k.name)}</span>${childTags(k)}</span>`).join('')}</div>`:'<p class="note" style="margin:0">Chưa có đệ tử</p>'}
         ${canAssignChildren?`<div class="pn-role-picker" aria-label="Gán vai trò cho đệ tử"><select id="pnRoleChildSelect" aria-label="Chọn đệ tử">${children.map(k=>`<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('')}</select><select id="pnRoleKindSelect" aria-label="Chọn vai trò"><option value="lead">Đại đệ tử</option><option value="successor">Đệ tử kế thế</option><option value="expansion">Mở rộng Pháp mạch</option></select><button type="button" data-a="pnAssignRole">Gán</button></div>`:''}
       </div>
@@ -17552,11 +17587,13 @@ function svgForExport(){
     .sibling-group text{fill:${ink};text-anchor:middle}
     .sibling-group .group-count{font:700 14px "Be Vietnam Pro",system-ui,sans-serif}
     .sibling-group .group-hint{fill:${mute};font:10px "Be Vietnam Pro",system-ui,sans-serif}
-    .lead-badge circle{fill:${gold};stroke:${card};stroke-width:2}
-    .lead-badge text,.role-badge text{fill:#fff;font:700 10px system-ui,sans-serif;text-anchor:middle}
-    .role-badge[data-kind="successor"] circle{fill:${moss}}
-    .role-badge[data-kind="expansion"] circle{fill:#3977a8}
-    .role-badge .role-icon{color:#fff;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .lead-badge circle{fill:#FDE047;stroke:${card};stroke-width:2.1}
+    .lead-badge text{fill:#422006;font:800 10.5px "Be Vietnam Pro",system-ui,sans-serif;text-anchor:middle}
+    .role-badge circle{stroke:${card};stroke-width:2.1}
+    .role-badge[data-kind="successor"] circle{fill:#6EE7B7}
+    .role-badge[data-kind="successor"] .role-icon{color:#064E3B;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+    .role-badge[data-kind="expansion"] circle{fill:#7DD3FC}
+    .role-badge[data-kind="expansion"] .role-icon{color:#0C4A6E;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
     .node text{fill:${ink}}
     .node .sub{fill:${mute};font-size:11px}
     .node .nm{font:700 13px "Noto Serif",Georgia,serif}
@@ -20341,7 +20378,7 @@ function closeAboutMeModal(restoreFocus=true){const modal=$('#aboutm');if(!modal
 function homeDraw(){
   const prevTrack=$('#hmCarousel'),prevLeft=prevTrack?prevTrack.scrollLeft:0;
   const model=getHomeDashboardModel(),colorSig=homeThemeColorSig();
-  $('#hm').innerHTML=`<div class="hm-stage"><div class="hm-hero-grid">${renderHomeOverviewCard(model)}${renderHomeResumeCard(model)}</div>${renderHomeLineagesSectionHtml(model,colorSig)}${renderHomeAttentionSection(model)}</div>`;
+  $('#hm').innerHTML=`<div class="hm-stage">${renderHomeLineagesSectionHtml(model,colorSig)}<div class="hm-hero-grid">${renderHomeOverviewCard(model)}${renderHomeResumeCard(model)}</div>${renderHomeAttentionSection(model)}</div>`;
   const nextTrack=$('#hmCarousel');if(nextTrack&&prevLeft>0&&homeLineLayout!=='grid')nextTrack.scrollLeft=prevLeft;
   if(homeLineFilter)applyHomeLineFilter(homeLineFilter,false);
   bindHomeCarousel();

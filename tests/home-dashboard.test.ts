@@ -273,12 +273,15 @@ function runTests(): void {
     );
   });
 
-  test('6. Dashboard không còn thanh tìm kiếm tổng #hmGlobalBar và bắt đầu trực tiếp bằng .hm-hero-grid', () => {
+  test('6. Dashboard không còn thanh tìm kiếm tổng #hmGlobalBar và đặt khu vực Các dòng truyền thừa lên đầu .hm-stage', () => {
     const drawStart = src.indexOf('function homeDraw(');
     const drawEnd = src.indexOf('window.addEventListener(\'resize\',()=>{syncHomeCarouselNav()', drawStart);
     assert.ok(drawStart >= 0 && drawEnd > drawStart);
     const drawSlice = src.slice(drawStart, drawEnd);
-    assert.equal(drawSlice.includes('<div class="hm-stage"><div class="hm-hero-grid">'), true);
+    assert.equal(
+      drawSlice.includes('<div class="hm-stage">${renderHomeLineagesSectionHtml(model,colorSig)}<div class="hm-hero-grid">${renderHomeOverviewCard(model)}${renderHomeResumeCard(model)}</div>${renderHomeAttentionSection(model)}</div>'),
+      true
+    );
     assert.equal(src.includes('renderHomeGlobalSearchBar'), false);
     assert.equal(src.includes('searchHomeGlobal'), false);
     assert.equal(src.includes('globalSearchItems'), false);
