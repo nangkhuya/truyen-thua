@@ -1545,7 +1545,7 @@ aside#pn select.is-status-remind{border-color:var(--gold)!important;box-shadow:0
 @media (max-width:760px){aside.open{position:fixed;left:0;right:0;bottom:0;height:min(82dvh,calc(100dvh - 50px));width:auto;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -10px 34px #0004;z-index:28;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}aside#pn.open{padding:0}aside#pn .pn-sheet-grabber{display:block;width:38px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--line) 85%,var(--mute));margin:7px auto 1px}aside#pn .pn-topbar{top:0}aside#pn .pn-tabs{top:46px}aside#pn .pn-edit-tabs{top:48px}#q{width:130px}.info-title{font-size:29px;margin-top:26px}}
 @media print{
   @page{margin:10mm}
-  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomDock,#treeBottomBar,#advBottomBar,#homeBottomBar,aside,#hm,.home-about-btn,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#hometownm,#integritym,#personCardModal,#toast,#azTourLayer,#sm,.tg,#changelogm,#aboutm{display:none!important}
+  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomDock,#treeBottomBar,#advBottomBar,#homeBottomBar,aside,#hm,.home-about-btn,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#hometownm,#integritym,#personCardModal,#toast,#azTourLayer,#sm,.tg,#changelogm,#aboutm,#nodeCtxBackdrop,#nodeCtxMenu,#nodeLpRing{display:none!important}
   html,body{height:auto!important;overflow:visible!important}
   body{background:#fff!important}
   #cv{overflow:visible!important}
@@ -4647,6 +4647,107 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
   #visualizationPanel .viz-table-gen-filter{flex:1 1 100%;width:100%;padding:0 6px 0 9px}
   #visualizationPanel .viz-table-gen-select{flex:1 1 0;min-width:0;max-width:none;font-size:12.5px}
 }
+/* === NODE LONG-PRESS & CONTEXT MENU (ULTRA-MAX) === */
+#cv .node,#cv .node *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#visualizationPanel .viz-table tbody tr[data-a="vizOpen"]{-webkit-touch-callout:none}
+@media(hover:none),(pointer:coarse){#visualizationPanel .viz-table tbody tr[data-a="vizOpen"]{-webkit-user-select:none;user-select:none}}
+#visualizationPanel .viz-table tbody tr.is-lp-pressing td,#visualizationPanel .viz-table tbody tr.is-ctx-target td{background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+.node .in{transition:transform .18s cubic-bezier(.22,1,.36,1),opacity .15s ease;transform-box:fill-box;transform-origin:center}
+.node.is-lp-pressing .in{transform:scale(.975)}
+.node.is-lp-pressing rect,.node.is-ctx-target rect{stroke:var(--gold)!important;stroke-width:2.5!important}
+.node.is-ctx-target rect{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--gold) 52%,transparent))!important}
+.node.hnode.is-lp-pressing .hnode-bg,.node.hnode.is-ctx-target .hnode-bg{fill:color-mix(in srgb,var(--gold) 12%,var(--card))!important;stroke:color-mix(in srgb,var(--gold) 74%,transparent)!important;stroke-width:1.7!important}
+.node.hnode.is-lp-pressing .hnode-ring,.node.hnode.is-ctx-target .hnode-ring{stroke:var(--gold)!important;stroke-width:2.4!important}
+.node.snode.is-lp-pressing .snode-bg,.node.snode.is-ctx-target .snode-bg{fill:color-mix(in srgb,var(--gold) 13%,var(--card))!important;stroke:var(--gold)!important;stroke-width:1.8!important}
+.node-lp-ring{position:fixed;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;z-index:136;opacity:0;transform:scale(.72);transition:opacity .12s ease,transform .18s cubic-bezier(.22,1,.36,1);will-change:transform,opacity;filter:drop-shadow(0 3px 10px color-mix(in srgb,var(--ink) 24%,transparent))}
+.node-lp-ring.is-active{opacity:1;transform:scale(1)}
+.node-lp-ring.is-complete{opacity:0;transform:scale(1.24)}
+.node-lp-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.node-lp-track{fill:color-mix(in srgb,var(--card) 72%,transparent);stroke:color-mix(in srgb,var(--line) 80%,transparent);stroke-width:3.2}
+.node-lp-arc{fill:none;stroke:var(--gold);stroke-width:3.6;stroke-linecap:round;stroke-dasharray:119.38;stroke-dashoffset:119.38}
+.node-ctx-backdrop{position:fixed;inset:0;z-index:131;background:transparent;opacity:0;transition:opacity .18s ease}
+.node-ctx-backdrop.is-sheet{background:rgba(15,20,22,.38);backdrop-filter:blur(2px)}
+.node-ctx-backdrop.is-open{opacity:1}
+.node-ctx-menu{position:fixed;z-index:132;width:clamp(284px,26vw,344px);max-height:min(82dvh,560px);display:flex;flex-direction:column;overflow:hidden;border-radius:14px;border:1px solid color-mix(in srgb,var(--line) 86%,transparent);background:color-mix(in srgb,var(--card) 94%,var(--bg));backdrop-filter:blur(16px) saturate(1.15);box-shadow:0 18px 46px color-mix(in srgb,var(--ink) 20%,transparent),0 4px 12px color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);opacity:0;transform:scale(.94) translateY(4px);transition:opacity .16s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
+.node-ctx-menu[hidden],.node-ctx-backdrop[hidden],.node-lp-ring[hidden]{display:none!important}
+.node-ctx-menu.is-open{opacity:1;transform:scale(1) translateY(0)}
+.node-ctx-grab{display:none;flex:none;width:40px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--line) 88%,var(--mute));margin:8px auto 2px}
+.node-ctx-head{flex:none;display:flex;align-items:center;gap:10px;padding:11px 12px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 74%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--ctx-accent,var(--moss)) 8%,var(--card)) 0%,transparent 100%)}
+.node-ctx-av{flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ctx-accent,var(--moss)) 18%,var(--soft));border:1.5px solid color-mix(in srgb,var(--ctx-accent,var(--moss)) 56%,var(--line));color:color-mix(in srgb,var(--ctx-accent,var(--moss)) 82%,var(--ink));font:700 14px "Noto Serif",Georgia,serif}
+.node-ctx-av img{width:100%;height:100%;object-fit:cover;display:block}
+.node-ctx-head-text{min-width:0;flex:1}
+.node-ctx-name{font:700 14px/1.25 "Noto Serif",Georgia,serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node-ctx-meta{margin-top:2px;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.node-ctx-subhead{flex:none;display:flex;align-items:center;gap:6px;padding:9px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 76%,transparent);background:color-mix(in srgb,var(--bg) 36%,var(--card))}
+.node-ctx-back{flex:none;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:7px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:var(--card);color:var(--ink);font-size:12px;font-weight:600;box-shadow:none}
+.node-ctx-back:hover{border-color:var(--moss);background:var(--soft)}
+.node-ctx-subhead-title{flex:1;min-width:0;font:700 13.5px/1.25 "Noto Serif",Georgia,serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.node-ctx-close{flex:none;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--mute);font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+button.node-ctx-close:hover{background:var(--soft);color:var(--ink);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.node-ctx-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px 10px 10px;display:grid;gap:8px}
+.node-ctx-conn-pill{display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:8px;border:1px solid color-mix(in srgb,var(--line) 72%,transparent);background:color-mix(in srgb,var(--soft) 52%,var(--card));font-size:11.5px;color:var(--mute);line-height:1.35}
+.node-ctx-conn-pill.is-yishi{border-color:color-mix(in srgb,var(--gold) 56%,var(--line));background:color-mix(in srgb,var(--gold) 10%,var(--card));color:color-mix(in srgb,var(--gold) 78%,var(--ink))}
+.node-ctx-conn-pill strong{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node-ctx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+button.node-ctx-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px;min-height:64px;padding:9px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 32%,var(--card));color:var(--ink);text-align:left;box-shadow:none;transition:border-color .14s ease,background-color .14s ease,transform .12s ease}
+button.node-ctx-tile:hover:not(:disabled){border-color:var(--moss);background:color-mix(in srgb,var(--soft) 72%,var(--card))}
+button.node-ctx-tile:active:not(:disabled){transform:scale(.98)}
+button.node-ctx-tile.is-active{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--card))}
+button.node-ctx-tile.is-primary{border-color:color-mix(in srgb,var(--moss) 58%,var(--line));background:color-mix(in srgb,var(--moss) 9%,var(--card))}
+.node-ctx-tile-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+.node-ctx-tile-ico{width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--moss) 12%,var(--card));color:var(--moss);flex:none}
+button.node-ctx-tile.is-active .node-ctx-tile-ico{background:color-mix(in srgb,var(--gold) 20%,var(--card));color:color-mix(in srgb,var(--gold) 82%,var(--ink))}
+.node-ctx-tile-badge{font-size:10px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+button.node-ctx-tile.is-active .node-ctx-tile-badge{color:color-mix(in srgb,var(--gold) 84%,var(--ink))}
+.node-ctx-tile-lbl{font-size:12.5px;font-weight:600;line-height:1.25;color:var(--ink)}
+.node-ctx-tile-sub{font-size:10.5px;line-height:1.25;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.node-ctx-sep{height:1px;background:color-mix(in srgb,var(--line) 72%,transparent);margin:1px 0}
+.node-ctx-list{display:grid;gap:2px}
+button.node-ctx-item{display:flex;align-items:center;gap:9px;width:100%;min-height:35px;padding:6px 9px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);font-size:12.5px;font-weight:500;text-align:left;box-shadow:none;transition:background-color .12s ease,border-color .12s ease,color .12s ease}
+button.node-ctx-item:hover:not(:disabled){background:color-mix(in srgb,var(--soft) 80%,transparent);border-color:color-mix(in srgb,var(--line) 65%,transparent)}
+button.node-ctx-item.is-active{background:color-mix(in srgb,var(--moss) 11%,var(--card));color:var(--moss);font-weight:600}
+button.node-ctx-item.dng{color:#b3392b}
+button.node-ctx-item.dng:hover:not(:disabled){background:rgba(179,57,43,.09);border-color:rgba(179,57,43,.28)}
+button.node-ctx-item.is-armed{background:rgba(179,57,43,.14);border-color:#b3392b;font-weight:700}
+.node-ctx-item-ico{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);flex:none}
+button.node-ctx-item.is-active .node-ctx-item-ico{color:var(--moss)}
+button.node-ctx-item.dng .node-ctx-item-ico{color:#b3392b}
+.node-ctx-item-lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node-ctx-item-hint{font-size:11px;color:var(--mute);flex:none;font-variant-numeric:tabular-nums}
+.node-ctx-sec{display:grid;gap:6px}
+.node-ctx-sec-lbl{font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mute);padding:0 2px}
+.node-ctx-choice-row{display:flex;align-items:stretch;gap:5px}
+button.node-ctx-choice{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 32%,var(--card));text-align:left;box-shadow:none}
+button.node-ctx-choice:hover:not(:disabled){border-color:var(--moss);background:color-mix(in srgb,var(--soft) 68%,var(--card))}
+button.node-ctx-choice.is-selected{border-color:var(--moss);background:color-mix(in srgb,var(--moss) 12%,var(--card))}
+.node-ctx-choice-main{min-width:0;flex:1}
+.node-ctx-choice-title{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node-ctx-choice-sub{font-size:11px;color:var(--mute);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node-ctx-choice-tag{flex:none;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--moss);color:var(--bg)}
+button.node-ctx-unlink{flex:none;width:32px;padding:0;border-radius:9px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:transparent;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+button.node-ctx-unlink:hover:not(:disabled){border-color:#b3392b;color:#b3392b;background:rgba(179,57,43,.08)}
+.node-ctx-search-wrap{display:grid;gap:6px}
+.node-ctx-search-wrap input{height:34px;font-size:12.5px;padding:0 10px;border-radius:8px}
+.node-ctx-yishi-opt{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink);padding:2px 2px 0;cursor:pointer;user-select:none}
+.node-ctx-yishi-opt input{width:auto;margin:0;accent-color:var(--moss)}
+.node-ctx-picker-list{display:grid;gap:3px;max-height:248px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.node-ctx-empty{padding:14px 8px;text-align:center;font-size:12px;color:var(--mute)}
+.node-ctx-lock-note{padding:6px 9px;border-radius:8px;background:color-mix(in srgb,var(--gold) 10%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));font-size:11.5px;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px}
+body.old-mode .node-ctx-menu{border-color:var(--line);box-shadow:var(--old-shadow)}
+body.old-mode button.node-ctx-tile:hover:not(:disabled),body.old-mode button.node-ctx-item:hover:not(:disabled){background:#EFE7DA}
+body.mint-mode .node-ctx-menu{border-color:#D0DDD1;box-shadow:var(--mint-shadow),var(--mint-inset)}
+body.mint-mode button.node-ctx-tile:hover:not(:disabled),body.mint-mode button.node-ctx-item:hover:not(:disabled){background:#E9EEE6}
+body.clean-mode .node-ctx-menu{border-color:var(--line);box-shadow:var(--clean-shadow)}
+body.clean-mode button.node-ctx-tile:hover:not(:disabled),body.clean-mode button.node-ctx-item:hover:not(:disabled){background:var(--clean-hover)}
+@media(max-width:600px){
+  .node-ctx-menu{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;max-width:none;max-height:84dvh;border-radius:18px 18px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(22px)}
+  .node-ctx-menu.is-open{transform:translateY(0)}
+  .node-ctx-grab{display:block}
+  .node-ctx-picker-list{max-height:40dvh}
+}
+@media(prefers-reduced-motion:reduce){
+  .node .in,.node-lp-ring,.node-ctx-backdrop,.node-ctx-menu,button.node-ctx-tile,button.node-ctx-item{transition:none!important}
+}
 </style>
 </head>
 <body class="home">
@@ -5238,6 +5339,9 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
     </div>
   </section>
 </div>
+<div id="nodeCtxBackdrop" class="node-ctx-backdrop" hidden></div>
+<section id="nodeCtxMenu" class="node-ctx-menu" role="menu" aria-label="Menu ngữ cảnh thẻ thành viên" hidden></section>
+<div id="nodeLpRing" class="node-lp-ring" hidden aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="node-lp-track" cx="24" cy="24" r="19"/><circle class="node-lp-arc" cx="24" cy="24" r="19"/></svg></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="text/plain" id="tt-main">/* === STORE: dữ liệu, lưu trữ localStorage và chỉ mục/cache === */
 /* === VERSION & CHANGELOG: đọc từ src/version.ts thông qua window.__APP_META__ === */
@@ -16662,7 +16766,7 @@ async function makeShareFile(lineId=cur){
   const seedData={[peopleKey]:people,[linesKey]:[line],[colorsKey]:GC,[branchColorsKey]:{[line.id]:currentBranchColors(line.id)},[foldsKey]:{[line.id]:sharedFolds},[peerFoldsKey]:{[line.id]:sharedPeerFolds},[lastKey]:line.id};
   const seedPayload=encodeURIComponent(JSON.stringify(seedData)),seedOpen='<scr'+'ipt>',seedClose='</scr'+'ipt>';
   const seed=seedOpen+'(function(){var d=JSON.parse(decodeURIComponent("'+seedPayload+'"));window.__TRUYENTHUA_SHARE_DATA__=d;window.__TRUYENTHUA_SHARE_LINE_ID__=d["'+lastKey+'"]||null;try{Object.keys(d).forEach(function(k){if(localStorage.getItem(k)===null)localStorage.setItem(k,k==="'+lastKey+'"?String(d[k]):JSON.stringify(d[k]))})}catch(e){}})();'+seedClose;
-  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem,#hanvietm').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList','#gdriveStatus','#refMainMemorialBox','#refCompareMemorialBox','#hvResultGrid','#hvSyllablesList','#hvCharsList'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox')el.hidden=true}});['#hvTargetBanner','#hvAltBanner','#hvSyllablesSec','#hvCharsSec','#hvInsertCombinedBtn'].forEach(s=>{const el=page.querySelector(s);if(el)el.hidden=true});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const hvQ=page.querySelector('#hvQuery');if(hvQ)hvQ.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
+  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem,#hanvietm').forEach(el=>el.classList.remove('open'));page.querySelectorAll('.is-ctx-target,.is-lp-pressing').forEach(el=>el.classList.remove('is-ctx-target','is-lp-pressing'));const sharedCtxMenu=page.querySelector('#nodeCtxMenu'),sharedCtxBackdrop=page.querySelector('#nodeCtxBackdrop'),sharedLpRing=page.querySelector('#nodeLpRing');if(sharedCtxMenu){sharedCtxMenu.hidden=true;sharedCtxMenu.classList.remove('is-open');sharedCtxMenu.replaceChildren()}if(sharedCtxBackdrop){sharedCtxBackdrop.hidden=true;sharedCtxBackdrop.classList.remove('is-open','is-sheet')}if(sharedLpRing){sharedLpRing.hidden=true;sharedLpRing.classList.remove('is-active','is-complete')}const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList','#gdriveStatus','#refMainMemorialBox','#refCompareMemorialBox','#hvResultGrid','#hvSyllablesList','#hvCharsList'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox')el.hidden=true}});['#hvTargetBanner','#hvAltBanner','#hvSyllablesSec','#hvCharsSec','#hvInsertCombinedBtn'].forEach(s=>{const el=page.querySelector(s);if(el)el.hidden=true});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const hvQ=page.querySelector('#hvQuery');if(hvQ)hvQ.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
   let html='<!DOCTYPE html>\n'+page.outerHTML;
   html=html.replace("const KEY='truyenthua-v1'",`const KEY='${peopleKey}'`);
   html=html.replace("const LK='truyenthua-lines'",`const LK='${linesKey}'`);
@@ -19135,8 +19239,8 @@ document.addEventListener('click',e=>{
   const guideJump=e.target.closest&&e.target.closest('[data-guide-go]');if(guideJump){e.preventDefault();executeGuideJump(guideJump.dataset.guideGo);return}
   const info=$('#pn');
   if(!sel||ed||!info.classList.contains('open')||info.contains(e.target)||(typeof e.composedPath==='function'&&e.composedPath().includes(info)))return;
-  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#azTourLayer,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
-  if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#jm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#hanvietm.open,#lockm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open'))return;
+  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#azTourLayer,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
+  if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#jm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#hanvietm.open,#lockm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open,#nodeCtxMenu:not([hidden])'))return;
   sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));panel();updatePathButton();applyRelationHighlight();updateNavMap();if(visualizationMode==='graph3d')syncGraph3DHighlight();
 });
 $('#bf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{applyImport(r.result).then(success=>{if(success)$('#md').classList.remove('open')})};r.onerror=()=>toast('Không đọc được file','err');r.readAsText(f);e.target.value=''});
@@ -20116,8 +20220,8 @@ document.addEventListener('change',e=>{
     if(HOME_LINE_SORTS.includes(next)&&homeLineSort!==next){homeLineSort=next;saveHomePrefs();rerenderHomeLineagesSection()}
   }
 });
-function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;cancelHomeMiniQueue();setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter=createEmptyAdvFilter();advMatchIndex=0;pathMode=false;vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();if(typeof clearSidebarToolFilter==='function'&&($('#sbToolFilter')?.value||'').trim())clearSidebarToolFilter(false);treeSidebarOpen=window.innerWidth>760?!!sidebarPrefs.pinnedOpen:false;document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
-function goHome(){setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
+function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;if(typeof closeNodeCtxMenu==='function')closeNodeCtxMenu(true);cancelHomeMiniQueue();setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter=createEmptyAdvFilter();advMatchIndex=0;pathMode=false;vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();if(typeof clearSidebarToolFilter==='function'&&($('#sbToolFilter')?.value||'').trim())clearSidebarToolFilter(false);treeSidebarOpen=window.innerWidth>760?!!sidebarPrefs.pinnedOpen:false;document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
+function goHome(){if(typeof closeNodeCtxMenu==='function')closeNodeCtxMenu(true);setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
 let ldArm=null,le=null;
 function duplicateLine(id,openCopy){
   const source=LN.find(l=>l.id===id);if(!source){toast('Không tìm thấy dòng cần nhân đôi','err');return}if(!requireLineUnlocked(id))return
@@ -20288,6 +20392,7 @@ document.addEventListener('keydown',e=>{
     }
   }
   if(e.key!=='Escape')return;
+  if(typeof nodeCtxState!=='undefined'&&nodeCtxState.open){e.preventDefault();if(nodeCtxState.view!=='main')setNodeCtxView('main');else closeNodeCtxMenu();return}
   const pCardMenu=$('#personCardExportMenu');
   if(pCardMenu&&pCardMenu.open){e.preventDefault();pCardMenu.open=false;return}
   const openHeadMenu=document.querySelector('.ics-export-menu[open],.reminder-export-menu[open]');
@@ -20310,6 +20415,872 @@ document.addEventListener('keydown',e=>{
   if($('#pn')?.classList.contains('open')){e.preventDefault();if(ed)ed=null;else sel=null;photo=null;draw();panel();updateNavMap();scheduleAZTourSync()}
 });
 /* ============ /EXPORT HANDLERS ============ */
+
+/* ============ NODE CONTEXT MENU (LONG-PRESS & RIGHT-CLICK) ============ */
+const NODE_LP_DELAY_MS=420;
+const NODE_LP_RING_SHOW_MS=90;
+const NODE_LP_MOVE_TOLERANCE_PX=8;
+const NODE_LP_CIRCUMFERENCE=2*Math.PI*19;
+const nodeCtxState={open:false,personId:'',view:'main',search:'',connectYishiOnAdd:true,anchorX:0,anchorY:0,openedAt:0,deleteArmed:false,deleteTimer:0,isSheet:false,sourceEl:null};
+let nodeLpPress=null,suppressNativeContextMenuUntil=0,suppressNodeCtxClickUntil=0,ctxBackdropPressStarted=false,ctxSheetDrag=null;
+
+function getTeacherDescendantIds(personId){
+  const root=String(personId||''),out=new Set(),seen=new Set([root]),queue=[root];
+  while(queue.length){
+    const curId=queue.shift();
+    const children=typeof kids==='function'?kids(curId):P.filter(x=>String(x.teacher||'')===curId);
+    for(let i=0;i<children.length;i++){
+      const cid=String(children[i].id);
+      if(!seen.has(cid)){seen.add(cid);out.add(cid);queue.push(cid)}
+    }
+  }
+  return out;
+}
+function wouldDisplayParentLoop(personId,candidateParentId){
+  const pid=String(personId||'');
+  let curId=String(candidateParentId||'');
+  if(!pid||!curId)return false;
+  if(curId===pid)return true;
+  const seen=new Set([pid]);
+  let guard=0;
+  while(curId&&guard++<=P.length+4){
+    if(seen.has(curId))return true;
+    seen.add(curId);
+    const parent=by(curId);
+    if(!parent)break;
+    curId=String(displayParentId(parent)||'');
+  }
+  return false;
+}
+function computeNodeCtxPosition(anchorX,anchorY,menuW,menuH,viewportW,viewportH){
+  const pad=12,gap=10,vw=Math.max(240,viewportW||1280),vh=Math.max(240,viewportH||800);
+  const w=Math.min(menuW||320,vw-pad*2),h=Math.min(menuH||420,vh-pad*2);
+  let left=anchorX+gap,originX='left';
+  if(left+w>vw-pad){
+    const flippedLeft=anchorX-w-gap;
+    if(flippedLeft>=pad){left=flippedLeft;originX='right'}
+    else{left=Math.max(pad,vw-w-pad);originX=anchorX>vw/2?'right':'left'}
+  }
+  let top=anchorY+gap,originY='top';
+  if(top+h>vh-pad){
+    const flippedTop=anchorY-h-gap;
+    if(flippedTop>=pad){top=flippedTop;originY='bottom'}
+    else{top=Math.max(pad,vh-h-pad);originY=anchorY>vh/2?'bottom':'top'}
+  }
+  return {left:Math.round(left),top:Math.round(top),origin:`${originY} ${originX}`};
+}
+function filterNodeCtxCandidates(personId,queryText,mode){
+  const pid=String(personId||'');
+  const blocked=mode==='pick-teacher'?getTeacherDescendantIds(pid):new Set();
+  blocked.add(pid);
+  const normQ=typeof nz==='function'?nz(queryText||''):String(queryText||'').toLowerCase().trim();
+  const terms=normQ?normQ.split(/\s+/).filter(Boolean):[];
+  const list=peopleByGeneration(P).filter(cand=>{
+    const cid=String(cand.id);
+    if(blocked.has(cid))return false;
+    if(!terms.length)return true;
+    const hay=typeof nz==='function'?nz(`${rankPrefix(cand)}${cand.name||''} ${cand.secular||''} doi ${gen(cand)+1} ${cand.place||''}`):`${cand.name||''} ${cand.secular||''}`.toLowerCase();
+    return terms.every(t=>hay.includes(t));
+  });
+  return list;
+}
+function ctxUi(vi,en,zhHant,zhHans){
+  return typeof ttUiText==='function'?ttUiText(vi,en,zhHant,zhHans):vi;
+}
+function ctxIconSvg(kind){
+  const common='viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  if(kind==='add')return `<svg ${common}><circle cx="8" cy="7" r="3.2"/><path d="M2.5 16.5a5.5 5.5 0 0 1 11 0"/><path d="M15.5 7v5M13 9.5h5"/></svg>`;
+  if(kind==='route')return `<svg ${common}><circle cx="5" cy="4.5" r="2"/><circle cx="15" cy="15.5" r="2"/><path d="M5 6.5v3a3 3 0 0 0 3 3h4a3 3 0 0 1 3 3"/></svg>`;
+  if(kind==='fold')return `<svg ${common}><rect x="3" y="3.5" width="14" height="4" rx="1.4"/><path d="M10 10.5v6M7.2 13.5 10 10.5l2.8 3"/></svg>`;
+  if(kind==='unfold')return `<svg ${common}><rect x="3" y="3.5" width="14" height="4" rx="1.4"/><path d="M10 10.5v6M7.2 13.5 10 16.5l2.8-3"/></svg>`;
+  if(kind==='link')return `<svg ${common}><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.2-2.2a3.5 3.5 0 0 0-5-5L9.5 5.5"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4.3 10.7a3.5 3.5 0 0 0 5 5l1.2-1.2"/></svg>`;
+  if(kind==='branch')return `<svg ${common}><circle cx="10" cy="4" r="2"/><circle cx="5.5" cy="15.5" r="2"/><circle cx="14.5" cy="15.5" r="2"/><path d="M10 6v3.5M10 9.5H5.5v4M10 9.5h4.5v4"/></svg>`;
+  if(kind==='peers')return `<svg ${common}><circle cx="6" cy="8" r="2.2"/><circle cx="14" cy="8" r="2.2"/><path d="M2.5 15.5a3.5 3.5 0 0 1 7 0M10.5 15.5a3.5 3.5 0 0 1 7 0"/></svg>`;
+  if(kind==='expandAll')return `<svg ${common}><path d="M3.5 8V3.5H8M12 3.5h4.5V8M16.5 12v4.5H12M8 16.5H3.5V12"/></svg>`;
+  if(kind==='profile')return `<svg ${common}><circle cx="10" cy="7.2" r="3.2"/><path d="M3.8 16.8a6.2 6.2 0 0 1 12.4 0"/></svg>`;
+  if(kind==='edit')return `<svg ${common}><path d="M13.6 3.4a1.9 1.9 0 0 1 2.7 2.7L7.1 15.3l-3.6.9.9-3.6 9.2-9.2Z"/></svg>`;
+  if(kind==='card')return `<svg ${common}><rect x="2.5" y="4" width="15" height="12" rx="2"/><circle cx="7.2" cy="9.2" r="1.7"/><path d="M4.8 13.5a2.6 2.6 0 0 1 4.8 0M11.5 8.2h4M11.5 11.4h3"/></svg>`;
+  if(kind==='focus')return `<svg ${common}><circle cx="10" cy="10" r="5.5"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/><path d="M10 2v2.2M10 15.8V18M2 10h2.2M15.8 10H18"/></svg>`;
+  if(kind==='trash')return `<svg ${common}><path d="M4 5.5h12M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M6.2 5.5l.7 10.2a1.2 1.2 0 0 0 1.2 1.1h3.8a1.2 1.2 0 0 0 1.2-1.1l.7-10.2"/></svg>`;
+  if(kind==='lock')return `<svg ${common}><rect x="4.5" y="9" width="11" height="7.5" rx="1.8"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9"/></svg>`;
+  return '';
+}
+function syncNodeCtxHighlight(){
+  document.querySelectorAll('#cv .node.is-ctx-target,#visualizationPanel .viz-table tbody tr.is-ctx-target').forEach(el=>el.classList.remove('is-ctx-target'));
+  if(!nodeCtxState.open||!nodeCtxState.personId)return;
+  const escaped=CSS.escape(String(nodeCtxState.personId));
+  const target=document.querySelector(`#cv .node[data-id="${escaped}"]`);
+  if(target)target.classList.add('is-ctx-target');
+  const row=document.querySelector(`#visualizationPanel .viz-table tbody tr[data-a="vizOpen"][data-id="${escaped}"]`);
+  if(row)row.classList.add('is-ctx-target');
+}
+function updateNodeLpRingPosition(clientX,clientY,pointerType){
+  const ring=$('#nodeLpRing');if(!ring)return;
+  const yOffset=pointerType==='touch'?-32:0;
+  const x=Math.max(30,Math.min((window.innerWidth||1280)-30,clientX));
+  const y=Math.max(30,Math.min((window.innerHeight||800)-30,clientY+yOffset));
+  ring.style.left=x+'px';
+  ring.style.top=y+'px';
+}
+function cancelNodeLongPress(){
+  if(!nodeLpPress)return;
+  const st=nodeLpPress;
+  nodeLpPress=null;
+  clearTimeout(st.timer);
+  if(st.raf)cancelAnimationFrame(st.raf);
+  st.nodeEl?.classList.remove('is-lp-pressing');
+  const ring=$('#nodeLpRing');
+  if(ring){ring.hidden=true;ring.classList.remove('is-active','is-complete');const arc=ring.querySelector('.node-lp-arc');if(arc)arc.style.strokeDashoffset=String(NODE_LP_CIRCUMFERENCE)}
+}
+function startNodeLongPress(e,personId,nodeEl,source='tree'){
+  if(!personId||!cur||presentationMode)return;
+  if(e.pointerType!=='touch'&&e.button!==0)return;
+  cancelNodeLongPress();
+  const startX=e.clientX,startY=e.clientY,startTime=performance.now();
+  const st={id:String(personId),pointerId:e.pointerId,pointerType:e.pointerType||'mouse',startX,startY,lastX:startX,lastY:startY,startTime,nodeEl:nodeEl||null,source,timer:0,raf:0,ringVisible:false};
+  nodeLpPress=st;
+  const ring=$('#nodeLpRing'),arc=ring?.querySelector('.node-lp-arc');
+  const tick=()=>{
+    if(nodeLpPress!==st)return;
+    const elapsed=performance.now()-st.startTime;
+    if(elapsed>=NODE_LP_RING_SHOW_MS){
+      if(!st.ringVisible){
+        st.ringVisible=true;
+        st.nodeEl?.classList.add('is-lp-pressing');
+        if(ring){updateNodeLpRingPosition(st.lastX,st.lastY,st.pointerType);ring.hidden=false;ring.classList.remove('is-complete');requestAnimationFrame(()=>{if(nodeLpPress===st)ring.classList.add('is-active')})}
+      }
+      if(arc){
+        const progress=Math.min(1,Math.max(0,(elapsed-NODE_LP_RING_SHOW_MS)/(NODE_LP_DELAY_MS-NODE_LP_RING_SHOW_MS)));
+        arc.style.strokeDashoffset=(NODE_LP_CIRCUMFERENCE*(1-progress)).toFixed(2);
+      }
+    }
+    if(elapsed<NODE_LP_DELAY_MS)st.raf=requestAnimationFrame(tick);
+  };
+  st.raf=requestAnimationFrame(tick);
+  st.timer=setTimeout(()=>{
+    if(nodeLpPress!==st)return;
+    const triggerX=st.lastX,triggerY=st.lastY,targetNode=st.nodeEl,pid=st.id,srcMode=st.source;
+    nodeLpPress=null;
+    if(st.raf)cancelAnimationFrame(st.raf);
+    targetNode?.classList.remove('is-lp-pressing');
+    if(ring){ring.classList.add('is-complete');setTimeout(()=>{if(!nodeLpPress){ring.hidden=true;ring.classList.remove('is-active','is-complete')}},130)}
+    suppressTreeClickUntil=Date.now()+650;
+    suppressNodeCtxClickUntil=Date.now()+650;
+    suppressNativeContextMenuUntil=Date.now()+900;
+    if(srcMode==='graph3d'&&typeof graph3dState!=='undefined'){
+      graph3dState.dragMode=null;graph3dState.dragNode=null;graph3dState.canvas?.classList.remove('is-dragging');
+    }
+    try{if(document.hasFocus&&document.hasFocus()&&navigator.vibrate)navigator.vibrate(14)}catch(err){}
+    openNodeCtxMenu(pid,triggerX,triggerY,targetNode);
+  },NODE_LP_DELAY_MS);
+}
+function closeNodeCtxMenu(immediate=false){
+  cancelNodeLongPress();
+  clearTimeout(nodeCtxState.deleteTimer);
+  nodeCtxState.deleteArmed=false;
+  nodeCtxState.deleteTimer=0;
+  ctxBackdropPressStarted=false;
+  ctxSheetDrag=null;
+  const menu=$('#nodeCtxMenu'),backdrop=$('#nodeCtxBackdrop');
+  if(!nodeCtxState.open&&(!menu||menu.hidden))return;
+  nodeCtxState.open=false;
+  const restoreEl=nodeCtxState.sourceEl;
+  nodeCtxState.personId='';
+  nodeCtxState.view='main';
+  nodeCtxState.search='';
+  nodeCtxState.sourceEl=null;
+  syncNodeCtxHighlight();
+  if(menu){
+    menu.classList.remove('is-open');
+    menu.style.transform='';
+    if(immediate){menu.hidden=true;menu.replaceChildren()}
+    else setTimeout(()=>{if(!nodeCtxState.open){menu.hidden=true;menu.replaceChildren()}},160);
+  }
+  if(backdrop){
+    backdrop.classList.remove('is-open','is-sheet');
+    if(immediate)backdrop.hidden=true;
+    else setTimeout(()=>{if(!nodeCtxState.open)backdrop.hidden=true},160);
+  }
+  if(!immediate&&restoreEl&&restoreEl.isConnected&&typeof restoreEl.focus==='function'&&!restoreEl.closest('#cv')){
+    try{restoreEl.focus({preventScroll:true})}catch(e){}
+  }
+}
+function setNodeCtxView(nextView){
+  nodeCtxState.view=nextView||'main';
+  nodeCtxState.search='';
+  clearTimeout(nodeCtxState.deleteTimer);
+  nodeCtxState.deleteArmed=false;
+  renderNodeCtxMenu();
+  if(nextView==='pick-teacher'||nextView==='add-yishi'){
+    requestAnimationFrame(()=>{const inp=$('#nodeCtxSearch');if(inp&&window.innerWidth>600)inp.focus()});
+  }else{
+    requestAnimationFrame(()=>{const first=$('#nodeCtxMenu button:not(:disabled)');if(first)first.focus({preventScroll:true})});
+  }
+}
+function positionNodeCtxMenu(){
+  const menu=$('#nodeCtxMenu'),backdrop=$('#nodeCtxBackdrop');
+  if(!menu||!nodeCtxState.open)return;
+  const vw=window.innerWidth||1280,vh=window.innerHeight||800;
+  const isSheet=vw<=600;
+  nodeCtxState.isSheet=isSheet;
+  if(backdrop)backdrop.classList.toggle('is-sheet',isSheet);
+  if(isSheet){
+    menu.style.left='';menu.style.top='';menu.style.transformOrigin='bottom center';
+    return;
+  }
+  const rect=menu.getBoundingClientRect();
+  const posRes=computeNodeCtxPosition(nodeCtxState.anchorX,nodeCtxState.anchorY,rect.width||320,rect.height||420,vw,vh);
+  menu.style.left=posRes.left+'px';
+  menu.style.top=posRes.top+'px';
+  menu.style.transformOrigin=posRes.origin;
+}
+function openNodeCtxMenu(personId,clientX,clientY,sourceEl=null){
+  const p=by(personId);
+  if(!p||!cur||presentationMode)return;
+  if(typeof closeAllHoverPeeks==='function')closeAllHoverPeeks(false);
+  clearTimeout(nodeCtxState.deleteTimer);
+  nodeCtxState.open=true;
+  nodeCtxState.personId=String(p.id);
+  nodeCtxState.view='main';
+  nodeCtxState.search='';
+  nodeCtxState.deleteArmed=false;
+  nodeCtxState.openedAt=Date.now();
+  nodeCtxState.sourceEl=sourceEl||null;
+  let ax=Number(clientX),ay=Number(clientY);
+  if(!Number.isFinite(ax)||!Number.isFinite(ay)){
+    const r=sourceEl?.getBoundingClientRect?.();
+    if(r){ax=r.left+r.width/2;ay=r.top+r.height/2}else{ax=(window.innerWidth||1280)/2;ay=(window.innerHeight||800)/2}
+  }
+  nodeCtxState.anchorX=ax;
+  nodeCtxState.anchorY=ay;
+  ctxBackdropPressStarted=false;
+  const backdrop=$('#nodeCtxBackdrop'),menu=$('#nodeCtxMenu');
+  if(!menu)return;
+  if(backdrop){backdrop.hidden=false;backdrop.classList.toggle('is-sheet',(window.innerWidth||1280)<=600)}
+  menu.hidden=false;
+  menu.classList.remove('is-open');
+  renderNodeCtxMenu();
+  syncNodeCtxHighlight();
+  requestAnimationFrame(()=>{
+    if(!nodeCtxState.open)return;
+    positionNodeCtxMenu();
+    if(backdrop)backdrop.classList.add('is-open');
+    menu.classList.add('is-open');
+    const firstBtn=menu.querySelector('button.node-ctx-tile:not(:disabled),button.node-ctx-item:not(:disabled)');
+    if(firstBtn&&window.innerWidth>600)try{firstBtn.focus({preventScroll:true})}catch(e){}
+  });
+}
+function nodeCtxConnectionSummary(p){
+  const yishiLinks=(Array.isArray(p.links)?p.links:[]).filter(l=>l&&l.t==='Y Chỉ Sư'&&by(l.to));
+  const activeYishi=p.yishiPlacement==='yishi'?selectedYishiLink(p):null;
+  const teacher=p.teacher?by(p.teacher):null;
+  const teacherLabel=teacher?`${rankPrefix(teacher)}${teacher.name||''}`:(p.teacherStatus==='unknown'?ctxUi('Chưa rõ Bổn sư','Master unknown','本師未詳','本师未详'):(p.teacherStatus==='other-line'?ctxUi('Thuộc dòng khác','Another lineage','屬他宗派','属他宗派'):ctxUi('Tổ đầu dòng (chưa gắn Bổn sư)','Root / no master','開山祖師（未繫本師）','开山祖师（未系本师）')));
+  if(activeYishi){
+    const yt=by(activeYishi.to);
+    return {mode:'yishi',label:`${ctxUi('Đang nối: Y Chỉ Sư','Connected: Preceptor','今依止支脈：','当前连接：依止师 ')} ${yt?(rankPrefix(yt)+(yt.name||'')):''}`,short:`Y Chỉ Sư: ${yt?.name||''}`,teacherLabel,yishiLinks,activeYishi};
+  }
+  return {mode:teacher?'teacher':'root',label:teacher?`${ctxUi('Đang nối: Bổn sư','Connected: Master','今本師支脈：','当前连接：本师 ')} ${teacherLabel}`:teacherLabel,short:teacher?`Bổn sư: ${teacher.name||''}`:ctxUi('Tổ đầu dòng','Root','開山祖','开山祖'),teacherLabel,yishiLinks,activeYishi:null};
+}
+function renderNodeCtxPickerListHtml(p,mode){
+  const list=filterNodeCtxCandidates(p.id,nodeCtxState.search,mode);
+  const items=[];
+  if(mode==='pick-teacher'&&!nodeCtxState.search.trim()){
+    const isRoot=!p.teacher&&!p.teacherStatus,isUnknown=!p.teacher&&p.teacherStatus==='unknown',isOther=!p.teacher&&p.teacherStatus==='other-line';
+    items.push(`<button type="button" class="node-ctx-item${isRoot?' is-active':''}" data-ctx-pick="__root" role="menuitem"><span class="node-ctx-item-lbl">${esc(ctxUi('Tổ đầu dòng (không có Bổn sư)','Root ancestor (no master)','開山祖師（無本師）','开山祖师（无本师）'))}</span>${isRoot?'<span class="node-ctx-item-hint">✓</span>':''}</button>`);
+    items.push(`<button type="button" class="node-ctx-item${isUnknown?' is-active':''}" data-ctx-pick="__unknown" role="menuitem"><span class="node-ctx-item-lbl">${esc(ctxUi('Chưa rõ Bổn sư','Unknown master','本師未詳','本师未详'))}</span>${isUnknown?'<span class="node-ctx-item-hint">✓</span>':''}</button>`);
+    items.push(`<button type="button" class="node-ctx-item${isOther?' is-active':''}" data-ctx-pick="__other_line" role="menuitem"><span class="node-ctx-item-lbl">${esc(ctxUi('Thuộc dòng truyền thừa khác','From another lineage','屬他宗派','属他宗派'))}</span>${isOther?'<span class="node-ctx-item-hint">✓</span>':''}</button>`);
+    items.push('<div class="node-ctx-sep"></div>');
+  }
+  const existingYishi=new Set((Array.isArray(p.links)?p.links:[]).filter(l=>l&&l.t==='Y Chỉ Sư').map(l=>String(l.to)));
+  if(!list.length){
+    items.push(`<div class="node-ctx-empty">${esc(ctxUi('Không tìm thấy vị phù hợp.','No matching member found.','未尋得相符法侶。','未找到符合的成员。'))}</div>`);
+  }else{
+    list.slice(0,80).forEach(cand=>{
+      const cid=String(cand.id);
+      const isCurrent=mode==='pick-teacher'?String(p.teacher||'')===cid:existingYishi.has(cid);
+      const life=gen(cand)+1;
+      const lbl=`${rankPrefix(cand)}${cand.name||'Chưa rõ'}`;
+      items.push(`<button type="button" class="node-ctx-item${isCurrent?' is-active':''}" data-ctx-pick="${esc(cid)}" role="menuitem"><span class="node-ctx-item-lbl" data-no-i18n>${esc(lbl)}</span><span class="node-ctx-item-hint">${esc(ctxUi(`Đời ${life}`,`Gen ${life}`,`第${life}世`,`第${life}世`))}${isCurrent?' ✓':''}</span></button>`);
+    });
+  }
+  return items.join('');
+}
+function renderNodeCtxMenu(){
+  const menu=$('#nodeCtxMenu');if(!menu||!nodeCtxState.open)return;
+  const p=by(nodeCtxState.personId);
+  if(!p){closeNodeCtxMenu(true);return}
+  const accent=visualNodeColor(p,gen(p))||'';
+  if(accent)menu.style.setProperty('--ctx-accent',accent);
+  else menu.style.removeProperty('--ctx-accent');
+  const locked=isLineLocked(cur||p.lin);
+  const life=gen(p)+1;
+  const kidsCount=displayKidsRef(p.id).length;
+  const descCount=displayDescSet(p.id).size;
+  const isCollapsed=col.has(p.id);
+  const isRouteActive=!!(pathMode&&String(sel||'')===String(p.id));
+  const isBranchActive=String(branchWindowId||'')===String(p.id);
+  const peerCount=P.filter(x=>gen(x)===life-1).length;
+  const isPeersFolded=peerFolds[life]===p.id;
+  const hasAnyFold=col.size>0||foldRanges.length>0||Object.keys(peerFolds).length>0||Object.keys(expandedGroupedChild).length>0;
+  const conn=nodeCtxConnectionSummary(p);
+  const fullName=vizDisplayName(p);
+  const initial=(p.name||'?').trim().split(' ').pop()[0]||'?';
+  const grabHtml='<div class="node-ctx-grab" aria-hidden="true"></div>';
+
+  if(nodeCtxState.view==='connection'){
+    const yishiRows=conn.yishiLinks.map(link=>{
+      const yt=by(link.to);if(!yt)return '';
+      const active=isPrimaryTreeYishiLink(p,link);
+      const yName=`${rankPrefix(yt)}${yt.name||''}`;
+      const ySub=`${ctxUi(`Đời ${gen(yt)+1}`,`Gen ${gen(yt)+1}`,`第${gen(yt)+1}世`,`第${gen(yt)+1}世`)}${yt.place?' · '+yt.place:''}`;
+      return `<div class="node-ctx-choice-row"><button type="button" class="node-ctx-choice${active?' is-selected':''}" data-ctx-a="switchYishi" data-target="${esc(yt.id)}" role="menuitem"><div class="node-ctx-choice-main"><div class="node-ctx-choice-title" data-no-i18n>${esc(yName)}</div><div class="node-ctx-choice-sub">${esc(ySub)}</div></div>${active?`<span class="node-ctx-choice-tag">${esc(ctxUi('Đang nối','Active','今連','当前'))}</span>`:''}</button><button type="button" class="node-ctx-unlink" data-ctx-a="removeYishi" data-target="${esc(yt.id)}" title="${esc(ctxUi('Gỡ liên kết Y Chỉ Sư này','Remove this preceptor link','解除此依止師緣','移除此依止师关系'))}" aria-label="${esc(ctxUi('Gỡ liên kết Y Chỉ Sư','Remove preceptor link','解除依止師緣','移除依止师关系'))}">${ctxIconSvg('trash')}</button></div>`;
+    }).join('');
+    const teacherActive=conn.mode!=='yishi';
+    menu.innerHTML=`${grabHtml}
+      <div class="node-ctx-subhead">
+        <button type="button" class="node-ctx-back" data-ctx-a="backMain" role="menuitem">← ${esc(ctxUi('Quay lại','Back','返回','返回'))}</button>
+        <div class="node-ctx-subhead-title">${esc(ctxUi('Kết nối Bổn sư / Y Chỉ Sư','Master & Preceptor Connections','本師與依止師連接','本师与依止师连接'))}</div>
+        <button type="button" class="node-ctx-close" data-ctx-a="close" aria-label="${esc(ctxUi('Đóng','Close','關閉','关闭'))}">×</button>
+      </div>
+      <div class="node-ctx-scroll">
+        ${locked?`<div class="node-ctx-lock-note"><span>${esc(ctxUi('Dòng đang khóa · bấm để mở khóa trước khi sửa','Lineage locked · unlock to edit','宗脈已鎖定 · 解鎖後方可修改','宗脉已锁定 · 解锁后方可修改'))}</span><button type="button" data-ctx-a="unlockLine">${esc(ctxUi('Mở khóa','Unlock','解鎖','解锁'))}</button></div>`:''}
+        <div class="node-ctx-sec">
+          <div class="node-ctx-sec-lbl">${esc(ctxUi('Nhánh hiển thị trên cây','Tree branch placement','樹圖顯示支脈','树图显示支脉'))}</div>
+          <div class="node-ctx-choice-row">
+            <button type="button" class="node-ctx-choice${teacherActive?' is-selected':''}" data-ctx-a="switchTeacher" role="menuitem">
+              <div class="node-ctx-choice-main">
+                <div class="node-ctx-choice-title">${esc(ctxUi('Nhánh Bổn sư','Master branch','本師支脈','本师支脉'))}</div>
+                <div class="node-ctx-choice-sub" data-no-i18n>${esc(conn.teacherLabel)}</div>
+              </div>
+              ${teacherActive?`<span class="node-ctx-choice-tag">${esc(ctxUi('Đang nối','Active','今連','当前'))}</span>`:''}
+            </button>
+          </div>
+          ${yishiRows||`<div class="note" style="font-size:11.5px;padding:2px 4px">${esc(ctxUi('Chưa gắn Y Chỉ Sư. Thêm Y Chỉ Sư bên dưới để chuyển nhánh hiển thị.','No Preceptor linked yet. Add one below to switch tree placement.','尚未繫依止師。可於下方新增後切換顯示支脈。','尚未关联依止师。可在下方添加后切换显示支脉。'))}</div>`}
+        </div>
+        <div class="node-ctx-sep"></div>
+        <div class="node-ctx-sec">
+          <div class="node-ctx-sec-lbl">${esc(ctxUi('Thay đổi kết nối','Edit connections','變更連接','更改连接'))}</div>
+          <div class="node-ctx-list">
+            <button type="button" class="node-ctx-item" data-ctx-a="openPickTeacher" role="menuitem">
+              <span class="node-ctx-item-ico">${ctxIconSvg('profile')}</span>
+              <span class="node-ctx-item-lbl">${esc(ctxUi('Đổi Bổn sư trực hệ…','Change Direct Master…','更換本師…','更换本师…'))}</span>
+              <span class="node-ctx-item-hint" data-no-i18n>${esc(by(p.teacher)?.name||'—')}</span>
+            </button>
+            <button type="button" class="node-ctx-item" data-ctx-a="openAddYishi" role="menuitem">
+              <span class="node-ctx-item-ico">${ctxIconSvg('link')}</span>
+              <span class="node-ctx-item-lbl">${esc(ctxUi('Thêm / nối Y Chỉ Sư…','Add / Connect Preceptor…','新增／連接依止師…','添加／连接依止师…'))}</span>
+              <span class="node-ctx-item-hint">+</span>
+            </button>
+          </div>
+        </div>
+      </div>`;
+    positionNodeCtxMenu();
+    return;
+  }
+
+  if(nodeCtxState.view==='pick-teacher'||nodeCtxState.view==='add-yishi'){
+    const isPickTeacher=nodeCtxState.view==='pick-teacher';
+    menu.innerHTML=`${grabHtml}
+      <div class="node-ctx-subhead">
+        <button type="button" class="node-ctx-back" data-ctx-a="backConn" role="menuitem">← ${esc(ctxUi('Quay lại','Back','返回','返回'))}</button>
+        <div class="node-ctx-subhead-title">${esc(isPickTeacher?ctxUi('Chọn Bổn sư trực hệ','Select Direct Master','選擇本師','选择本师'):ctxUi('Thêm Y Chỉ Sư','Add Preceptor (Y Chỉ Sư)','新增依止師','添加依止师'))}</div>
+        <button type="button" class="node-ctx-close" data-ctx-a="close" aria-label="${esc(ctxUi('Đóng','Close','關閉','关闭'))}">×</button>
+      </div>
+      <div class="node-ctx-scroll">
+        <div class="node-ctx-search-wrap">
+          <input id="nodeCtxSearch" type="search" value="${esc(nodeCtxState.search)}" placeholder="${esc(ctxUi('Tìm pháp danh, thế danh, đời…','Search Dharma name, secular name, gen…','搜尋法名、俗名、世次…','搜索法名、俗名、世次…'))}" autocomplete="off">
+          ${!isPickTeacher?`<label class="node-ctx-yishi-opt"><input id="nodeCtxYishiImmediate" type="checkbox" ${nodeCtxState.connectYishiOnAdd?'checked':''}><span>${esc(ctxUi('Nối cây vào Y Chỉ Sư này ngay sau khi thêm','Connect tree branch to this preceptor immediately','新增後立即切換樹圖至此依止師支脈','添加后立即将树图连接至此依止师'))}</span></label>`:''}
+        </div>
+        <div id="nodeCtxPickerList" class="node-ctx-picker-list">${renderNodeCtxPickerListHtml(p,nodeCtxState.view)}</div>
+      </div>`;
+    positionNodeCtxMenu();
+    return;
+  }
+
+  const foldDisabled=descCount===0;
+  const foldTitle=isCollapsed?ctxUi('Mở rộng nhánh','Expand subtree','展開支脈','展开支脉'):ctxUi('Thu gọn nhánh','Collapse subtree','收摺支脈','收起支脉');
+  const foldSub=foldDisabled?ctxUi('Chưa có hậu duệ','No descendants','尚無後裔','暂无后裔'):(isCollapsed?`+${descCount} ${ctxUi('hậu duệ','descendants','後裔','后裔')}`:`−${descCount} ${ctxUi('hậu duệ','descendants','後裔','后裔')}`);
+  const routeTitle=isRouteActive?ctxUi('Tắt mạch truyền','Hide lineage path','關閉傳承脈','关闭传承脉'):ctxUi('Mở mạch truyền','Highlight lineage path','顯亮傳承脈','高亮传承脉');
+  const routeSub=isRouteActive?ctxUi('Đang làm nổi','Highlighted','已顯亮','已高亮'):ctxUi('Từ Tổ đầu dòng','From root master','自開山祖起','自开山祖起');
+  const addSub=locked?ctxUi('Đang khóa dòng','Lineage locked','宗脈已鎖','宗脉已锁'):(kidsCount?`${kidsCount} ${ctxUi('đệ tử trực hệ','direct disciples','直系弟子','直系弟子')}`:ctxUi('Tạo hồ sơ mới','Create disciple','新建弟子','新建弟子'));
+
+  menu.innerHTML=`${grabHtml}
+    <div class="node-ctx-head">
+      <div class="node-ctx-av">${p.photo?`<img src="${p.photo}" alt="">`:`<span data-no-i18n>${esc(initial)}</span>`}</div>
+      <div class="node-ctx-head-text">
+        <div class="node-ctx-name" data-no-i18n>${esc(fullName)}</div>
+        <div class="node-ctx-meta">${esc(ctxUi(`Đời ${life}`,`Gen ${life}`,`第${life}世`,`第${life}世`))} · ${esc(kidsCount?ctxUi(`${kidsCount} đệ tử`,`${kidsCount} disciples`,`${kidsCount} 位弟子`,`${kidsCount} 位弟子`):ctxUi('Chưa có đệ tử','No disciples','尚無弟子','暂无弟子'))}</div>
+      </div>
+      <button type="button" class="node-ctx-close" data-ctx-a="close" aria-label="${esc(ctxUi('Đóng','Close','關閉','关闭'))}">×</button>
+    </div>
+    <div class="node-ctx-scroll">
+      <div class="node-ctx-conn-pill${conn.mode==='yishi'?' is-yishi':''}"><span data-no-i18n>${esc(conn.label)}</span></div>
+      <div class="node-ctx-grid">
+        <button type="button" class="node-ctx-tile is-primary" data-ctx-a="addDisciple" role="menuitem">
+          <div class="node-ctx-tile-top"><span class="node-ctx-tile-ico">${ctxIconSvg(locked?'lock':'add')}</span><span class="node-ctx-tile-badge">+1</span></div>
+          <div><div class="node-ctx-tile-lbl">${esc(ctxUi('Thêm đệ tử','Add Disciple','新增弟子','添加弟子'))}</div><div class="node-ctx-tile-sub">${esc(addSub)}</div></div>
+        </button>
+        <button type="button" class="node-ctx-tile${isRouteActive?' is-active':''}" data-ctx-a="routePath" role="menuitem" aria-pressed="${isRouteActive}">
+          <div class="node-ctx-tile-top"><span class="node-ctx-tile-ico">${ctxIconSvg('route')}</span><span class="node-ctx-tile-badge">${esc(ctxUi(`Đời 1–${life}`,`Gen 1–${life}`,`1–${life}世`,`1–${life}世`))}</span></div>
+          <div><div class="node-ctx-tile-lbl">${esc(routeTitle)}</div><div class="node-ctx-tile-sub">${esc(routeSub)}</div></div>
+        </button>
+        <button type="button" class="node-ctx-tile${isCollapsed?' is-active':''}" data-ctx-a="foldSubtree" role="menuitem" ${foldDisabled?'disabled':''} aria-pressed="${isCollapsed}">
+          <div class="node-ctx-tile-top"><span class="node-ctx-tile-ico">${ctxIconSvg(isCollapsed?'unfold':'fold')}</span><span class="node-ctx-tile-badge">${descCount?((isCollapsed?'+':'−')+descCount):'0'}</span></div>
+          <div><div class="node-ctx-tile-lbl">${esc(foldTitle)}</div><div class="node-ctx-tile-sub">${esc(foldSub)}</div></div>
+        </button>
+        <button type="button" class="node-ctx-tile${conn.mode==='yishi'?' is-active':''}" data-ctx-a="openConnection" role="menuitem">
+          <div class="node-ctx-tile-top"><span class="node-ctx-tile-ico">${ctxIconSvg('link')}</span><span class="node-ctx-tile-badge">${conn.yishiLinks.length?`YCS ${conn.yishiLinks.length}`:'BS'}</span></div>
+          <div><div class="node-ctx-tile-lbl">${esc(ctxUi('Đổi kết nối','Switch Link','切換連接','切换连接'))}</div><div class="node-ctx-tile-sub">${esc(conn.short)}</div></div>
+        </button>
+      </div>
+      <div class="node-ctx-sep"></div>
+      <div class="node-ctx-list">
+        ${descCount>0?`<button type="button" class="node-ctx-item${isBranchActive?' is-active':''}" data-ctx-a="filterBranch" role="menuitem" aria-pressed="${isBranchActive}"><span class="node-ctx-item-ico">${ctxIconSvg('branch')}</span><span class="node-ctx-item-lbl">${esc(isBranchActive?ctxUi('Hiện lại toàn bộ cây','Show full tree','顯示全樹','显示全树'):ctxUi('Lọc riêng nhánh này','Isolate this branch','僅顯示此支脈','仅显示此支脉'))}</span><span class="node-ctx-item-hint">+${descCount}</span></button>`:''}
+        ${peerCount>=2?`<button type="button" class="node-ctx-item${isPeersFolded?' is-active':''}" data-ctx-a="foldPeers" role="menuitem" aria-pressed="${isPeersFolded}"><span class="node-ctx-item-ico">${ctxIconSvg('peers')}</span><span class="node-ctx-item-lbl">${esc(isPeersFolded?ctxUi('Hiện lại các vị cùng đời','Show same-generation peers','展開同世法侶','展开同世成员'):ctxUi('Thu gọn các vị cùng đời','Collapse same generation','收摺同世法侶','收起同世成员'))}</span><span class="node-ctx-item-hint">${peerCount}</span></button>`:''}
+        ${hasAnyFold?`<button type="button" class="node-ctx-item" data-ctx-a="expandAll" role="menuitem"><span class="node-ctx-item-ico">${ctxIconSvg('expandAll')}</span><span class="node-ctx-item-lbl">${esc(ctxUi('Mở toàn bộ nhánh đang thu gọn','Expand all collapsed branches','展開全部收摺支脈','展开全部收起分支'))}</span></button>`:''}
+        <button type="button" class="node-ctx-item" data-ctx-a="openProfile" role="menuitem"><span class="node-ctx-item-ico">${ctxIconSvg('profile')}</span><span class="node-ctx-item-lbl">${esc(ctxUi('Mở hồ sơ chi tiết','Open full profile','開啟詳細卷宗','打开详细档案'))}</span></button>
+        <button type="button" class="node-ctx-item" data-ctx-a="editProfile" role="menuitem"><span class="node-ctx-item-ico">${ctxIconSvg(locked?'lock':'edit')}</span><span class="node-ctx-item-lbl">${esc(ctxUi('Sửa hồ sơ','Edit profile','編輯卷宗','编辑档案'))}</span></button>
+        <button type="button" class="node-ctx-item" data-ctx-a="personCard" role="menuitem"><span class="node-ctx-item-ico">${ctxIconSvg('card')}</span><span class="node-ctx-item-lbl">${esc(ctxUi('Thẻ hồ sơ (In / Xuất)','Profile card (Print / Export)','個人法脈卡（列印／匯出）','个人法脉卡（打印／导出）'))}</span></button>
+        <button type="button" class="node-ctx-item" data-ctx-a="centerNode" role="menuitem"><span class="node-ctx-item-ico">${ctxIconSvg('focus')}</span><span class="node-ctx-item-lbl">${esc(ctxUi('Định vị giữa màn hình','Center card on screen','居中定位此卡','居中定位此卡'))}</span></button>
+      </div>
+      <div class="node-ctx-sep"></div>
+      <div class="node-ctx-list">
+        <button type="button" class="node-ctx-item dng${nodeCtxState.deleteArmed?' is-armed':''}" data-ctx-a="deleteMember" role="menuitem">
+          <span class="node-ctx-item-ico">${ctxIconSvg(locked?'lock':'trash')}</span>
+          <span class="node-ctx-item-lbl">${esc(nodeCtxState.deleteArmed?ctxUi('Bấm lần nữa để xác nhận xóa','Click again to delete','再按一次確認刪除','再次点击确认删除'):ctxUi('Xóa thành viên này','Delete member','刪除此法侶','删除此成员'))}</span>
+        </button>
+      </div>
+    </div>`;
+  positionNodeCtxMenu();
+}
+function ensureLineageRouteVisible(personId){
+  let p=by(personId),guard=0,unfolded=false;
+  const seen=new Set();
+  while(p&&!seen.has(p.id)&&guard++<=P.length){
+    seen.add(p.id);
+    if(p.id!==personId&&col.has(p.id)){col.delete(p.id);unfolded=true}
+    p=by(displayParentId(p));
+  }
+  return unfolded;
+}
+function handleNodeCtxAction(act,btn){
+  const p=by(nodeCtxState.personId);
+  if(!p){closeNodeCtxMenu(true);return}
+  const guardUnsavedEdit=()=>{
+    if(ed&&ed.dirty){toast('Hãy lưu hoặc hủy phần đang sửa trước','err');return true}
+    return false;
+  };
+  if(act==='close'){closeNodeCtxMenu();return}
+  if(act==='backMain'){setNodeCtxView('main');return}
+  if(act==='backConn'){setNodeCtxView('connection');return}
+  if(act==='openConnection'){setNodeCtxView('connection');return}
+  if(act==='openPickTeacher'){if(!requireLineUnlocked())return;if(guardUnsavedEdit())return;setNodeCtxView('pick-teacher');return}
+  if(act==='openAddYishi'){if(!requireLineUnlocked())return;if(guardUnsavedEdit())return;setNodeCtxView('add-yishi');return}
+  if(act==='unlockLine'){requireLineUnlocked();return}
+  if(act==='addDisciple'){
+    if(!requireLineUnlocked())return;
+    if(guardUnsavedEdit())return;
+    const targetId=p.id,inh=inheritedSectInfo(targetId);
+    closeNodeCtxMenu(true);
+    sel=targetId;
+    col.delete(targetId);
+    ed={id:null,tab:'all',dirty:false,lt:targetId,inheritedSect:inh.sect,inheritedSectFrom:inh.fromName,statusTouched:false,statusWarned:false,d:{status:'ok',teacher:targetId,place:p.place||'',sect:inh.sect,links:[]}};
+    photo=null;
+    draw();
+    panel();
+    azTourHandleAppChange('ed_open');
+    return;
+  }
+  if(act==='routePath'){
+    const wasActive=pathMode&&String(sel||'')===String(p.id);
+    const wasPnOpen=$('#pn')?.classList.contains('open')&&!ed;
+    if(wasActive){
+      pathMode=false;
+      if(!['tree','horizontal','sprout','fan'].includes(visualizationMode))setVisualizationMode('tree');
+      else draw();
+      updatePathButton();
+      if(wasPnOpen)panel();
+      renderNodeCtxMenu();
+      syncNodeCtxHighlight();
+      toast('Đã tắt làm nổi mạch truyền');
+      return;
+    }
+    sel=p.id;
+    pathMode=true;
+    ensureLineageRouteVisible(p.id);
+    if(!['tree','horizontal','sprout','fan'].includes(visualizationMode))setVisualizationMode('tree');
+    else draw();
+    updatePathButton();
+    if(wasPnOpen)panel();
+    updateNavMap(false);
+    renderNodeCtxMenu();
+    syncNodeCtxHighlight();
+    toast(`Đang mở mạch truyền tới ${p.name||'thành viên'}`);
+    return;
+  }
+  if(act==='foldSubtree'){
+    if(!displayDescSet(p.id).size){toast('Vị này chưa có hậu duệ','err');return}
+    col.has(p.id)?col.delete(p.id):col.add(p.id);
+    if(!['tree','horizontal','sprout','fan'].includes(visualizationMode))setVisualizationMode('tree');
+    else draw();
+    updateNavMap(false);
+    renderNodeCtxMenu();
+    syncNodeCtxHighlight();
+    toast(col.has(p.id)?`Đã thu gọn nhánh ${p.name||''}`:`Đã mở rộng nhánh ${p.name||''}`);
+    return;
+  }
+  if(act==='filterBranch'){
+    const bid=String(p.id);
+    branchWindowId=String(branchWindowId||'')===bid?'':bid;
+    if($('#branchWindowSelect'))$('#branchWindowSelect').value=branchWindowId;
+    if(!['tree','horizontal','sprout','fan'].includes(visualizationMode))setVisualizationMode('tree');
+    else draw();
+    if($('#pn')?.classList.contains('open')&&!ed)panel();
+    renderNodeCtxMenu();
+    syncNodeCtxHighlight();
+    toast(branchWindowId?`Đang lọc riêng nhánh ${p.name||''}`:'Đã hiện lại toàn bộ cây');
+    return;
+  }
+  if(act==='foldPeers'){
+    const life=gen(p)+1,count=P.filter(x=>gen(x)===life-1).length;
+    if(count<2){toast('Đời này không có thành viên khác để thu gọn');return}
+    if(peerFolds[life]===p.id)delete peerFolds[life];else peerFolds[life]=p.id;
+    savePeerFoldState();
+    if(!['tree','horizontal','sprout','fan'].includes(visualizationMode))setVisualizationMode('tree');
+    else draw();
+    renderNodeCtxMenu();
+    syncNodeCtxHighlight();
+    toast(peerFolds[life]?'Đã thu gọn thành viên cùng đời':'Đã hiện lại thành viên cùng đời');
+    return;
+  }
+  if(act==='expandAll'){
+    col.clear();
+    if(foldRanges.length)setFoldRanges([]);
+    if(Object.keys(peerFolds).length){peerFolds={};savePeerFoldState()}
+    if(Object.keys(expandedGroupedChild).length)expandedGroupedChild={};
+    draw();
+    renderNodeCtxMenu();
+    syncNodeCtxHighlight();
+    toast('Đã mở toàn bộ các nhánh và đời đang thu gọn');
+    return;
+  }
+  if(act==='switchTeacher'){
+    if(!requireLineUnlocked())return;
+    if(guardUnsavedEdit())return;
+    if(p.yishiPlacement!=='yishi'){toast('Thẻ đang nối theo nhánh Bổn sư');return}
+    pushUndo();
+    delete p.yishiPlacement;
+    delete p.yishiPlacementTargetId;
+    invalidateIndex();save();refreshDataIntegrityReport({prompt:false});
+    recordRecentEdit({action:'edit',kind:'role',verb:'Đổi kết nối',entityType:'member',entityId:p.id,entityName:p.name||'Thành viên',detail:'Nhánh Bổn sư'});
+    draw();
+    if($('#pn')?.classList.contains('open')&&!ed)panel();
+    renderNodeCtxMenu();
+    syncNodeCtxHighlight();
+    toast(`Đã nối ${p.name||''} về nhánh Bổn sư`);
+    return;
+  }
+  if(act==='switchYishi'){
+    if(!requireLineUnlocked())return;
+    if(guardUnsavedEdit())return;
+    const targetId=String(btn?.dataset.target||'');
+    const target=by(targetId);
+    if(!target){toast('Không tìm thấy Y Chỉ Sư','err');return}
+    if(wouldDisplayParentLoop(p.id,targetId)){toast('Không thể nối vào vị này vì sẽ tạo vòng lặp trên cây','err');return}
+    if(p.yishiPlacement==='yishi'&&String(selectedYishiLink(p)?.to||'')===targetId){toast('Đang hiển thị theo Y Chỉ Sư này');return}
+    pushUndo();
+    p.yishiPlacement='yishi';
+    p.yishiPlacementTargetId=targetId;
+    col.delete(targetId);
+    invalidateIndex();save();refreshDataIntegrityReport({prompt:false});
+    recordRecentEdit({action:'edit',kind:'role',verb:'Đổi kết nối',entityType:'member',entityId:p.id,entityName:p.name||'Thành viên',detail:'Y Chỉ Sư: '+(target.name||'')});
+    draw();
+    if($('#pn')?.classList.contains('open')&&!ed)panel();
+    renderNodeCtxMenu();
+    syncNodeCtxHighlight();
+    toast(`Đã nối ${p.name||''} vào nhánh Y Chỉ Sư ${target.name||''}`);
+    return;
+  }
+  if(act==='removeYishi'){
+    if(!requireLineUnlocked())return;
+    if(guardUnsavedEdit())return;
+    const targetId=String(btn?.dataset.target||'');
+    const target=by(targetId);
+    const links=Array.isArray(p.links)?p.links:[];
+    const nextLinks=links.filter(l=>!(l&&l.t==='Y Chỉ Sư'&&String(l.to)===targetId));
+    if(nextLinks.length===links.length)return;
+    pushUndo();
+    p.links=nextLinks;
+    const remainingYishi=nextLinks.filter(l=>l&&l.t==='Y Chỉ Sư'&&by(l.to));
+    if(p.yishiPlacement==='yishi'){
+      if(!remainingYishi.length){delete p.yishiPlacement;delete p.yishiPlacementTargetId}
+      else if(String(p.yishiPlacementTargetId||'')===targetId)p.yishiPlacementTargetId=String(remainingYishi[0].to);
+    }
+    invalidateIndex();save();refreshDataIntegrityReport({prompt:false});
+    recordRecentEdit({action:'edit',kind:'role',verb:'Gỡ',entityType:'member',entityId:p.id,entityName:p.name||'Thành viên',detail:'Y Chỉ Sư: '+(target?.name||'')});
+    draw();
+    if($('#pn')?.classList.contains('open')&&!ed)panel();
+    renderNodeCtxMenu();
+    syncNodeCtxHighlight();
+    toast(`Đã gỡ liên kết Y Chỉ Sư${target?' ('+target.name+')':''}`);
+    return;
+  }
+  if(act==='openProfile'){
+    const pid=p.id;
+    closeNodeCtxMenu(true);
+    open(pid);
+    return;
+  }
+  if(act==='editProfile'){
+    if(!requireLineUnlocked())return;
+    if(guardUnsavedEdit())return;
+    const pid=p.id;
+    closeNodeCtxMenu(true);
+    sel=pid;
+    ed={id:pid,tab:'all',dirty:false,statusTouched:false,statusWarned:false,d:JSON.parse(JSON.stringify(p))};
+    photo=null;
+    panel();
+    return;
+  }
+  if(act==='personCard'){
+    const pid=p.id;
+    closeNodeCtxMenu(true);
+    sel=pid;
+    openPersonCardModal(pid);
+    return;
+  }
+  if(act==='centerNode'){
+    const pid=p.id;
+    closeNodeCtxMenu(true);
+    if(visualizationMode==='graph3d'){if(typeof focusGraph3DNode==='function')focusGraph3DNode(pid)}
+    else if(['tree','horizontal','sprout','fan'].includes(visualizationMode)){
+      const nodeEl=document.querySelector(`#cv .node[data-id="${CSS.escape(String(pid))}"]`);
+      nodeEl?.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});
+    }
+    return;
+  }
+  if(act==='deleteMember'){
+    if(!requireLineUnlocked())return;
+    if(guardUnsavedEdit())return;
+    if(!nodeCtxState.deleteArmed){
+      nodeCtxState.deleteArmed=true;
+      clearTimeout(nodeCtxState.deleteTimer);
+      nodeCtxState.deleteTimer=setTimeout(()=>{nodeCtxState.deleteArmed=false;if(nodeCtxState.open&&nodeCtxState.view==='main')renderNodeCtxMenu()},3000);
+      renderNodeCtxMenu();
+      return;
+    }
+    clearTimeout(nodeCtxState.deleteTimer);
+    nodeCtxState.deleteArmed=false;
+    const pid=p.id,delName=p.name||'Thành viên',delPlace=resolvePlaceRef(p.place||(Array.isArray(p.templeStays)&&p.templeStays[0]?.temple)||''),delGen=gen(p)+1;
+    closeNodeCtxMenu(true);
+    pushUndo();
+    kids(pid).forEach(k=>k.teacher=p.teacher||'');
+    P.forEach(o=>o.links=(o.links||[]).filter(l=>l.to!==pid));
+    P=P.filter(o=>o.id!==pid);
+    if(String(sel||'')===String(pid))sel=null;
+    if(String(branchWindowId||'')===String(pid))branchWindowId='';
+    invalidateIndex();save();refreshDataIntegrityReport({prompt:false});
+    recordRecentEdit({action:'delete',kind:'member',verb:'Xóa',entityType:'member',entityName:delName,placeType:delPlace?.placeType||'',placeId:delPlace?.placeId||'',placeName:delPlace?.placeName||'',detail:'Đời '+delGen});
+    draw();panel();toast('Đã xóa '+delName);
+  }
+}
+function handleNodeCtxPick(pickVal){
+  const p=by(nodeCtxState.personId);
+  if(!p){closeNodeCtxMenu(true);return}
+  if(!requireLineUnlocked())return;
+  if(ed&&ed.dirty){toast('Hãy lưu hoặc hủy phần đang sửa trước','err');return}
+  if(nodeCtxState.view==='pick-teacher'){
+    let nextTeacher='',nextStatus='',label='';
+    if(pickVal==='__root'){nextTeacher='';nextStatus='';label='Tổ đầu dòng'}
+    else if(pickVal==='__unknown'){nextTeacher='';nextStatus='unknown';label='Chưa rõ Bổn sư'}
+    else if(pickVal==='__other_line'){nextTeacher='';nextStatus='other-line';label='Thuộc dòng khác'}
+    else{
+      const t=by(pickVal);
+      if(!t||String(t.id)===String(p.id)||getTeacherDescendantIds(p.id).has(String(t.id))){
+        toast('Không thể chọn vị này làm Bổn sư vì sẽ tạo vòng lặp','err');return;
+      }
+      nextTeacher=String(t.id);nextStatus='';label=t.name||'Bổn sư';
+    }
+    pushUndo();
+    p.teacher=nextTeacher;
+    if(nextStatus)p.teacherStatus=nextStatus;else delete p.teacherStatus;
+    if(nextTeacher)col.delete(nextTeacher);
+    invalidateIndex();save();refreshDataIntegrityReport({prompt:false});
+    recordRecentEdit({action:'edit',kind:'role',verb:'Đổi Bổn sư',entityType:'member',entityId:p.id,entityName:p.name||'Thành viên',detail:label});
+    draw();
+    if($('#pn')?.classList.contains('open')&&!ed)panel();
+    setNodeCtxView('connection');
+    syncNodeCtxHighlight();
+    toast(`Đã đổi Bổn sư của ${p.name||''}: ${label}`);
+    return;
+  }
+  if(nodeCtxState.view==='add-yishi'){
+    const target=by(pickVal);
+    if(!target||String(target.id)===String(p.id)){toast('Không thể tự nối với chính mình','err');return}
+    const connectNow=!!nodeCtxState.connectYishiOnAdd;
+    if(connectNow&&wouldDisplayParentLoop(p.id,target.id)){
+      toast('Không thể nối nhánh cây vào vị này vì sẽ tạo vòng lặp','err');return;
+    }
+    pushUndo();
+    const links=Array.isArray(p.links)?p.links.slice():[];
+    if(!links.some(l=>l&&l.t==='Y Chỉ Sư'&&String(l.to)===String(target.id))){
+      links.push({t:'Y Chỉ Sư',to:String(target.id)});
+    }
+    p.links=links;
+    if(connectNow){
+      p.yishiPlacement='yishi';
+      p.yishiPlacementTargetId=String(target.id);
+      col.delete(String(target.id));
+    }
+    invalidateIndex();save();refreshDataIntegrityReport({prompt:false});
+    recordRecentEdit({action:'edit',kind:'role',verb:'Gắn Y Chỉ Sư',entityType:'member',entityId:p.id,entityName:p.name||'Thành viên',detail:target.name||''});
+    draw();
+    if($('#pn')?.classList.contains('open')&&!ed)panel();
+    setNodeCtxView('connection');
+    syncNodeCtxHighlight();
+    toast(connectNow?`Đã gắn và nối nhánh Y Chỉ Sư: ${target.name||''}`:`Đã thêm Y Chỉ Sư: ${target.name||''}`);
+  }
+}
+(()=>{
+  const cv=$('#cv'),vp=$('#visualizationPanel'),menu=$('#nodeCtxMenu'),backdrop=$('#nodeCtxBackdrop');
+  if(cv){
+    cv.addEventListener('pointerdown',e=>{
+      if(touchPointers.size>=2){cancelNodeLongPress();return}
+      const nodeEl=e.target.closest&&e.target.closest('.node[data-id]');
+      if(!nodeEl||e.target.closest('.tg,.sibling-group,[data-t],[data-group-parent]'))return;
+      startNodeLongPress(e,nodeEl.dataset.id,nodeEl,'tree');
+    });
+    cv.addEventListener('scroll',cancelNodeLongPress,{passive:true});
+    cv.addEventListener('wheel',cancelNodeLongPress,{passive:true});
+    cv.addEventListener('contextmenu',e=>{
+      const nodeEl=e.target.closest&&e.target.closest('.node[data-id]');
+      if(!nodeEl||e.target.closest('.tg,.sibling-group,[data-t],[data-group-parent]'))return;
+      e.preventDefault();
+      if(Date.now()<suppressNativeContextMenuUntil)return;
+      cancelNodeLongPress();
+      openNodeCtxMenu(nodeEl.dataset.id,e.clientX,e.clientY,nodeEl);
+    });
+  }
+  if(vp){
+    vp.addEventListener('pointerdown',e=>{
+      if(visualizationMode==='graph3d'&&e.target&&e.target.id==='graph3dCanvas'&&e.pointerType==='touch'){
+        const r=e.target.getBoundingClientRect();
+        const hit=typeof pickGraph3DNode==='function'?pickGraph3DNode(e.clientX-r.left,e.clientY-r.top):null;
+        if(hit)startNodeLongPress(e,hit.id,e.target,'graph3d');
+        return;
+      }
+      const row=e.target.closest&&e.target.closest('.viz-table tbody tr');
+      const idBtn=row?.querySelector('[data-a="vizOpen"][data-id]');
+      if(idBtn)startNodeLongPress(e,idBtn.dataset.id,row,'table');
+    });
+    vp.addEventListener('contextmenu',e=>{
+      if(visualizationMode==='graph3d'&&e.target&&e.target.id==='graph3dCanvas'){
+        const r=e.target.getBoundingClientRect();
+        const hit=typeof pickGraph3DNode==='function'?pickGraph3DNode(e.clientX-r.left,e.clientY-r.top):null;
+        if(hit){e.preventDefault();if(Date.now()>=suppressNativeContextMenuUntil){cancelNodeLongPress();openNodeCtxMenu(hit.id,e.clientX,e.clientY,e.target)}}
+        return;
+      }
+      const row=e.target.closest&&e.target.closest('.viz-table tbody tr');
+      const idBtn=row?.querySelector('[data-a="vizOpen"][data-id]');
+      if(idBtn){e.preventDefault();if(Date.now()>=suppressNativeContextMenuUntil){cancelNodeLongPress();openNodeCtxMenu(idBtn.dataset.id,e.clientX,e.clientY,row)}}
+    });
+  }
+  document.addEventListener('click',e=>{
+    if(Date.now()<suppressNodeCtxClickUntil&&e.target.closest&&e.target.closest('#cv,#visualizationPanel .viz-table,#graph3dCanvas')){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  },true);
+  document.addEventListener('pointermove',e=>{
+    if(!nodeLpPress||e.pointerId!==nodeLpPress.pointerId)return;
+    nodeLpPress.lastX=e.clientX;
+    nodeLpPress.lastY=e.clientY;
+    if(Math.hypot(e.clientX-nodeLpPress.startX,e.clientY-nodeLpPress.startY)>NODE_LP_MOVE_TOLERANCE_PX){
+      cancelNodeLongPress();
+      return;
+    }
+    if(nodeLpPress.ringVisible)updateNodeLpRingPosition(e.clientX,e.clientY,nodeLpPress.pointerType);
+  },{passive:true});
+  const endLp=e=>{if(nodeLpPress&&(e.type==='blur'||e.pointerId===undefined||e.pointerId===nodeLpPress.pointerId))cancelNodeLongPress()};
+  document.addEventListener('pointerup',endLp);
+  document.addEventListener('pointercancel',endLp);
+  window.addEventListener('blur',endLp);
+  window.addEventListener('resize',()=>{cancelNodeLongPress();if(nodeCtxState.open)positionNodeCtxMenu()});
+  if(backdrop){
+    backdrop.addEventListener('pointerdown',e=>{e.stopPropagation();if(Date.now()-nodeCtxState.openedAt>140)ctxBackdropPressStarted=true});
+    backdrop.addEventListener('click',e=>{e.stopPropagation();if(ctxBackdropPressStarted&&Date.now()-nodeCtxState.openedAt>160)closeNodeCtxMenu();ctxBackdropPressStarted=false});
+    backdrop.addEventListener('contextmenu',e=>{e.preventDefault();closeNodeCtxMenu()});
+  }
+  if(menu){
+    menu.addEventListener('contextmenu',e=>e.preventDefault());
+    menu.addEventListener('click',e=>{
+      const actBtn=e.target.closest&&e.target.closest('[data-ctx-a]');
+      if(actBtn){e.stopPropagation();handleNodeCtxAction(actBtn.dataset.ctxA,actBtn);return}
+      const pickBtn=e.target.closest&&e.target.closest('[data-ctx-pick]');
+      if(pickBtn){e.stopPropagation();handleNodeCtxPick(pickBtn.dataset.ctxPick)}
+    });
+    menu.addEventListener('input',e=>{
+      if(e.target&&e.target.id==='nodeCtxSearch'){
+        nodeCtxState.search=e.target.value||'';
+        const listEl=$('#nodeCtxPickerList'),p=by(nodeCtxState.personId);
+        if(listEl&&p)listEl.innerHTML=renderNodeCtxPickerListHtml(p,nodeCtxState.view);
+      }
+    });
+    menu.addEventListener('change',e=>{
+      if(e.target&&e.target.id==='nodeCtxYishiImmediate')nodeCtxState.connectYishiOnAdd=!!e.target.checked;
+    });
+    menu.addEventListener('keydown',e=>{
+      if(!nodeCtxState.open)return;
+      if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+        if(e.target&&e.target.id==='nodeCtxSearch'&&e.key!=='ArrowDown')return;
+        const items=[...menu.querySelectorAll('button:not(:disabled)')].filter(el=>el.offsetParent!==null);
+        if(!items.length)return;
+        e.preventDefault();
+        const curIdx=items.indexOf(document.activeElement);
+        let nextIdx=0;
+        if(e.key==='Home')nextIdx=0;
+        else if(e.key==='End')nextIdx=items.length-1;
+        else if(e.key==='ArrowDown')nextIdx=curIdx<0?0:(curIdx+1)%items.length;
+        else nextIdx=curIdx<=0?items.length-1:curIdx-1;
+        items[nextIdx].focus();
+      }
+    });
+    menu.addEventListener('pointerdown',e=>{
+      if(!nodeCtxState.isSheet||e.pointerType!=='touch')return;
+      const scrollEl=menu.querySelector('.node-ctx-scroll');
+      if(e.target.closest('.node-ctx-head,.node-ctx-subhead,.node-ctx-grab')||(scrollEl&&scrollEl.scrollTop<=0)){
+        ctxSheetDrag={id:e.pointerId,startY:e.clientY,dy:0};
+      }
+    });
+    menu.addEventListener('pointermove',e=>{
+      if(!ctxSheetDrag||ctxSheetDrag.id!==e.pointerId)return;
+      const dy=e.clientY-ctxSheetDrag.startY;
+      if(dy>0){ctxSheetDrag.dy=dy;menu.style.transition='none';menu.style.transform=`translateY(${Math.min(260,dy)}px)`}
+    },{passive:true});
+    const endSheetDrag=e=>{
+      if(!ctxSheetDrag||ctxSheetDrag.id!==e.pointerId)return;
+      const dy=ctxSheetDrag.dy;ctxSheetDrag=null;menu.style.transition='';
+      if(dy>72)closeNodeCtxMenu();
+      else menu.style.transform='';
+    };
+    menu.addEventListener('pointerup',endSheetDrag);
+    menu.addEventListener('pointercancel',endSheetDrag);
+  }
+  document.addEventListener('keydown',e=>{
+    if(!cur||presentationMode||nodeCtxState.open)return;
+    if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){
+      const focusedNode=document.activeElement?.closest?.('.node[data-id]');
+      const targetId=focusedNode?.dataset.id||sel;
+      if(!targetId||!by(targetId))return;
+      if(e.target&&e.target.matches('input,textarea,select,[contenteditable]'))return;
+      e.preventDefault();
+      const el=focusedNode||document.querySelector(`#cv .node[data-id="${CSS.escape(String(targetId))}"]`);
+      const r=el?.getBoundingClientRect?.();
+      openNodeCtxMenu(targetId,r?r.left+r.width/2:undefined,r?r.top+r.height/2:undefined,el||null);
+    }
+  });
+})();
+/* ============ /NODE CONTEXT MENU ============ */
 
 /* ============ TRÌNH CHỈNH SỬA THẺ CÁ NHÂN (WYSIWYG) ============ */
 (()=>{
