@@ -358,9 +358,9 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 .rich-editor-content th{background:var(--soft);font-weight:600;text-align:left}
 .rich-editor-content td:empty:after,.rich-editor-content th:empty:after{content:"\00a0"}
 #infoSaveState{font-size:12px;color:var(--mute);text-align:right;padding:8px 2px}
-#rm,#tm,#audm,#relm,#referencem{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-#referencem{z-index:54}
-#rm.open,#tm.open,#audm.open,#relm.open,#referencem.open{display:flex}#rm>div,#referencem>div{background:var(--card);border-radius:10px;padding:18px;width:min(580px,100%);max-height:88vh;max-height:88dvh;overflow:auto}#tm>div,#audm>div,#relm>div{background:var(--card);border-radius:10px;padding:18px;width:min(840px,100%);max-height:90vh;max-height:90dvh;overflow:auto}
+#rm,#tm,#audm,#relm,#referencem,#hanvietm{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#referencem,#hanvietm{z-index:54}
+#rm.open,#tm.open,#audm.open,#relm.open,#referencem.open,#hanvietm.open{display:flex}#rm>div,#referencem>div{background:var(--card);border-radius:10px;padding:18px;width:min(580px,100%);max-height:88vh;max-height:88dvh;overflow:auto}#hanvietm>div{background:var(--card);border-radius:10px;padding:18px;width:min(660px,100%);max-height:88vh;max-height:88dvh;overflow:auto}#tm>div,#audm>div,#relm>div{background:var(--card);border-radius:10px;padding:18px;width:min(840px,100%);max-height:90vh;max-height:90dvh;overflow:auto}
 .ref-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 .ref-modal-head b{font-size:18px;line-height:1.3;min-width:0}
 .ref-input-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px 10px;align-items:end;margin:8px 0 10px}
@@ -394,6 +394,53 @@ body.presentation-mode{overflow:hidden}body.presentation-mode .app-header,body.p
 .ref-memorial-main{display:block;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
 .ref-memorial-sub{display:block;font-size:11.5px;color:var(--mute);margin-top:2px;line-height:1.4;overflow-wrap:anywhere}
 .ref-copy-status{font-size:12px;color:var(--moss);min-height:16px}
+.hv-input-row{display:flex;align-items:center;gap:6px;margin:8px 0 6px}
+.hv-input-row input{flex:1;min-width:0}
+.hv-samples{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px}
+.hv-samples-lbl{font-size:11.5px;color:var(--mute)}
+.hv-sample-btn{padding:2px 8px;font-size:11.5px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.hv-sample-btn:hover{border-color:var(--moss);color:var(--moss);background:var(--soft)}
+.hv-alt-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0;padding:7px 10px;border:1px solid color-mix(in srgb,var(--gold) 42%,var(--line));border-left:3px solid var(--gold);border-radius:7px;background:color-mix(in srgb,var(--gold) 7%,var(--card));font-size:12px}
+.hv-alt-banner[hidden]{display:none!important}
+.hv-status{font-size:12.5px;color:var(--mute);margin:8px 0;line-height:1.45}
+.hv-status[hidden]{display:none!important}
+.hv-status.is-err{color:#b3392b}
+.hv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.hv-card{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:color-mix(in srgb,var(--soft) 40%,var(--card));min-width:0;display:flex;flex-direction:column;gap:4px}
+.hv-card-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.hv-card-label{font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.02em}
+.hv-copy-mini{padding:2px 7px;font-size:11px;border-radius:5px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.hv-copy-mini:hover{border-color:var(--moss);color:var(--moss)}
+.hv-card-val{font-size:16px;font-weight:700;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
+.hv-card-val.hv-cjk{font-family:"Noto Serif","PingFang TC","Microsoft JhengHei",Georgia,serif;font-size:22px;line-height:1.35}
+.hv-card-sub{font-size:11.5px;color:var(--mute);overflow-wrap:anywhere}
+.hv-section{margin:10px 0;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:color-mix(in srgb,var(--bg) 36%,var(--card))}
+.hv-section[hidden]{display:none!important}
+.hv-section-title{font-size:12px;font-weight:700;color:var(--ink);margin:0 0 7px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hv-section-sub{font-size:11px;font-weight:500;color:var(--mute)}
+.hv-syl-list{display:grid;gap:8px}
+.hv-syl-group{display:grid;gap:4px}
+.hv-syl-label{font-size:12px;font-weight:600;color:var(--ink)}
+.hv-cand-list{display:flex;flex-wrap:wrap;gap:5px}
+.hv-cand-btn{display:inline-flex;align-items:baseline;gap:4px;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card);font-size:12px;line-height:1.25}
+.hv-cand-btn:hover{border-color:var(--moss);background:var(--soft)}
+.hv-cand-btn.is-active{border-color:var(--moss);background:color-mix(in srgb,var(--moss) 14%,var(--card));color:var(--moss);font-weight:600}
+.hv-cand-han{font-family:"Noto Serif","PingFang TC",Georgia,serif;font-size:16px;font-weight:700;color:var(--ink)}
+.hv-cand-btn.is-active .hv-cand-han{color:var(--moss)}
+.hv-cand-meta{font-size:11px;color:var(--mute)}
+.hv-chars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:7px}
+.hv-char-tile{border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:var(--card);text-align:left;display:grid;gap:3px;cursor:pointer}
+.hv-char-tile:hover{border-color:var(--moss);background:var(--soft)}
+.hv-char-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.hv-char-glyphs{font-family:"Noto Serif","PingFang TC",Georgia,serif;font-size:20px;font-weight:700;color:var(--ink);line-height:1.2}
+.hv-char-simp{font-size:13px;color:var(--mute);font-weight:500}
+.hv-char-py{font-size:11.5px;color:var(--gold);font-weight:600}
+.hv-char-hv{font-size:12.5px;font-weight:700;color:var(--moss)}
+.hv-char-alt{font-size:11px;color:var(--mute);line-height:1.3;overflow-wrap:anywhere}
+.hv-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hv-ext-link{font-size:11.5px;color:var(--mute);text-decoration:none}
+.hv-ext-link:hover{color:var(--moss);text-decoration:underline}
+@media(max-width:600px){.hv-grid{grid-template-columns:minmax(0,1fr)}}
 .kd-date-row{display:flex;align-items:center;gap:6px}
 .kd-date-row input{flex:1;min-width:0}
 .kd-inline-btn{flex:none;width:32px;height:32px;padding:0;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;background:var(--card);border:1px solid var(--line);color:var(--ink)}
@@ -1297,7 +1344,7 @@ aside#pn select.is-status-remind{border-color:var(--gold)!important;box-shadow:0
 @media (max-width:760px){aside.open{position:fixed;left:0;right:0;bottom:0;height:min(82dvh,calc(100dvh - 50px));width:auto;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -10px 34px #0004;z-index:28;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}aside#pn.open{padding:0}aside#pn .pn-sheet-grabber{display:block;width:38px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--line) 85%,var(--mute));margin:7px auto 1px}aside#pn .pn-topbar{top:0}aside#pn .pn-tabs{top:46px}aside#pn .pn-edit-tabs{top:48px}#q{width:130px}.info-title{font-size:29px;margin-top:26px}}
 @media print{
   @page{margin:10mm}
-  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomDock,#treeBottomBar,#advBottomBar,#homeBottomBar,aside,#hm,.home-about-btn,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#hometownm,#integritym,#personCardModal,#toast,#azTourLayer,#sm,.tg,#changelogm,#aboutm{display:none!important}
+  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomDock,#treeBottomBar,#advBottomBar,#homeBottomBar,aside,#hm,.home-about-btn,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#remindm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#hometownm,#integritym,#personCardModal,#toast,#azTourLayer,#sm,.tg,#changelogm,#aboutm{display:none!important}
   html,body{height:auto!important;overflow:visible!important}
   body{background:#fff!important}
   #cv{overflow:visible!important}
@@ -2468,6 +2515,7 @@ body.old-mode #tm>div,
 body.old-mode #audm>div,
 body.old-mode #relm>div,
 body.old-mode #referencem>div,
+body.old-mode #hanvietm>div,
 body.old-mode #jm>div,
 body.old-mode #remindm>.reminder-dialog,
 body.old-mode #backupm>div,
@@ -2966,6 +3014,7 @@ body.mint-mode #tm>div,
 body.mint-mode #audm>div,
 body.mint-mode #relm>div,
 body.mint-mode #referencem>div,
+body.mint-mode #hanvietm>div,
 body.mint-mode #jm>div,
 body.mint-mode #remindm>.reminder-dialog,
 body.mint-mode #backupm>div,
@@ -3526,6 +3575,7 @@ body.clean-mode #tm>div,
 body.clean-mode #audm>div,
 body.clean-mode #relm>div,
 body.clean-mode #referencem>div,
+body.clean-mode #hanvietm>div,
 body.clean-mode #jm>div,
 body.clean-mode #remindm>.reminder-dialog,
 body.clean-mode #backupm>div,
@@ -3652,7 +3702,7 @@ body.clean-mode .graph3d-stage.is-theme-bg .graph3d-dock{border-color:var(--line
 /* === TỐI ƯU TOÀN DIỆN TRÊN TỪNG THIẾT BỊ === */
 .stat,.card-created-at,.timeline-year,.viz-timeline-scale,.abbot-tenure-badge,.presentation-counter,.zoom-ind,.generation-range-stats{font-variant-numeric:tabular-nums}
 aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-panel,.sidebar-recent-body,.integrity-list,
-#md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#advBottomBar .adv-bottom-inner,#advBottomBar .adv-bar-scroll,#rm>div,#tm>div,#audm>div,#relm>div,#referencem>div,#jm>div,#remindm>.reminder-dialog,#backupm>div,#gdrivem>div,#gdriveConfirmModal>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{
+#md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#advBottomBar .adv-bottom-inner,#advBottomBar .adv-bar-scroll,#rm>div,#tm>div,#audm>div,#relm>div,#referencem>div,#hanvietm>div,#jm>div,#remindm>.reminder-dialog,#backupm>div,#gdrivem>div,#gdriveConfirmModal>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{
   -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
 }
@@ -3676,7 +3726,7 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
   aside.open input,aside.open select,aside.open textarea,
   #md input,#md select,#md textarea,#lm input,#lm textarea,#gm input,
   #rm input,#rm select,#tm input,#tm select,
-  #audm input,#audm select,#relm input,#relm select,#referencem input,#referencem select,#im input,
+  #audm input,#audm select,#relm input,#relm select,#referencem input,#referencem select,#hanvietm input,#hanvietm select,#im input,
   #templem input,#templem select,#templem textarea,#hometownm input,#hometownm textarea,
   #lockm input,#em select,#backupm select,#gdrivem select,#sgm select,#guidem input,#settingm select,#integritym select,
   #infom input,#infom select,#infom textarea,#notesm input,#memberImportModal input,#memberImportModal select,#memberImportModal textarea{font-size:16px}
@@ -3696,8 +3746,8 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
   .info-doc{padding:16px 14px calc(44px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:600px){
-  #md,#cm,#lm,#em,#im,#gm,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#templem,#hometownm,#changelogm,#guidem,#notifm,#settingm,#integritym,#personCardModal{padding:10px 10px max(12px,env(safe-area-inset-bottom,12px))}
-  #md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#rm>div,#tm>div,#audm>div,#relm>div,#referencem>div,#jm>div,#backupm>div,#gdrivem>div,#gdriveConfirmModal>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{padding:14px;max-height:90dvh}
+  #md,#cm,#lm,#em,#im,#gm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#remindm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#templem,#hometownm,#changelogm,#guidem,#notifm,#settingm,#integritym,#personCardModal{padding:10px 10px max(12px,env(safe-area-inset-bottom,12px))}
+  #md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#rm>div,#tm>div,#audm>div,#relm>div,#referencem>div,#hanvietm>div,#jm>div,#backupm>div,#gdrivem>div,#gdriveConfirmModal>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{padding:14px;max-height:90dvh}
   .advgrid,.temple-geo-row,.diff-files,.temple-stay-entry,.temple-stay-role-row,.hometown-admin-picker{grid-template-columns:minmax(0,1fr)}
   .anniv-tabs{display:flex;width:100%}
   .info-title{font-size:26px;margin-top:20px}
@@ -4323,6 +4373,10 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
             <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M12.9 9.7a1.1 1.1 0 0 0 .22 1.21l.04.04a1.33 1.33 0 1 1-1.88 1.88l-.04-.04a1.1 1.1 0 0 0-1.21-.22 1.1 1.1 0 0 0-.67 1.01v.12a1.33 1.33 0 1 1-2.66 0v-.06a1.1 1.1 0 0 0-.72-1.01 1.1 1.1 0 0 0-1.21.22l-.04.04a1.33 1.33 0 1 1-1.88-1.88l.04-.04a1.1 1.1 0 0 0 .22-1.21 1.1 1.1 0 0 0-1.01-.67h-.12a1.33 1.33 0 1 1 0-2.66h.06a1.1 1.1 0 0 0 1.01-.72 1.1 1.1 0 0 0-.22-1.21l-.04-.04a1.33 1.33 0 1 1 1.88-1.88l.04.04a1.1 1.1 0 0 0 1.21.22h.05a1.1 1.1 0 0 0 .67-1.01v-.12a1.33 1.33 0 1 1 2.66 0v.06a1.1 1.1 0 0 0 .67 1.01 1.1 1.1 0 0 0 1.21-.22l.04-.04a1.33 1.33 0 1 1 1.88 1.88l-.04.04a1.1 1.1 0 0 0-.22 1.21v.05a1.1 1.1 0 0 0 1.01.67h.12a1.33 1.33 0 1 1 0 2.66h-.06a1.1 1.1 0 0 0-1.01.67Z"/></svg>
             <span class="quick-bar-lbl">Cài đặt</span>
           </button>
+          <button type="button" id="hanVietQuickBtn" class="sidebar-icon-btn" data-a="openHanViet" title="Từ điển &amp; chuyển đổi Hán Việt ↔ Hán cổ / Hán kim / Pinyin" aria-label="Từ điển Hán Việt">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h5M5 2.3V4M3.4 4c.4 2.4 1.6 4.4 3.5 5.8M6.5 4c-.4 2.4-1.6 4.4-3.6 5.8"/><path d="M8.7 13.3 11.2 5.2l2.5 8.1M9.5 10.9h3.4"/></svg>
+            <span class="quick-bar-lbl">Từ điển Hán Việt</span>
+          </button>
         </div>
       </div>
     </div>
@@ -4354,7 +4408,7 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
         <div id="sbPaneNotes" class="sb-seg-panel tool-menu-panel" role="tabpanel" aria-labelledby="sbTabNotes" data-sb-pane="notes" hidden>
           <button type="button" data-a="info">Thông tin</button>
           <button type="button" data-a="notes">Ghi chú</button>
-          <a class="tool-menu-link" href="https://tdch.giaplinh.com/" target="_blank" rel="noopener noreferrer" title="Mở từ điển Hán Việt trong tab mới"><span>Hán Việt</span><span class="tool-menu-ext" aria-hidden="true">↗</span></a>
+          <button type="button" data-a="openHanViet" title="Tra cứu &amp; chuyển đổi Hán Việt ↔ Hán cổ / Hán kim / Pinyin ngay trong ứng dụng"><span>Hán Việt</span></button>
         </div>
         <div id="sbPaneLookup" class="sb-seg-panel tool-menu-panel" role="tabpanel" aria-labelledby="sbTabLookup" data-sb-pane="lookup" hidden>
           <button type="button" data-a="relation">Tra quan hệ hai vị</button>
@@ -4590,6 +4644,7 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
 <div id="remindm"><div class="reminder-dialog"><div class="reminder-modal-head"><b class="serif">Nhắc sự kiện &amp; kỷ niệm</b><div class="reminder-head-actions"><details class="ics-export-menu" data-ics-scope="reminder"><summary aria-label="Xuất lịch .ics / .md" title="Xuất lịch .ics / .md"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="1.8"/><path d="M5.2 1.8v2.4M10.8 1.8v2.4M2.2 6.6h11.6"/></svg></summary><div class="ics-export-options"><div class="ics-export-title">Xuất lịch (.ics / .md)</div><div class="ics-export-sub"><span data-ics-scope-label>Sự kiện hằng năm</span> · <span data-ics-range-label></span></div><div class="ics-year-group" role="group" aria-label="Số năm xuất lịch"><button type="button" data-a="icsYears" data-years="1" aria-pressed="false">1 năm</button><button type="button" data-a="icsYears" data-years="2" aria-pressed="false">2 năm</button><button type="button" data-a="icsYears" data-years="3" aria-pressed="true" class="active">3 năm</button></div><button type="button" class="pri ics-export-go" data-a="exportIcs" data-scope="reminder">Tải lịch .ics</button><button type="button" class="ics-export-go" data-a="exportIcsMd" data-scope="reminder">Tải danh sách .md</button><div class="ics-export-status" data-ics-status aria-live="polite"></div></div></details><details class="reminder-export-menu"><summary aria-label="Xuất" title="Xuất PDF / PNG / DOC / Excel / MD"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M5.2 7.4L8 10.2l2.8-2.8"/><path d="M3 11.2v1.3a1.2 1.2 0 0 0 1.2 1.2h7.6a1.2 1.2 0 0 0 1.2-1.2v-1.3"/></svg></summary><div class="reminder-export-options"><button data-a="exportReminder" data-format="pdf">PDF</button><button data-a="exportReminder" data-format="png">PNG</button><button data-a="exportReminder" data-format="doc">DOC</button><button data-a="exportReminder" data-format="excel">Excel</button><button data-a="exportReminder" data-format="md">MD (.md)</button></div></details><button type="button" class="modal-close-x is-inline" data-a="closeReminders" aria-label="Đóng" title="Đóng (Esc)">×</button></div></div><div class="anniv-tabs"><button class="active" data-a="reminderTab" data-kind="annual">Hằng năm (<span id="annualReminderCount">0</span>)</button><button data-a="reminderTab" data-kind="milestone">Chu kỳ 5 năm (<span id="milestoneReminderCount">0</span>)</button></div><section id="annualReminderPanel"><p class="note">Tổng hợp ngày sinh, ngày viên tịch và các mốc khai sơn, thành lập, kỷ niệm đã ghi.</p><div class="quick-filters"><button data-a="reminderPeriod" data-period="upcoming">Sắp tới trong tháng</button><button data-a="reminderPeriod" data-period="current">Cả tháng</button><button data-a="reminderPeriod" data-period="lunar">Tháng Âm lịch</button><button data-a="reminderPeriod" data-period="next">Tháng tới</button><button data-a="reminderPeriod" data-period="all">Tất cả tháng</button></div><div class="reminder-filter"><label for="reminderEventType">Loại sự kiện</label><select id="reminderEventType"><option value="all">Tất cả loại</option><option value="birthday">Sinh nhật</option><option value="death">Ngày giỗ / ngày viên tịch</option><option value="founding">Khai sơn</option><option value="established">Thành lập</option><option value="anniversary">Kỷ niệm</option></select></div><div id="annualReminderSummary" class="filterCount"></div><ul id="annualReminderList" class="deaths"></ul><p id="annualReminderYearOnly" class="note"></p></section><section id="milestoneReminderPanel" hidden><ol id="reminderList" class="timeline-list"></ol></section></div></div>
 <div id="relm" role="dialog" aria-modal="true" aria-labelledby="relModalTitle"><div><div class="rel-modal-head"><b id="relModalTitle" class="serif">Tra quan hệ giữa hai vị</b><button type="button" class="modal-close-x is-inline" data-a="closeRelation" aria-label="Đóng" title="Đóng (Esc)">×</button></div><p class="note">Dựa trên quan hệ bổn sư – đệ tử (trường “Bổn sư”) trong dòng đang mở. Các liên kết phụ (Y Chỉ Sư, Giáo thọ sư…) chỉ hiển thị thêm, không dùng để tính vai vế.</p><div class="advgrid"><div><label for="relTextA">Vị thứ nhất</label><div class="rel-combo" data-k="A"><div class="rel-input-box"><input id="relTextA" type="text" role="combobox" aria-expanded="false" autocomplete="off" placeholder="Gõ pháp danh / thế danh hoặc chọn…"><button type="button" class="rel-clear-btn" data-rel-clear="A" aria-label="Xóa vị thứ nhất" title="Xóa lựa chọn" hidden>×</button></div><input id="relA" type="hidden"><ul class="rel-list" role="listbox" hidden></ul></div></div><div><label for="relTextB">Vị thứ hai</label><div class="rel-combo" data-k="B"><div class="rel-input-box"><input id="relTextB" type="text" role="combobox" aria-expanded="false" autocomplete="off" placeholder="Gõ pháp danh / thế danh hoặc chọn…"><button type="button" class="rel-clear-btn" data-rel-clear="B" aria-label="Xóa vị thứ hai" title="Xóa lựa chọn" hidden>×</button></div><input id="relB" type="hidden"><ul class="rel-list" role="listbox" hidden></ul></div></div></div><div id="relResult"></div></div></div>
 <div id="referencem" role="dialog" aria-modal="true" aria-labelledby="referenceModalTitle"><div><div class="ref-modal-head"><b id="referenceModalTitle" class="serif"><span aria-hidden="true">☯</span> Tham khảo · Đổi lịch &amp; Can Chi</b><button type="button" class="modal-close-x is-inline" data-a="closeReference" aria-label="Đóng" title="Đóng (Esc)">×</button></div><p class="note">Đổi lịch Dương – Âm hai chiều, tra Can Chi năm / tháng / ngày, tuổi âm (tuổi mụ), tuổi dương và hành Nạp Âm (60 Hoa Giáp). Có thể chỉ nhập năm.</p><div class="anniv-tabs" role="group" aria-label="Chiều chuyển đổi lịch"><button type="button" class="active" data-a="refCalMode" data-cal="solar">Dương lịch → Âm lịch</button><button type="button" data-a="refCalMode" data-cal="lunar">Âm lịch → Dương lịch</button></div><div class="ref-input-grid"><div><label for="refDay">Ngày</label><input id="refDay" type="number" min="1" max="31" inputmode="numeric" placeholder="Trống nếu chỉ nhập năm"></div><div><label for="refMonth">Tháng</label><input id="refMonth" type="number" min="1" max="12" inputmode="numeric" placeholder="1–12"></div><div><label for="refYear">Năm</label><input id="refYear" type="number" min="1" max="9999" inputmode="numeric" placeholder="Ví dụ: 1990"></div><label id="refLeapWrap" class="ref-leap-label is-disabled" for="refLeap"><input id="refLeap" type="checkbox" disabled><span>Tháng nhuận</span></label></div><div id="refResult" class="ref-result-card" aria-live="polite"></div><label id="refMainIsDeathWrap" class="ref-leap-label ref-death-toggle" for="refMainIsDeath"><input id="refMainIsDeath" type="checkbox"><span>Đây là ngày mất / viên tịch (tính 49 ngày &amp; 100 ngày)</span></label><div id="refMainMemorialBox" class="ref-memorial-card" hidden aria-live="polite"></div><details id="refCompareDetails" class="ref-compare-details"><summary>Đối chiếu thêm (Ngày mất / Hưởng thọ / 49–100 ngày / Ngũ hành)</summary><div class="ref-compare-body"><div><label for="refCompareKind">Mục đích đối chiếu</label><select id="refCompareKind"><option value="deceased">Ngày mất / viên tịch (tính Hưởng thọ, Ngày giỗ &amp; 49/100 ngày)</option><option value="pair">Đối chiếu Mệnh hai vị (Tương sinh / Tương khắc)</option></select></div><div class="ref-compare-grid"><div><label for="refCal2">Loại lịch</label><select id="refCal2"><option value="solar">Dương lịch</option><option value="lunar">Âm lịch</option></select></div><div><label for="refDay2">Ngày</label><input id="refDay2" type="number" min="1" max="31" inputmode="numeric" placeholder="Ngày"></div><div><label for="refMonth2">Tháng</label><input id="refMonth2" type="number" min="1" max="12" inputmode="numeric" placeholder="Tháng"></div><div><label for="refYear2">Năm</label><input id="refYear2" type="number" min="1" max="9999" inputmode="numeric" placeholder="Năm"></div></div><label id="refLeap2Wrap" class="ref-leap-label is-disabled" for="refLeap2" style="justify-self:start"><input id="refLeap2" type="checkbox" disabled><span>Tháng nhuận (mốc đối chiếu)</span></label><div id="refCompareResult" class="ref-result-card" style="margin:2px 0 0" aria-live="polite"></div><div id="refCompareMemorialBox" class="ref-memorial-card" hidden aria-live="polite"></div></div></details><div class="btns" style="align-items:center;margin-bottom:4px"><button type="button" class="pri" data-a="copyReference">Sao chép kết quả</button><button type="button" data-a="refToday">Hôm nay</button><button type="button" data-a="closeReference">Đóng</button><span id="refCopyStatus" class="ref-copy-status" aria-live="polite"></span></div></div></div>
+<div id="hanvietm" role="dialog" aria-modal="true" aria-labelledby="hanvietModalTitle"><div><div class="ref-modal-head"><b id="hanvietModalTitle" class="serif"><span aria-hidden="true">漢</span> Từ điển &amp; Chuyển đổi Hán Việt</b><button type="button" class="modal-close-x is-inline" data-a="closeHanViet" aria-label="Đóng" title="Đóng (Esc)">×</button></div><p class="note">Tra cứu &amp; chuyển đổi qua lại Hán Việt ↔ Hán cổ (Phồn thể) / Hán kim (Giản thể) / Pinyin ngay trong ứng dụng (tải khi mở, dùng ngoại tuyến).</p><div class="anniv-tabs" role="group" aria-label="Chế độ tra cứu Hán Việt"><button type="button" class="active" data-a="hvMode" data-hv-mode="auto">Tự động</button><button type="button" data-a="hvMode" data-hv-mode="hanzi">Chữ Hán</button><button type="button" data-a="hvMode" data-hv-mode="hanviet">Hán Việt</button><button type="button" data-a="hvMode" data-hv-mode="pinyin">Pinyin</button></div><div class="hv-input-row"><input id="hvQuery" type="search" autocomplete="off" placeholder="Nhập chữ Hán (繁/简), Hán Việt (Truyền thừa) hoặc Pinyin (chuán chéng)…" aria-label="Từ cần tra cứu hoặc chuyển đổi"><button type="button" data-a="clearHanViet" title="Xóa ô nhập">Xóa</button></div><div class="hv-samples" aria-label="Ví dụ tra cứu nhanh"><span class="hv-samples-lbl">Thử nhanh:</span><button type="button" class="hv-sample-btn" data-a="hvSample" data-hv-sample="Truyền thừa">Truyền thừa</button><button type="button" class="hv-sample-btn" data-a="hvSample" data-hv-sample="Thích Minh Tâm">Thích Minh Tâm</button><button type="button" class="hv-sample-btn" data-a="hvSample" data-hv-sample="Hòa thượng">Hòa thượng</button><button type="button" class="hv-sample-btn" data-a="hvSample" data-hv-sample="釋迦牟尼">釋迦牟尼</button><button type="button" class="hv-sample-btn" data-a="hvSample" data-hv-sample="chuán chéng">chuán chéng</button></div><div id="hvAltBanner" class="hv-alt-banner" hidden><span id="hvAltText"></span><button type="button" class="hv-copy-mini" data-a="hvSwitchAlt">Chuyển chế độ</button></div><div id="hvStatus" class="hv-status" aria-live="polite"></div><div id="hvResultGrid" class="hv-grid" aria-live="polite"></div><div id="hvSyllablesSec" class="hv-section" hidden><div class="hv-section-title"><span>Chọn chữ theo từng âm tiết</span><span class="hv-section-sub">Nhấn vào chữ để ghép kết quả</span></div><div id="hvSyllablesList" class="hv-syl-list"></div></div><div id="hvCharsSec" class="hv-section" hidden><div class="hv-section-title"><span>Chi tiết từng chữ</span><span class="hv-section-sub">Phồn (Hán cổ) · Giản (Hán kim) · Pinyin · Hán Việt</span></div><div id="hvCharsList" class="hv-chars-grid"></div></div><div class="hv-foot"><div class="btns" style="margin:0;align-items:center"><button type="button" class="pri" data-a="copyHanVietAll">Sao chép tất cả</button><button type="button" data-a="closeHanViet">Đóng</button><span id="hvCopyStatus" class="ref-copy-status" aria-live="polite"></span></div><a class="hv-ext-link" href="https://tdch.giaplinh.com/" target="_blank" rel="noopener noreferrer" title="Mở từ điển chữ Hán Giáp Linh trong tab mới khi cần xem thứ tự nét">Tra nét viết ngoài app (tdch.giaplinh.com) ↗</a></div></div></div>
 <div id="audm"><div><button type="button" class="modal-close-x" data-a="closeAudit" aria-label="Đóng" title="Đóng (Esc)">×</button><b class="serif" style="font-size:18px">Kiểm tra tính đầy đủ &amp; độ tin cậy</b><p class="note">Bảng này giúp biên tập viên tìm hồ sơ cần bổ sung. “Chưa ghi viên tịch” là trường chưa có dữ liệu, không khẳng định vị đó đã viên tịch.</p><div id="auditIntegrityBanner" class="audit-integrity-banner" hidden></div><div class="advgrid"><div><label>Nhóm hồ sơ</label><select id="auditFilter"><option value="incomplete" selected>Có điểm cần rà soát (thiếu hoặc bất hợp lý)</option><option value="logic">Cảnh báo logic (niên đại, thầy–trò, trụ trì)</option><option value="dup">Hồ sơ có thể trùng</option><option value="all">Tất cả hồ sơ</option><option value="birth">Thiếu năm sinh</option><option value="death">Chưa ghi năm viên tịch</option><option value="source">Thiếu nguồn tư liệu</option><option value="legend">Theo truyền thuyết / chưa kiểm chứng</option><option value="trust">Chưa đánh giá độ tin cậy</option></select></div><div><label>Tìm thành viên</label><input id="auditSearch" type="search" placeholder="Nhập pháp danh hoặc thế danh"></div></div><div id="auditSummary" class="filterCount"></div><ul id="auditList" class="audit-list"></ul></div></div>
 <div id="integritym" role="dialog" aria-modal="true" aria-labelledby="integrityTitle"><div><button type="button" class="modal-close-x" data-a="closeIntegrity" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="integrityTitle" class="serif" style="font-size:18px">Cảnh báo toàn vẹn dữ liệu</b><div class="integrity-lead">Ứng dụng chỉ <b>phát hiện và cảnh báo</b> — dữ liệu gốc của bạn (kể cả tham chiếu thiếu, mã trùng hoặc vòng lặp thầy–trò) vẫn được <b>giữ nguyên hoàn toàn</b>. Nếu muốn xử lý, hãy tích chọn từng mục bên dưới rồi xác nhận áp dụng.</div><div id="integrityLockNotice" class="integrity-lock-notice" hidden></div><div class="integrity-toolbar"><div id="integritySummary" class="filterCount" style="margin:0"></div><div class="integrity-toolbar-actions"><span id="integritySelectedCount" class="integrity-selected-count">Đã chọn 0 mục</span><button type="button" data-a="integritySelectAll">Chọn tất cả</button><button type="button" data-a="integrityClearAll">Bỏ chọn</button></div></div><ul id="integrityList" class="integrity-list"></ul><div class="btns"><button type="button" class="pri" id="integrityApplyBtn" data-a="applyIntegrityFixes" disabled>Áp dụng các mục đã chọn</button><button type="button" data-a="closeIntegrity">Giữ nguyên (Đóng)</button></div></div></div>
 <div id="lm"><div><button type="button" class="modal-close-x" data-a="lcl" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lt">Dòng truyền thừa</b><label>Tên dòng</label><input id="ln1"><label>Mô tả (tông phái, nguồn gốc…)</label><textarea id="ld" rows="3"></textarea><div class="btns"><button class="pri" data-a="lsv">Lưu</button><button data-a="lcl">Hủy</button></div></div></div>
@@ -8108,7 +8163,7 @@ function setSidebarGroupTab(group,tab,opts={}){const allowed=SB_TAB_SPEC[group];
 function syncRecentEditsUI(forceOpen){renderRecentEditsSummary();if(forceOpen===true){setSidebarGroupTab('dataRecent','recent',{collapsed:false});return}if(forceOpen===false){if(sbTabsState.dataRecent)sbTabsState.dataRecent.collapsed=true;syncSidebarTabGroups();return}syncSidebarTabGroups()}
 function toggleRecentEdits(){setSidebarGroupTab('dataRecent','recent',{toggle:true})}
 syncSidebarTabGroups();
-function openRecentEditTarget(btn){const type=btn.dataset.entityType||'',id=btn.dataset.entityId||'',name=btn.dataset.entityName||'';if(!cur)return;document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#guidem,#notifm,#settingm,#integritym,#sgm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));const sr=$('#searchResults');if(sr)sr.hidden=true;if(window.innerWidth<=760)setTreeSidebarOpen(false);if(type==='member'){const person=(id&&by(id))||(name&&P.find(x=>String(x.name||'').trim()===name));if(!person){toast('Không tìm thấy thành viên này trong dữ liệu hiện tại','err');return}if(['temple','hermitage','hometown','temple-history','temple-abbots'].includes(visualizationMode))setVisualizationMode('tree');if(['tree','horizontal','fan','graph3d'].includes(visualizationMode))showSearchPerson(person.id);else open(person.id);const pn=$('#pn');if(pn)pn.classList.add('open');return}if(type==='temple'||type==='hermitage'||type==='place'){const place=(id&&findTempleByIdOrName(id))||(name&&findTempleByIdOrName(name));if(place){selectedTempleId=place.id;setVisualizationMode('temple-history');return}if(type==='place'){openRecentHometownTarget(name);return}toast('Không tìm thấy địa điểm này trong danh mục','err');return}if(type==='hometown'){openRecentHometownTarget(name);return}if(type==='note'){openNotes();if(id&&lineNotes().some(n=>String(n.id)===String(id)))selectNote(id);return}if(type==='info'){openInfo()}}
+function openRecentEditTarget(btn){const type=btn.dataset.entityType||'',id=btn.dataset.entityId||'',name=btn.dataset.entityName||'';if(!cur)return;document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#guidem,#notifm,#settingm,#integritym,#sgm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));const sr=$('#searchResults');if(sr)sr.hidden=true;if(window.innerWidth<=760)setTreeSidebarOpen(false);if(type==='member'){const person=(id&&by(id))||(name&&P.find(x=>String(x.name||'').trim()===name));if(!person){toast('Không tìm thấy thành viên này trong dữ liệu hiện tại','err');return}if(['temple','hermitage','hometown','temple-history','temple-abbots'].includes(visualizationMode))setVisualizationMode('tree');if(['tree','horizontal','fan','graph3d'].includes(visualizationMode))showSearchPerson(person.id);else open(person.id);const pn=$('#pn');if(pn)pn.classList.add('open');return}if(type==='temple'||type==='hermitage'||type==='place'){const place=(id&&findTempleByIdOrName(id))||(name&&findTempleByIdOrName(name));if(place){selectedTempleId=place.id;setVisualizationMode('temple-history');return}if(type==='place'){openRecentHometownTarget(name);return}toast('Không tìm thấy địa điểm này trong danh mục','err');return}if(type==='hometown'){openRecentHometownTarget(name);return}if(type==='note'){openNotes();if(id&&lineNotes().some(n=>String(n.id)===String(id)))selectNote(id);return}if(type==='info'){openInfo()}}
 function openRecentHometownTarget(name){setVisualizationMode('hometown');requestAnimationFrame(()=>{const cards=[...document.querySelectorAll('#visualizationPanel .hometown-card')],target=cards.find(card=>{const label=card.dataset.hometownName||card.querySelector('h3')?.textContent||'';return label===name||(typeof hometownAddressEquivalent==='function'&&hometownAddressEquivalent(label,name))});if(!target){const input=$('#hometownSearch');if(input&&name){input.value=name;input.dispatchEvent(new Event('input',{bubbles:true}))}return}const box=target.closest('.province-directory-cards');if(box&&box.hidden){box.hidden=false;const section=box.closest('.province-directory-group'),btn=section?.querySelector('[data-a="toggleProvinceCards"]');if(btn){btn.setAttribute('aria-expanded','true');btn.textContent='Ẩn '+box.querySelectorAll('.temple-entity-card').length+' mục'}requestAnimationFrame(()=>syncDirectoryCarouselNav(section))}target.classList.add('is-recent-target');target.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});setTimeout(()=>target.classList.remove('is-recent-target'),2400)})}
 const FK='truyenthua-folds';let FC=readStoredJSON(FK,{});
 let foldRanges=[];
@@ -8993,6 +9048,188 @@ async function copyReferenceResult(){
   const ok=await kdCopyText(refLastCopyText);
   if(status)status.textContent=ok?'Đã sao chép kết quả.':'Không thể tự động sao chép; trình duyệt đang chặn clipboard.';
   toast(ok?'Đã sao chép kết quả tham khảo':'Trình duyệt chặn tự động sao chép',ok?undefined:'err');
+}
+/* === TỪ ĐIỂN & CHUYỂN ĐỔI HÁN VIỆT (LAZY LOAD) === */
+let hvMode='auto',hvSelectedIndices=[],hvLastResult=null,hvLoadPromise=null,hvLoadError='',hvInputTimer=0;
+function ensureHanVietAddon(){
+  if(window.TTHanViet)return Promise.resolve(window.TTHanViet);
+  if(hvLoadPromise)return hvLoadPromise;
+  hvLoadError='';
+  hvLoadPromise=new Promise((resolve,reject)=>{
+    const existing=document.querySelector('script[data-tt-hanviet]');
+    if(existing){
+      if(window.TTHanViet){resolve(window.TTHanViet);return}
+      existing.addEventListener('load',()=>window.TTHanViet?resolve(window.TTHanViet):reject(new Error('Không khởi tạo được bộ từ điển')),{once:true});
+      existing.addEventListener('error',()=>reject(new Error('Không tải được tệp từ điển Hán Việt (/hanviet-addon.js)')),{once:true});
+      return;
+    }
+    const s=document.createElement('script');
+    s.src='/hanviet-addon.js';
+    s.async=true;
+    s.dataset.ttHanviet='1';
+    s.onload=()=>{if(window.TTHanViet)resolve(window.TTHanViet);else reject(new Error('Không khởi tạo được bộ từ điển'))};
+    s.onerror=()=>{hvLoadPromise=null;reject(new Error('Không tải được tệp từ điển Hán Việt. Khi xem tệp HTML chia sẻ ngoại tuyến, hãy mở ứng dụng trên web hoặc kiểm tra kết nối mạng.'))};
+    document.head.appendChild(s);
+  }).catch(err=>{
+    hvLoadError=err&&err.message?err.message:'Không nạp được bộ từ điển Hán Việt.';
+    throw err;
+  });
+  return hvLoadPromise;
+}
+function syncHanVietModeTabs(){
+  document.querySelectorAll('#hanvietm [data-a="hvMode"]').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.hvMode===hvMode);
+  });
+}
+function renderHanVietModal(){
+  syncHanVietModeTabs();
+  const qEl=$('#hvQuery'),status=$('#hvStatus'),altBanner=$('#hvAltBanner'),altText=$('#hvAltText'),grid=$('#hvResultGrid'),sylSec=$('#hvSyllablesSec'),sylList=$('#hvSyllablesList'),charsSec=$('#hvCharsSec'),charsList=$('#hvCharsList');
+  if(!qEl||!status||!grid)return;
+  const query=qEl.value.trim();
+  if(!window.TTHanViet){
+    if(altBanner)altBanner.hidden=true;
+    grid.replaceChildren();
+    if(sylSec)sylSec.hidden=true;
+    if(charsSec)charsSec.hidden=true;
+    if(hvLoadError){
+      status.hidden=false;
+      status.classList.add('is-err');
+      status.textContent=hvLoadError;
+      return;
+    }
+    status.hidden=false;
+    status.classList.remove('is-err');
+    status.textContent='Đang nạp bộ từ điển Hán Việt & chuyển đổi Hán cổ/kim/Pinyin (chỉ tải một lần)…';
+    ensureHanVietAddon().then(()=>renderHanVietModal()).catch(()=>renderHanVietModal());
+    return;
+  }
+  status.classList.remove('is-err');
+  if(!query){
+    hvLastResult=null;
+    if(altBanner)altBanner.hidden=true;
+    status.hidden=false;
+    status.textContent='Nhập chữ Hán (Phồn thể / Giản thể), âm Hán Việt hoặc Pinyin để tra cứu và chuyển đổi qua lại.';
+    grid.replaceChildren();
+    if(sylSec)sylSec.hidden=true;
+    if(charsSec)charsSec.hidden=true;
+    return;
+  }
+  const res=window.TTHanViet.lookup(query,hvMode,hvSelectedIndices);
+  hvLastResult=res;
+  const modeLabel=res.detectedMode==='hanzi'?'Chữ Hán':res.detectedMode==='pinyin'?'Pinyin':'Hán Việt';
+  if(altBanner&&altText){
+    if(hvMode==='auto'&&res.ambiguousAltMode){
+      const altName=res.ambiguousAltMode==='pinyin'?'Pinyin':'Hán Việt';
+      altText.textContent=`Đang nhận diện theo ${modeLabel} · cũng có kết quả theo ${altName}.`;
+      altBanner.dataset.altMode=res.ambiguousAltMode;
+      altBanner.hidden=false;
+    }else{
+      altBanner.hidden=true;
+    }
+  }
+  const hasOutput=!!(res.traditional||res.simplified||res.pinyinSymbol||res.hanviet);
+  if(!hasOutput){
+    status.hidden=false;
+    status.textContent=`Không tìm thấy kết quả khớp với “${query}”. Thử đổi tab chế độ hoặc kiểm tra chính tả.`;
+    grid.replaceChildren();
+    if(sylSec)sylSec.hidden=true;
+    if(charsSec)charsSec.hidden=true;
+    return;
+  }
+  status.hidden=false;
+  const stats=window.TTHanViet.getStats?.();
+  status.textContent=`Chế độ: ${modeLabel}${stats?.charCount?` · Kho ${stats.charCount.toLocaleString('vi-VN')} Hán tự ngoại tuyến`:''}`;
+  const cards=[
+    {key:'traditional',label:'Hán cổ (Phồn thể)',val:res.traditional||'—',cjk:true,sub:''},
+    {key:'simplified',label:'Hán kim (Giản thể)',val:res.simplified||'—',cjk:true,sub:''},
+    {key:'pinyinSymbol',label:'Pinyin',val:res.pinyinSymbol||'—',cjk:false,sub:res.pinyinNum?`Dạng số: ${res.pinyinNum}`:''},
+    {key:'hanviet',label:'Âm Hán Việt',val:res.hanviet||'—',cjk:false,sub:''},
+  ];
+  grid.innerHTML=cards.map(c=>`<div class="hv-card"><div class="hv-card-head"><span class="hv-card-label">${esc(c.label)}</span>${c.val&&c.val!=='—'?`<button type="button" class="hv-copy-mini" data-a="hvCopyField" data-hv-field="${esc(c.key)}" title="Sao chép ${esc(c.label)}">Sao chép</button>`:''}</div><div class="hv-card-val${c.cjk?' hv-cjk':''}">${esc(c.val)}</div>${c.sub?`<div class="hv-card-sub">${esc(c.sub)}</div>`:''}</div>`).join('');
+  if(sylSec&&sylList){
+    if(res.syllables&&res.syllables.length){
+      sylSec.hidden=false;
+      sylList.innerHTML=res.syllables.map((group,si)=>{
+        const curIdx=hvSelectedIndices[si]??0;
+        if(!group.candidates.length){
+          return `<div class="hv-syl-group"><div class="hv-syl-label">Âm “${esc(group.token)}” · <span class="hv-section-sub">chưa có chữ khớp</span></div></div>`;
+        }
+        return `<div class="hv-syl-group"><div class="hv-syl-label">${esc(group.token)} <span class="hv-section-sub">(${group.candidates.length} chữ)</span></div><div class="hv-cand-list">${group.candidates.map((cand,ci)=>{
+          const active=ci===curIdx;
+          const simpDiff=cand.simp&&cand.simp!==cand.trad?`/${cand.simp}`:'';
+          const hvTag=cand.matchedHanviet||cand.allHanviets[0]||'';
+          const title=`Phồn: ${cand.trad} · Giản: ${cand.simp} · Pinyin: ${cand.pinyinSymbol} · Hán Việt: ${cand.allHanviets.join(', ')}`;
+          return `<button type="button" class="hv-cand-btn${active?' is-active':''}" data-a="hvSelectCand" data-hv-si="${si}" data-hv-ci="${ci}" title="${esc(title)}"><span class="hv-cand-han">${esc(cand.trad)}</span><span class="hv-cand-meta">${esc(simpDiff?simpDiff+' · ':'')}${esc(cand.pinyinSymbol||hvTag)}</span></button>`;
+        }).join('')}</div></div>`;
+      }).join('');
+    }else{
+      sylSec.hidden=true;
+      sylList.replaceChildren();
+    }
+  }
+  if(charsSec&&charsList){
+    if(res.chars&&res.chars.length){
+      charsSec.hidden=false;
+      charsList.innerHTML=res.chars.map(ch=>{
+        const mainHv=ch.contextualHanviet||ch.allHanviets[0]||'—';
+        const otherHv=ch.allHanviets.filter(h=>h!==mainHv);
+        const simpLabel=ch.simp&&ch.simp!==ch.trad?`Giản: ${ch.simp}`:'Đồng tự';
+        return `<button type="button" class="hv-char-tile" data-a="hvPickChar" data-hv-char="${esc(ch.trad)}" title="Nhấn để tra riêng chữ ${esc(ch.trad)}"><div class="hv-char-top"><span class="hv-char-glyphs">${esc(ch.trad)}</span><span class="hv-char-simp">${esc(simpLabel)}</span></div><div class="hv-char-py">${esc(ch.pinyinSymbol||'—')}</div><div class="hv-char-hv">${esc(mainHv)}</div>${otherHv.length?`<div class="hv-char-alt">Âm khác: ${esc(otherHv.join(', '))}</div>`:''}</button>`;
+      }).join('');
+    }else{
+      charsSec.hidden=true;
+      charsList.replaceChildren();
+    }
+  }
+}
+function openHanVietModal(opts={}){
+  closeProfileSheetOnMobile(false);
+  const copyStatus=$('#hvCopyStatus');if(copyStatus)copyStatus.textContent='';
+  const qEl=$('#hvQuery');
+  let initial=typeof opts.prefill==='string'?opts.prefill.trim():'';
+  if(!initial){
+    const selText=String(window.getSelection?.()?.toString()||'').trim();
+    if(selText&&selText.length<=80&&!/[\r\n]/.test(selText))initial=selText;
+  }
+  if(initial){
+    if(qEl)qEl.value=initial;
+    hvSelectedIndices=[];
+    if(opts.mode)hvMode=opts.mode;
+  }else if(qEl&&!qEl.value.trim()){
+    qEl.value='Truyền thừa';
+    hvSelectedIndices=[];
+  }
+  $('#hanvietm')?.classList.add('open');
+  renderHanVietModal();
+  requestAnimationFrame(()=>{qEl?.focus();qEl?.select?.()});
+}
+function closeHanVietModal(){$('#hanvietm')?.classList.remove('open')}
+function openHanVietForMemberField(field){
+  const val=$('#pn [data-f="'+field+'"]')?.value||'';
+  openHanVietModal({prefill:val});
+}
+async function copyHanVietField(fieldKey){
+  const status=$('#hvCopyStatus');
+  const val=hvLastResult&&hvLastResult[fieldKey]?String(hvLastResult[fieldKey]).trim():'';
+  if(!val){if(status)status.textContent='Chưa có nội dung để sao chép.';toast('Chưa có nội dung để sao chép','err');return}
+  const ok=await kdCopyText(val);
+  if(status)status.textContent=ok?`Đã sao chép: ${val}`:'Trình duyệt đang chặn clipboard.';
+  toast(ok?'Đã sao chép':'Trình duyệt chặn tự động sao chép',ok?undefined:'err');
+}
+async function copyHanVietAll(){
+  const status=$('#hvCopyStatus');
+  if(!hvLastResult||!(hvLastResult.traditional||hvLastResult.simplified||hvLastResult.pinyinSymbol||hvLastResult.hanviet)){
+    if(status)status.textContent='Chưa có kết quả hợp lệ để sao chép.';toast('Chưa có kết quả để sao chép','err');return;
+  }
+  const lines=[
+    hvLastResult.traditional?`Hán cổ (Phồn thể): ${hvLastResult.traditional}`:'',
+    hvLastResult.simplified?`Hán kim (Giản thể): ${hvLastResult.simplified}`:'',
+    hvLastResult.pinyinSymbol?`Pinyin: ${hvLastResult.pinyinSymbol}`:'',
+    hvLastResult.hanviet?`Hán Việt: ${hvLastResult.hanviet}`:'',
+  ].filter(Boolean).join('\n');
+  const ok=await kdCopyText(lines);
+  if(status)status.textContent=ok?'Đã sao chép toàn bộ kết quả.':'Trình duyệt đang chặn clipboard.';
+  toast(ok?'Đã sao chép kết quả Hán Việt':'Trình duyệt chặn tự động sao chép',ok?undefined:'err');
 }
 function kdQuickMarkupForMember(bornRaw,diedRaw,bornMeta={},diedMeta={}){
   const hasDiedInput=!!String(diedRaw||'').trim();
@@ -11376,7 +11613,7 @@ const DEG=[['TS','Tiến sĩ'],['ThS','Thạc sĩ'],['CN','Cử nhân'],['TC','T
 const rankOpts=(g,v)=>RK[g]?'<option value="">— Chưa chọn —</option>'+RK[g].map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b||a}</option>`).join(''):'<option value="">— Chọn giới tính trước —</option>';
 const rankTxt=p=>{if(!p.rank)return '';const list=RK[p.gender]||Object.values(RK).flat();const x=list.find(a=>a[0]===p.rank);return x&&x[1]?x[1]:p.rank};
 const degTxt=p=>{if(!p.degree)return '';const x=DEG.find(a=>a[0]===p.degree);return x?x[1]:p.degree};
-const fi=(a,p)=>a.map(([k,l])=>{if(k==='born'||k==='died'||k==='founding')return renderStructuredDateField(k,l,p);if(k==='sect'){const showHint=!ed?.id&&ed?.inheritedSectFrom&&String(p.sect||'').trim()&&String(p.sect||'').trim()===String(ed.inheritedSect||'').trim();const sectChoices=[...new Set(P.map(x=>String(x.sect||'').trim()).filter(Boolean))];return `<label>${l}</label><input data-f="sect" list="sectSuggestions" value="${esc(p.sect)}"><datalist id="sectSuggestions">${sectChoices.map(v=>`<option value="${esc(v)}">`).join('')}</datalist><div id="sectInheritNote" class="note sect-inherit-note"${showHint?'':' hidden'}>${showHint?`Hiển thị sẵn từ ${esc(ed.inheritedSectFrom)} (có thể chỉnh sửa).`:''}</div>`}const ph=['xg','tg','tp','founding'].includes(k)?' placeholder="Ví dụ: 1970"':'';return `<label>${l}</label><input data-f="${k}" value="${esc(p[k])}"${ph}>`}).join('');
+const fi=(a,p)=>a.map(([k,l])=>{if(k==='born'||k==='died'||k==='founding')return renderStructuredDateField(k,l,p);if(k==='name'||k==='hao'){return `<label>${l}</label><div class="kd-date-row"><input data-f="${k}" value="${esc(p[k])}"><button type="button" class="kd-inline-btn" data-a="openHanVietForField" data-field="${k}" title="Tra từ điển Hán Việt ↔ Hán cổ / Hán kim / Pinyin" aria-label="Tra Hán Việt cho ${esc(l)}">漢</button></div>`}if(k==='sect'){const showHint=!ed?.id&&ed?.inheritedSectFrom&&String(p.sect||'').trim()&&String(p.sect||'').trim()===String(ed.inheritedSect||'').trim();const sectChoices=[...new Set(P.map(x=>String(x.sect||'').trim()).filter(Boolean))];return `<label>${l}</label><input data-f="sect" list="sectSuggestions" value="${esc(p.sect)}"><datalist id="sectSuggestions">${sectChoices.map(v=>`<option value="${esc(v)}">`).join('')}</datalist><div id="sectInheritNote" class="note sect-inherit-note"${showHint?'':' hidden'}>${showHint?`Hiển thị sẵn từ ${esc(ed.inheritedSectFrom)} (có thể chỉnh sửa).`:''}</div>`}const ph=['xg','tg','tp','founding'].includes(k)?' placeholder="Ví dụ: 1970"':'';return `<label>${l}</label><input data-f="${k}" value="${esc(p[k])}"${ph}>`}).join('');
 function yearFromEntry(value){const m=String(value||'').match(/(?:^|[^\d])(1[0-9]{3}|20[0-9]{2})(?:$|[^\d])/);if(!m)return null;const y=Number(m[1]);return y<=new Date().getFullYear()+1?y:null}
 function chronologySummary(p){
   const ageInfo=computePersonAgeDetails(p);
@@ -11747,7 +11984,7 @@ function form(){
       ${fi(F1,p)}
       <div class="pn-grid-2">
         <div><label>Đời</label><input data-f="generation" value="${esc('Đời thứ '+shownGen)}" placeholder="Ví dụ: Đời thứ 2" aria-label="Đời"></div>
-        <div><label>Thế danh</label><input data-f="secular" value="${esc(p.secular)}"></div>
+        <div><label>Thế danh</label><div class="kd-date-row"><input data-f="secular" value="${esc(p.secular)}"><button type="button" class="kd-inline-btn" data-a="openHanVietForField" data-field="secular" title="Tra từ điển Hán Việt ↔ Hán cổ / Hán kim / Pinyin" aria-label="Tra Hán Việt cho Thế danh">漢</button></div></div>
       </div>
       <div class="pn-grid-2">
         <div><label>Giới tính</label><select data-f="gender"><option value="">— Chưa chọn —</option><option ${p.gender==='Tăng'?'selected':''}>Tăng</option><option ${p.gender==='Ni'?'selected':''}>Ni</option></select></div>
@@ -12009,7 +12246,7 @@ async function makeShareFile(lineId=cur){
   const seedData={[peopleKey]:people,[linesKey]:[line],[colorsKey]:GC,[branchColorsKey]:{[line.id]:currentBranchColors(line.id)},[foldsKey]:{[line.id]:sharedFolds},[peerFoldsKey]:{[line.id]:sharedPeerFolds},[lastKey]:line.id};
   const seedPayload=encodeURIComponent(JSON.stringify(seedData)),seedOpen='<scr'+'ipt>',seedClose='</scr'+'ipt>';
   const seed=seedOpen+'(function(){var d=JSON.parse(decodeURIComponent("'+seedPayload+'"));window.__TRUYENTHUA_SHARE_DATA__=d;window.__TRUYENTHUA_SHARE_LINE_ID__=d["'+lastKey+'"]||null;try{Object.keys(d).forEach(function(k){if(localStorage.getItem(k)===null)localStorage.setItem(k,k==="'+lastKey+'"?String(d[k]):JSON.stringify(d[k]))})}catch(e){}})();'+seedClose;
-  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList','#gdriveStatus','#refMainMemorialBox','#refCompareMemorialBox'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox')el.hidden=true}});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
+  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem,#hanvietm').forEach(el=>el.classList.remove('open'));const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList','#gdriveStatus','#refMainMemorialBox','#refCompareMemorialBox','#hvResultGrid','#hvSyllablesList','#hvCharsList'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox')el.hidden=true}});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const hvQ=page.querySelector('#hvQuery');if(hvQ)hvQ.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
   let html='<!DOCTYPE html>\n'+page.outerHTML;
   html=html.replace("const KEY='truyenthua-v1'",`const KEY='${peopleKey}'`);
   html=html.replace("const LK='truyenthua-lines'",`const LK='${linesKey}'`);
@@ -14116,7 +14353,7 @@ else if(a==='reminderOpen'){$('#remindm').classList.remove('open');open(b.datase
 else if(a==='reminderInfo'){$('#remindm').classList.remove('open');openInfo()}
 else if(a==='closeTimeline')$('#tm').classList.remove('open')
 else if(a==='timelineOpen'){$('#tm').classList.remove('open');open(b.dataset.id)}
-else if(a==='relation')openRelation();else if(a==='closeRelation')$('#relm').classList.remove('open');else if(a==='openReference'){setQuickCreateOpen(false);openReferenceModal()}else if(a==='closeReference'){closeReferenceModal()}else if(a==='refCalMode'){refCalMode=b.dataset.cal==='lunar'?'lunar':'solar';renderReferenceModal()}else if(a==='copyReference'){copyReferenceResult()}else if(a==='refToday'){const now=new Date();refCalMode='solar';$('#refDay').value=now.getDate();$('#refMonth').value=now.getMonth()+1;$('#refYear').value=now.getFullYear();$('#refLeap').checked=false;renderReferenceModal()}else if(a==='openReferenceForField'){openReferenceForMemberField(b.dataset.field||'born')}else if(a==='audit')openAudit()
+else if(a==='relation')openRelation();else if(a==='closeRelation')$('#relm').classList.remove('open');else if(a==='openReference'){setQuickCreateOpen(false);openReferenceModal()}else if(a==='closeReference'){closeReferenceModal()}else if(a==='refCalMode'){refCalMode=b.dataset.cal==='lunar'?'lunar':'solar';renderReferenceModal()}else if(a==='copyReference'){copyReferenceResult()}else if(a==='refToday'){const now=new Date();refCalMode='solar';$('#refDay').value=now.getDate();$('#refMonth').value=now.getMonth()+1;$('#refYear').value=now.getFullYear();$('#refLeap').checked=false;renderReferenceModal()}else if(a==='openReferenceForField'){openReferenceForMemberField(b.dataset.field||'born')}else if(a==='openHanViet'){setQuickCreateOpen(false);setHomeToolsOpen(false,true);openHanVietModal()}else if(a==='closeHanViet'){closeHanVietModal()}else if(a==='openHanVietForField'){openHanVietForMemberField(b.dataset.field||'name')}else if(a==='hvMode'){hvMode=b.dataset.hvMode||'auto';hvSelectedIndices=[];renderHanVietModal()}else if(a==='hvSample'){const q=$('#hvQuery');if(q)q.value=b.dataset.hvSample||'';hvSelectedIndices=[];renderHanVietModal()}else if(a==='hvSwitchAlt'){const alt=$('#hvAltBanner')?.dataset.altMode;if(alt){hvMode=alt;hvSelectedIndices=[];renderHanVietModal()}}else if(a==='hvSelectCand'){const si=Number(b.dataset.hvSi),ci=Number(b.dataset.hvCi);if(Number.isFinite(si)&&Number.isFinite(ci)){hvSelectedIndices[si]=ci;renderHanVietModal()}}else if(a==='hvPickChar'){const q=$('#hvQuery');if(q){q.value=b.dataset.hvChar||'';hvMode='hanzi';hvSelectedIndices=[];renderHanVietModal()}}else if(a==='hvCopyField'){copyHanVietField(b.dataset.hvField||'')}else if(a==='copyHanVietAll'){copyHanVietAll()}else if(a==='clearHanViet'){const q=$('#hvQuery');if(q){q.value='';q.focus()}hvSelectedIndices=[];const st=$('#hvCopyStatus');if(st)st.textContent='';renderHanVietModal()}else if(a==='audit')openAudit()
 else if(a==='closeAudit')$('#audm').classList.remove('open')
 else if(a==='auditOpen'){$('#audm').classList.remove('open');open(b.dataset.id)}
 else if(a==='openIntegrity'){$('#notifm')?.classList.remove('open');$('#audm')?.classList.remove('open');openIntegrityModal()}
@@ -14417,8 +14654,8 @@ document.addEventListener('click',e=>{
   const guideJump=e.target.closest&&e.target.closest('[data-guide-go]');if(guideJump){e.preventDefault();executeGuideJump(guideJump.dataset.guideGo);return}
   const info=$('#pn');
   if(!sel||ed||!info.classList.contains('open')||info.contains(e.target)||(typeof e.composedPath==='function'&&e.composedPath().includes(info)))return;
-  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#azTourLayer,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
-  if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#jm.open,#remindm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#lockm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open'))return;
+  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#azTourLayer,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
+  if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#jm.open,#remindm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#hanvietm.open,#lockm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open'))return;
   sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));panel();updatePathButton();applyRelationHighlight();updateNavMap();if(visualizationMode==='graph3d')syncGraph3DHighlight();
 });
 $('#bf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{applyImport(r.result).then(success=>{if(success)$('#md').classList.remove('open')})};r.onerror=()=>toast('Không đọc được file','err');r.readAsText(f);e.target.value=''});
@@ -14706,6 +14943,7 @@ document.addEventListener('change',e=>{if(e.target.id==='evidenceField'&&ed){con
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.evidenceIndex!==undefined){const index=Number(e.target.dataset.evidenceIndex),item=ed&&ed.d.evidence&&ed.d.evidence[index];if(item)item[e.target.dataset.evidenceProp]=e.target.value}});
 document.addEventListener('input',e=>{
   if(e.target.closest('#referencem')){renderReferenceModal();return}
+  if(e.target.id==='hvQuery'){hvSelectedIndices=[];clearTimeout(hvInputTimer);hvInputTimer=setTimeout(renderHanVietModal,140);return}
   const datePart=e.target.closest('#pn .date-meta [data-date-field="day"],#pn .date-meta [data-date-field="month"],#pn .date-meta [data-date-field="year"]');
   if(datePart){
     const dateBox=datePart.closest('.date-meta');
@@ -15137,7 +15375,7 @@ function homeDraw(){
 window.addEventListener('resize',()=>{syncHomeCarouselNav();syncAllDirectoryCarouselNavs()},{passive:true});
 document.addEventListener('input',e=>{if(e.target?.id==='hmLineSearch')applyHomeLineFilter(e.target.value,false)});
 function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;cancelHomeMiniQueue();setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter=createEmptyAdvFilter();advMatchIndex=0;pathMode=false;vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
-function goHome(){setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
+function goHome(){setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#remindm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
 let ldArm=null,le=null;
 function duplicateLine(id,openCopy){
   const source=LN.find(l=>l.id===id);if(!source){toast('Không tìm thấy dòng cần nhân đôi','err');return}if(!requireLineUnlocked(id))return
@@ -15268,6 +15506,7 @@ const MODAL_CLOSE_SPECS=[
   ['audm',()=>$('#audm')?.classList.remove('open')],
   ['relm',()=>$('#relm')?.classList.remove('open')],
   ['referencem',()=>closeReferenceModal()],
+  ['hanvietm',()=>closeHanVietModal()],
   ['remindm',()=>$('#remindm')?.classList.remove('open')]
 ];
 let modalPressTarget=null;
