@@ -65,7 +65,7 @@ function loadGuideLunarModule() {
   const code = [
     src.slice(calStart, calEnd),
     src.slice(guideStart, guideEnd),
-    'this.api = { solarToLunar, lunarToSolar, kdYearCanChi, kdInspectLunarYear, kdFindNearestLeapYears, kdFindCanChiYears, kdParseGuideLunarQuery, renderGuideLunarLookup, renderGuideModal };'
+    'this.api = { solarToLunar, lunarToSolar, kdYearCanChi, kdInspectLunarYear, kdFindNearestLeapYears, kdFindCanChiYears, kdParseGuideLunarQuery, guideFmtSolarMonthSpan, renderGuideLunarLookup, renderGuideModal };'
   ].join('\n');
 
   vm.runInContext(code, ctx);
@@ -97,6 +97,11 @@ function loadGuideLunarModule() {
       };
       kdFindCanChiYears: (c: number, h: number, anchor?: number) => { defaultYear: number; years: number[] };
       kdParseGuideLunarQuery: (q: string, today?: Date) => Record<string, unknown> | null;
+      guideFmtSolarMonthSpan: (
+        start: { day: number; month: number; year: number },
+        end: { day: number; month: number; year: number },
+        opts?: { compact?: boolean; listAll?: boolean; suffix?: boolean },
+      ) => string;
       renderGuideLunarLookup: (q: string) => boolean;
       renderGuideModal: (q: string) => void;
     }
@@ -212,6 +217,116 @@ function runTests() {
     api.renderGuideModal('');
     assert.equal(lunarBox.hidden, true);
     assert.equal(lunarBox.innerHTML, '');
+  });
+
+  test('5. kdParseGuideLunarQuery nhận diện truy vấn năm nhuần, 2 tháng âm lịch, khoảng năm nhuần & lọc tháng nhuần', () => {
+    const fixedNow = new Date(2026, 11, 5);
+
+    for (const q of [
+      'năm nhuần',
+      'năm có tháng nhuần',
+      'xem các năm có tháng nhuần',
+      'danh sách năm nhuận',
+      '2 tháng âm lịch',
+      'năm 13 tháng âm lịch',
+      'leap year',
+    ]) {
+      const p = api.kdParseGuideLunarQuery(q, fixedNow) as { kind: string; leapOnly?: boolean };
+      assert.equal(p?.kind, 'leap-overview', `Expected leap-overview for "${q}"`);
+      assert.equal(p?.leapOnly, true);
+    }
+
+    const pLeapRange = api.kdParseGuideLunarQuery('nhuần 2000-2050', fixedNow) as {
+      kind: string;
+      startYear: number;
+      endYear: number;
+      leapOnly: boolean;
+    };
+    assert.equal(pLeapRange.kind, 'range');
+    assert.equal(pLeapRange.startYear, 2000);
+    assert.equal(pLeapRange.endYear, 2050);
+    assert.equal(pLeapRange.leapOnly, true);
+
+    const pMonth6 = api.kdParseGuideLunarQuery('tháng 6 nhuần 2010-2040', fixedNow) as {
+      kind: string;
+      leapMonth: number;
+      startYear: number;
+      endYear: number;
+    };
+    assert.equal(pMonth6.kind, 'leap-month');
+    assert.equal(pMonth6.leapMonth, 6);
+    assert.equal(pMonth6.startYear, 2010);
+    assert.equal(pMonth6.endYear, 2040);
+
+    const pGieng = api.kdParseGuideLunarQuery('nhuần tháng giêng', fixedNow) as { kind: string; leapMonth: number };
+    assert.equal(pGieng.kind, 'leap-month');
+    assert.equal(pGieng.leapMonth, 1);
+
+    const pSingleYearMonth = api.kdParseGuideLunarQuery('tháng 6 nhuần 2025', fixedNow) as { kind: string; year: number };
+    assert.equal(pSingleYearMonth.kind, 'year');
+    assert.equal(pSingleYearMonth.year, 2025);
+
+    assert.equal(api.kdParseGuideLunarQuery('tháng 6', fixedNow), null);
+    assert.equal(api.kdParseGuideLunarQuery('ngày giỗ âm lịch', fixedNow), null);
+    assert.equal(api.kdParseGuideLunarQuery('2 năm', fixedNow), null);
+  });
+
+  test('6. guideFmtSolarMonthSpan định dạng chính xác tháng Dương lịch (1 tháng, 2 tháng, 3 tháng, vắt qua năm sau)', () => {
+    assert.equal(
+      api.guideFmtSolarMonthSpan({ day: 1, month: 5, year: 2025 }, { day: 30, month: 5, year: 2025 }),
+      'Tháng 5/2025 DL',
+    );
+    assert.equal(
+      api.guideFmtSolarMonthSpan({ day: 25, month: 6, year: 2025 }, { day: 24, month: 7, year: 2025 }),
+      'Tháng 6 – 7/2025 DL',
+    );
+    assert.equal(
+      api.guideFmtSolarMonthSpan({ day: 25, month: 6, year: 2025 }, { day: 22, month: 8, year: 2025 }, { listAll: true }),
+      'Tháng 6, 7, 8/2025 DL',
+    );
+    assert.equal(
+      api.guideFmtSolarMonthSpan({ day: 31, month: 1, year: 2025 }, { day: 1, month: 3, year: 2025 }),
+      'Tháng 1, 2, 3/2025 DL',
+    );
+    assert.equal(
+      api.guideFmtSolarMonthSpan({ day: 22, month: 12, year: 2033 }, { day: 19, month: 1, year: 2034 }),
+      'Tháng 12/2033 – 1/2034 DL',
+    );
+    assert.equal(
+      api.guideFmtSolarMonthSpan({ day: 22, month: 11, year: 2033 }, { day: 19, month: 1, year: 2034 }, { listAll: true }),
+      'Tháng 11, 12/2033 & 1/2034 DL',
+    );
+  });
+
+  test('7. renderGuideModal hiển thị rõ 2 tháng Âm lịch và tháng Dương lịch tương ứng cho cả năm lẻ & danh sách', () => {
+    api.renderGuideModal('2025');
+    assert.equal(lunarBox.hidden, false);
+    assert.ok(lunarBox.innerHTML.includes('2 tháng 6 Âm lịch'));
+    assert.ok(lunarBox.innerHTML.includes('Tháng 6, 7, 8/2025 DL'));
+    assert.ok(lunarBox.innerHTML.includes('Tháng 6 – 7/2025 DL'));
+    assert.ok(lunarBox.innerHTML.includes('Tháng 7 – 8/2025 DL'));
+
+    api.renderGuideModal('2033');
+    assert.ok(lunarBox.innerHTML.includes('2 tháng 11 Âm lịch'));
+    assert.ok(lunarBox.innerHTML.includes('Tháng 11, 12/2033 &amp; 1/2034 DL'));
+    assert.ok(lunarBox.innerHTML.includes('Tháng 12/2033 – 1/2034 DL'));
+
+    api.renderGuideModal('tháng 6 nhuần 2010-2040');
+    assert.equal(lunarBox.hidden, false);
+    assert.ok(lunarBox.innerHTML.includes('2017 · Đinh Dậu'));
+    assert.ok(lunarBox.innerHTML.includes('2025 · Ất Tỵ'));
+    assert.ok(lunarBox.innerHTML.includes('2036 · Bính Thìn'));
+    assert.ok(lunarBox.innerHTML.includes('T.6 thường'));
+    assert.ok(lunarBox.innerHTML.includes('T.6 nhuần'));
+    assert.ok(lunarBox.innerHTML.includes('T.6–7/2025 DL'));
+    assert.ok(lunarBox.innerHTML.includes('T.7–8/2025 DL'));
+
+    api.renderGuideModal('nhuần 2020-2035');
+    assert.ok(lunarBox.innerHTML.includes('Chỉ năm nhuần (6)'));
+    assert.ok(lunarBox.innerHTML.includes('Tất cả năm (16)'));
+    assert.ok(lunarBox.innerHTML.includes('2023 · Quý Mão'));
+    assert.equal(lunarBox.innerHTML.includes('2024 · Giáp Thìn'), false);
+    assert.ok(html.includes('data-guide-lunar-query="năm nhuần"'));
   });
 
   console.log(`\nTất cả ${passed} test tra cứu năm nhuận Âm lịch & Can Chi đều ĐẠT.`);
