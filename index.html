@@ -1947,6 +1947,52 @@ body.home button.theme-picker-btn{font-size:12.5px}
 #settingm>div{background:var(--card);border-radius:12px;padding:18px;width:min(700px,100%);max-height:88vh;overflow:auto}
 .guide-search-row{margin:10px 0 12px}
 .guide-search-row input{width:100%;padding:7px 11px;border-radius:8px}
+.guide-lunar-wrap{margin:0 0 12px}
+.guide-lunar-wrap[hidden]{display:none!important}
+.guide-lunar-card{border:1px solid color-mix(in srgb,var(--moss) 42%,var(--line));border-radius:11px;padding:12px 14px;background:color-mix(in srgb,var(--bg) 36%,var(--card));display:grid;gap:10px}
+.guide-lunar-card.is-leap{border-color:color-mix(in srgb,var(--gold) 65%,var(--line));background:color-mix(in srgb,var(--gold) 6%,var(--card))}
+.guide-lunar-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.guide-lunar-title-wrap{min-width:0;display:grid;gap:2px}
+.guide-lunar-title{margin:0;font:700 17px/1.25 "Noto Serif",Georgia,serif;color:var(--ink);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.guide-lunar-tag{font:600 11px/1.2 "Be Vietnam Pro",sans-serif;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--moss) 14%,var(--card));color:var(--moss);border:1px solid color-mix(in srgb,var(--moss) 30%,var(--line))}
+.guide-lunar-sub{font-size:12px;color:var(--mute);line-height:1.4}
+.guide-lunar-nav{display:inline-flex;align-items:center;gap:5px;flex:none}
+button.guide-lunar-step{height:28px;padding:0 9px;border-radius:7px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums;box-shadow:none}
+button.guide-lunar-step:hover{border-color:var(--moss);background:var(--soft)}
+.guide-lunar-verdict{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.guide-lunar-card.is-leap .guide-lunar-verdict{border-color:color-mix(in srgb,var(--gold) 52%,var(--line));background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.guide-lunar-badge{font-size:13.5px;font-weight:700;color:var(--ink)}
+.guide-lunar-card.is-leap .guide-lunar-badge{color:var(--gold)}
+.guide-lunar-verdict-sub{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.guide-lunar-leap-pair{font-size:12px;line-height:1.48;color:var(--ink);padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--soft) 58%,var(--card));border:1px dashed color-mix(in srgb,var(--gold) 45%,var(--line));display:grid;gap:3px;font-variant-numeric:tabular-nums}
+.guide-lunar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.guide-lunar-stat{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);display:grid;gap:3px;min-width:0}
+.guide-lunar-stat-k{font-size:11px;font-weight:600;color:var(--mute)}
+.guide-lunar-stat-v{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.35;font-variant-numeric:tabular-nums}
+.guide-lunar-stat-s{font-size:11.5px;color:var(--mute);line-height:1.35;font-variant-numeric:tabular-nums}
+.guide-lunar-chips-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--mute)}
+button.guide-lunar-chip{height:27px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums;box-shadow:none}
+button.guide-lunar-chip:hover{border-color:var(--moss);background:var(--soft)}
+button.guide-lunar-chip.is-active{background:var(--moss);border-color:var(--moss);color:#fff}
+button.guide-lunar-chip.is-leap{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+button.guide-lunar-chip.is-leap:not(.is-active) em{font-style:normal;color:var(--gold);font-weight:700}
+.guide-lunar-months{border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding-top:8px}
+.guide-lunar-months summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--moss);user-select:none;list-style:none;display:inline-flex;align-items:center;gap:5px}
+.guide-lunar-months summary::-webkit-details-marker{display:none}
+.guide-lunar-months-grid{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:6px}
+.guide-lunar-month-cell{padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card);display:grid;gap:2px;font-size:11.2px;font-variant-numeric:tabular-nums}
+.guide-lunar-month-cell.is-leap{border-color:color-mix(in srgb,var(--gold) 65%,var(--line));background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.guide-lunar-month-cell strong{font-size:12px;color:var(--ink)}
+.guide-lunar-month-cell.is-leap strong{color:var(--gold)}
+.guide-lunar-range-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:6px}
+button.guide-lunar-range-item{padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);text-align:left;display:grid;gap:2px;box-shadow:none}
+button.guide-lunar-range-item:hover{border-color:var(--moss);background:var(--soft)}
+button.guide-lunar-range-item.is-leap{border-color:color-mix(in srgb,var(--gold) 60%,var(--line));background:color-mix(in srgb,var(--gold) 8%,var(--card))}
+button.guide-lunar-range-item .r-yr{font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+button.guide-lunar-range-item .r-st{font-size:11.5px;color:var(--mute)}
+button.guide-lunar-range-item.is-leap .r-st{color:var(--gold);font-weight:600}
+.guide-lunar-lineage-note{font-size:11.5px;color:var(--moss);font-weight:500;padding-top:2px}
+@media(max-width:640px){.guide-lunar-grid{grid-template-columns:1fr}}
 .guide-sections{display:grid;gap:10px}
 .guide-section{border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 42%,var(--card));overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease}
 .guide-section.is-open{border-color:color-mix(in srgb,var(--moss) 48%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 6%,transparent)}
@@ -2798,6 +2844,7 @@ body.old-mode #exportPreview>div{
   box-shadow:0 20px 50px rgba(74,53,40,.22);
 }
 body.old-mode .guide-section,
+body.old-mode .guide-lunar-card,
 body.old-mode .settings-group,
 body.old-mode .notif-stat-card,
 body.old-mode .notif-maint-card{
@@ -3357,6 +3404,7 @@ body.mint-mode .person-card-style-switch{
 body.mint-mode .person-card-style-switch button{border-radius:999px;box-shadow:none}
 body.mint-mode .person-card-style-switch button.is-active{background:linear-gradient(155deg,#5B8366,#476C52);color:#FAFBF6}
 body.mint-mode .guide-section,
+body.mint-mode .guide-lunar-card,
 body.mint-mode .settings-group,
 body.mint-mode .notif-stat-card,
 body.mint-mode .notif-maint-card{
@@ -3964,6 +4012,7 @@ body.clean-mode .person-card-style-switch{
 body.clean-mode .person-card-style-switch button{border-radius:999px;box-shadow:none;background:transparent;border-color:transparent}
 body.clean-mode .person-card-style-switch button.is-active{background:var(--clean-pill);color:#FFFFFF}
 body.clean-mode .guide-section,
+body.clean-mode .guide-lunar-card,
 body.clean-mode .settings-group,
 body.clean-mode .notif-stat-card,
 body.clean-mode .notif-maint-card{
@@ -5168,7 +5217,7 @@ body.clean-mode button.node-ctx-tile:hover:not(:disabled),body.clean-mode button
 <div id="lockm" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div><button type="button" class="modal-close-x" data-a="lineLockCancel" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lockTitle">Mật khẩu dòng truyền thừa</b><p id="lockDescription" class="note"></p><div id="lockCurrentWrap"><label for="lockCurrentPassword">Mật khẩu hiện tại</label><input id="lockCurrentPassword" type="password" autocomplete="current-password"></div><div id="lockNewWrap"><label for="lockNewPassword">Mật khẩu mới</label><input id="lockNewPassword" type="password" autocomplete="new-password"></div><div id="lockConfirmWrap"><label for="lockConfirmPassword">Nhập lại mật khẩu mới</label><input id="lockConfirmPassword" type="password" autocomplete="new-password"></div><p class="note">Mật khẩu khóa thao tác trong ứng dụng này; dữ liệu vẫn được lưu trên thiết bị dưới dạng JSON.</p><div class="btns"><button class="pri" data-a="lineLockSubmit">Xác nhận</button><button class="dng" data-a="lineLockRemove" hidden>Gỡ mật khẩu</button><button data-a="lineLockCancel">Hủy</button></div></div></div>
 <div id="changelogm" role="dialog" aria-modal="true" aria-labelledby="changelogTitle"><div><button type="button" class="modal-close-x" data-a="closeChangelog" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="changelogTitle" class="serif" style="font-size:18px">Lịch sử thay đổi</b><p class="note">Phiên bản hiện tại: <strong id="changelogCurrentVersion"></strong> <span id="changelogUpdatedAt"></span></p><div id="changelogList" class="changelog-list"></div></div></div>
 <div id="aboutm" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div><button type="button" class="modal-close-x" data-a="closeAboutMe" aria-label="Đóng" title="Đóng (Esc)">×</button><div class="about-hero"><div class="about-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.2v7.6M12 14.2v7.6M2.2 12h7.6M14.2 12h7.6M5.1 5.1l5.3 5.3M13.6 13.6l5.3 5.3M18.9 5.1l-5.3 5.3M10.4 13.6l-5.3 5.3"/></svg></div><div class="about-hero-copy"><div class="about-kicker">Giới thiệu ứng dụng</div><h2 id="aboutTitle" class="serif about-app-name">Truyền thừa tông môn</h2></div></div><div class="about-meta-row"><span class="about-tag-pill">Hoạt động ngoại tuyến · Dữ liệu lưu trên thiết bị</span></div><p class="about-lead">Công cụ hỗ trợ nghiên cứu, biên tập và lưu giữ dòng chảy truyền thừa tông môn – pháp phái một cách khoa học, trực quan và lâu dài.</p><div class="about-section-label">Chức năng chính</div><div class="about-features"><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4" r="2.2"/><circle cx="5" cy="15.5" r="2"/><circle cx="15" cy="15.5" r="2"/><path d="M10 6.2v3.3M10 9.5H5v4M10 9.5h5v4"/></svg></div><div><h3>Nghiên cứu &amp; biên tập truyền thừa có hệ thống</h3><p>Xây dựng và trình bày dòng chảy truyền thừa từng tông môn, pháp phái (cây đứng, cây ngang, không gian 3D, dải thời gian, bản đồ lan tỏa) cùng đầy đủ quan hệ Bổn sư – Đệ tử, Y Chỉ Sư, Truyền pháp, Ấn khả và Khai sơn; hỗ trợ nhấn giữ hoặc nhấp chuột phải lên thẻ để thao tác nhanh.</p></div></article><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.3 12.3 4.2 4.2"/><path d="M6.5 8.5h4M8.5 6.5v4"/></svg></div><div><h3>Quản lý &amp; tra cứu nhanh thông tin</h3><p>Quản lý hồ sơ chi tiết (pháp danh, thế danh, hành trạng, chùa/trú xứ, quê quán, nguồn tư liệu, ghi chú, ngày giỗ &amp; lịch Âm–Dương); hỗ trợ tìm kiếm tức thì, lọc nâng cao, tra vai vế hai vị và kiểm tra độ đầy đủ dữ liệu.</p></div></article><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9.5M6.5 9.2 10 12.7l3.5-3.5"/><path d="M4 13.5v1.8A1.7 1.7 0 0 0 5.7 17h8.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></div><div><h3>Xuất dữ liệu &amp; sao lưu an toàn</h3><p>Xuất sơ đồ và hồ sơ đa định dạng (PNG, SVG, PDF, DOC, Excel, Tộc phả/Tiểu sử, lịch <code>.ics</code>), sao lưu/khôi phục JSON và đồng bộ dự phòng lên Google Drive cá nhân.</p></div></article></div><div class="about-foot"><span class="note" id="aboutUpdatedAt"></span><div class="about-foot-actions"><button type="button" data-a="aboutToChangelog">Lịch sử thay đổi</button><button type="button" class="pri" id="aboutCloseBtn" data-a="closeAboutMe">Đóng</button></div></div></div></div>
-<div id="guidem" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div><button type="button" class="modal-close-x" data-a="closeGuide" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="guideTitle" class="serif" style="font-size:18px">Hướng dẫn sử dụng hiệu quả</b><p class="note">Nhấn vào từng tiêu đề mục bên dưới để mở các hướng dẫn chi tiết; nhấn nút <b>^</b> hoặc khoảng trống bên ngoài mục đang mở để thu gọn.</p><div class="guide-search-row"><input id="guideSearchInput" type="search" placeholder="Tìm nhanh hướng dẫn (vd: nhấn giữ thẻ, thêm vị, Y Chỉ Sư, 3D, ngày giỗ, sao lưu…)" aria-label="Tìm nhanh hướng dẫn"></div><div id="guideSections" class="guide-sections"></div></div></div>
+<div id="guidem" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div><button type="button" class="modal-close-x" data-a="closeGuide" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="guideTitle" class="serif" style="font-size:18px">Hướng dẫn sử dụng hiệu quả</b><p class="note">Nhấn vào từng tiêu đề mục để mở hướng dẫn; có thể gõ năm (vd: <b>2026</b>) hoặc Can Chi (vd: <b>Bính Ngọ</b>) vào ô tìm kiếm để tra nhanh tháng nhuận Âm lịch.</p><div class="guide-search-row"><input id="guideSearchInput" type="search" placeholder="Tìm hướng dẫn hoặc tra năm nhuận Âm lịch (vd: 2026, Bính Ngọ, 2020-2035, nhấn giữ thẻ…)" aria-label="Tìm nhanh hướng dẫn hoặc tra năm nhuận Âm lịch"></div><div id="guideLunarResult" class="guide-lunar-wrap" aria-live="polite" hidden></div><div id="guideSections" class="guide-sections"></div></div></div>
 <div id="notifm" role="dialog" aria-modal="true" aria-labelledby="notifTitle"><div><button type="button" class="modal-close-x" data-a="closeNotifs" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="notifTitle" class="serif" style="font-size:18px">Thông báo lưu trữ &amp; sao lưu</b><p class="note">Theo dõi dung lượng trình duyệt, độ lớn ảnh nhúng và lịch sao lưu định kỳ để bảo toàn dữ liệu.</p><div id="notifStorageViz" class="notif-storage-viz" aria-live="polite"></div><div id="notifStats" class="notif-stats-grid"></div><div id="notifBody" class="notif-list"></div><section id="notifMaintenance" class="notif-maint-card" aria-label="Dọn dẹp dữ liệu tạm và cache"></section></div></div>
 <div id="settingm" role="dialog" aria-modal="true" aria-labelledby="settingTitle"><div><button type="button" class="modal-close-x" data-a="closeSettings" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="settingTitle" class="serif" style="font-size:18px">Cài đặt &amp; Kế hoạch sao lưu</b><p class="note">Thiết lập lịch sao lưu định kỳ theo ngày/tuần/tháng và tùy chỉnh hiển thị toàn ứng dụng.</p><div id="settingBody" class="settings-groups"></div></div></div>
 <div id="em"><div><button type="button" class="modal-close-x" data-a="ec" aria-label="Đóng" title="Đóng (Esc)">×</button><b>Xuất bản &amp; in ấn</b>
@@ -10369,7 +10418,8 @@ const GUIDE_SECTIONS=[
       {title:'Kiểm tra hồ sơ & cảnh báo logic',desc:'Rà soát hồ sơ thiếu năm sinh, thiếu nguồn, có thể trùng hoặc lệch niên đại thầy–trò.',go:'audit',keys:'kiem tra ho so logic trung lap'},
       {title:'Niên biểu dòng truyền thừa',desc:'Xem toàn bộ mốc sinh, xuất gia, thọ giới, trụ trì, khai sơn và viên tịch xếp theo năm.',go:'timeline',keys:'nien bieu nam su kien'},
       {title:'Ngày giỗ, Sinh nhật & Nhắc chu kỳ 5 năm',desc:'Tính ngày giỗ Âm/Dương lịch theo giờ Việt Nam và thống kê các mốc kỷ niệm chẵn 5 năm.',go:'anniversaries',keys:'ngay gio sinh nhat am lich nhac 5 nam'},
-      {title:'Vừa sửa',desc:'Mở danh sách tóm tắt các thao tác vừa làm ở thanh trái để nhảy thẳng tới vị hoặc chùa đang dở.',go:'openRecentEdits',keys:'vua sua vua chinh sua chinh sua lan truoc lich su thao tac'}
+      {title:'Vừa sửa',desc:'Mở danh sách tóm tắt các thao tác vừa làm ở thanh trái để nhảy thẳng tới vị hoặc chùa đang dở.',go:'openRecentEdits',keys:'vua sua vua chinh sua chinh sua lan truoc lich su thao tac'},
+      {title:'Tra cứu năm nhuận Âm lịch & Can Chi',desc:'Gõ năm (vd: 2026), Can Chi (vd: Bính Ngọ) hoặc khoảng năm (2020-2035) vào ô tìm kiếm phía trên để xem tháng nhuận.',go:'guideLunarFocus',keys:'tra cuu nam nhuan thang nhuan am lich can chi binh ngo duong lich'}
     ]
   },
   {
@@ -10420,8 +10470,135 @@ const GUIDE_AZ_STEPS=[
   {step:6,badge:'Bước 6',title:'Viết Thông tin dòng & Xuất file .json',desc:'Bổ sung sử liệu ở mục Thông tin và xuất .json để sao lưu an toàn.',keys:'thong tin xuat json sao luu hoan tat'}
 ];
 const guideOpenSections=new Set();
+let guideLunarFocusYear=null;
 function guideChevronSvg(){
   return '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.2 8 10.2l4-4"/></svg>';
+}
+function guideFmtSolar(s){
+  if(!s||!s.day||!s.month||!s.year)return '';
+  return `${String(s.day).padStart(2,'0')}/${String(s.month).padStart(2,'0')}/${s.year}`;
+}
+function guideLineageYearSummary(year){
+  try{
+    if(typeof cur==='undefined'||!cur||!Array.isArray(P)||!P.length)return '';
+    const hits=[];
+    for(let i=0;i<P.length;i++){
+      const p=P[i];
+      if(!p)continue;
+      const fields=[p.born,p.died,p.monkYear,p.ordainYear,p.foundingYear];
+      let matched=false;
+      for(let j=0;j<fields.length;j++){
+        const y=typeof yearFromEntry==='function'?yearFromEntry(fields[j]):null;
+        if(y===year){matched=true;break}
+      }
+      if(!matched&&Array.isArray(p.monasticEvents)){
+        for(let j=0;j<p.monasticEvents.length;j++){
+          const y=typeof yearFromEntry==='function'?yearFromEntry(p.monasticEvents[j]?.date||''):null;
+          if(y===year){matched=true;break}
+        }
+      }
+      if(matched)hits.push(p.name||'Không rõ tên');
+    }
+    if(!hits.length)return '';
+    const preview=hits.slice(0,3).map(n=>esc(n)).join(', ')+(hits.length>3?` và ${hits.length-3} vị khác`:'');
+    return `<div class="guide-lunar-lineage-note">Trong dòng đang mở có ${hits.length} vị gắn mốc năm ${year}: ${preview}.</div>`;
+  }catch(e){return ''}
+}
+function renderGuideLunarLookup(query=''){
+  const host=$('#guideLunarResult');
+  if(!host)return false;
+  if(typeof kdParseGuideLunarQuery!=='function'||typeof kdInspectLunarYear!=='function'){
+    host.replaceChildren();
+    host.hidden=true;
+    return false;
+  }
+  const now=new Date();
+  const parsed=kdParseGuideLunarQuery(query,now);
+  if(!parsed){
+    guideLunarFocusYear=null;
+    host.replaceChildren();
+    host.hidden=true;
+    return false;
+  }
+  const currentLunarYear=typeof solarToLunar==='function'?solarToLunar(now.getDate(),now.getMonth()+1,now.getFullYear()).year:now.getFullYear();
+  if(parsed.kind==='invalid-canchi'){
+    const suggBtns=parsed.suggestions.map(s=>`<button type="button" class="guide-lunar-chip" data-guide-lunar-query="${esc(s.label)}">${esc(s.label)} (${s.exampleYear})</button>`).join('');
+    host.innerHTML=`<div class="guide-lunar-card"><div class="guide-lunar-head"><div class="guide-lunar-title-wrap"><h3 class="guide-lunar-title">Tra cứu Can Chi</h3><span class="guide-lunar-sub">Cặp “${esc(parsed.canName)} ${esc(parsed.chiName)}” không tồn tại trong Lục thập hoa giáp (Can Dương chỉ ghép Chi Dương, Can Âm chỉ ghép Chi Âm).</span></div></div><div class="guide-lunar-chips-row"><span>Gợi ý đúng:</span>${suggBtns}</div></div>`;
+    host.hidden=false;
+    return true;
+  }
+  if(parsed.kind==='leap-overview'||parsed.kind==='range'){
+    const start=parsed.kind==='range'?parsed.startYear:Math.max(100,parsed.centerYear-8);
+    const end=parsed.kind==='range'?parsed.endYear:Math.min(2999,parsed.centerYear+11);
+    const cells=[];
+    let leapCount=0;
+    for(let y=start;y<=end;y++){
+      const info=kdInspectLunarYear(y);
+      if(!info)continue;
+      if(info.hasLeap)leapCount++;
+      cells.push(`<button type="button" class="guide-lunar-range-item${info.hasLeap?' is-leap':''}" data-guide-lunar-jump="${y}"><span class="r-yr">${y} · ${esc(info.canChi)}</span><span class="r-st">${info.hasLeap?`Tháng ${info.leapMonth} nhuận (${info.leapMonthInfo.days} ngày)`:'Không nhuận'}</span></button>`);
+    }
+    const title=parsed.kind==='range'?`Tra tháng nhuận từ ${start} đến ${end}`:`Các năm nhuận Âm lịch quanh năm ${parsed.centerYear}`;
+    host.innerHTML=`<div class="guide-lunar-card${leapCount?' is-leap':''}"><div class="guide-lunar-head"><div class="guide-lunar-title-wrap"><h3 class="guide-lunar-title">${esc(title)}</h3><span class="guide-lunar-sub">${leapCount} năm có tháng nhuận trong giai đoạn ${start}–${end} · Nhấn vào một năm để xem chi tiết.</span></div></div><div class="guide-lunar-range-grid">${cells.join('')}</div></div>`;
+    host.hidden=false;
+    return true;
+  }
+  let targetYear=parsed.year;
+  let cycleYears=parsed.canChiMatch?.cycles?.years||null;
+  if(cycleYears&&cycleYears.includes(guideLunarFocusYear)){
+    targetYear=guideLunarFocusYear;
+  }else if(parsed.kind==='year'&&parsed.source!=='canchi'){
+    guideLunarFocusYear=null;
+  }
+  const info=kdInspectLunarYear(targetYear);
+  if(!info){
+    host.replaceChildren();
+    host.hidden=true;
+    return false;
+  }
+  if(!cycleYears&&typeof kdFindCanChiYears==='function'){
+    cycleYears=kdFindCanChiYears(info.canIdx,info.chiIdx,targetYear).years;
+  }
+  const nearest=typeof kdFindNearestLeapYears==='function'?kdFindNearestLeapYears(targetYear):{prevLeap:null,nextLeap:null};
+  const verdictMain=info.hasLeap?`Có tháng ${info.leapMonth} nhuận (Âm lịch)`:'Không có tháng nhuận (Âm lịch)';
+  const verdictSub=`${info.monthCount} tháng · ${info.lunarDays} ngày Âm lịch`;
+  const leapPairHtml=info.hasLeap&&info.leapMonthInfo
+    ?`<div class="guide-lunar-leap-pair"><div><strong>Tháng ${info.leapMonth} thường:</strong> ${info.regularMonthInfo?`${info.regularMonthInfo.days} ngày (${info.regularMonthInfo.days===30?'tháng đủ':'tháng thiếu'}) · ${guideFmtSolar(info.regularMonthInfo.startSolar)} – ${guideFmtSolar(info.regularMonthInfo.endSolar)} DL`:''}</div><div><strong>Tháng ${info.leapMonth} nhuận (${esc(info.leapMonthInfo.canChi)}):</strong> ${info.leapMonthInfo.days} ngày (${info.leapMonthInfo.days===30?'tháng đủ':'tháng thiếu'}) · ${guideFmtSolar(info.leapMonthInfo.startSolar)} – ${guideFmtSolar(info.leapMonthInfo.endSolar)} DL</div></div>`
+    :'';
+  const prevBtn=nearest.prevLeap?`<button type="button" class="guide-lunar-chip is-leap" data-guide-lunar-jump="${nearest.prevLeap.year}">‹ ${nearest.prevLeap.year} ${esc(nearest.prevLeap.canChi)} <em>(T.${nearest.prevLeap.leapMonth})</em></button>`:'';
+  const nextBtn=nearest.nextLeap?`<button type="button" class="guide-lunar-chip is-leap" data-guide-lunar-jump="${nearest.nextLeap.year}">${nearest.nextLeap.year} ${esc(nearest.nextLeap.canChi)} <em>(T.${nearest.nextLeap.leapMonth})</em> ›</button>`:'';
+  const cycleChips=cycleYears&&cycleYears.length>1?`<div class="guide-lunar-chips-row"><span>Chu kỳ ${esc(info.canChi)} (±60 năm):</span>${cycleYears.map(cy=>{const ci=kdInspectLunarYear(cy);if(!ci)return '';return `<button type="button" class="guide-lunar-chip${cy===targetYear?' is-active':''}${ci.hasLeap?' is-leap':''}" data-guide-lunar-cycle="${cy}">${cy}${ci.hasLeap?` <em>(T.${ci.leapMonth})</em>`:' (Không)'}</button>`}).join('')}</div>`:'';
+  const monthsGrid=info.months.map(m=>`<div class="guide-lunar-month-cell${m.leap?' is-leap':''}"><strong>Tháng ${m.month}${m.leap?' nhuận':''} · ${m.days} ngày</strong><span>${guideFmtSolar(m.startSolar)} – ${guideFmtSolar(m.endSolar)}</span><span>${esc(m.canChi)}</span></div>`).join('');
+  const mismatchHtml=parsed.mismatchNote?`<div class="guide-lunar-sub" style="color:var(--gold)">${esc(parsed.mismatchNote)}</div>`:'';
+  const lineageHtml=guideLineageYearSummary(targetYear);
+  host.innerHTML=`<div class="guide-lunar-card${info.hasLeap?' is-leap':''}">
+    <div class="guide-lunar-head">
+      <div class="guide-lunar-title-wrap">
+        <h3 class="guide-lunar-title"><span>Năm ${info.year} · ${esc(info.canChi)}</span>${info.year===currentLunarYear?'<span class="guide-lunar-tag">Năm nay</span>':''}</h3>
+        <span class="guide-lunar-sub">${esc(info.napAm?info.napAm.label:'')} · Lịch Việt Nam (UTC+7)</span>
+        ${mismatchHtml}
+      </div>
+      <div class="guide-lunar-nav">
+        ${info.year>100?`<button type="button" class="guide-lunar-step" data-guide-lunar-jump="${info.year-1}" aria-label="Xem năm ${info.year-1}">‹ ${info.year-1}</button>`:''}
+        ${info.year<2999?`<button type="button" class="guide-lunar-step" data-guide-lunar-jump="${info.year+1}" aria-label="Xem năm ${info.year+1}">${info.year+1} ›</button>`:''}
+      </div>
+    </div>
+    <div class="guide-lunar-verdict">
+      <span class="guide-lunar-badge">${esc(verdictMain)}</span>
+      <span class="guide-lunar-verdict-sub">${esc(verdictSub)}</span>
+    </div>
+    ${leapPairHtml}
+    <div class="guide-lunar-grid">
+      <div class="guide-lunar-stat"><span class="guide-lunar-stat-k">Mùng 1 Tết &amp; Cuối năm ÂL</span><span class="guide-lunar-stat-v">${guideFmtSolar(info.tetSolar)} DL</span><span class="guide-lunar-stat-s">${info.lastMonthDays} Chạp${info.lastMonthLeap?' (nhuận)':''}: ${guideFmtSolar(info.lastDaySolar)} DL</span></div>
+      <div class="guide-lunar-stat"><span class="guide-lunar-stat-k">Năm Dương lịch ${info.year}</span><span class="guide-lunar-stat-v">${info.solarLeap?'Năm nhuận Dương lịch':'Năm thường Dương lịch'}</span><span class="guide-lunar-stat-s">${info.solarDays} ngày${info.solarLeap?' · có 29/02':' · tháng 2 có 28 ngày'}</span></div>
+      <div class="guide-lunar-stat"><span class="guide-lunar-stat-k">Năm nhuận ÂL gần nhất</span><div class="guide-lunar-chips-row" style="margin-top:2px">${prevBtn}${nextBtn}</div></div>
+    </div>
+    ${cycleChips}
+    ${lineageHtml}
+    <details class="guide-lunar-months"><summary>Xem đủ ${info.monthCount} tháng Âm lịch năm ${info.year} ▾</summary><div class="guide-lunar-months-grid">${monthsGrid}</div></details>
+  </div>`;
+  host.hidden=false;
+  return true;
 }
 function syncGuideSectionDom(sectionEl,isOpen){
   if(!sectionEl)return;
@@ -10461,6 +10638,7 @@ function setGuideSectionOpen(sectionKey,forceState){
   syncGuideSectionDom(target,true);
 }
 function renderGuideModal(query=''){
+  const hasLunar=renderGuideLunarLookup(query);
   const box=$('#guideSections');if(!box)return;
   const nq=nz(query).trim();
   const isSearching=!!nq;
@@ -10523,23 +10701,59 @@ function renderGuideModal(query=''){
     </section>`;
   }).filter(Boolean);
   const allHtml=[azBlock,...blocks].filter(Boolean).join('');
-  box.innerHTML=allHtml||'<div class="note" style="padding:16px 4px;text-align:center">Không tìm thấy mục hướng dẫn phù hợp. Thử từ khóa khác (vd: nhấn giữ thẻ, tạo dòng mới, thêm vị, Y Chỉ Sư, 3D, sao lưu).</div>';
+  box.innerHTML=allHtml||(hasLunar?'':'<div class="note" style="padding:16px 4px;text-align:center">Không tìm thấy mục hướng dẫn phù hợp. Thử từ khóa khác (vd: nhấn giữ thẻ, 2026, Bính Ngọ, tạo dòng mới, Y Chỉ Sư, sao lưu).</div>');
 }
 function closeGuideModal(){
   $('#guidem')?.classList.remove('open');
   guideOpenSections.clear();
+  guideLunarFocusYear=null;
   scheduleAZTourSync();
 }
 function openGuideModal(){
   closeProfileSheetOnMobile(false);
   if(window.innerWidth<=760)setTreeSidebarOpen(false);
   guideOpenSections.clear();
+  guideLunarFocusYear=null;
   const inp=$('#guideSearchInput');if(inp)inp.value='';
   renderGuideModal('');
   $('#guidem')?.classList.add('open');
   requestAnimationFrame(()=>inp?.focus());
 }
 $('#guidem')?.addEventListener('click',e=>{
+  const cycleBtn=e.target.closest&&e.target.closest('[data-guide-lunar-cycle]');
+  if(cycleBtn){
+    e.preventDefault();
+    e.stopPropagation();
+    const y=Number(cycleBtn.dataset.guideLunarCycle);
+    if(Number.isInteger(y)){
+      guideLunarFocusYear=y;
+      renderGuideLunarLookup($('#guideSearchInput')?.value||'');
+    }
+    return;
+  }
+  const jumpBtn=e.target.closest&&e.target.closest('[data-guide-lunar-jump]');
+  if(jumpBtn){
+    e.preventDefault();
+    e.stopPropagation();
+    const y=String(jumpBtn.dataset.guideLunarJump||'').trim();
+    const inp=$('#guideSearchInput');
+    guideLunarFocusYear=null;
+    if(inp){inp.value=y;inp.focus()}
+    renderGuideModal(y);
+    return;
+  }
+  const queryBtn=e.target.closest&&e.target.closest('[data-guide-lunar-query]');
+  if(queryBtn){
+    e.preventDefault();
+    e.stopPropagation();
+    const q=String(queryBtn.dataset.guideLunarQuery||'').trim();
+    const inp=$('#guideSearchInput');
+    guideLunarFocusYear=null;
+    if(inp){inp.value=q;inp.focus()}
+    renderGuideModal(q);
+    return;
+  }
+  if(e.target.closest&&e.target.closest('#guideLunarResult'))return;
   const toggleBtn=e.target.closest&&e.target.closest('[data-guide-toggle]');
   if(toggleBtn){
     e.preventDefault();
@@ -11088,6 +11302,14 @@ function azTourHandleAppChange(eventKind){
   scheduleAZTourSync();
 }
 function executeGuideJump(target){
+  if(target==='guideLunarFocus'){
+    const inp=$('#guideSearchInput');
+    const y=String(new Date().getFullYear());
+    guideLunarFocusYear=null;
+    if(inp){inp.value=y;inp.focus();inp.select?.()}
+    renderGuideModal(y);
+    return;
+  }
   closeGuideModal();
   if(!target)return;
   if(target==='goHome'){goHome();return}
@@ -12187,6 +12409,180 @@ function kdMonthCanChi(lunarMonth,lunarYear,leap=false){if(!Number.isInteger(lun
 function kdHourCanChi(hour,day,month,year){if(!Number.isInteger(hour)||hour<0||hour>23||!Number.isInteger(day)||!Number.isInteger(month)||!Number.isInteger(year))return '';const jdn=lunarJd(day,month,year)+(hour>=23?1:0),dayCan=kdMod(jdn+9,10),hChi=Math.floor(((hour+1)%24)/2),hCan=((dayCan%5)*2+hChi)%10;return `${KD_CAN[hCan]} ${KD_CHI[hChi]}`}
 function kdNapAm(year){if(!Number.isInteger(year))return null;const idx60=kdMod(year-4,60),napAm=KD_NAP_AM[Math.floor(idx60/2)],hanh=napAm.split(' ').pop();return {napAm,hanh,label:`Mệnh ${hanh} (${napAm})`}}
 function kdCompareElements(hanhA,hanhB){if(!hanhA||!hanhB)return '';if(hanhA===hanhB)return `Tương hòa (cùng hành ${hanhA})`;if(KD_SINH_NEXT[hanhA]===hanhB)return `Tương sinh (${hanhA} sinh ${hanhB})`;if(KD_SINH_NEXT[hanhB]===hanhA)return `Tương sinh (${hanhB} sinh ${hanhA})`;if(KD_KHAC_NEXT[hanhA]===hanhB)return `Tương khắc (${hanhA} khắc ${hanhB})`;if(KD_KHAC_NEXT[hanhB]===hanhA)return `Tương khắc (${hanhB} khắc ${hanhA})`;return ''}
+const _kdLunarYearCache=new Map();
+function kdInspectLunarYear(year){
+  if(!Number.isInteger(year)||year<100||year>2999)return null;
+  if(_kdLunarYearCache.has(year))return _kdLunarYearCache.get(year);
+  const tetSolar=lunarToSolar(1,1,year,false);
+  const nextTetSolar=lunarToSolar(1,1,year+1,false);
+  if(!tetSolar||!nextTetSolar)return null;
+  const tetJd=lunarJd(tetSolar.day,tetSolar.month,tetSolar.year);
+  const nextTetJd=lunarJd(nextTetSolar.day,nextTetSolar.month,nextTetSolar.year);
+  let k=Math.floor(0.5+(tetJd-2415021.076998695)/29.530588853);
+  while(lunarNewMoon(k)<tetJd)k++;
+  while(lunarNewMoon(k)>tetJd)k--;
+  let mStartJd=tetJd;
+  const months=[];
+  for(let guard=0;guard<15&&mStartJd<nextTetJd;guard++){
+    const nextJd=lunarNewMoon(k+1);
+    const startSolar=lunarDateFromJd(mStartJd);
+    const endSolar=lunarDateFromJd(nextJd-1);
+    const lInfo=solarToLunar(startSolar.day,startSolar.month,startSolar.year);
+    months.push({
+      month:lInfo.month,
+      leap:!!lInfo.leap,
+      days:nextJd-mStartJd,
+      startSolar,
+      endSolar,
+      canChi:kdMonthCanChi(lInfo.month,year,!!lInfo.leap)
+    });
+    mStartJd=nextJd;
+    k++;
+  }
+  const leapMonthInfo=months.find(m=>m.leap)||null;
+  const regularMonthInfo=leapMonthInfo?(months.find(m=>!m.leap&&m.month===leapMonthInfo.month)||null):null;
+  const lastMonth=months[months.length-1];
+  const solarLeap=(year%4===0&&year%100!==0)||(year%400===0);
+  const res={
+    year,
+    canChi:kdYearCanChi(year),
+    canIdx:kdMod(year+6,10),
+    chiIdx:kdMod(year+8,12),
+    napAm:kdNapAm(year),
+    hasLeap:!!leapMonthInfo,
+    leapMonth:leapMonthInfo?leapMonthInfo.month:0,
+    leapMonthInfo,
+    regularMonthInfo,
+    monthCount:months.length,
+    lunarDays:nextTetJd-tetJd,
+    tetSolar,
+    lastDaySolar:lastMonth?lastMonth.endSolar:lunarDateFromJd(nextTetJd-1),
+    lastMonthDays:lastMonth?lastMonth.days:29,
+    lastMonthLeap:lastMonth?lastMonth.leap:false,
+    months,
+    solarLeap,
+    solarDays:solarLeap?366:365
+  };
+  if(_kdLunarYearCache.size>400)_kdLunarYearCache.clear();
+  _kdLunarYearCache.set(year,res);
+  return res;
+}
+function kdFindNearestLeapYears(year){
+  let prevLeap=null,nextLeap=null;
+  for(let y=year-1;y>=Math.max(100,year-6);y--){
+    const info=kdInspectLunarYear(y);
+    if(info&&info.hasLeap){prevLeap={year:y,leapMonth:info.leapMonth,canChi:info.canChi,days:info.leapMonthInfo.days};break}
+  }
+  for(let y=year+1;y<=Math.min(2999,year+6);y++){
+    const info=kdInspectLunarYear(y);
+    if(info&&info.hasLeap){nextLeap={year:y,leapMonth:info.leapMonth,canChi:info.canChi,days:info.leapMonthInfo.days};break}
+  }
+  return {prevLeap,nextLeap};
+}
+function kdFindCanChiYears(canIdx,chiIdx,anchorYear=new Date().getFullYear()){
+  if(!Number.isInteger(canIdx)||!Number.isInteger(chiIdx)||(canIdx%2)!==(chiIdx%2))return {defaultYear:null,years:[]};
+  let base=4;
+  for(let r=0;r<60;r++){
+    if(kdMod(r+6,10)===canIdx&&kdMod(r+8,12)===chiIdx){base=r;break}
+  }
+  const nearest=Math.floor((anchorYear-base+29.5)/60)*60+base;
+  const clampedDefault=Math.max(100,Math.min(2999,nearest));
+  const years=[];
+  for(let d=-2;d<=1;d++){
+    const y=nearest+d*60;
+    if(y>=100&&y<=2999)years.push(y);
+  }
+  if(!years.length)years.push(clampedDefault);
+  const defaultYear=years.includes(clampedDefault)?clampedDefault:years[years.length-1];
+  return {defaultYear,years};
+}
+const _KD_CAN_MAP={giap:0,at:1,binh:2,dinh:3,mau:4,ky:5,ki:5,canh:6,tan:7,nham:8,quy:9,qui:9};
+const _KD_CHI_MAP={ty:null,ti:5,suu:1,dan:2,mao:3,meo:3,thin:4,ngo:6,mui:7,than:8,dau:9,tuat:10,hoi:11};
+function kdParseGuideLunarQuery(rawQuery,todayDate=new Date()){
+  const raw=String(rawQuery||'').trim();
+  if(!raw)return null;
+  const todayLunarYear=solarToLunar(todayDate.getDate(),todayDate.getMonth()+1,todayDate.getFullYear()).year;
+  const normBase=typeof nz==='function'?nz(raw):raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+  const clean=normBase.replace(/[-–—_.,:/]+/g,' ').replace(/\s+/g,' ').trim();
+  if(!clean)return null;
+  if(/^(?:am lich )?(?:nam nay|nam hien tai)$/.test(clean))return {kind:'year',year:todayLunarYear,source:'relative'};
+  if(/^(?:am lich )?(?:nam sau|nam toi)$/.test(clean))return {kind:'year',year:todayLunarYear+1,source:'relative'};
+  if(/^(?:am lich )?(?:nam truoc|nam ngoai)$/.test(clean))return {kind:'year',year:todayLunarYear-1,source:'relative'};
+  if(/^(?:tra |xem |lich |cac )?(?:nam |thang )?nhuan(?: am lich| al)?$/.test(clean))return {kind:'leap-overview',centerYear:todayLunarYear};
+  const rangeM=raw.match(/^\s*(?:từ\s+|tu\s+|năm\s+|nam\s+)?(\d{3,4})\s*(?:-|–|—|\.\.|~|->|đến|den|tới|toi)\s*(\d{3,4})\s*$/i);
+  if(rangeM){
+    let a=Number(rangeM[1]),b=Number(rangeM[2]);
+    if(a>=100&&a<=2999&&b>=100&&b<=2999){
+      if(a>b){const t=a;a=b;b=t}
+      const startYear=a,endYear=Math.min(b,a+59);
+      return {kind:'range',startYear,endYear};
+    }
+  }
+  const rawNormPairs=[];
+  const rawTokens=raw.toLowerCase().replace(/[-–—_.,:/]+/g,' ').split(/\s+/).filter(Boolean);
+  for(let i=0;i<rawTokens.length;i++){
+    const rt=rawTokens[i];
+    const nt=(typeof nz==='function'?nz(rt):rt.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase());
+    rawNormPairs.push({raw:rt,norm:nt});
+  }
+  let canChiMatch=null,invalidCanChi=null;
+  for(let i=0;i<rawNormPairs.length-1;i++){
+    const a=rawNormPairs[i],b=rawNormPairs[i+1];
+    if(Object.prototype.hasOwnProperty.call(_KD_CAN_MAP,a.norm)&&Object.prototype.hasOwnProperty.call(_KD_CHI_MAP,b.norm)){
+      const canIdx=_KD_CAN_MAP[a.norm];
+      let explicitChi=_KD_CHI_MAP[b.norm];
+      if(b.norm==='ty'){
+        if(/[ýỳỷỹ]/.test(b.raw))explicitChi=0;
+        else if(/[ỵị]/.test(b.raw))explicitChi=5;
+      }
+      if(explicitChi!==null&&(canIdx%2)!==(explicitChi%2)){
+        const altChi=(canIdx%2===0)?0:5;
+        const sugg1Chi=b.norm==='ty'?altChi:((explicitChi+11)%12);
+        const sugg2Can=(explicitChi%2===0)?((canIdx+9)%10):((canIdx+1)%10);
+        const c1=kdFindCanChiYears(canIdx,sugg1Chi,todayLunarYear),c2=kdFindCanChiYears(sugg2Can,explicitChi,todayLunarYear);
+        invalidCanChi={
+          kind:'invalid-canchi',
+          canName:KD_CAN[canIdx],
+          chiName:KD_CHI[explicitChi],
+          suggestions:[
+            {canIdx,chiIdx:sugg1Chi,label:`${KD_CAN[canIdx]} ${KD_CHI[sugg1Chi]}`,exampleYear:c1.defaultYear},
+            {canIdx:sugg2Can,chiIdx:explicitChi,label:`${KD_CAN[sugg2Can]} ${KD_CHI[explicitChi]}`,exampleYear:c2.defaultYear}
+          ]
+        };
+      }else{
+        const chiIdx=explicitChi!==null?explicitChi:((canIdx%2===0)?0:5);
+        const cycles=kdFindCanChiYears(canIdx,chiIdx,todayLunarYear);
+        canChiMatch={canIdx,chiIdx,cycles};
+      }
+      break;
+    }
+  }
+  let explicitYear=null;
+  const bareNum=clean.match(/^(\d{3,4})$/);
+  if(bareNum){
+    const y=Number(bareNum[1]);
+    if(y>=100&&y<=2999)explicitYear=y;
+  }else if(canChiMatch||/(?:nam|nhuan|am lich|al|thang)/.test(clean)){
+    const yM=clean.match(/\b(\d{3,4})\b/);
+    if(yM){
+      const y=Number(yM[1]);
+      if(y>=100&&y<=2999)explicitYear=y;
+    }
+  }
+  if(explicitYear!==null){
+    if(canChiMatch){
+      const actualCanChi=kdYearCanChi(explicitYear),typedCanChi=`${KD_CAN[canChiMatch.canIdx]} ${KD_CHI[canChiMatch.chiIdx]}`;
+      const mismatchNote=actualCanChi!==typedCanChi?`Lưu ý: Năm ${explicitYear} là ${actualCanChi} (không phải ${typedCanChi}).`:'';
+      return {kind:'year',year:explicitYear,source:mismatchNote?'number':'both',canChiMatch:mismatchNote?null:canChiMatch,mismatchNote};
+    }
+    return {kind:'year',year:explicitYear,source:'number'};
+  }
+  if(canChiMatch&&canChiMatch.cycles.defaultYear){
+    return {kind:'year',year:canChiMatch.cycles.defaultYear,source:'canchi',canChiMatch};
+  }
+  if(invalidCanChi)return invalidCanChi;
+  return null;
+}
 function kdIsValidSolar(day,month,year){if(!Number.isInteger(day)||!Number.isInteger(month)||!Number.isInteger(year)||month<1||month>12||day<1||day>31||year<1||year>9999)return false;const dt=new Date(0);dt.setUTCFullYear(year,month-1,day);dt.setUTCHours(0,0,0,0);return dt.getUTCFullYear()===year&&dt.getUTCMonth()+1===month&&dt.getUTCDate()===day}
 function kdSolarAge(bornSolar,endSolar){if(!bornSolar||!endSolar)return null;let age=endSolar.year-bornSolar.year;if(endSolar.month<bornSolar.month||(endSolar.month===bornSolar.month&&endSolar.day<bornSolar.day))age--;return age>=0?age:null}
 function kdParseFlexibleDate(raw,meta={}){
@@ -16942,7 +17338,7 @@ async function makeShareFile(lineId=cur){
   const seedData={[peopleKey]:people,[linesKey]:[line],[colorsKey]:GC,[branchColorsKey]:{[line.id]:currentBranchColors(line.id)},[foldsKey]:{[line.id]:sharedFolds},[peerFoldsKey]:{[line.id]:sharedPeerFolds},[lastKey]:line.id};
   const seedPayload=encodeURIComponent(JSON.stringify(seedData)),seedOpen='<scr'+'ipt>',seedClose='</scr'+'ipt>';
   const seed=seedOpen+'(function(){var d=JSON.parse(decodeURIComponent("'+seedPayload+'"));window.__TRUYENTHUA_SHARE_DATA__=d;window.__TRUYENTHUA_SHARE_LINE_ID__=d["'+lastKey+'"]||null;try{Object.keys(d).forEach(function(k){if(localStorage.getItem(k)===null)localStorage.setItem(k,k==="'+lastKey+'"?String(d[k]):JSON.stringify(d[k]))})}catch(e){}})();'+seedClose;
-  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem,#hanvietm').forEach(el=>el.classList.remove('open'));page.querySelectorAll('.is-ctx-target,.is-lp-pressing').forEach(el=>el.classList.remove('is-ctx-target','is-lp-pressing'));const sharedCtxMenu=page.querySelector('#nodeCtxMenu'),sharedCtxBackdrop=page.querySelector('#nodeCtxBackdrop'),sharedLpRing=page.querySelector('#nodeLpRing');if(sharedCtxMenu){sharedCtxMenu.hidden=true;sharedCtxMenu.classList.remove('is-open');sharedCtxMenu.replaceChildren()}if(sharedCtxBackdrop){sharedCtxBackdrop.hidden=true;sharedCtxBackdrop.classList.remove('is-open','is-sheet')}if(sharedLpRing){sharedLpRing.hidden=true;sharedLpRing.classList.remove('is-active','is-complete')}const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList','#gdriveStatus','#refMainMemorialBox','#refCompareMemorialBox','#hvResultGrid','#hvSyllablesList','#hvCharsList'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox')el.hidden=true}});['#hvTargetBanner','#hvAltBanner','#hvSyllablesSec','#hvCharsSec','#hvInsertCombinedBtn'].forEach(s=>{const el=page.querySelector(s);if(el)el.hidden=true});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const hvQ=page.querySelector('#hvQuery');if(hvQ)hvQ.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
+  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem,#hanvietm').forEach(el=>el.classList.remove('open'));page.querySelectorAll('.is-ctx-target,.is-lp-pressing').forEach(el=>el.classList.remove('is-ctx-target','is-lp-pressing'));const sharedCtxMenu=page.querySelector('#nodeCtxMenu'),sharedCtxBackdrop=page.querySelector('#nodeCtxBackdrop'),sharedLpRing=page.querySelector('#nodeLpRing');if(sharedCtxMenu){sharedCtxMenu.hidden=true;sharedCtxMenu.classList.remove('is-open');sharedCtxMenu.replaceChildren()}if(sharedCtxBackdrop){sharedCtxBackdrop.hidden=true;sharedCtxBackdrop.classList.remove('is-open','is-sheet')}if(sharedLpRing){sharedLpRing.hidden=true;sharedLpRing.classList.remove('is-active','is-complete')}const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideLunarResult','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList','#gdriveStatus','#refMainMemorialBox','#refCompareMemorialBox','#hvResultGrid','#hvSyllablesList','#hvCharsList'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox'||s==='#guideLunarResult')el.hidden=true}});['#hvTargetBanner','#hvAltBanner','#hvSyllablesSec','#hvCharsSec','#hvInsertCombinedBtn'].forEach(s=>{const el=page.querySelector(s);if(el)el.hidden=true});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const hvQ=page.querySelector('#hvQuery');if(hvQ)hvQ.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
   let html='<!DOCTYPE html>\n'+page.outerHTML;
   html=html.replace("const KEY='truyenthua-v1'",`const KEY='${peopleKey}'`);
   html=html.replace("const LK='truyenthua-lines'",`const LK='${linesKey}'`);
