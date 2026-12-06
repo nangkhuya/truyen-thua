@@ -15,6 +15,7 @@ function createMockElement(id = '') {
     hidden: true,
     checked: true,
     textContent: '',
+    innerHTML: '',
     offsetWidth: 0,
     style: {
       transform: '',
@@ -95,10 +96,16 @@ function loadDailyBannerModule(opts: { autoplayRejects?: boolean; docHidden?: bo
   const toggle = createMockElement('dailyBannerToggle');
   banner.addChild(toggle);
   const body = createMockElement('dailyBannerBody');
+  const bodyContentEl = createMockElement('dailyBannerBodyContent');
+  body.addChild(bodyContentEl);
   const hint = createMockElement('dailyBannerHintText');
+  const kickerEl = createMockElement('dailyBannerKicker');
+  const titleEl = createMockElement('dailyBannerTitle');
   const verEl = createMockElement('dailyBannerVer');
   const soundBtn = createMockElement('dailyBannerSoundBtn');
+  const closeBtn = createMockElement('dailyBannerCloseBtn');
   banner.addChild(soundBtn);
+  banner.addChild(closeBtn);
   const guideBtn = createMockElement('guideQuickBtn');
   const toolsBtn = createMockElement('homeToolsBtn');
   const toolsPopover = createMockElement('homeToolsPopover');
@@ -176,6 +183,17 @@ function loadDailyBannerModule(opts: { autoplayRejects?: boolean; docHidden?: bo
 
   const ctx = vm.createContext({
     APP_VERSION: APP_VERSION_META.version,
+    APP_UPDATED_AT: APP_VERSION_META.updatedAt,
+    APP_CHANGELOG: APP_VERSION_META.changelog,
+    formatVersionDate: (iso: string) => {
+      const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso || '');
+    },
+    esc: (s: unknown) =>
+      String(s ?? '').replace(
+        /[&<>"']/g,
+        (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] || c,
+      ),
     Audio: MockAudio,
     window: win,
     document: doc,
@@ -192,9 +210,13 @@ function loadDailyBannerModule(opts: { autoplayRejects?: boolean; docHidden?: bo
       if (sel === '#dailyFeatureBanner') return banner;
       if (sel === '#dailyBannerToggle') return toggle;
       if (sel === '#dailyBannerBody') return body;
+      if (sel === '#dailyBannerBodyContent') return bodyContentEl;
       if (sel === '#dailyBannerHintText') return hint;
+      if (sel === '#dailyBannerKicker') return kickerEl;
+      if (sel === '#dailyBannerTitle') return titleEl;
       if (sel === '#dailyBannerVer') return verEl;
       if (sel === '#dailyBannerSoundBtn') return soundBtn;
+      if (sel === '#dailyBannerCloseBtn') return closeBtn;
       if (sel === '#guideQuickBtn') return guideBtn;
       if (sel === '#homeToolsBtn') return toolsBtn;
       if (sel === '#homeToolsPopover') return toolsPopover;
@@ -230,19 +252,25 @@ function loadDailyBannerModule(opts: { autoplayRejects?: boolean; docHidden?: bo
   });
 
   vm.runInContext(
-    `${src.slice(notifStart, notifEnd)}\n${bannerSnippet}\nthis.api = { NOTIF_SOUND_KEY, DAILY_BANNER_STORAGE_KEY, DAILY_BANNER_AUDIO_SRC, dailyBannerState, isNotifSoundEnabled, setNotifSoundEnabled, dailyBannerDateKey, shouldShowDailyFeatureBanner, showDailyFeatureBanner, toggleDailyFeatureBanner, dismissDailyFeatureBanner, playDailyBannerMeow, openGuideWithLunarQuery, initDailyFeatureBanner, syncDailyBannerPosition };`,
+    `${src.slice(notifStart, notifEnd)}\n${bannerSnippet}\nthis.api = { NOTIF_SOUND_KEY, DAILY_BANNER_STORAGE_KEY, DAILY_BANNER_AUDIO_SRC, dailyBannerState, isNotifSoundEnabled, setNotifSoundEnabled, dailyBannerDateKey, shouldShowDailyFeatureBanner, showDailyFeatureBanner, toggleDailyFeatureBanner, dismissDailyFeatureBanner, playDailyBannerMeow, openGuideWithLunarQuery, initDailyFeatureBanner, syncDailyBannerPosition, showUpdateBanner, clearUpdateBanner, renderDailyBannerContent, dailyBannerReleaseHeadline };`,
     ctx,
   );
 
   return {
     html,
+    ctx,
+    win,
     storage,
     banner,
     toggle,
     body,
+    bodyContentEl,
     hint,
+    kickerEl,
+    titleEl,
     verEl,
     soundBtn,
+    closeBtn,
     guideBtn,
     toolsBtn,
     settingSoundChk,
@@ -435,6 +463,79 @@ async function runTests() {
     assert.equal(mod.guideSearchInput.value, 'tháng 6 nhuần');
     assert.equal(mod.getRenderedGuideQuery(), 'tháng 6 nhuần');
     assert.equal(mod.api.dailyBannerState.visible, false);
+  });
+
+  await test('8. Banner hợp nhất duy nhất: tự cập nhật theo APP_CHANGELOG, hiện lại khi lên bản mới cùng ngày & chế độ PWA update', () => {
+    const mod = loadDailyBannerModule();
+    // Không còn banner trùng lặp dưới góc phải và không còn chuỗi v1.3.14 hardcode trong markup banner
+    assert.ok(!mod.html.includes('id="pwaUpdateBanner"'), 'Không được tồn tại #pwaUpdateBanner trùng lặp');
+    const bannerMarkupMatch = mod.html.match(/<section id="dailyFeatureBanner"[\s\S]*?<\/section>/);
+    assert.ok(bannerMarkupMatch, 'Thiếu markup #dailyFeatureBanner');
+    assert.ok(
+      !bannerMarkupMatch[0].includes('Tra cứu năm có tháng nhuần ÂL'),
+      'Markup #dailyFeatureBanner không được hardcode nội dung cũ v1.3.14',
+    );
+
+    const day1 = new Date(2026, 11, 6, 9, 0, 0);
+    const day1Later = new Date(2026, 11, 6, 15, 0, 0);
+
+    // Chế độ release mặc định lấy đúng v1.4.0 từ APP_CHANGELOG
+    assert.equal(mod.api.showDailyFeatureBanner({ date: day1, withSound: false }), true);
+    assert.equal(mod.banner.classList.contains('is-update-ready'), false);
+    assert.equal(mod.verEl.textContent, `v${APP_VERSION_META.version}`);
+    assert.equal(mod.titleEl.textContent, 'PWA ngoại tuyến, Chia sẻ & Thống kê');
+    assert.ok(!mod.titleEl.textContent.includes('tháng nhuần'));
+    const liMatches = mod.bodyContentEl.innerHTML.match(/<li[\s>]/g) || [];
+    assert.equal(liMatches.length, 4, 'Phải render tối đa 4 điểm nổi bật của v1.4.0');
+    assert.equal(mod.api.shouldShowDailyFeatureBanner(day1Later), false, 'Cùng ngày & cùng phiên bản không hiện lại');
+
+    // Khi tăng lên phiên bản 1.5.0 ngay trong cùng ngày -> phải tự hiện lại & tự rút tiêu đề khi thiếu headline
+    mod.ctx.APP_VERSION = '1.5.0';
+    mod.ctx.APP_CHANGELOG = [
+      {
+        version: '1.5.0',
+        date: '2026-12-06',
+        changes: [
+          'Tìm kiếm toàn văn nâng cao: Hỗ trợ tìm không dấu trên toàn bộ bia ký.',
+          'Xuất PDF độ nét cao: Tự chia trang thông minh theo thế hệ.',
+        ],
+      },
+      ...APP_VERSION_META.changelog,
+    ];
+    assert.equal(mod.api.shouldShowDailyFeatureBanner(day1Later), true, 'Lên phiên bản mới trong cùng ngày phải hiện lại banner');
+    assert.equal(mod.api.showDailyFeatureBanner({ date: day1Later, withSound: false }), true);
+    assert.equal(mod.verEl.textContent, 'v1.5.0');
+    assert.ok(
+      mod.titleEl.textContent.includes('Tìm kiếm toàn văn nâng cao'),
+      `Tiêu đề tự rút chưa đúng: ${mod.titleEl.textContent}`,
+    );
+
+    // Chế độ update (PWA có bản mới đang chờ) tái sử dụng đúng #dailyFeatureBanner
+    let pwaDismissed = 0;
+    mod.win.TTPWA = {
+      dismissUpdateBanner() {
+        pwaDismissed += 1;
+      },
+    };
+    mod.api.showUpdateBanner({ waitingVersion: '1.6.0', currentVersion: '1.5.0' });
+    assert.equal(mod.api.dailyBannerState.mode, 'update');
+    assert.equal(mod.banner.classList.contains('is-update-ready'), true);
+    assert.equal(mod.banner.hidden, false);
+    assert.ok(mod.verEl.textContent.includes('1.6.0'));
+    assert.ok(mod.bodyContentEl.innerHTML.includes('data-a="pwaApplyUpdate"'));
+    assert.ok(mod.bodyContentEl.innerHTML.includes('data-a="pwaDismissUpdate"'));
+
+    // Đóng banner update phải đồng bộ gọi TTPWA.dismissUpdateBanner() & dọn trạng thái update
+    mod.api.dismissDailyFeatureBanner();
+    assert.equal(mod.api.dailyBannerState.visible, false);
+    assert.equal(pwaDismissed, 1, 'Đóng banner update phải đồng bộ dismissUpdateBanner() sang TTPWA');
+
+    // clearUpdateBanner dọn class is-update-ready & reset mode về release
+    mod.api.showUpdateBanner({ waitingVersion: '1.6.1', currentVersion: '1.5.0' });
+    assert.equal(mod.banner.classList.contains('is-update-ready'), true);
+    mod.api.clearUpdateBanner();
+    assert.equal(mod.banner.classList.contains('is-update-ready'), false);
+    assert.equal(mod.api.dailyBannerState.mode, 'release');
   });
 
   console.log(`\nTất cả ${passed} test banner góc phải trên, meow x2 & cài đặt âm thanh đều ĐẠT.`);

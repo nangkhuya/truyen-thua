@@ -1647,6 +1647,9 @@ aside#pn select.is-status-remind{border-color:var(--gold)!important;box-shadow:0
 .daily-banner.is-leaving{transform:translate3d(calc(100% + 36px),0,0);opacity:0;pointer-events:none;transition:transform .26s cubic-bezier(.4,0,1,1),opacity .2s ease}
 .daily-banner.is-dragging{transition:none!important}
 .daily-banner.is-expanded{box-shadow:0 18px 42px color-mix(in srgb,#000 22%,transparent),0 4px 12px color-mix(in srgb,#000 10%,transparent);border-color:color-mix(in srgb,var(--moss) 48%,var(--gold))}
+.daily-banner.is-update-ready{border-color:color-mix(in srgb,var(--moss) 54%,var(--line));border-left-color:var(--moss)}
+.daily-banner.is-update-ready .daily-banner-avatar{background:color-mix(in srgb,var(--moss) 15%,var(--soft));border-color:color-mix(in srgb,var(--moss) 45%,var(--line));color:var(--moss)}
+.daily-banner.is-update-ready .daily-banner-kicker{color:var(--moss)}
 .daily-banner-head{flex:none;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px}
 .daily-banner-trigger{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;padding:0;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;cursor:pointer;box-shadow:none}
 .daily-banner-trigger:hover{border-color:transparent}
@@ -5098,14 +5101,6 @@ body.clean-mode button.node-ctx-tile:hover:not(:disabled),body.clean-mode button
 .pwa-offline-pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:75;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:var(--ink);color:var(--card);font-size:12px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.26);border:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
 .pwa-offline-pill[hidden]{display:none!important}
 .pwa-offline-dot{width:7px;height:7px;border-radius:50%;background:#e0a93f;flex:none}
-.pwa-update-banner{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:78;width:min(380px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--moss) 48%,var(--line));border-radius:14px;padding:13px 15px;box-shadow:0 16px 40px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:9px;opacity:0;transform:translateY(14px);transition:opacity .2s ease,transform .2s ease}
-.pwa-update-banner[hidden]{display:none!important}
-.pwa-update-banner.is-visible{opacity:1;transform:translateY(0)}
-.pwa-update-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pwa-update-title{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--ink)}
-.pwa-update-dot{width:8px;height:8px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 3px color-mix(in srgb,var(--moss) 22%,transparent)}
-.pwa-update-meta{font-size:12.2px;color:var(--mute);line-height:1.45;margin:0}
-.pwa-update-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .home-pwa-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--moss) 42%,var(--line));background:color-mix(in srgb,var(--moss) 11%,var(--card));color:var(--moss);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .home-pwa-btn:hover{background:color-mix(in srgb,var(--moss) 19%,var(--card))}
 .home-pwa-btn[hidden]{display:none!important}
@@ -5265,7 +5260,7 @@ body.public-readonly .pn-grip{display:none!important}
 .rs-gap-actions{display:flex;gap:5px;flex:none;align-items:center}
 .rs-gap-actions button{padding:4px 9px;font-size:11.8px;min-height:0}
 .rs-empty{padding:18px;text-align:center;color:var(--mute);font-size:13px;border:1px dashed var(--line);border-radius:10px}
-@media(max-width:600px){.rs-wrap{padding:12px 12px 32px}.rs-bar-row{grid-template-columns:minmax(72px,110px) 1fr auto}.pwa-update-banner{right:10px;left:10px;width:auto}}
+@media(max-width:600px){.rs-wrap{padding:12px 12px 32px}.rs-bar-row{grid-template-columns:minmax(72px,110px) 1fr auto}}
 </style>
 </head>
 <body class="home">
@@ -5794,17 +5789,6 @@ body.public-readonly .pn-grip{display:none!important}
     <button type="button" class="pri" data-a="pwaCloseGuide">Đã hiểu</button>
   </div>
 </div></div>
-<div id="pwaUpdateBanner" class="pwa-update-banner" role="status" aria-live="polite" hidden>
-  <div class="pwa-update-head">
-    <span class="pwa-update-title"><span class="pwa-update-dot" aria-hidden="true"></span>Có phiên bản mới</span>
-    <button type="button" class="modal-close-x is-inline" data-a="pwaDismissUpdate" aria-label="Để sau" title="Để sau">×</button>
-  </div>
-  <p id="pwaUpdateMeta" class="pwa-update-meta">Bản cập nhật mới đã tải xong ở nền. Dữ liệu của bạn được giữ nguyên.</p>
-  <div class="pwa-update-actions">
-    <button type="button" data-a="pwaDismissUpdate">Để sau</button>
-    <button type="button" class="pri" data-a="pwaApplyUpdate">Cập nhật ngay</button>
-  </div>
-</div>
 <div id="pwaOfflineIndicator" class="pwa-offline-pill" role="status" aria-live="polite" hidden>
   <span class="pwa-offline-dot" aria-hidden="true"></span>
   <span>Đang ngoại tuyến · dữ liệu vẫn lưu cục bộ</span>
@@ -5981,47 +5965,28 @@ body.public-readonly .pn-grip{display:none!important}
 <div id="nodeCtxBackdrop" class="node-ctx-backdrop" hidden></div>
 <section id="nodeCtxMenu" class="node-ctx-menu" role="menu" aria-label="Menu ngữ cảnh thẻ thành viên" hidden></section>
 <div id="nodeLpRing" class="node-lp-ring" hidden aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="node-lp-track" cx="24" cy="24" r="19"/><circle class="node-lp-arc" cx="24" cy="24" r="19"/></svg></div>
-<section id="dailyFeatureBanner" class="daily-banner" role="region" aria-label="Thông báo tính năng mới trong ngày" aria-live="polite" hidden>
+<section id="dailyFeatureBanner" class="daily-banner" role="region" aria-label="Thông báo cập nhật phiên bản" aria-live="polite" hidden>
   <div class="daily-banner-head">
     <button type="button" id="dailyBannerToggle" class="daily-banner-trigger" data-a="dailyBannerToggle" aria-expanded="false" aria-controls="dailyBannerBody">
       <span class="daily-banner-avatar" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5V5.4c0-.6.7-.9 1.2-.5l3.2 2.4c.8-.2 1.7-.3 2.6-.3s1.8.1 2.6.3l3.2-2.4c.5-.4 1.2-.1 1.2.5v5.1c1 1.2 1.5 2.6 1.5 4.2 0 3.7-3.8 6.3-8.5 6.3S3.5 18.4 3.5 14.7c0-1.6.5-3 1.5-4.2Z"/><circle cx="9.2" cy="13.5" r=".85" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.5" r=".85" fill="currentColor" stroke="none"/><path d="M10.7 16.2c.4.4.9.6 1.3.6s.9-.2 1.3-.6"/></svg>
       </span>
       <span class="daily-banner-copy">
-        <span class="daily-banner-kicker"><span>Mới ·</span><span id="dailyBannerVer">v1.3.14</span></span>
-        <span class="daily-banner-title">Tra cứu năm có tháng nhuần ÂL</span>
-        <span class="daily-banner-hint"><span id="dailyBannerHintText">Nhấn để mở hướng dẫn nhanh</span><span class="daily-banner-chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.2 8 10.2l4-4"/></svg></span></span>
+        <span class="daily-banner-kicker"><span id="dailyBannerKicker">Mới ·</span><span id="dailyBannerVer"></span></span>
+        <span id="dailyBannerTitle" class="daily-banner-title">Cập nhật phiên bản mới</span>
+        <span class="daily-banner-hint"><span id="dailyBannerHintText">Nhấn để xem chi tiết</span><span class="daily-banner-chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.2 8 10.2l4-4"/></svg></span></span>
       </span>
     </button>
     <div class="daily-banner-tools">
       <button type="button" id="dailyBannerSoundBtn" class="daily-banner-icon" data-a="dailyBannerSound" aria-label="Phát âm thanh meow" title="Nghe lại tiếng meow">
         <svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 6.2h2.4l3-2.5v8.6l-3-2.5H2.6z"/><path class="db-wave" d="M10.5 5.8a3.2 3.2 0 0 1 0 4.4"/><path class="db-wave" d="M12.3 4a5.6 5.6 0 0 1 0 8"/><path class="db-mute" d="M10.4 6l3.4 4M13.8 6l-3.4 4"/></svg>
       </button>
-      <button type="button" id="dailyBannerCloseBtn" class="daily-banner-icon" data-a="dailyBannerClose" aria-label="Đóng thông báo hôm nay" title="Đóng (Esc)">×</button>
+      <button type="button" id="dailyBannerCloseBtn" class="daily-banner-icon" data-a="dailyBannerClose" aria-label="Đóng thông báo phiên bản" title="Đóng (Esc)">×</button>
     </div>
   </div>
   <div id="dailyBannerBody" class="daily-banner-collapse" aria-hidden="true">
     <div class="daily-banner-collapse-inner">
-      <div class="daily-banner-body">
-        <p class="daily-banner-lead">Tính năng mới ngay trong thanh tìm kiếm mục <strong>Thông tin / Hướng dẫn (i)</strong> giúp xem nhanh năm có <strong>2 tháng Âm lịch</strong> và đối chiếu <strong>tháng Dương lịch</strong> tương ứng:</p>
-        <ol class="daily-banner-steps">
-          <li>Mở biểu tượng <strong>(i) Hướng dẫn</strong> ở góc tiện ích nhanh trên thanh đầu trang / thanh trái.</li>
-          <li>Bấm nút <strong>Tra nhanh Âm lịch</strong> hoặc gõ năm, Can Chi, khoảng năm hay tháng nhuần cần xem.</li>
-          <li>Lọc <strong>Chỉ năm nhuần / Tất cả năm</strong>, lọc riêng từng tháng (<strong>1–12</strong>) và chuyển giai đoạn trước/sau.</li>
-        </ol>
-        <div class="daily-banner-examples">
-          <span>Thử nhanh:</span>
-          <button type="button" class="daily-banner-ex" data-a="dailyBannerTryQuery" data-query="năm nhuần">năm nhuần</button>
-          <button type="button" class="daily-banner-ex" data-a="dailyBannerTryQuery" data-query="tháng 6 nhuần">tháng 6 nhuần</button>
-          <button type="button" class="daily-banner-ex" data-a="dailyBannerTryQuery" data-query="2025">2025</button>
-          <button type="button" class="daily-banner-ex" data-a="dailyBannerTryQuery" data-query="2033">2033</button>
-          <button type="button" class="daily-banner-ex" data-a="dailyBannerTryQuery" data-query="nhuần 2000-2050">2000–2050</button>
-        </div>
-        <div class="daily-banner-actions">
-          <button type="button" class="pri" data-a="dailyBannerOpenGuide">Mở Thông tin &amp; tra ngay →</button>
-          <button type="button" data-a="dailyBannerOpenChangelog">Lịch sử thay đổi</button>
-        </div>
-      </div>
+      <div id="dailyBannerBodyContent" class="daily-banner-body"></div>
     </div>
   </div>
 </section>
@@ -21259,7 +21224,7 @@ async function makePublicReadOnlyHtmlFile(opts={}){
   const seed=sOpen+'window.__TRUYENTHUA_PUBLIC_VIEW__=JSON.parse(decodeURIComponent("'+encoded+'"));window.__TRUYENTHUA_SHARE_DATA__=true;'+sClose;
   const page=document.documentElement.cloneNode(true);
   page.querySelectorAll('#publicSharem,#pwaIosModal,#em,#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#gdriveConfirmModal,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem,#hanvietm,#audm,#notesm,#infom,#md,#cm,#lm,#im,#gm,#rm,#tm,#relm,#jm,#exportPreview,#personCardModal').forEach(el=>el.classList.remove('open'));
-  ['#pwaUpdateBanner','#pwaOfflineIndicator'].forEach(s=>{const el=page.querySelector(s);if(el)el.hidden=true});
+  ['#dailyFeatureBanner','#pwaOfflineIndicator'].forEach(s=>{const el=page.querySelector(s);if(el)el.hidden=true});
   page.querySelectorAll('.is-ctx-target,.is-lp-pressing').forEach(el=>el.classList.remove('is-ctx-target','is-lp-pressing'));
   const ctxM=page.querySelector('#nodeCtxMenu'),ctxB=page.querySelector('#nodeCtxBackdrop'),lpR=page.querySelector('#nodeLpRing'),tour=page.querySelector('#azTourLayer');
   if(ctxM){ctxM.hidden=true;ctxM.classList.remove('is-open');ctxM.replaceChildren()}
@@ -23430,7 +23395,7 @@ else if(a==='dailyBannerOpenGuide'){openGuideWithLunarQuery('năm nhuần')}
 else if(a==='dailyBannerTryQuery'){openGuideWithLunarQuery(b.dataset.query||'năm nhuần')}
 else if(a==='dailyBannerOpenChangelog'){dismissDailyFeatureBanner();openChangelogModal()}
 else if(a==='previewNotifSound'){playDailyBannerMeow({manual:true,reason:'preview',forceSound:true})}
-else if(a==='previewDailyBanner'){$('#settingm')?.classList.remove('open');scheduleAZTourSync();setTimeout(()=>showDailyFeatureBanner({force:true,withSound:true}),60)}
+else if(a==='previewDailyBanner'){$('#settingm')?.classList.remove('open');scheduleAZTourSync();setTimeout(()=>showDailyFeatureBanner({force:true,withSound:true,mode:'release'}),60)}
 else if(a==='startAZTour'||a==='startAZTourFromSettings'){startAZTour(0,{auto:false})}
 else if(a==='azTourPrev'){if(azTourState.step>0)startAZTour(azTourState.step-1,{auto:azTourState.auto})}
 else if(a==='azTourNext'){if(azTourState.step<AZ_TOUR_STEPS.length-1)startAZTour(azTourState.step+1,{auto:azTourState.auto});else stopAZTour(true)}
@@ -23847,7 +23812,7 @@ else if(a==='reviewDateToday'){const di=$('#memberReviewedAt');if(di){di.value=t
 else if(a==='pwaInstall'){setHomeToolsOpen(false,true);if(window.TTPWA&&typeof window.TTPWA.promptInstall==='function'){window.TTPWA.promptInstall()}else{$('#pwaIosModal')?.classList.add('open')}}
 else if(a==='pwaCheckUpdate'){if(window.TTPWA&&typeof window.TTPWA.checkForUpdate==='function'){window.TTPWA.checkForUpdate().then(res=>{if(res?.updateAvailable)toast('Đã tìm thấy phiên bản mới!');else if(res?.checked)toast('Bạn đang dùng phiên bản mới nhất');else{const reasonMsg={offline:'Đang ngoại tuyến — không thể kiểm tra cập nhật',embedded:'Bản HTML tĩnh chia sẻ không hỗ trợ tự cập nhật',unavailable:'Service Worker chưa sẵn sàng để kiểm tra cập nhật',error:'Không thể kết nối để kiểm tra cập nhật lúc này'};toast(reasonMsg[res?.reason]||'Không thể kiểm tra cập nhật lúc này','err')}if($('#settingm')?.classList.contains('open'))renderSettingsModal()})}else toast('Trình duyệt chưa hỗ trợ kiểm tra cập nhật PWA','err')}
 else if(a==='pwaApplyUpdate'){if(window.TTPWA&&typeof window.TTPWA.applyUpdate==='function')window.TTPWA.applyUpdate()}
-else if(a==='pwaDismissUpdate'){if(window.TTPWA&&typeof window.TTPWA.dismissUpdateBanner==='function')window.TTPWA.dismissUpdateBanner();else{const bn=$('#pwaUpdateBanner');if(bn)bn.hidden=true}}
+else if(a==='pwaDismissUpdate'){if(window.TTPWA&&typeof window.TTPWA.dismissUpdateBanner==='function')window.TTPWA.dismissUpdateBanner();if(typeof dismissDailyFeatureBanner==='function')dismissDailyFeatureBanner()}
 else if(a==='pwaOpenGuide'){if(window.TTPWA&&typeof window.TTPWA.openIOSGuide==='function')window.TTPWA.openIOSGuide();else $('#pwaIosModal')?.classList.add('open')}
 else if(a==='pwaCloseGuide'){if(window.TTPWA&&typeof window.TTPWA.closeIOSGuide==='function')window.TTPWA.closeIOSGuide();else $('#pwaIosModal')?.classList.remove('open')}
 else if(a==='openPublicShare'){$('#em')?.classList.remove('open');openPublicShareModal({scope:'tree'})}
@@ -23893,7 +23858,7 @@ document.addEventListener('click',e=>{
   const guideJump=e.target.closest&&e.target.closest('[data-guide-go]');if(guideJump){e.preventDefault();executeGuideJump(guideJump.dataset.guideGo);return}
   const info=$('#pn');
   if(!sel||ed||!info.classList.contains('open')||info.contains(e.target)||(typeof e.composedPath==='function'&&e.composedPath().includes(info)))return;
-  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#authm,#schemaDocm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#publicSharem,#pwaIosModal,#pwaUpdateBanner,#pwaOfflineIndicator,#publicViewBar,#azTourLayer,#dailyFeatureBanner,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
+  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#authm,#schemaDocm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#publicSharem,#pwaIosModal,#pwaOfflineIndicator,#publicViewBar,#azTourLayer,#dailyFeatureBanner,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
   if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#jm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#hanvietm.open,#lockm.open,#lockChoiceModal.open,#encryptJsonModal.open,#decryptJsonModal.open,#authm.open,#schemaDocm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open,#publicSharem.open,#pwaIosModal.open,#nodeCtxMenu:not([hidden])'))return;
   sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));panel();updatePathButton();applyRelationHighlight();updateNavMap();if(visualizationMode==='graph3d')syncGraph3DHighlight();
 });
@@ -27304,6 +27269,12 @@ const DAILY_BANNER_DEBOUNCE_MS=160;
 const dailyBannerState={
   visible:false,
   expanded:false,
+  mode:'release',
+  updateInfo:null,
+  lastAnnouncedUpdateVer:'',
+  syncingPwaDismiss:false,
+  pwaSubscribed:false,
+  collapsedHint:'Nhấn để xem chi tiết',
   audio:null,
   playedForShow:false,
   meowCount:0,
@@ -27319,6 +27290,115 @@ const dailyBannerState={
   soundTimer:0,
   bootTimer:0
 };
+function dailyBannerEscape(s){
+  if(typeof esc==='function')return esc(s);
+  return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function dailyBannerClipText(text,maxLen=138){
+  const clean=String(text||'').trim().replace(/\s+/g,' ');
+  if(clean.length<=maxLen)return clean;
+  const cut=clean.slice(0,maxLen);
+  const spaceIdx=cut.lastIndexOf(' ');
+  return `${(spaceIdx>maxLen*0.6?cut.slice(0,spaceIdx):cut).replace(/[,;:\s]+$/,'')}…`;
+}
+function dailyBannerParseChangeItem(raw){
+  const text=String(raw||'').trim();
+  const idx=text.indexOf(':');
+  if(idx>0&&idx<=68){
+    return {
+      title:text.slice(0,idx).trim(),
+      detail:dailyBannerClipText(text.slice(idx+1).trim(),136)
+    };
+  }
+  return {title:'',detail:dailyBannerClipText(text,150)};
+}
+function dailyBannerLatestRelease(){
+  const list=typeof APP_CHANGELOG!=='undefined'&&Array.isArray(APP_CHANGELOG)&&APP_CHANGELOG.length
+    ? APP_CHANGELOG
+    : (typeof window!=='undefined'&&Array.isArray(window.__APP_META__?.changelog)?window.__APP_META__.changelog:[]);
+  const latest=list[0]||null;
+  const version=String(
+    (typeof APP_VERSION==='string'&&APP_VERSION)
+    || latest?.version
+    || (typeof window!=='undefined'&&window.__APP_META__?.version)
+    || ''
+  ).trim();
+  const updatedAt=String(
+    latest?.updatedAt
+    || (typeof APP_UPDATED_AT==='string'&&APP_UPDATED_AT)
+    || (typeof window!=='undefined'&&window.__APP_META__?.updatedAt)
+    || ''
+  ).trim();
+  const changes=Array.isArray(latest?.changes)?latest.changes.map(x=>String(x||'').trim()).filter(Boolean):[];
+  const headline=typeof latest?.headline==='string'?latest.headline.trim():'';
+  return {version,updatedAt,headline,changes};
+}
+function dailyBannerReleaseHeadline(entry){
+  if(entry?.headline)return entry.headline;
+  const changes=Array.isArray(entry?.changes)?entry.changes:[];
+  if(!changes.length)return entry?.version?`Phiên bản v${entry.version}`:'Cập nhật phiên bản mới';
+  const first=dailyBannerParseChangeItem(changes[0]);
+  const shortTitle=(first.title||first.detail).replace(/\s*\([^)]{14,}\)\s*/g,' ').trim();
+  if(changes.length===1)return dailyBannerClipText(shortTitle,46);
+  return `${dailyBannerClipText(shortTitle,32)} (+${changes.length-1} mục mới)`;
+}
+function dailyBannerFormatDate(raw){
+  if(typeof formatVersionDate==='function')return formatVersionDate(raw);
+  const s=String(raw||'').trim(),m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m?`${m[3]}/${m[2]}/${m[1]}`:s;
+}
+function renderDailyBannerContent(mode='release',updateInfo=null){
+  const banner=$('#dailyFeatureBanner');
+  const kickerEl=$('#dailyBannerKicker');
+  const verEl=$('#dailyBannerVer');
+  const titleEl=$('#dailyBannerTitle');
+  const bodyContent=$('#dailyBannerBodyContent');
+  const closeBtn=$('#dailyBannerCloseBtn');
+  const isUpdate=mode==='update';
+  dailyBannerState.mode=isUpdate?'update':'release';
+  dailyBannerState.updateInfo=isUpdate?(updateInfo||{}):null;
+  if(banner&&banner.classList)banner.classList.toggle('is-update-ready',isUpdate);
+
+  if(isUpdate){
+    const curVer=String(updateInfo?.currentVersion||(typeof APP_VERSION==='string'?APP_VERSION:'')||'').trim();
+    const nextVer=String(updateInfo?.waitingVersion||'').trim();
+    if(kickerEl)kickerEl.textContent=nextVer?'Cập nhật ·':'Có bản cập nhật';
+    if(verEl)verEl.textContent=nextVer?`v${nextVer}`:'';
+    if(titleEl)titleEl.textContent=nextVer?`Sẵn sàng lên phiên bản v${nextVer}`:'Sẵn sàng cập nhật phiên bản mới';
+    dailyBannerState.collapsedHint='Nhấn để xem & cập nhật ngay';
+    if(closeBtn)closeBtn.setAttribute?.('aria-label','Để sau');
+    if(bodyContent){
+      const meta=nextVer&&curVer
+        ? `Phiên bản <strong>v${dailyBannerEscape(nextVer)}</strong> đã tải xong ở nền (hiện tại <strong>v${dailyBannerEscape(curVer)}</strong>). Dữ liệu lưu trên thiết bị của bạn được giữ nguyên.`
+        : 'Bản cập nhật mới đã tải xong ở nền. Tải lại ứng dụng để áp dụng; dữ liệu lưu trên thiết bị của bạn được giữ nguyên.';
+      bodyContent.innerHTML=`<p class="daily-banner-lead">${meta}</p><div class="daily-banner-actions"><button type="button" class="pri" data-a="pwaApplyUpdate">Cập nhật ngay</button><button type="button" data-a="pwaDismissUpdate">Để sau</button><button type="button" data-a="dailyBannerOpenChangelog">Lịch sử</button></div>`;
+    }
+    return;
+  }
+
+  const entry=dailyBannerLatestRelease();
+  const verTxt=entry.version?`v${entry.version}`:'';
+  const dateTxt=entry.updatedAt?dailyBannerFormatDate(entry.updatedAt):'';
+  const count=entry.changes.length;
+  if(kickerEl)kickerEl.textContent=verTxt?'Mới ·':'Phiên bản mới';
+  if(verEl)verEl.textContent=verTxt;
+  if(titleEl)titleEl.textContent=dailyBannerReleaseHeadline(entry);
+  dailyBannerState.collapsedHint=count>0?`Nhấn để xem ${count} điểm mới`:'Nhấn để xem chi tiết';
+  if(closeBtn)closeBtn.setAttribute?.('aria-label','Đóng thông báo phiên bản');
+  if(bodyContent){
+    const shown=entry.changes.slice(0,4).map(dailyBannerParseChangeItem);
+    const extraCount=Math.max(0,count-shown.length);
+    const leadParts=[
+      verTxt?`Phiên bản <strong>${dailyBannerEscape(verTxt)}</strong>`:'Bản cập nhật mới nhất',
+      dateTxt?`(${dailyBannerEscape(dateTxt)})`:'',
+      count>0?`gồm <strong>${count} điểm mới</strong>:`:'đã sẵn sàng.'
+    ].filter(Boolean).join(' ');
+    const listHtml=shown.length
+      ? `<ol class="daily-banner-steps">${shown.map(item=>`<li>${item.title?`<strong>${dailyBannerEscape(item.title)}:</strong> `:''}${dailyBannerEscape(item.detail)}</li>`).join('')}${extraCount?`<li><em>và ${extraCount} thay đổi khác trong lịch sử phiên bản…</em></li>`:''}</ol>`
+      : '';
+    bodyContent.innerHTML=`<p class="daily-banner-lead">${leadParts}</p>${listHtml}<div class="daily-banner-actions"><button type="button" class="pri" data-a="dailyBannerOpenChangelog">Xem lịch sử thay đổi</button><button type="button" data-a="dailyBannerClose">Đã hiểu</button></div>`;
+  }
+}
 function dailyBannerDateKey(date=new Date()){
   const y=date.getFullYear();
   const m=String(date.getMonth()+1).padStart(2,'0');
@@ -27336,21 +27416,35 @@ function isDailyBannerSoundAllowed(){
   }catch(e){}
   return true;
 }
-function readDailyBannerSeenDate(){
+function readDailyBannerSeen(){
   try{
     const raw=localStorage.getItem(DAILY_BANNER_STORAGE_KEY);
-    if(!raw)return '';
-    if(/^\d{4}-\d{2}-\d{2}$/.test(raw))return raw;
+    if(!raw)return {date:'',version:''};
+    if(/^\d{4}-\d{2}-\d{2}$/.test(raw))return {date:raw,version:''};
     const parsed=JSON.parse(raw);
-    return typeof parsed?.date==='string'?parsed.date:'';
-  }catch(e){return ''}
+    return {
+      date:typeof parsed?.date==='string'?parsed.date:'',
+      version:typeof parsed?.version==='string'?parsed.version:''
+    };
+  }catch(e){return {date:'',version:''}}
+}
+function readDailyBannerSeenDate(){
+  return readDailyBannerSeen().date;
 }
 function markDailyFeatureBannerSeen(date=new Date()){
-  try{localStorage.setItem(DAILY_BANNER_STORAGE_KEY,dailyBannerDateKey(date))}catch(e){}
+  const ver=dailyBannerLatestRelease().version;
+  try{
+    localStorage.setItem(DAILY_BANNER_STORAGE_KEY,JSON.stringify({date:dailyBannerDateKey(date),version:ver}));
+  }catch(e){}
 }
 function shouldShowDailyFeatureBanner(date=new Date()){
   if(typeof window!=='undefined'&&window.__TRUYENTHUA_SHARE_DATA__)return false;
-  return readDailyBannerSeenDate()!==dailyBannerDateKey(date);
+  const seen=readDailyBannerSeen();
+  const today=dailyBannerDateKey(date);
+  if(seen.date!==today)return true;
+  const curVer=dailyBannerLatestRelease().version;
+  if(curVer&&seen.version&&seen.version!==curVer)return true;
+  return false;
 }
 function syncDailyBannerSoundUI(){
   const btn=$('#dailyBannerSoundBtn');
@@ -27533,8 +27627,8 @@ function setDailyFeatureBannerExpanded(expanded){
   if(banner&&banner.classList)banner.classList.toggle('is-expanded',dailyBannerState.expanded);
   if(toggle)toggle.setAttribute('aria-expanded',dailyBannerState.expanded?'true':'false');
   if(body)body.setAttribute('aria-hidden',dailyBannerState.expanded?'false':'true');
-  if(hint)hint.textContent=dailyBannerState.expanded?'Nhấn để thu gọn':'Nhấn để mở hướng dẫn nhanh';
-  setDailyBannerGuideSpotlight(dailyBannerState.visible&&dailyBannerState.expanded);
+  if(hint)hint.textContent=dailyBannerState.expanded?'Nhấn để thu gọn':(dailyBannerState.collapsedHint||'Nhấn để xem chi tiết');
+  setDailyBannerGuideSpotlight(dailyBannerState.visible&&dailyBannerState.expanded&&dailyBannerState.mode==='release');
 }
 function toggleDailyFeatureBanner(opts={}){
   const {withSound=true}=opts;
@@ -27650,9 +27744,17 @@ function dismissDailyFeatureBanner(immediate=false){
   clearDailyBannerDismissListeners();
   stopDailyBannerAudio();
   if(!dailyBannerState.visible&&banner?.hidden)return;
+  const wasUpdateMode=dailyBannerState.mode==='update';
   dailyBannerState.visible=false;
   dailyBannerState.expanded=false;
+  dailyBannerState.mode='release';
+  dailyBannerState.updateInfo=null;
   setDailyBannerGuideSpotlight(false);
+  if(wasUpdateMode&&!dailyBannerState.syncingPwaDismiss&&typeof window!=='undefined'&&typeof window.TTPWA?.dismissUpdateBanner==='function'){
+    dailyBannerState.syncingPwaDismiss=true;
+    try{window.TTPWA.dismissUpdateBanner()}catch(e){}
+    dailyBannerState.syncingPwaDismiss=false;
+  }
   if(!banner)return;
   try{
     const active=document?.activeElement;
@@ -27668,11 +27770,11 @@ function dismissDailyFeatureBanner(immediate=false){
     dailyBannerState.hideTimer=0;
     clearDailyBannerHideListener();
     if(dailyBannerState.visible)return;
-    banner.classList?.remove('is-leaving');
+    banner.classList?.remove('is-leaving','is-update-ready');
     banner.hidden=true;
   };
   if(immediate){
-    banner.classList?.remove('is-visible','is-leaving');
+    banner.classList?.remove('is-visible','is-leaving','is-update-ready');
     banner.hidden=true;
     return;
   }
@@ -27686,15 +27788,14 @@ function dismissDailyFeatureBanner(immediate=false){
   dailyBannerState.hideTimer=setTimeout(finishHide,320);
 }
 function showDailyFeatureBanner(opts={}){
-  const {force=false,withSound=true,date=new Date(),expanded=false}=opts;
+  const {force=false,withSound=true,date=new Date(),expanded=false,mode='release',updateInfo=null}=opts;
   const banner=$('#dailyFeatureBanner');
   if(!banner)return false;
-  if(!force&&!shouldShowDailyFeatureBanner(date))return false;
+  if(mode!=='update'&&!force&&!shouldShowDailyFeatureBanner(date))return false;
   clearTimeout(dailyBannerState.hideTimer);
   clearDailyBannerHideListener();
   clearDailyBannerVisibilityWait();
-  const verEl=$('#dailyBannerVer');
-  if(verEl&&typeof APP_VERSION==='string'&&APP_VERSION)verEl.textContent=`v${APP_VERSION}`;
+  renderDailyBannerContent(mode,updateInfo);
   syncDailyBannerSoundUI();
   syncDailyBannerPosition();
   dailyBannerState.visible=true;
@@ -27719,9 +27820,30 @@ function showDailyFeatureBanner(opts={}){
     banner.classList?.add('is-visible');
   }
   attachDailyBannerDismissListeners();
-  markDailyFeatureBannerSeen(date);
+  if(mode!=='update')markDailyFeatureBannerSeen(date);
   if(withSound)void playDailyBannerMeow({manual:false,reason:'appear'});
   return true;
+}
+function showUpdateBanner(info={}){
+  if(typeof window!=='undefined'&&window.__TRUYENTHUA_SHARE_DATA__)return false;
+  if(typeof document!=='undefined'&&document.body?.classList?.contains('presentation-mode'))return false;
+  const waitingVer=String(info?.waitingVersion||'').trim();
+  const alreadyShowingSame=dailyBannerState.visible&&dailyBannerState.mode==='update'&&String(dailyBannerState.updateInfo?.waitingVersion||'')===waitingVer;
+  if(alreadyShowingSame)return true;
+  const isNewVerAnnouncement=waitingVer?dailyBannerState.lastAnnouncedUpdateVer!==waitingVer:!dailyBannerState.visible;
+  if(waitingVer)dailyBannerState.lastAnnouncedUpdateVer=waitingVer;
+  return showDailyFeatureBanner({
+    force:true,
+    withSound:isNewVerAnnouncement,
+    expanded:true,
+    mode:'update',
+    updateInfo:info
+  });
+}
+function clearUpdateBanner(){
+  if(dailyBannerState.mode!=='update')return;
+  dailyBannerState.syncingPwaDismiss=true;
+  try{dismissDailyFeatureBanner()}finally{dailyBannerState.syncingPwaDismiss=false}
 }
 function openGuideWithLunarQuery(query='năm nhuần'){
   dismissDailyFeatureBanner();
@@ -27735,18 +27857,40 @@ function openGuideWithLunarQuery(query='năm nhuần'){
   }
   if(typeof renderGuideModal==='function')renderGuideModal(q);
 }
+function bindDailyBannerToPwa(){
+  if(dailyBannerState.pwaSubscribed||typeof window==='undefined'||typeof window.TTPWA?.subscribe!=='function')return;
+  dailyBannerState.pwaSubscribed=true;
+  window.TTPWA.subscribe(snap=>{
+    if(snap?.updateAvailable&&!snap?.updateDismissed&&!snap?.isEmbeddedShare){
+      showUpdateBanner({
+        waitingVersion:snap.waitingVersion||'',
+        currentVersion:(typeof APP_VERSION==='string'&&APP_VERSION)||window.__APP_META__?.version||''
+      });
+    }else if(dailyBannerState.mode==='update'){
+      clearUpdateBanner();
+    }
+  });
+}
 function initDailyFeatureBanner(){
+  renderDailyBannerContent('release');
   syncDailyBannerSoundUI();
+  bindDailyBannerToPwa();
+  if(typeof window!=='undefined'&&!dailyBannerState.pwaSubscribed&&typeof window.addEventListener==='function'){
+    window.addEventListener('load',()=>bindDailyBannerToPwa(),{once:true});
+  }
+  const pwaSnap=typeof window!=='undefined'?window.TTPWA?.getState?.():null;
+  if(pwaSnap?.updateAvailable&&!pwaSnap?.updateDismissed&&!pwaSnap?.isEmbeddedShare)return;
   if(!shouldShowDailyFeatureBanner())return;
   const scheduleShow=()=>{
     clearTimeout(dailyBannerState.bootTimer);
     dailyBannerState.bootTimer=setTimeout(()=>{
+      if(dailyBannerState.mode==='update'&&dailyBannerState.visible)return;
       if(typeof document!=='undefined'){
         if(document.hidden)return;
         if(document.body?.classList?.contains('presentation-mode'))return;
       }
       if(typeof hasBlockingModalForPeek==='function'&&hasBlockingModalForPeek())return;
-      showDailyFeatureBanner({force:false,withSound:true});
+      showDailyFeatureBanner({force:false,withSound:true,mode:'release'});
     },420);
   };
   if(typeof document!=='undefined'&&document.hidden&&typeof document.addEventListener==='function'){
@@ -27763,7 +27907,9 @@ function initDailyFeatureBanner(){
 }
 if(typeof window!=='undefined'){
   window.TTDailyBanner={
-    show:(force=true)=>showDailyFeatureBanner({force,withSound:true}),
+    show:(force=true)=>showDailyFeatureBanner({force,withSound:true,mode:'release'}),
+    showUpdate:(info)=>showUpdateBanner(info),
+    clearUpdate:()=>clearUpdateBanner(),
     dismiss:()=>dismissDailyFeatureBanner(),
     reset:()=>{try{localStorage.removeItem(DAILY_BANNER_STORAGE_KEY)}catch(e){}},
     playMeow:(forceSound=true)=>playDailyBannerMeow({manual:true,reason:'manual',forceSound}),

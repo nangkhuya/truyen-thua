@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { APP_VERSION_META } from '../src/version.ts';
-import { detectIsIOSFromUA } from '../src/pwaClient.ts';
+import { detectIsIOSFromUA, compareSemver } from '../src/pwaClient.ts';
 
 const root = process.cwd();
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -81,6 +81,10 @@ async function run() {
     assert.equal(detectIsIOSFromUA('Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X)', 5), true);
     assert.equal(detectIsIOSFromUA('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5), true);
     assert.equal(detectIsIOSFromUA('Mozilla/5.0 (X11; Linux x86_64) Chrome/125.0', 0), false);
+    assert.equal(compareSemver('1.4.1', '1.4.0'), 1);
+    assert.equal(compareSemver('1.4.0', '1.4.0'), 0);
+    assert.equal(compareSemver('1.3.14', '1.4.0'), -1);
+    assert.equal(compareSemver('v2.0.0', '1.9.9'), 1);
   });
 
   await test('3. Quy trình kiểm chứng tư liệu: helpers, schema & CSV export khớp cột', () => {
@@ -315,7 +319,8 @@ async function run() {
   await test('6. An toàn script nhúng trong #tt-main (không chứa thẻ đóng script trần)', () => {
     assert.ok(!mainJs.includes('</script>'), '#tt-main không được chứa </script> thô');
     assert.ok(html.includes('id="publicSharem"') && html.includes('id="publicViewBar"'));
-    assert.ok(html.includes('id="pwaUpdateBanner"') && html.includes('id="pwaOfflineIndicator"') && html.includes('id="pwaIosModal"'));
+    assert.ok(!html.includes('id="pwaUpdateBanner"'), 'Chỉ giữ duy nhất 1 banner thông báo phiên bản (#dailyFeatureBanner), không tạo #pwaUpdateBanner trùng lặp');
+    assert.ok(html.includes('id="dailyFeatureBanner"') && html.includes('id="pwaOfflineIndicator"') && html.includes('id="pwaIosModal"'));
   });
 
   console.log(`\nALL PASSED (${passed} tests)`);

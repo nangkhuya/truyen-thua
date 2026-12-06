@@ -71,6 +71,36 @@ function currentAppVersion(): string {
   return String(win.__APP_META__?.version || '').trim();
 }
 
+export function compareSemver(a: string, b: string): number {
+  const parse = (v: string) =>
+    String(v || '')
+      .trim()
+      .replace(/^v/i, '')
+      .split('.')
+      .map((part) => {
+        const n = parseInt(part, 10);
+        return Number.isFinite(n) ? n : 0;
+      });
+  const pa = parse(a);
+  const pb = parse(b);
+  const len = Math.max(pa.length, pb.length, 3);
+  for (let i = 0; i < len; i++) {
+    const da = pa[i] ?? 0;
+    const db = pb[i] ?? 0;
+    if (da > db) return 1;
+    if (da < db) return -1;
+  }
+  return 0;
+}
+
+function isNewerVersion(candidate: string, current: string): boolean {
+  const next = String(candidate || '').trim();
+  const cur = String(current || '').trim();
+  if (!next || next === '__SW_VERSION__') return false;
+  if (!cur) return true;
+  return compareSemver(next, cur) > 0;
+}
+
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let swRegistration: ServiceWorkerRegistration | null = null;
 let waitingWorker: ServiceWorker | null = null;
@@ -155,13 +185,22 @@ function queryWorkerVersion(worker: ServiceWorker | null): Promise<string> {
   });
 }
 
-async function markWaitingWorker(worker: ServiceWorker): Promise<void> {
+async function markWaitingWorker(worker: ServiceWorker): Promise<boolean> {
   waitingWorker = worker;
+  const v = await queryWorkerVersion(worker);
+  const curVer = currentAppVersion();
+  // Suppress false "new version" banners when only a same-version technical SW refresh occurred.
+  if (!isNewerVersion(v, curVer)) {
+    state.updateAvailable = false;
+    state.waitingVersion = '';
+    emit();
+    return false;
+  }
   state.updateAvailable = true;
   state.updateDismissed = false;
-  const v = await queryWorkerVersion(worker);
-  if (v) state.waitingVersion = v;
+  state.waitingVersion = v;
   emit();
+  return true;
 }
 
 export async function getCacheStatus(): Promise<PwaCacheStatus | null> {
@@ -382,19 +421,17 @@ function syncDomIndicators(snap: PwaState): void {
     offlinePill.hidden = snap.isOnline || snap.isEmbeddedShare;
   }
 
-  // Update available floating banner
-  const banner = document.getElementById('pwaUpdateBanner');
-  if (banner) {
-    const showBanner = snap.updateAvailable && !snap.updateDismissed && !snap.isEmbeddedShare;
-    banner.hidden = !showBanner;
-    banner.classList.toggle('is-visible', showBanner);
-    const meta = document.getElementById('pwaUpdateMeta');
-    if (meta) {
-      const curVer = currentAppVersion();
-      const nextVer = snap.waitingVersion && snap.waitingVersion !== curVer ? `v${snap.waitingVersion}` : 'mới hơn';
-      meta.textContent = curVer
-        ? `Phiên bản ${nextVer} đã sẵn sàng (hiện tại v${curVer}). Dữ liệu của bạn được giữ nguyên.`
-        : 'Bản cập nhật mới đã tải xong ở nền. Tải lại để áp dụng; dữ liệu của bạn được giữ nguyên.';
+  // Route update availability to the single unified top-right version banner (#dailyFeatureBanner)
+  const unifiedBanner = typeof window !== 'undefined' ? window.TTDailyBanner : undefined;
+  const showBanner = snap.updateAvailable && !snap.updateDismissed && !snap.isEmbeddedShare;
+  if (unifiedBanner) {
+    if (showBanner && typeof unifiedBanner.showUpdate === 'function') {
+      unifiedBanner.showUpdate({
+        waitingVersion: snap.waitingVersion,
+        currentVersion: currentAppVersion(),
+      });
+    } else if (!showBanner && typeof unifiedBanner.clearUpdate === 'function') {
+      unifiedBanner.clearUpdate();
     }
   }
 }
@@ -549,6 +586,10 @@ export function initPwaClient(): void {
 declare global {
   interface Window {
     __TT_DEFERRED_INSTALL_PROMPT__?: BeforeInstallPromptEvent;
+    TTDailyBanner?: {
+      showUpdate?: (info: { waitingVersion: string; currentVersion: string }) => void;
+      clearUpdate?: () => void;
+    };
     TTPWA?: {
       getState: typeof getPwaState;
       getCacheStatus: typeof getCacheStatus;
