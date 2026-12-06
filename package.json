@@ -1,11 +1,11 @@
 {
   "name": "react-example",
   "private": true,
-  "version": "1.3.14",
+  "version": "1.4.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "esbuild src/gdriveAuth.ts --bundle --minify --format=iife --platform=browser --target=es2020 --outfile=public/gdrive-auth.js && esbuild src/hanvietAddon.ts --bundle --minify --format=iife --platform=browser --target=es2020 --outfile=public/hanviet-addon.js && esbuild src/firebaseAuth.ts --bundle --minify --format=iife --platform=browser --target=es2020 --outfile=public/firebase-auth.js && node --input-type=module -e \"import fs from 'node:fs';import {APP_VERSION_META} from './src/version.ts';fs.mkdirSync('dist',{recursive:true});if(fs.existsSync('public'))fs.cpSync('public','dist',{recursive:true,force:true});const html=fs.readFileSync('index.html','utf8').replace('<!--APP_META-->','<script id=\\\"tt-app-meta\\\">window.__APP_META__='+JSON.stringify(APP_VERSION_META).replace(/<\\//g,'<\\\\/')+';</script>');fs.writeFileSync('dist/index.html',html);\"",
+    "build": "esbuild src/gdriveAuth.ts --bundle --minify --format=iife --platform=browser --target=es2020 --outfile=public/gdrive-auth.js && esbuild src/hanvietAddon.ts --bundle --minify --format=iife --platform=browser --target=es2020 --outfile=public/hanviet-addon.js && esbuild src/firebaseAuth.ts --bundle --minify --format=iife --platform=browser --target=es2020 --outfile=public/firebase-auth.js && esbuild src/pwaClient.ts --bundle --minify --format=iife --platform=browser --target=es2020 --outfile=public/pwa-client.js && node --input-type=module -e \"import fs from 'node:fs';import {APP_VERSION_META} from './src/version.ts';fs.mkdirSync('dist',{recursive:true});if(fs.existsSync('public'))fs.cpSync('public','dist',{recursive:true,force:true});const html=fs.readFileSync('index.html','utf8').replace('<!--APP_META-->','<script id=\\\"tt-app-meta\\\">window.__APP_META__='+JSON.stringify(APP_VERSION_META).replace(/<\\//g,'<\\\\/')+';</script>');fs.writeFileSync('dist/index.html',html);if(fs.existsSync('dist/sw.js')){const sw=fs.readFileSync('dist/sw.js','utf8').replaceAll('__SW_VERSION__',APP_VERSION_META.version);fs.writeFileSync('dist/sw.js',sw);}\"",
     "start": "node server.ts",
     "preview": "node server.ts",
     "clean": "rm -rf dist server.js",

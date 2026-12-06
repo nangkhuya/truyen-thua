@@ -276,16 +276,14 @@ async function runTests() {
     passed += 1;
   };
 
-  await test('1. Changelog v1.3.14 & package.json đồng bộ (góc phải trên, meow x2, cài đặt âm thanh)', () => {
-    assert.equal(APP_VERSION_META.version, '1.3.14');
-    assert.equal(APP_VERSION_META.updatedAt, '2026-12-05');
-    const latest = APP_VERSION_META.changelog[0];
-    assert.equal(latest.version, '1.3.14');
-    const joined = latest.changes.join(' ');
+  await test('1. Changelog v1.3.14 được giữ nguyên & package.json đồng bộ APP_VERSION_META', () => {
+    const pkg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf8'));
+    assert.equal(pkg.version, APP_VERSION_META.version);
+    const v1314 = APP_VERSION_META.changelog.find((e) => e.version === '1.3.14');
+    assert.ok(v1314, 'Thiếu mục changelog 1.3.14');
+    const joined = v1314.changes.join(' ');
     assert.ok(joined.includes('tháng nhuần') && joined.includes('Dương lịch'));
     assert.ok(joined.includes('góc phải trên') && joined.includes('meow') && joined.includes('Âm thanh thông báo'));
-    const pkg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '1.3.14');
   });
 
   await test('2. Markup <section>, CSS góc phải trên, tệp meow & công tắc Cài đặt tồn tại đầy đủ', () => {

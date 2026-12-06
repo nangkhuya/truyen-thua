@@ -11,9 +11,19 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.3.14',
-  updatedAt: '2026-12-05',
+  version: '1.4.0',
+  updatedAt: '2026-12-06',
   changelog: [
+    {
+      version: '1.4.0',
+      updatedAt: '2026-12-06',
+      changes: [
+        'PWA đầy đủ (cài lên màn hình chính & ngoại tuyến): Bổ sung Web App Manifest (icon 192/512, maskable có vùng an toàn và apple-touch-icon 180×180), Service Worker bộ nhớ đệm theo phiên bản, chỉ báo khi mất mạng, nút cài ứng dụng ngay trong giao diện (kèm hướng dẫn Safari iOS) và banner thông báo cập nhật phiên bản mới có kiểm soát.',
+        'Chế độ chỉ xem công khai: Hộp thoại chia sẻ mới cho phép tạo đường dẫn nén (#public=...) hoặc xuất file HTML tĩnh chỉ xem cho toàn dòng hoặc một nhánh cụ thể, ẩn toàn bộ công cụ biên tập/sao lưu và tùy chọn ẩn ghi chú nội bộ, thông tin kiểm duyệt hay thế danh khi chia sẻ với tăng đoàn và đệ tử.',
+        'Thống kê & Nghiên cứu: Bổ sung trang phân tích chuyên sâu gồm biểu đồ số đệ tử theo đời, tuổi thọ & hạ lạp trung bình theo thời kỳ, bản đồ phân bố địa lý ngoại tuyến theo giai đoạn (kết hợp tọa độ chùa/quê và hướng lan tỏa thầy–trò), phát hiện 5 nhóm “nhánh đứt quãng” cần tìm tư liệu và xuất báo cáo Markdown / In.',
+        'Quy trình kiểm chứng tư liệu: Bổ sung trạng thái duyệt (Nháp / Đã đối chiếu / Đã xác nhận), người duyệt, ngày duyệt, ghi chú và lịch sử duyệt cho từng hồ sơ; hỗ trợ duyệt nhanh 1 chạm ngay trên thẻ hồ sơ và bảng Kiểm tra hồ sơ, lọc ở thanh đáy và đồng bộ trong xuất JSON/CSV.',
+      ],
+    },
     {
       version: '1.3.14',
       updatedAt: '2026-12-05',

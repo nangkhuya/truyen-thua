@@ -1,0 +1,36 @@
+{
+  "id": "/",
+  "name": "Truyền thừa tông môn",
+  "short_name": "Truyền thừa",
+  "description": "Ứng dụng quản lý, nghiên cứu và trực quan hóa cây truyền thừa tông môn ngoại tuyến.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#4f6b55",
+  "background_color": "#eceee9",
+  "categories": ["education", "reference", "books", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

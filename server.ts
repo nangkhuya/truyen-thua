@@ -30,6 +30,35 @@ function renderHtml(): string {
   return html;
 }
 
+const swTemplatePath = isProd && fs.existsSync(path.join(__dirname, 'dist', 'sw.js'))
+  ? path.join(__dirname, 'dist', 'sw.js')
+  : path.join(__dirname, 'public', 'sw.js');
+
+app.get('/sw.js', (_req, res) => {
+  if (!fs.existsSync(swTemplatePath)) {
+    res.status(404).end();
+    return;
+  }
+  const source = fs.readFileSync(swTemplatePath, 'utf8').replaceAll('__SW_VERSION__', APP_VERSION_META.version);
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.send(source);
+});
+
+app.get('/manifest.webmanifest', (_req, res) => {
+  const manifestPath = isProd && fs.existsSync(path.join(__dirname, 'dist', 'manifest.webmanifest'))
+    ? path.join(__dirname, 'dist', 'manifest.webmanifest')
+    : path.join(__dirname, 'public', 'manifest.webmanifest');
+  if (!fs.existsSync(manifestPath)) {
+    res.status(404).end();
+    return;
+  }
+  res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(fs.readFileSync(manifestPath, 'utf8'));
+});
+
 if (isProd && fs.existsSync(path.join(__dirname, 'dist'))) {
   app.use(express.static(path.join(__dirname, 'dist'), { index: false }));
 }
