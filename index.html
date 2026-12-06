@@ -864,9 +864,9 @@ body:not(.home):not(.presentation-mode) .header-main-actions{flex:0 0 auto;flex-
 body:not(.home):not(.presentation-mode) .header-primary{flex:none;justify-content:flex-end;min-width:0}
 .tree-hidden-controls{display:none;align-items:center;gap:6px;flex:none}
 body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-flex}
-.tree-sidebar-toggle{flex:none;min-width:36px;height:34px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap}
+.tree-sidebar-toggle,.tree-dashboard-btn{flex:none;min-width:36px;height:34px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap}
 .tree-sidebar-toggle[aria-expanded="true"]{background:var(--soft);border-color:var(--moss)}
-.tree-sidebar-toggle:hover{border-color:var(--moss);background:var(--soft)}
+.tree-sidebar-toggle:hover,.tree-dashboard-btn:hover{border-color:var(--moss);background:var(--soft)}
 @media(max-width:767px){
   body:not(.home):not(.presentation-mode) .header-main{flex-wrap:nowrap;gap:6px}
   body:not(.home):not(.presentation-mode) .header-primary{gap:5px}
@@ -878,7 +878,8 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
   body:not(.home):not(.presentation-mode) .app-header{padding:6px 10px}
   body:not(.home):not(.presentation-mode) .header-main{gap:5px}
   .tree-hidden-controls{gap:5px}
-  body:not(.home):not(.presentation-mode) .tree-sidebar-toggle{min-width:30px;width:30px;height:30px;padding:0;font-size:13.5px}
+  body:not(.home):not(.presentation-mode) .tree-sidebar-toggle,
+  body:not(.home):not(.presentation-mode) .tree-dashboard-btn{min-width:30px;width:30px;height:30px;padding:0;font-size:13.5px}
   body:not(.home):not(.presentation-mode) .header-identity{gap:5px}
   body:not(.home):not(.presentation-mode) .header-title-wrap{gap:4px 6px}
   body:not(.home):not(.presentation-mode) .header-identity h1{font-size:clamp(13px,3.6vw,15.5px)}
@@ -896,7 +897,8 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
   body:not(.home):not(.presentation-mode) .header-main,
   body:not(.home):not(.presentation-mode) .header-identity,
   body:not(.home):not(.presentation-mode) .header-primary{gap:4px}
-  body:not(.home):not(.presentation-mode) .tree-sidebar-toggle{min-width:28px;width:28px;height:28px;font-size:13px}
+  body:not(.home):not(.presentation-mode) .tree-sidebar-toggle,
+  body:not(.home):not(.presentation-mode) .tree-dashboard-btn{min-width:28px;width:28px;height:28px;font-size:13px}
   body:not(.home):not(.presentation-mode) .header-primary .search-wrap,
   body:not(.home):not(.presentation-mode) .header-primary .search-wrap.is-open{width:28px;height:28px}
   body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn,
@@ -906,7 +908,7 @@ body:not(.home):not(.presentation-mode) .tree-hidden-controls{display:inline-fle
   body:not(.home):not(.presentation-mode) .header-identity h1{font-size:13px}
   body:not(.home):not(.presentation-mode) .header-identity .stat{font-size:10.5px}
 }
-.tree-sidebar-toggle[hidden],body.home #treeSidebarToggle,body.presentation-mode #treeSidebarToggle{display:none!important}
+.tree-sidebar-toggle[hidden],.tree-dashboard-btn[hidden],body.home #treeSidebarToggle,body.home #treeDashboardBtn,body.presentation-mode #treeSidebarToggle,body.presentation-mode #treeDashboardBtn{display:none!important}
 .tree-left-sidebar{width:272px;flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 11px 12px;border-right:1px solid var(--line);background:var(--card);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;contain:layout style;z-index:12}
 .tree-left-sidebar[hidden],body.home #treeLeftSidebar,body.presentation-mode #treeLeftSidebar{display:none!important}
 @media(min-width:761px){
@@ -2812,6 +2814,7 @@ body.old-mode .header-primary button.header-home-btn,
 body.old-mode .header-primary button.header-export-btn,
 body.old-mode .header-primary button.header-reference-btn,
 body.old-mode .tree-sidebar-toggle,
+body.old-mode .tree-dashboard-btn,
 body.old-mode.home .header-tail button.home-tools-btn{
   border-radius:999px;
   background:var(--card);
@@ -3370,6 +3373,7 @@ body.mint-mode .header-primary button.header-home-btn,
 body.mint-mode .header-primary button.header-export-btn,
 body.mint-mode .header-primary button.header-reference-btn,
 body.mint-mode .tree-sidebar-toggle,
+body.mint-mode .tree-dashboard-btn,
 body.mint-mode.home .header-tail button.home-tools-btn{
   border-radius:999px;
   background:var(--card);
@@ -3944,6 +3948,7 @@ body.clean-mode .header-primary .search-wrap:not(.is-open),
 body.clean-mode .header-primary button.header-home-btn,
 body.clean-mode .header-primary button.header-export-btn,
 body.clean-mode .tree-sidebar-toggle,
+body.clean-mode .tree-dashboard-btn,
 body.clean-mode.home .header-tail button.home-tools-btn,
 body.clean-mode .hm-nav-btn,
 body.clean-mode .note-row-delete{
@@ -3957,6 +3962,7 @@ body.clean-mode .header-primary .search-wrap:not(.is-open):hover,
 body.clean-mode .header-primary button.header-home-btn:hover:not(:disabled),
 body.clean-mode .header-primary button.header-export-btn:hover:not(:disabled),
 body.clean-mode .tree-sidebar-toggle:hover,
+body.clean-mode .tree-dashboard-btn:hover,
 body.clean-mode.home .header-tail button.home-tools-btn:hover:not(:disabled),
 body.clean-mode .hm-nav-btn:hover:not(:disabled){
   background:#FFFFFF;
@@ -4449,8 +4455,11 @@ body:not(.home):not(.presentation-mode) .header-primary button.header-reference-
 .note-row-delete,
 body.home .header-tail button.home-tools-btn,
 body.old-mode .tree-sidebar-toggle,
+body.old-mode .tree-dashboard-btn,
 body.mint-mode .tree-sidebar-toggle,
-body.clean-mode .tree-sidebar-toggle{
+body.mint-mode .tree-dashboard-btn,
+body.clean-mode .tree-sidebar-toggle,
+body.clean-mode .tree-dashboard-btn{
   border-radius:999px;
   background-image:radial-gradient(circle at 50% 24%,var(--btn-c-gloss-hi) 0%,transparent 62%,var(--btn-c-gloss-lo) 100%);
   box-shadow:
@@ -4471,8 +4480,11 @@ body.clean-mode .tree-sidebar-toggle{
   }
 }
 body.old-mode .tree-sidebar-toggle,
+body.old-mode .tree-dashboard-btn,
 body.mint-mode .tree-sidebar-toggle,
-body.clean-mode .tree-sidebar-toggle{
+body.mint-mode .tree-dashboard-btn,
+body.clean-mode .tree-sidebar-toggle,
+body.clean-mode .tree-dashboard-btn{
   width:34px;
   min-width:34px;
   height:34px;
@@ -4494,8 +4506,11 @@ body button.note-row-delete:hover:not(:disabled),
 body.home .header-tail button.home-tools-btn:hover:not(:disabled),
 body.home .header-tail button.home-tools-btn[aria-expanded="true"],
 body.old-mode .tree-sidebar-toggle:hover,
+body.old-mode .tree-dashboard-btn:hover,
 body.mint-mode .tree-sidebar-toggle:hover,
-body.clean-mode .tree-sidebar-toggle:hover{
+body.mint-mode .tree-dashboard-btn:hover,
+body.clean-mode .tree-sidebar-toggle:hover,
+body.clean-mode .tree-dashboard-btn:hover{
   background-image:radial-gradient(circle at 50% 24%,var(--btn-c-gloss-hi) 0%,transparent 62%,var(--btn-c-gloss-lo) 100%);
   box-shadow:
     inset 0 1px 0 var(--btn-c-edge),
@@ -4589,8 +4604,11 @@ body:not(.home):not(.presentation-mode) .header-primary button.header-reference-
 body.home .header-tail button.home-tools-btn:active:not(:disabled),
 .note-row-delete:active:not(:disabled),
 body.old-mode .tree-sidebar-toggle:active:not(:disabled),
+body.old-mode .tree-dashboard-btn:active:not(:disabled),
 body.mint-mode .tree-sidebar-toggle:active:not(:disabled),
-body.clean-mode .tree-sidebar-toggle:active:not(:disabled){
+body.mint-mode .tree-dashboard-btn:active:not(:disabled),
+body.clean-mode .tree-sidebar-toggle:active:not(:disabled),
+body.clean-mode .tree-dashboard-btn:active:not(:disabled){
   transform:translateY(1px);
   box-shadow:
     inset 0 1px 2px rgba(0,0,0,.14),
@@ -4609,7 +4627,9 @@ body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn:
   body:not(.home):not(.presentation-mode) .header-primary button.header-reference-btn,
   body.home .header-tail button.home-tools-btn,
   body.old-mode .tree-sidebar-toggle,
-  body.mint-mode .tree-sidebar-toggle{
+  body.old-mode .tree-dashboard-btn,
+  body.mint-mode .tree-sidebar-toggle,
+  body.mint-mode .tree-dashboard-btn{
     box-shadow:
       inset 0 1px 0 var(--btn-c-edge),
       inset 0 0 0 1.8px var(--btn-c-bezel),
@@ -4657,12 +4677,14 @@ body:not(.home):not(.presentation-mode) .header-primary button.quick-create-btn:
 .nav-actions button,
 .tree-legend-head button,
 .notes-reminder button[data-a="noteReminderClear"],
-body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle{
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle,
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-dashboard-btn{
   background-image:linear-gradient(180deg,var(--btn-sq-grad-hi) 0%,transparent 56%,var(--btn-sq-grad-lo) 100%);
   box-shadow:inset 0 1px 0 var(--btn-sq-hi),inset 0 -1px 0 var(--btn-sq-lo),var(--btn-sq-shadow);
   transition:border-color .15s ease,background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s ease;
 }
-body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle{
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle,
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-dashboard-btn{
   width:34px;
   min-width:34px;
   height:34px;
@@ -4670,7 +4692,8 @@ body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle{
   border-radius:9px;
 }
 @media(max-width:639px){
-  body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle{
+  body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle,
+  body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-dashboard-btn{
     width:30px;
     min-width:30px;
     height:30px;
@@ -4678,7 +4701,8 @@ body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle{
   }
 }
 @media(max-width:400px){
-  body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle{
+  body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle,
+  body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-dashboard-btn{
     width:28px;
     min-width:28px;
     height:28px;
@@ -4758,6 +4782,7 @@ body .nav-actions button:hover:not(:disabled),
 body .tree-legend-head button:hover:not(:disabled),
 body .notes-reminder button[data-a="noteReminderClear"]:hover:not(:disabled),
 body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle:hover,
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-dashboard-btn:hover,
 body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle[aria-expanded="true"]{
   border-color:var(--moss);
   background-image:linear-gradient(180deg,var(--btn-sq-grad-hi) 0%,transparent 56%,var(--btn-sq-grad-lo) 100%);
@@ -4781,7 +4806,8 @@ body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle[aria-e
 .nav-actions button:active:not(:disabled),
 .tree-legend-head button:active:not(:disabled),
 .notes-reminder button[data-a="noteReminderClear"]:active:not(:disabled),
-body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle:active:not(:disabled){
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-sidebar-toggle:active:not(:disabled),
+body:not(.old-mode):not(.mint-mode):not(.clean-mode) .tree-dashboard-btn:active:not(:disabled){
   transform:translateY(1px);
   box-shadow:inset 0 1px 2px rgba(0,0,0,.14),inset 0 -1px 0 var(--btn-sq-hi);
 }
@@ -4793,6 +4819,7 @@ body.clean-mode .header-primary button.header-export-btn,
 body.clean-mode .hm-nav-btn,
 body.clean-mode .note-row-delete,
 body.clean-mode .tree-sidebar-toggle,
+body.clean-mode .tree-dashboard-btn,
 body.clean-mode.home .header-tail button.home-tools-btn{
   background:var(--card);
   background-image:none;
@@ -4805,6 +4832,7 @@ body.clean-mode:not(.home):not(.presentation-mode) .header-primary button.header
 body.clean-mode .header-primary button.header-export-btn:hover:not(:disabled),
 body.clean-mode .hm-nav-btn:hover:not(:disabled),
 body.clean-mode .tree-sidebar-toggle:hover,
+body.clean-mode .tree-dashboard-btn:hover,
 body.clean-mode .tree-sidebar-toggle[aria-expanded="true"],
 body.clean-mode.home .header-tail button.home-tools-btn:hover:not(:disabled){
   background:#FFFFFF;
@@ -5172,7 +5200,8 @@ body.public-readonly [data-a="autoClassifyBranches"],
 body.public-readonly [data-a="gc"],
 body.public-readonly [data-a="audit"],
 body.public-readonly #dailyFeatureBanner{display:none!important}
-body.public-readonly .pn-grip{display:none!important}
+body.public-readonly .pn-grip,
+body.public-readonly.public-is-static #treeDashboardBtn{display:none!important}
 
 /* Public Share Modal */
 .ps-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:9px;background:color-mix(in srgb,var(--line) 35%,var(--card));margin:10px 0 12px}
@@ -5258,6 +5287,7 @@ body.public-readonly .pn-grip{display:none!important}
 <header class="app-header">
 <div class="header-main">
   <div class="tree-hidden-controls">
+    <button type="button" id="treeDashboardBtn" class="tree-dashboard-btn" data-a="goDashboard" aria-label="Trở về trang tổng quan" title="Trở về trang tổng quan" hidden><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2 5.4 8l4.8 4.8"/></svg></button>
     <button type="button" id="treeSidebarToggle" class="tree-sidebar-toggle" data-a="toggleTreeSidebar" aria-expanded="false" aria-controls="treeLeftSidebar" aria-label="Mở thanh công cụ bên trái" title="Mở thanh công cụ bên trái" hidden>☰</button>
   </div>
   <div class="header-identity">
@@ -6080,6 +6110,7 @@ const UI_I18N_EN={
   'Đóng thanh công cụ bên trái':'Close left toolbar',
   'Các dòng truyền thừa':'Lineages',
   'Quay lại các dòng truyền thừa':'Back to lineages',
+  'Trở về trang tổng quan':'Back to dashboard',
   'Trang chủ':'Home',
   'Tìm kiếm':'Search',
   'Đóng tìm kiếm':'Close search',
@@ -6744,6 +6775,7 @@ const UI_I18N_ZH_HANT={
   'Đóng thanh công cụ bên trái':'闔左欄工具列',
   'Các dòng truyền thừa':'諸宗法脈',
   'Quay lại các dòng truyền thừa':'返諸宗法脈',
+  'Trở về trang tổng quan':'返回總覽頁',
   'Trang chủ':'首頁',
   'Tìm kiếm':'檢索',
   'Đóng tìm kiếm':'闔檢索欄',
@@ -7408,6 +7440,7 @@ const UI_I18N_ZH_HANS={
   'Đóng thanh công cụ bên trái':'收起左侧工具栏',
   'Các dòng truyền thừa':'法脉列表',
   'Quay lại các dòng truyền thừa':'返回法脉列表',
+  'Trở về trang tổng quan':'返回总览页',
   'Trang chủ':'首页',
   'Tìm kiếm':'搜索',
   'Đóng tìm kiếm':'关闭搜索',
@@ -8581,7 +8614,7 @@ let homeToolsOpen=false,homeToolsCloseTimer=null;
 function setHomeHeading(){const el=$('#ttl');if(el)el.innerHTML='<span class="home-ttl-sub">Công cụ biên tập</span><span class="home-ttl-main">TRUYỀN THỪA TÔNG MÔN</span>'}
 function setHomeToolsOpen(open,immediate=false){const active=document.body.classList.contains('home')&&!presentationMode,next=!!(open&&active);homeToolsOpen=next;if(homeToolsCloseTimer){clearTimeout(homeToolsCloseTimer);homeToolsCloseTimer=null}const btn=$('#homeToolsBtn'),pop=$('#homeToolsPopover');if(btn){btn.setAttribute('aria-expanded',String(next));const label=next?'Đóng tiện ích nhanh':'Mở tiện ích nhanh';btn.setAttribute('aria-label',label)}if(!pop)return;if(next){pop.hidden=false;if(immediate){pop.classList.add('is-open')}else{void pop.offsetWidth;requestAnimationFrame(()=>{if(homeToolsOpen)pop.classList.add('is-open')})}}else{pop.classList.remove('is-open');if(immediate){pop.hidden=true}else{homeToolsCloseTimer=setTimeout(()=>{if(!homeToolsOpen)pop.hidden=true;homeToolsCloseTimer=null},200)}}}
 function toggleHomeTools(){setHomeToolsOpen(!homeToolsOpen)}
-function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),sidebarToggle=$('#treeSidebarToggle'),bottomDock=$('#treeBottomDock'),headerMain=$('.header-main'),sidebarBody=$('#treeSidebarBody'),headerTail=$('.header-tail'),homeToolsPop=$('#homeToolsPopover'),quickBar=$('#sidebarQuickBar')||$('.sidebar-quick-bar'),guideBtn=$('#guideQuickBtn'),notifBtn=$('#notifQuickBtn'),themeBtn=$('#appThemeToggle'),lockBtn=$('#viewOnlyStatus');if(sidebarToggle)sidebarToggle.hidden=!active;if(bottomDock)bottomDock.hidden=!active;if(quickBar){const anchor=notifBtn&&notifBtn.parentElement===quickBar?notifBtn:null;if(themeBtn&&(themeBtn.parentElement!==quickBar||themeBtn.previousElementSibling!==guideBtn))quickBar.insertBefore(themeBtn,anchor);if(lockBtn&&(lockBtn.parentElement!==quickBar||lockBtn.previousElementSibling!==themeBtn))quickBar.insertBefore(lockBtn,anchor)}if(active){setHomeToolsOpen(false,true);if(sidebarBody&&quickBar&&quickBar.parentElement!==sidebarBody)sidebarBody.insertBefore(quickBar,sidebarBody.firstChild);if(headerTail)headerTail.hidden=true;const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode'),thresh=$('#siblingGroupThreshold');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;if(thresh)thresh.value=String(siblingGroupThreshold);if(typeof syncGroupHoanTucToggle==='function')syncGroupHoanTucToggle();if(typeof syncSidebarContextUI==='function')syncSidebarContextUI();if(typeof syncRecentEditsUI==='function')syncRecentEditsUI()}else{closeAllToolMenus();setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setSearchOpen(false);setHomeToolsOpen(false,true);closeAllHoverPeeks(true);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI(false);if(lockBtn)lockBtn.hidden=true;if(headerTail){headerTail.hidden=false;const quickHost=homeToolsPop||headerTail;if(quickBar&&quickBar.parentElement!==quickHost)quickHost.appendChild(quickBar);if(headerMain&&headerTail.parentElement!==headerMain)headerMain.appendChild(headerTail)}}if(!active)treeSidebarOpen=false;setTreeSidebarOpen(active&&treeSidebarOpen,false);if(active&&advBottomBarOpen&&typeof syncAdvancedFilterControls==='function')syncAdvancedFilterControls(true);syncTreeBottomBarState()}
+function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),dashboardBtn=$('#treeDashboardBtn'),sidebarToggle=$('#treeSidebarToggle'),bottomDock=$('#treeBottomDock'),headerMain=$('.header-main'),sidebarBody=$('#treeSidebarBody'),headerTail=$('.header-tail'),homeToolsPop=$('#homeToolsPopover'),quickBar=$('#sidebarQuickBar')||$('.sidebar-quick-bar'),guideBtn=$('#guideQuickBtn'),notifBtn=$('#notifQuickBtn'),themeBtn=$('#appThemeToggle'),lockBtn=$('#viewOnlyStatus');if(dashboardBtn)dashboardBtn.hidden=!active;if(sidebarToggle)sidebarToggle.hidden=!active;if(bottomDock)bottomDock.hidden=!active;if(quickBar){const anchor=notifBtn&&notifBtn.parentElement===quickBar?notifBtn:null;if(themeBtn&&(themeBtn.parentElement!==quickBar||themeBtn.previousElementSibling!==guideBtn))quickBar.insertBefore(themeBtn,anchor);if(lockBtn&&(lockBtn.parentElement!==quickBar||lockBtn.previousElementSibling!==themeBtn))quickBar.insertBefore(lockBtn,anchor)}if(active){setHomeToolsOpen(false,true);if(sidebarBody&&quickBar&&quickBar.parentElement!==sidebarBody)sidebarBody.insertBefore(quickBar,sidebarBody.firstChild);if(headerTail)headerTail.hidden=true;const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode'),thresh=$('#siblingGroupThreshold');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;if(thresh)thresh.value=String(siblingGroupThreshold);if(typeof syncGroupHoanTucToggle==='function')syncGroupHoanTucToggle();if(typeof syncSidebarContextUI==='function')syncSidebarContextUI();if(typeof syncRecentEditsUI==='function')syncRecentEditsUI()}else{closeAllToolMenus();setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setSearchOpen(false);setHomeToolsOpen(false,true);closeAllHoverPeeks(true);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI(false);if(lockBtn)lockBtn.hidden=true;if(headerTail){headerTail.hidden=false;const quickHost=homeToolsPop||headerTail;if(quickBar&&quickBar.parentElement!==quickHost)quickHost.appendChild(quickBar);if(headerMain&&headerTail.parentElement!==headerMain)headerMain.appendChild(headerTail)}}if(!active)treeSidebarOpen=false;setTreeSidebarOpen(active&&treeSidebarOpen,false);if(active&&advBottomBarOpen&&typeof syncAdvancedFilterControls==='function')syncAdvancedFilterControls(true);syncTreeBottomBarState()}
 function isTreeChromeActive(){return !!cur&&!document.body.classList.contains('home')&&!presentationMode}
 function canDesktopHoverPeek(){return typeof window!=='undefined'&&(typeof window.matchMedia!=='function'||!window.matchMedia('(pointer: coarse)').matches||window.matchMedia('(hover: hover)').matches)}
 function hasBlockingModalForPeek(){return !!document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#relm.open,#referencem.open,#hanvietm.open,#jm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#lockm.open,#lockChoiceModal.open,#encryptJsonModal.open,#decryptJsonModal.open,#authm.open,#schemaDocm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open')}
@@ -8733,7 +8766,7 @@ function evaluateHoverPeekAtPoint(clientX,clientY,target,buttons=0){
   const toggleRect=toggle&&!toggle.hidden?toggle.getBoundingClientRect():null;
   const mainRect=mainEl?mainEl.getBoundingClientRect():null;
   const inSidebar=!!(treeSidebarPeek&&isPointInRect(clientX,clientY,sbRect,4,8,4,4));
-  const inToggle=isPointInRect(clientX,clientY,toggleRect,4,4,6,8);
+  const inToggle=!target?.closest?.('#treeDashboardBtn')&&isPointInRect(clientX,clientY,toggleRect,4,4,6,8);
   const blockedTarget=target?.closest?.('#legendRestore,#treeLegend,#treeBottomDock,#pn');
   const legendRestore=$('#legendRestore');
   const legRect=legendRestore&&!legendRestore.hidden?legendRestore.getBoundingClientRect():null;
@@ -23886,7 +23919,7 @@ document.addEventListener('click',e=>{
   const guideJump=e.target.closest&&e.target.closest('[data-guide-go]');if(guideJump){e.preventDefault();executeGuideJump(guideJump.dataset.guideGo);return}
   const info=$('#pn');
   if(!sel||ed||!info.classList.contains('open')||info.contains(e.target)||(typeof e.composedPath==='function'&&e.composedPath().includes(info)))return;
-  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#authm,#schemaDocm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#publicSharem,#pwaIosModal,#pwaOfflineIndicator,#publicViewBar,#azTourLayer,#dailyFeatureBanner,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
+  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeLeftSidebar,#treeDashboardBtn,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#authm,#schemaDocm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#publicSharem,#pwaIosModal,#pwaOfflineIndicator,#publicViewBar,#azTourLayer,#dailyFeatureBanner,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
   if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#jm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#hanvietm.open,#lockm.open,#lockChoiceModal.open,#encryptJsonModal.open,#decryptJsonModal.open,#authm.open,#schemaDocm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open,#publicSharem.open,#pwaIosModal.open,#nodeCtxMenu:not([hidden])'))return;
   sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));panel();updatePathButton();applyRelationHighlight();updateNavMap();if(visualizationMode==='graph3d')syncGraph3DHighlight();
 });
@@ -24969,7 +25002,8 @@ if(Date.now()<carouselSuppressClickUntil&&e.target.closest&&e.target.closest('#h
 if(Date.now()<dirCarouselSuppressClickUntil&&e.target.closest&&e.target.closest('.directory-carousel'))return;
 const b=e.target.closest&&e.target.closest('[data-a]');
 if(b){const a=b.dataset.a;
-if(a==='toggleTreeSidebar')toggleTreeSidebar();
+if(a==='goDashboard')goHome();
+else if(a==='toggleTreeSidebar')toggleTreeSidebar();
 else if(a==='sbTab')setSidebarGroupTab(b.dataset.sbGroup,b.dataset.sbTab,{toggle:true});
 else if(a==='sbClearFilter')clearSidebarToolFilter(true);
 else if(a==='toggleRecentEdits')toggleRecentEdits();
