@@ -351,10 +351,25 @@ button.generation-rail-label{cursor:pointer;text-decoration:underline;text-decor
 button.generation-rail-label:hover{background:var(--soft);color:var(--ink)}
 .sibling-group{cursor:pointer}.sibling-group rect{fill:color-mix(in srgb,var(--gold) 12%,var(--card));stroke:var(--gold);stroke-width:1.7;stroke-dasharray:6 3}.sibling-group[data-c] rect{fill:color-mix(in srgb,var(--nc) 12%,var(--card));stroke:var(--nc)}.sibling-group.is-hoan-tuc rect,.sibling-group.is-hoan-tuc[data-c] rect{fill:color-mix(in srgb,#a5683d 12%,var(--card));stroke:#a5683d;stroke-dasharray:4 3}.sibling-group.hit rect{fill:color-mix(in srgb,var(--gold) 18%,var(--card));stroke:var(--gold);stroke-dasharray:none}.sibling-group text{fill:var(--ink);text-anchor:middle;pointer-events:none}.sibling-group .group-count{font:700 14px "Be Vietnam Pro",system-ui,sans-serif}.sibling-group .group-hint{fill:var(--mute);font:10px "Be Vietnam Pro",system-ui,sans-serif}.sibling-group:hover rect{fill:color-mix(in srgb,var(--gold) 22%,var(--card));stroke-width:2.4}.sibling-group[data-c]:hover rect{fill:color-mix(in srgb,var(--nc) 22%,var(--card))}.sibling-group.is-hoan-tuc:hover rect,.sibling-group.is-hoan-tuc[data-c]:hover rect{fill:color-mix(in srgb,#a5683d 22%,var(--card));stroke:#a5683d}.sibling-group.hsibling-group rect.hsibling-hit,.sibling-group.hsibling-group[data-c] rect.hsibling-hit,.sibling-group.hsibling-group.hit rect.hsibling-hit,.sibling-group.hsibling-group:hover rect.hsibling-hit,.sibling-group.hsibling-group[data-c]:hover rect.hsibling-hit,.sibling-group.hsibling-group.is-hoan-tuc rect.hsibling-hit,.sibling-group.hsibling-group.is-hoan-tuc:hover rect.hsibling-hit{fill:transparent;stroke:none;stroke-dasharray:none;filter:none}.sibling-group.hsibling-group:hover rect.hsibling-hit{fill:color-mix(in srgb,var(--nc,var(--gold)) 7%,transparent)}.sibling-group.hsibling-group.is-hoan-tuc:hover rect.hsibling-hit{fill:color-mix(in srgb,#a5683d 9%,transparent)}.sibling-group.hsibling-group .hsibling-ring{fill:var(--card);stroke:var(--nc,var(--gold));stroke-width:1.6;stroke-dasharray:4 3}.sibling-group.hsibling-group.is-hoan-tuc .hsibling-ring,.sibling-group.ssibling-group.is-hoan-tuc .hsibling-ring{stroke:#a5683d;stroke-dasharray:4 3}.sibling-group.hsibling-group.is-hoan-tuc .hsibling-num,.sibling-group.ssibling-group.is-hoan-tuc .hsibling-num{fill:#8c4f27}.sibling-group.hsibling-group.hit .hsibling-ring{stroke:var(--gold);stroke-width:2.2;stroke-dasharray:none}.sibling-group.hsibling-group text{text-anchor:start}.sibling-group.hsibling-group .group-count{font-size:12.5px}.sibling-group.hsibling-group .hsibling-num{text-anchor:middle;font:700 13px "Be Vietnam Pro",system-ui,sans-serif;fill:var(--nc,var(--gold))}
 .group-threshold-control{display:block;padding:6px 9px;color:var(--mute);font-size:11px}.group-threshold-control select{margin-top:4px}.sibling-group-sort{margin:10px 0}.sibling-group-sort label{margin:0 0 4px}.sibling-group-list{display:grid;gap:6px;max-height:55vh;overflow:auto;margin:12px 0;padding:0;list-style:none}.sibling-group-list button{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;padding:9px 11px}.sibling-group-divider{list-style:none;margin-top:8px;padding:9px 4px 3px;border-top:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:600}.sibling-group-list button span:last-child{color:var(--mute);white-space:nowrap}.sibling-group-current{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}.sibling-group-current button{padding:5px 8px}
-#md,#cm,#lm,#em,#im,#gm,#infom,#jm,#sgm,#notesm,#lockm,#yishiPlacementModal,#backupm,#gdrivem,#gdriveConfirmModal,#templem,#hometownm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#md,#cm,#lm,#em,#im,#gm,#infom,#jm,#sgm,#notesm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#yishiPlacementModal,#backupm,#gdrivem,#gdriveConfirmModal,#templem,#hometownm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 #gdrivem{z-index:55}
+#lockChoiceModal,#encryptJsonModal{z-index:62}
 #gdriveConfirmModal{z-index:68}
-#md.open,#cm.open,#lm.open,#em.open,#im.open,#gm.open,#infom.open,#jm.open,#sgm.open,#notesm.open,#lockm.open,#yishiPlacementModal.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#templem.open,#hometownm.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open{display:flex}#cm>div{background:var(--card);border-radius:10px;padding:16px;width:min(520px,100%);max-height:85vh;overflow:auto}#lm>div,#lockm>div{background:var(--card);border-radius:10px;padding:16px;width:min(420px,100%);max-height:85vh;overflow:auto}#changelogm>div{background:var(--card);border-radius:10px;padding:18px;width:min(540px,100%);max-height:85vh;overflow:auto}#aboutm>div{background:var(--card);border-radius:12px;padding:20px 22px;width:min(580px,100%);max-height:min(88dvh,760px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-shadow:0 20px 56px #0005}#templem>div,#hometownm>div{background:var(--card);border-radius:10px;padding:18px;width:min(620px,100%);max-height:88vh;overflow:auto}#gdrivem>div{background:var(--card);border-radius:10px;padding:18px;width:min(740px,100%);max-height:90vh;overflow:auto}#gdriveConfirmModal>div{background:var(--card);border-radius:12px;padding:18px;width:min(480px,100%);max-height:86vh;overflow:auto}.crow{display:flex;align-items:center;gap:10px;margin:6px 0}.crow input[type=color]{width:44px;height:30px;padding:2px;flex:none}#md>div{background:var(--card);border-radius:12px;padding:18px 20px;width:min(610px,100%);max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#decryptJsonModal{z-index:70}
+#md.open,#cm.open,#lm.open,#em.open,#im.open,#gm.open,#infom.open,#jm.open,#sgm.open,#notesm.open,#lockm.open,#lockChoiceModal.open,#encryptJsonModal.open,#decryptJsonModal.open,#yishiPlacementModal.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#templem.open,#hometownm.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open{display:flex}#cm>div{background:var(--card);border-radius:10px;padding:16px;width:min(520px,100%);max-height:85vh;overflow:auto}#lm>div,#lockm>div,#lockChoiceModal>div,#encryptJsonModal>div,#decryptJsonModal>div{background:var(--card);border-radius:10px;padding:16px;width:min(440px,100%);max-height:85vh;overflow:auto}#changelogm>div{background:var(--card);border-radius:10px;padding:18px;width:min(540px,100%);max-height:85vh;overflow:auto}#aboutm>div{background:var(--card);border-radius:12px;padding:20px 22px;width:min(580px,100%);max-height:min(88dvh,760px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-shadow:0 20px 56px #0005}#templem>div,#hometownm>div{background:var(--card);border-radius:10px;padding:18px;width:min(620px,100%);max-height:88vh;overflow:auto}#gdrivem>div{background:var(--card);border-radius:10px;padding:18px;width:min(740px,100%);max-height:90vh;overflow:auto}#gdriveConfirmModal>div{background:var(--card);border-radius:12px;padding:18px;width:min(480px,100%);max-height:86vh;overflow:auto}.crow{display:flex;align-items:center;gap:10px;margin:6px 0}.crow input[type=color]{width:44px;height:30px;padding:2px;flex:none}#md>div{background:var(--card);border-radius:12px;padding:18px 20px;width:min(610px,100%);max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.lock-choice-list{display:grid;gap:9px;margin:12px 0 4px}
+.lock-choice-group{display:grid;gap:6px}
+.lock-choice-btn{width:100%;display:flex;align-items:flex-start;gap:11px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--bg) 42%,var(--card));color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.lock-choice-btn:hover{border-color:var(--moss);background:var(--soft)}
+.lock-choice-btn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.lock-choice-ico{flex:none;width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--moss) 11%,var(--card));border:1px solid color-mix(in srgb,var(--moss) 28%,var(--line));color:var(--moss)}
+.lock-choice-btn.is-data .lock-choice-ico{background:color-mix(in srgb,var(--gold) 12%,var(--card));border-color:color-mix(in srgb,var(--gold) 34%,var(--line));color:var(--gold)}
+.lock-choice-copy{flex:1;min-width:0;display:grid;gap:2px}
+.lock-choice-title{font-size:14px;font-weight:700;color:var(--ink);line-height:1.3}
+.lock-choice-sub{font-size:12px;color:var(--mute);line-height:1.4}
+.lock-choice-subbtn{justify-self:start;padding:4px 10px;font-size:12px}
+.lock-inline-err{margin-top:8px;padding:7px 10px;border:1px solid color-mix(in srgb,#b3392b 45%,var(--line));border-left:3px solid #b3392b;border-radius:7px;background:color-mix(in srgb,#b3392b 8%,var(--card));color:#b3392b;font-size:12px;line-height:1.4}
+.lock-inline-err[hidden]{display:none!important}
 .color-modal-actions{position:sticky;top:-16px;z-index:2;background:var(--card);padding:8px 38px 8px 0;margin:0 0 8px;border-bottom:1px solid var(--line)}
 #cm .color-modal-tabs{display:inline-flex;gap:4px;padding:3px;margin:8px 0 4px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--soft) 65%,var(--bg))}
 #cm .color-modal-tabs button{padding:4px 11px;font-size:12px;font-weight:600;border:0;border-radius:6px;background:transparent;color:var(--mute)}
@@ -1635,7 +1650,7 @@ header.app-header #guideQuickBtn.is-banner-spotlight,header.app-header #homeTool
 @media (max-width:760px){aside.open{position:fixed;left:0;right:0;bottom:0;height:min(82dvh,calc(100dvh - 50px));width:auto;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -10px 34px #0004;z-index:28;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}aside#pn.open{padding:0}aside#pn .pn-sheet-grabber{display:block;width:38px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--line) 85%,var(--mute));margin:7px auto 1px}aside#pn .pn-topbar{top:0}aside#pn .pn-tabs{top:46px}aside#pn .pn-edit-tabs{top:48px}#q{width:130px}.info-title{font-size:29px;margin-top:26px}}
 @media print{
   @page{margin:10mm}
-  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomDock,#treeBottomBar,#advBottomBar,#homeBottomBar,aside,#hm,.home-about-btn,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#hometownm,#integritym,#personCardModal,#toast,#dailyFeatureBanner,#azTourLayer,#sm,.tg,#changelogm,#aboutm,#nodeCtxBackdrop,#nodeCtxMenu,#nodeLpRing{display:none!important}
+  header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomDock,#treeBottomBar,#advBottomBar,#homeBottomBar,aside,#hm,.home-about-btn,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#sgm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#hometownm,#integritym,#personCardModal,#toast,#dailyFeatureBanner,#azTourLayer,#sm,.tg,#changelogm,#aboutm,#nodeCtxBackdrop,#nodeCtxMenu,#nodeLpRing{display:none!important}
   html,body{height:auto!important;overflow:visible!important}
   body{background:#fff!important}
   #cv{overflow:visible!important}
@@ -2948,6 +2963,9 @@ body.old-mode #gdriveConfirmModal>div,
 body.old-mode #templem>div,
 body.old-mode #hometownm>div,
 body.old-mode #lockm>div,
+body.old-mode #lockChoiceModal>div,
+body.old-mode #encryptJsonModal>div,
+body.old-mode #decryptJsonModal>div,
 body.old-mode #changelogm>div,
 body.old-mode #aboutm>div,
 body.old-mode #guidem>div,
@@ -3496,6 +3514,9 @@ body.mint-mode #gdriveConfirmModal>div,
 body.mint-mode #templem>div,
 body.mint-mode #hometownm>div,
 body.mint-mode #lockm>div,
+body.mint-mode #lockChoiceModal>div,
+body.mint-mode #encryptJsonModal>div,
+body.mint-mode #decryptJsonModal>div,
 body.mint-mode #changelogm>div,
 body.mint-mode #aboutm>div,
 body.mint-mode #guidem>div,
@@ -4105,6 +4126,9 @@ body.clean-mode #gdriveConfirmModal>div,
 body.clean-mode #templem>div,
 body.clean-mode #hometownm>div,
 body.clean-mode #lockm>div,
+body.clean-mode #lockChoiceModal>div,
+body.clean-mode #encryptJsonModal>div,
+body.clean-mode #decryptJsonModal>div,
 body.clean-mode #changelogm>div,
 body.clean-mode #aboutm>div,
 body.clean-mode #guidem>div,
@@ -4240,7 +4264,7 @@ body.clean-mode .graph3d-stage.is-theme-bg .graph3d-dock{border-color:var(--line
 /* === TỐI ƯU TOÀN DIỆN TRÊN TỪNG THIẾT BỊ === */
 .stat,.card-created-at,.timeline-year,.viz-timeline-scale,.abbot-tenure-badge,.presentation-counter,.zoom-ind,.generation-range-stats{font-variant-numeric:tabular-nums}
 aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-panel,.sidebar-recent-body,.integrity-list,
-#md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#advBottomBar .adv-bottom-inner,#advBottomBar .adv-bar-scroll,#rm>div,#rm>.reminder-dialog,#tm>div,#audm>div,#relm>div,#referencem>div,#hanvietm>div,#jm>div,#backupm>div,#gdrivem>div,#gdriveConfirmModal>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{
+#md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#advBottomBar .adv-bottom-inner,#advBottomBar .adv-bar-scroll,#rm>div,#rm>.reminder-dialog,#tm>div,#audm>div,#relm>div,#referencem>div,#hanvietm>div,#jm>div,#backupm>div,#gdrivem>div,#gdriveConfirmModal>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#lockChoiceModal>div,#encryptJsonModal>div,#decryptJsonModal>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{
   -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
 }
@@ -4276,7 +4300,7 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
   #rm input,#rm select,#tm input,#tm select,
   #audm input,#audm select,#relm input,#relm select,#referencem input,#referencem select,#hanvietm input,#hanvietm select,#im input,
   #templem input,#templem select,#templem textarea,#hometownm input,#hometownm textarea,
-  #lockm input,#em select,#backupm select,#gdrivem select,#sgm select,#guidem input,#settingm select,#integritym select,
+  #lockm input,#encryptJsonModal input,#encryptJsonModal select,#decryptJsonModal input,#em select,#backupm select,#gdrivem select,#sgm select,#guidem input,#settingm select,#integritym select,
   #infom input,#infom select,#infom textarea,#notesm input,#memberImportModal input,#memberImportModal select,#memberImportModal textarea{font-size:16px}
   .member-form-head{top:0;padding:10px 14px 9px;margin:0}
   .modal-close-x{width:32px;height:32px}
@@ -4294,8 +4318,8 @@ aside,.notes-list.is-scrollable,.recovery-list,.viz-table-wrap,.visualization-pa
   .info-doc{padding:16px 14px calc(44px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:600px){
-  #md,#cm,#lm,#em,#im,#gm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#templem,#hometownm,#changelogm,#guidem,#notifm,#settingm,#integritym,#personCardModal{padding:10px 10px max(12px,env(safe-area-inset-bottom,12px))}
-  #md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#rm>div,#rm>.reminder-dialog,#tm>div,#audm>div,#relm>div,#referencem>div,#hanvietm>div,#jm>div,#backupm>div,#gdrivem>div,#gdriveConfirmModal>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{padding:14px;max-height:90dvh}
+  #md,#cm,#lm,#em,#im,#gm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#sgm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#gdriveConfirmModal,#templem,#hometownm,#changelogm,#guidem,#notifm,#settingm,#integritym,#personCardModal{padding:10px 10px max(12px,env(safe-area-inset-bottom,12px))}
+  #md>div,#cm>div,#lm>div,#em>div,#im>div,#gm>div,#rm>div,#rm>.reminder-dialog,#tm>div,#audm>div,#relm>div,#referencem>div,#hanvietm>div,#jm>div,#backupm>div,#gdrivem>div,#gdriveConfirmModal>div,#templem>div,#hometownm>div,#changelogm>div,#guidem>div,#notifm>div,#settingm>div,#integritym>div,#sgm>div,#lockm>div,#lockChoiceModal>div,#encryptJsonModal>div,#decryptJsonModal>div,#yishiPlacementModal>div,#memberImportModal>div,#memberImportConfirmModal>div{padding:14px;max-height:90dvh}
   .advgrid,.temple-geo-row,.diff-files,.temple-stay-entry,.temple-stay-role-row,.hometown-admin-picker{grid-template-columns:minmax(0,1fr)}
   .anniv-tabs{display:flex;width:100%}
   #rm .anniv-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -5087,7 +5111,7 @@ body.clean-mode button.node-ctx-tile:hover:not(:disabled),body.clean-mode button
             <span class="quick-bar-lbl">Giao diện</span>
             <span id="appThemeLabel">Mặc định</span>
           </button>
-          <button type="button" id="viewOnlyStatus" class="view-only-status" data-a="setLinePassword" hidden></button>
+          <button type="button" id="viewOnlyStatus" class="view-only-status" data-a="openPasswordMenu" hidden></button>
           <button type="button" id="notifQuickBtn" class="sidebar-icon-btn" data-a="openNotifs" title="Thông báo lưu trữ &amp; sao lưu" aria-label="Thông báo lưu trữ và sao lưu">
             <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.3 6.6a3.7 3.7 0 0 1 7.4 0c0 3 1.2 4.3 1.7 4.9H2.6c.5-.6 1.7-1.9 1.7-4.9Z"/><path d="M6.6 13.2a1.5 1.5 0 0 0 2.8 0"/></svg>
             <span class="quick-bar-lbl">Thông báo</span>
@@ -5415,6 +5439,9 @@ body.clean-mode button.node-ctx-tile:hover:not(:disabled),body.clean-mode button
 <div id="gdrivem" role="dialog" aria-modal="true" aria-labelledby="gdriveModalTitle"><div><button type="button" class="modal-close-x" data-a="closeGDriveBackup" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="gdriveModalTitle" class="serif" style="font-size:18px"><svg class="tt-drive-icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><use href="#tt-ico-drive"/></svg><span>Sao lưu lên Google Drive</span></b><p class="note">Gửi tệp JSON dự phòng toàn bộ các dòng truyền thừa vào thư mục riêng <b>Truyền thừa tông môn - Sao lưu</b> trên Google Drive cá nhân của bạn. Ứng dụng chỉ tạo và quản lý các tệp sao lưu do chính ứng dụng tạo ra.</p><p id="gdrivePrivacyNote" class="gdrive-privacy-note">Kết nối Drive được lưu an toàn bằng cookie mã hóa trên trình duyệt này; dữ liệu sao lưu được trình duyệt tải thẳng lên Google Drive, không đi qua máy chủ của ứng dụng.</p><div id="gdriveAuthBox" class="gdrive-account-card" aria-live="polite"></div><div id="gdriveAutoBox" class="gdrive-auto-card"></div><div class="btns" id="gdrivePrimaryActions"></div><div id="gdriveStatus" class="gdrive-status-banner" aria-live="polite"></div><div id="gdriveListSection"><div class="gdrive-list-head"><b style="font-size:14px">Các bản sao lưu trên Google Drive</b><button type="button" id="gdriveRefreshBtn" data-a="gdriveRefresh">Làm mới danh sách</button></div><ul id="gdriveFileList" class="recovery-list"></ul></div></div></div>
 <div id="gdriveConfirmModal" role="dialog" aria-modal="true" aria-labelledby="gdriveConfirmTitle"><div><button type="button" class="modal-close-x" data-a="gdriveCancelConfirm" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="gdriveConfirmTitle" class="serif" style="font-size:17px">Xác nhận thao tác Google Drive</b><div id="gdriveConfirmBody" class="gdrive-confirm-warn"></div><div class="btns"><button type="button" id="gdriveConfirmProceedBtn" class="pri" data-a="gdriveProceedConfirm">Xác nhận</button><button type="button" data-a="gdriveCancelConfirm">Hủy</button></div></div></div>
 <div id="lockm" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div><button type="button" class="modal-close-x" data-a="lineLockCancel" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lockTitle">Mật khẩu dòng truyền thừa</b><p id="lockDescription" class="note"></p><div id="lockCurrentWrap"><label for="lockCurrentPassword">Mật khẩu hiện tại</label><input id="lockCurrentPassword" type="password" autocomplete="current-password"></div><div id="lockNewWrap"><label for="lockNewPassword">Mật khẩu mới</label><input id="lockNewPassword" type="password" autocomplete="new-password"></div><div id="lockConfirmWrap"><label for="lockConfirmPassword">Nhập lại mật khẩu mới</label><input id="lockConfirmPassword" type="password" autocomplete="new-password"></div><p class="note">Mật khẩu khóa thao tác trong ứng dụng này; dữ liệu vẫn được lưu trên thiết bị dưới dạng JSON.</p><div class="btns"><button class="pri" data-a="lineLockSubmit">Xác nhận</button><button class="dng" data-a="lineLockRemove" hidden>Gỡ mật khẩu</button><button data-a="lineLockCancel">Hủy</button></div></div></div>
+<div id="lockChoiceModal" role="dialog" aria-modal="true" aria-labelledby="lockChoiceTitle"><div><button type="button" class="modal-close-x" data-a="closePasswordMenu" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lockChoiceTitle">Mật khẩu &amp; bảo mật</b><p id="lockChoiceDescription" class="note"></p><div class="lock-choice-list"><div class="lock-choice-group"><button type="button" id="lockChoiceAppBtn" class="lock-choice-btn" data-a="chooseAppLock"><span class="lock-choice-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="7.2" width="9.6" height="6.4" rx="1.6"/><path d="M5.4 7.2V5.3a2.6 2.6 0 0 1 5.2 0v1.9"/><circle cx="8" cy="10.4" r=".75" fill="currentColor" stroke="none"/></svg></span><span class="lock-choice-copy"><span class="lock-choice-title">Khoá trên app</span><span id="lockChoiceAppDesc" class="lock-choice-sub">Đặt mật khẩu khóa thao tác chỉnh sửa trong ứng dụng</span></span></button><button type="button" id="lockChoiceManageBtn" class="lock-choice-subbtn" data-a="chooseAppLockManage" hidden>Đổi hoặc gỡ mật khẩu trên app…</button></div><button type="button" id="lockChoiceDataBtn" class="lock-choice-btn is-data" data-a="chooseDataLock"><span class="lock-choice-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.9 3 4v3.8c0 3.1 2.1 5.6 5 6.3 2.9-.7 5-3.2 5-6.3V4L8 1.9Z"/><rect x="6" y="7.4" width="4" height="3.2" rx=".8"/><path d="M6.8 7.4V6.3a1.2 1.2 0 0 1 2.4 0v1.1"/></svg></span><span class="lock-choice-copy"><span class="lock-choice-title">Khóa dữ liệu</span><span class="lock-choice-sub">Mã hóa file JSON bằng mật khẩu trước khi tải về thiết bị</span></span></button></div><div class="btns"><button type="button" data-a="closePasswordMenu">Đóng</button></div></div></div>
+<div id="encryptJsonModal" role="dialog" aria-modal="true" aria-labelledby="encryptJsonTitle"><div><button type="button" class="modal-close-x" data-a="closeEncryptJson" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="encryptJsonTitle">Khóa dữ liệu (Mã hóa file JSON)</b><p class="note">Xuất tệp <code>.json</code> được mã hóa bằng mật khẩu (AES-256-GCM). Khi nạp lại vào ứng dụng, cần nhập đúng mật khẩu để giải mã.</p><div id="encryptJsonScopeWrap"><label for="encryptJsonScope">Phạm vi dữ liệu mã hóa</label><select id="encryptJsonScope"></select></div><label for="encryptJsonPassword">Mật khẩu mã hóa</label><input id="encryptJsonPassword" type="password" autocomplete="new-password" placeholder="Ít nhất 6 ký tự"><label for="encryptJsonConfirm">Nhập lại mật khẩu</label><input id="encryptJsonConfirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu"><div id="encryptJsonError" class="lock-inline-err" hidden aria-live="polite"></div><p class="note">Ứng dụng không lưu mật khẩu này. Nếu quên mật khẩu, không thể giải mã tệp JSON đã khóa.</p><div class="btns"><button type="button" class="pri" id="encryptJsonSubmitBtn" data-a="submitEncryptJson">Mã hóa &amp; Tải file .json</button><button type="button" data-a="closeEncryptJson">Hủy</button></div></div></div>
+<div id="decryptJsonModal" role="dialog" aria-modal="true" aria-labelledby="decryptJsonTitle"><div><button type="button" class="modal-close-x" data-a="cancelDecryptJson" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="decryptJsonTitle">Giải mã file JSON</b><p id="decryptJsonDescription" class="note">Tệp JSON này đang được khóa dữ liệu. Nhập mật khẩu để giải mã và tiếp tục.</p><label for="decryptJsonPassword">Mật khẩu giải mã</label><input id="decryptJsonPassword" type="password" autocomplete="current-password"><div id="decryptJsonError" class="lock-inline-err" hidden aria-live="polite"></div><div class="btns"><button type="button" class="pri" id="decryptJsonSubmitBtn" data-a="submitDecryptJson">Giải mã &amp; Mở</button><button type="button" data-a="cancelDecryptJson">Hủy</button></div></div></div>
 <div id="changelogm" role="dialog" aria-modal="true" aria-labelledby="changelogTitle"><div><button type="button" class="modal-close-x" data-a="closeChangelog" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="changelogTitle" class="serif" style="font-size:18px">Lịch sử thay đổi</b><p class="note">Phiên bản hiện tại: <strong id="changelogCurrentVersion"></strong> <span id="changelogUpdatedAt"></span></p><div id="changelogList" class="changelog-list"></div></div></div>
 <div id="aboutm" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><div><button type="button" class="modal-close-x" data-a="closeAboutMe" aria-label="Đóng" title="Đóng (Esc)">×</button><div class="about-hero"><div class="about-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.2v7.6M12 14.2v7.6M2.2 12h7.6M14.2 12h7.6M5.1 5.1l5.3 5.3M13.6 13.6l5.3 5.3M18.9 5.1l-5.3 5.3M10.4 13.6l-5.3 5.3"/></svg></div><div class="about-hero-copy"><div class="about-kicker">Giới thiệu ứng dụng</div><h2 id="aboutTitle" class="serif about-app-name">Truyền thừa tông môn</h2></div></div><div class="about-meta-row"><span class="about-tag-pill">Hoạt động ngoại tuyến · Dữ liệu lưu trên thiết bị</span></div><p class="about-lead">Công cụ hỗ trợ nghiên cứu, biên tập và lưu giữ dòng chảy truyền thừa tông môn – pháp phái một cách khoa học, trực quan và lâu dài.</p><div class="about-section-label">Chức năng chính</div><div class="about-features"><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4" r="2.2"/><circle cx="5" cy="15.5" r="2"/><circle cx="15" cy="15.5" r="2"/><path d="M10 6.2v3.3M10 9.5H5v4M10 9.5h5v4"/></svg></div><div><h3>Nghiên cứu &amp; biên tập truyền thừa có hệ thống</h3><p>Xây dựng và trình bày dòng chảy truyền thừa từng tông môn, pháp phái (cây đứng, cây ngang, không gian 3D, dải thời gian, bản đồ lan tỏa) cùng đầy đủ quan hệ Bổn sư – Đệ tử, Y Chỉ Sư, Truyền pháp, Ấn khả và Khai sơn; hỗ trợ nhấn giữ hoặc nhấp chuột phải lên thẻ để thao tác nhanh.</p></div></article><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.3 12.3 4.2 4.2"/><path d="M6.5 8.5h4M8.5 6.5v4"/></svg></div><div><h3>Quản lý &amp; tra cứu nhanh thông tin</h3><p>Quản lý hồ sơ chi tiết (pháp danh, thế danh, hành trạng, chùa/trú xứ, quê quán, nguồn tư liệu, ghi chú, ngày giỗ &amp; lịch Âm–Dương); hỗ trợ tìm kiếm tức thì, lọc nâng cao, tra vai vế hai vị và kiểm tra độ đầy đủ dữ liệu.</p></div></article><article class="about-feature-card"><div class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9.5M6.5 9.2 10 12.7l3.5-3.5"/><path d="M4 13.5v1.8A1.7 1.7 0 0 0 5.7 17h8.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></svg></div><div><h3>Xuất dữ liệu &amp; sao lưu an toàn</h3><p>Xuất sơ đồ và hồ sơ đa định dạng (PNG, SVG, PDF, DOC, Excel, Tộc phả/Tiểu sử, lịch <code>.ics</code>), sao lưu/khôi phục JSON và đồng bộ dự phòng lên Google Drive cá nhân.</p></div></article></div><div class="about-foot"><span class="note" id="aboutUpdatedAt"></span><div class="about-foot-actions"><button type="button" data-a="aboutToChangelog">Lịch sử thay đổi</button><button type="button" class="pri" id="aboutCloseBtn" data-a="closeAboutMe">Đóng</button></div></div></div></div>
 <div id="guidem" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div><button type="button" class="modal-close-x" data-a="closeGuide" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="guideTitle" class="serif" style="font-size:18px">Hướng dẫn sử dụng hiệu quả</b><p class="note">Nhấn vào từng tiêu đề mục để mở hướng dẫn; gõ năm (vd: <b>2025</b>), Can Chi (<b>Bính Ngọ</b>), <b>năm nhuần</b>, <b>tháng 6 nhuần</b> hoặc khoảng năm (<b>2000-2050</b>) vào ô tìm kiếm để xem 2 tháng Âm lịch và tháng Dương lịch tương ứng.</p><div class="guide-search-row"><input id="guideSearchInput" type="search" placeholder="Tìm hướng dẫn hoặc tra năm tháng nhuần ÂL (vd: 2025, Bính Ngọ, năm nhuần, tháng 6 nhuần, 2000-2050…)" aria-label="Tìm nhanh hướng dẫn hoặc tra năm nhuận Âm lịch"><div class="guide-search-quick" aria-label="Gợi ý tra cứu Âm lịch"><span class="guide-search-quick-lbl">Tra nhanh Âm lịch:</span><button type="button" class="guide-lunar-chip is-leap" data-guide-lunar-query="năm nhuần" data-guide-quick-toggle="1">Năm có tháng nhuần</button><button type="button" class="guide-lunar-chip" data-guide-lunar-query="nhuần 2000-2050" data-guide-quick-toggle="1">Nhuần 2000–2050</button><button type="button" class="guide-lunar-chip" data-guide-lunar-query="năm nay" data-guide-quick-toggle="1">Năm nay</button></div></div><div id="guideLunarResult" class="guide-lunar-wrap" aria-live="polite" hidden></div><div id="guideSections" class="guide-sections"></div></div></div>
@@ -6353,7 +6380,27 @@ const UI_I18N_EN={
   'Đã tắt gom nhóm Hoàn tục riêng':'Disabled separate Hoàn tục grouping',
   'Bật hoặc tắt tự động gom nhóm Hoàn tục tách khỏi nhánh Xuất gia':'Toggle automatic grouping of Hoàn tục events separately from Xuất gia branches',
   'Đang bật tự động gom nhóm Hoàn tục tách khỏi nhánh Xuất gia':'Auto-grouping Hoàn tục separately from Xuất gia branches (click to disable)',
-  'Đang tắt tự động gom nhóm Hoàn tục riêng':'Showing Hoàn tục on main branches (click to enable grouping)'
+  'Đang tắt tự động gom nhóm Hoàn tục riêng':'Showing Hoàn tục on main branches (click to enable grouping)',
+  'Mật khẩu & bảo mật':'Password & Security',
+  'Khoá trên app':'Lock in app',
+  'Khóa dữ liệu':'Lock data (Encrypt JSON)',
+  'Đặt mật khẩu khóa thao tác chỉnh sửa trong ứng dụng':'Set a password to lock editing actions inside this app',
+  'Đang khóa · Nhập mật khẩu để mở khóa chỉnh sửa':'Locked · Enter password to unlock editing',
+  'Đang mở khóa · Nhấn để khóa thao tác chỉnh sửa ngay':'Unlocked · Click to lock editing actions now',
+  'Đổi hoặc gỡ mật khẩu trên app…':'Change or remove in-app password…',
+  'Mã hóa file JSON bằng mật khẩu trước khi tải về thiết bị':'Encrypt the JSON file with a password before downloading',
+  'Khóa dữ liệu (Mã hóa file JSON)':'Lock Data (Encrypt JSON File)',
+  'Khóa dữ liệu (mã hóa JSON)…':'Lock data (encrypt JSON)…',
+  'Phạm vi dữ liệu mã hóa':'Data scope to encrypt',
+  'Mật khẩu mã hóa':'Encryption password',
+  'Nhập lại mật khẩu':'Confirm password',
+  'Mã hóa & Tải file .json':'Encrypt & Download .json',
+  'Đã mã hóa và tải file JSON':'Encrypted and downloaded JSON file',
+  'Giải mã file JSON':'Decrypt JSON File',
+  'Mật khẩu giải mã':'Decryption password',
+  'Giải mã & Mở':'Decrypt & Open',
+  'Vui lòng nhập mật khẩu giải mã':'Please enter the decryption password',
+  'Mật khẩu giải mã chưa đúng hoặc dữ liệu đã bị thay đổi':'Incorrect decryption password or tampered data'
 };
 const UI_I18N_ZH_HANT={
   'Truyền thừa tông môn':'宗門傳承錄',
@@ -6963,7 +7010,27 @@ const UI_I18N_ZH_HANT={
   'Đã tắt gom nhóm Hoàn tục riêng':'已關閉返俗單獨分組',
   'Bật hoặc tắt tự động gom nhóm Hoàn tục tách khỏi nhánh Xuất gia':'切換自動將返俗事件別歸為獨立節點類別',
   'Đang bật tự động gom nhóm Hoàn tục tách khỏi nhánh Xuất gia':'已開啟返俗別歸一組（點擊關閉）',
-  'Đang tắt tự động gom nhóm Hoàn tục riêng':'返俗者隨本枝並陳（點擊開啟分組）'
+  'Đang tắt tự động gom nhóm Hoàn tục riêng':'返俗者隨本枝並陳（點擊開啟分組）',
+  'Mật khẩu & bảo mật':'密鑰暨防護',
+  'Khoá trên app':'應用內鎖定',
+  'Khóa dữ liệu':'加密資料檔（JSON）',
+  'Đặt mật khẩu khóa thao tác chỉnh sửa trong ứng dụng':'設定密鑰以鎖定本應用內之編修操作',
+  'Đang khóa · Nhập mật khẩu để mở khóa chỉnh sửa':'已緘封 · 請輸密鑰以啟編修權限',
+  'Đang mở khóa · Nhấn để khóa thao tác chỉnh sửa ngay':'已解封 · 點擊即行緘封編修',
+  'Đổi hoặc gỡ mật khẩu trên app…':'更易或解除應用內密鑰…',
+  'Mã hóa file JSON bằng mật khẩu trước khi tải về thiết bị':'下載前以密鑰加密 JSON 資料檔',
+  'Khóa dữ liệu (Mã hóa file JSON)':'加密資料（JSON 加密檔）',
+  'Khóa dữ liệu (mã hóa JSON)…':'加密資料（JSON 加密）…',
+  'Phạm vi dữ liệu mã hóa':'加密資料範圍',
+  'Mật khẩu mã hóa':'加密密鑰',
+  'Nhập lại mật khẩu':'重輸密鑰',
+  'Mã hóa & Tải file .json':'加密並下載 .json',
+  'Đã mã hóa và tải file JSON':'已加密並下載 JSON 檔',
+  'Giải mã file JSON':'解密 JSON 檔',
+  'Mật khẩu giải mã':'解密密鑰',
+  'Giải mã & Mở':'解密並開啟',
+  'Vui lòng nhập mật khẩu giải mã':'請輸入解密密鑰',
+  'Mật khẩu giải mã chưa đúng hoặc dữ liệu đã bị thay đổi':'解密密鑰未符或資料已遭更動'
 };
 const UI_I18N_ZH_HANS={
   'Truyền thừa tông môn':'宗门传承录',
@@ -7573,7 +7640,27 @@ const UI_I18N_ZH_HANS={
   'Đã tắt gom nhóm Hoàn tục riêng':'已关闭还俗单独分组',
   'Bật hoặc tắt tự động gom nhóm Hoàn tục tách khỏi nhánh Xuất gia':'切换自动将还俗事件归类为独立节点分组',
   'Đang bật tự động gom nhóm Hoàn tục tách khỏi nhánh Xuất gia':'已开启还俗单独分组（点击关闭）',
-  'Đang tắt tự động gom nhóm Hoàn tục riêng':'还俗者同枝显示（点击开启分组）'
+  'Đang tắt tự động gom nhóm Hoàn tục riêng':'还俗者同枝显示（点击开启分组）',
+  'Mật khẩu & bảo mật':'密码与安全',
+  'Khoá trên app':'应用内锁定',
+  'Khóa dữ liệu':'锁定数据（加密 JSON）',
+  'Đặt mật khẩu khóa thao tác chỉnh sửa trong ứng dụng':'设置密码以锁定本应用内的编辑操作',
+  'Đang khóa · Nhập mật khẩu để mở khóa chỉnh sửa':'已锁定 · 输入密码以解锁编辑',
+  'Đang mở khóa · Nhấn để khóa thao tác chỉnh sửa ngay':'已解锁 · 点击立即锁定编辑',
+  'Đổi hoặc gỡ mật khẩu trên app…':'修改或移除应用内密码…',
+  'Mã hóa file JSON bằng mật khẩu trước khi tải về thiết bị':'下载前使用密码加密 JSON 文件',
+  'Khóa dữ liệu (Mã hóa file JSON)':'锁定数据（加密 JSON 文件）',
+  'Khóa dữ liệu (mã hóa JSON)…':'锁定数据（加密 JSON）…',
+  'Phạm vi dữ liệu mã hóa':'加密数据范围',
+  'Mật khẩu mã hóa':'加密密码',
+  'Nhập lại mật khẩu':'确认密码',
+  'Mã hóa & Tải file .json':'加密并下载 .json',
+  'Đã mã hóa và tải file JSON':'已加密并下载 JSON 文件',
+  'Giải mã file JSON':'解密 JSON 文件',
+  'Mật khẩu giải mã':'解密密码',
+  'Giải mã & Mở':'解密并打开',
+  'Vui lòng nhập mật khẩu giải mã':'请输入解密密码',
+  'Mật khẩu giải mã chưa đúng hoặc dữ liệu đã bị thay đổi':'解密密码不正确或数据已被篡改'
 };
 const UI_I18N_DICTS={en:UI_I18N_EN,'zh-Hant':UI_I18N_ZH_HANT,'zh-Hans':UI_I18N_ZH_HANS};
 function translateUiStr(raw){
@@ -8095,7 +8182,7 @@ function toggleHomeTools(){setHomeToolsOpen(!homeToolsOpen)}
 function syncTreeToolsVisibility(){const active=!!cur&&!document.body.classList.contains('home'),sidebarToggle=$('#treeSidebarToggle'),bottomDock=$('#treeBottomDock'),headerMain=$('.header-main'),sidebarBody=$('#treeSidebarBody'),headerTail=$('.header-tail'),homeToolsPop=$('#homeToolsPopover'),quickBar=$('#sidebarQuickBar')||$('.sidebar-quick-bar'),guideBtn=$('#guideQuickBtn'),notifBtn=$('#notifQuickBtn'),themeBtn=$('#appThemeToggle'),lockBtn=$('#viewOnlyStatus');if(sidebarToggle)sidebarToggle.hidden=!active;if(bottomDock)bottomDock.hidden=!active;if(quickBar){const anchor=notifBtn&&notifBtn.parentElement===quickBar?notifBtn:null;if(themeBtn&&(themeBtn.parentElement!==quickBar||themeBtn.previousElementSibling!==guideBtn))quickBar.insertBefore(themeBtn,anchor);if(lockBtn&&(lockBtn.parentElement!==quickBar||lockBtn.previousElementSibling!==themeBtn))quickBar.insertBefore(lockBtn,anchor)}if(active){setHomeToolsOpen(false,true);if(sidebarBody&&quickBar&&quickBar.parentElement!==sidebarBody)sidebarBody.insertBefore(quickBar,sidebarBody.firstChild);if(headerTail)headerTail.hidden=true;const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode'),thresh=$('#siblingGroupThreshold');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;if(thresh)thresh.value=String(siblingGroupThreshold);if(typeof syncGroupHoanTucToggle==='function')syncGroupHoanTucToggle();if(typeof syncSidebarContextUI==='function')syncSidebarContextUI();if(typeof syncRecentEditsUI==='function')syncRecentEditsUI()}else{closeAllToolMenus();setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setSearchOpen(false);setHomeToolsOpen(false,true);closeAllHoverPeeks(true);if(typeof syncRecentEditsUI==='function')syncRecentEditsUI(false);if(lockBtn)lockBtn.hidden=true;if(headerTail){headerTail.hidden=false;const quickHost=homeToolsPop||headerTail;if(quickBar&&quickBar.parentElement!==quickHost)quickHost.appendChild(quickBar);if(headerMain&&headerTail.parentElement!==headerMain)headerMain.appendChild(headerTail)}}if(!active)treeSidebarOpen=false;setTreeSidebarOpen(active&&treeSidebarOpen,false);if(active&&advBottomBarOpen&&typeof syncAdvancedFilterControls==='function')syncAdvancedFilterControls(true);syncTreeBottomBarState()}
 function isTreeChromeActive(){return !!cur&&!document.body.classList.contains('home')&&!presentationMode}
 function canDesktopHoverPeek(){return typeof window!=='undefined'&&(typeof window.matchMedia!=='function'||!window.matchMedia('(pointer: coarse)').matches||window.matchMedia('(hover: hover)').matches)}
-function hasBlockingModalForPeek(){return !!document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#relm.open,#referencem.open,#hanvietm.open,#jm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#lockm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open')}
+function hasBlockingModalForPeek(){return !!document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#relm.open,#referencem.open,#hanvietm.open,#jm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#lockm.open,#lockChoiceModal.open,#encryptJsonModal.open,#decryptJsonModal.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open')}
 function isEditableFieldFocused(container){const ae=document.activeElement;return !!(ae&&container&&container.contains(ae)&&ae.matches('input,textarea,[contenteditable="true"]'))}
 function isPointInRect(x,y,rect,padTop=0,padRight=0,padBottom=0,padLeft=0){return !!rect&&rect.width>0&&rect.height>0&&x>=rect.left-padLeft&&x<=rect.right+padRight&&y>=rect.top-padTop&&y<=rect.bottom+padBottom}
 function shouldHoverPeekSidebarZone(state){
@@ -9409,10 +9496,15 @@ async function gdUploadBackup({kind='manual',silent=false}={}){
     renderGDriveModal();
   }
 }
-async function gdDownloadFileJson(fileId){
+async function gdDownloadFileJson(fileId,options={}){
   const res=await gdApiFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`);
   const text=await res.text();
-  const data=JSON.parse(text);
+  let data=JSON.parse(text);
+  if(options?.decrypt&&isEncryptedJsonPayload(data)){
+    const decrypted=await promptDecryptJsonObject(data,'Google Drive');
+    if(!decrypted)throw new Error('Đã hủy giải mã tệp JSON.');
+    data=decrypted;
+  }
   const people=Array.isArray(data)?data:data?.people;
   if(!Array.isArray(people)||(people.length&&people.every(person=>!person||typeof person!=='object'||Array.isArray(person)||(!person.name&&!person.id)))){
     throw new Error('Tệp JSON trên Google Drive không đúng cấu trúc dữ liệu truyền thừa.');
@@ -9463,7 +9555,7 @@ function gdRequestRestoreFile(fileId){
       gdSetStatus(`Đang tải tệp ${file.name} từ Google Drive…`);
       renderGDriveModal();
       try{
-        const {data}=await gdDownloadFileJson(file.id);
+        const {data}=await gdDownloadFileJson(file.id,{decrypt:true});
         await createRecoveryPoint('Trước khi khôi phục từ Google Drive');
         applyImportedData(data);
         closeGDriveModal();
@@ -10759,6 +10851,7 @@ function renderSettingsModal(){
       <div class="btns" style="margin-top:10px">
         <button type="button" data-a="notifCompressPhotos" ${cur&&!locked?'':'disabled'}>Tối ưu ảnh dòng này</button>
         ${cur?`<button type="button" data-a="settingManageLock">${protectedLine?(locked?'Mở khóa mật khẩu…':'Đổi / gỡ mật khẩu…'):'Đặt mật khẩu dòng…'}</button>`:''}
+        <button type="button" data-a="openEncryptJson">Khóa dữ liệu (mã hóa JSON)…</button>
         <button type="button" data-a="openNotifs">Kiểm tra dung lượng &amp; dọn cache…</button>
       </div>
     </section>`;
@@ -12050,14 +12143,33 @@ function lineHasPassword(id){const line=LN.find(x=>String(x.id)===String(id));re
 function isLineLocked(id=cur){return lineHasPassword(id)&&!unlockedLineIds.has(String(id))}
 function requireLineUnlocked(id=cur){if(isLineLocked(id)){toast('Dòng đang khóa. Hãy nhập mật khẩu để chỉnh sửa.','err');return false}return true}
 function base64Bytes(bytes){let binary='';bytes.forEach(byte=>binary+=String.fromCharCode(byte));return btoa(binary)}
+const ENCRYPTED_JSON_FORMAT='truyenthua-encrypted-json';
+const ENCRYPTED_JSON_ITERATIONS=150000;
+function getWebCrypto(){return (typeof window!=='undefined'&&window.crypto)||globalThis.crypto}
+function bytesToBase64(bytes){const arr=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes||0);const chunk=0x8000;let binary='';for(let i=0;i<arr.length;i+=chunk){binary+=String.fromCharCode(...arr.subarray(i,i+chunk))}return btoa(binary)}
+function base64ToBytes(b64){const binary=atob(String(b64||''));const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes}
+function isEncryptedJsonPayload(data){return !!(data&&typeof data==='object'&&!Array.isArray(data)&&data.format===ENCRYPTED_JSON_FORMAT&&typeof data.payload==='string'&&typeof data.salt==='string'&&typeof data.iv==='string')}
+async function deriveAesGcmKey(password,saltBytes,iterations=ENCRYPTED_JSON_ITERATIONS,usage=['encrypt']){const c=getWebCrypto();if(!c?.subtle||!c?.getRandomValues)throw new Error('Trình duyệt không hỗ trợ mã hóa dữ liệu');const keyMat=await c.subtle.importKey('raw',new TextEncoder().encode(String(password||'')),'PBKDF2',false,['deriveKey']);return c.subtle.deriveKey({name:'PBKDF2',salt:saltBytes,iterations,hash:'SHA-256'},keyMat,{name:'AES-GCM',length:256},false,usage)}
+async function encryptJsonData(data,password,meta={}){const c=getWebCrypto();if(!c?.subtle||!c?.getRandomValues)throw new Error('Trình duyệt không hỗ trợ mã hóa dữ liệu');if(String(password||'').length<6)throw new Error('Mật khẩu cần có ít nhất 6 ký tự');const salt=c.getRandomValues(new Uint8Array(16)),iv=c.getRandomValues(new Uint8Array(12));const key=await deriveAesGcmKey(password,salt,ENCRYPTED_JSON_ITERATIONS,['encrypt']);const plainBytes=new TextEncoder().encode(typeof data==='string'?data:JSON.stringify(data));const cipherBuf=await c.subtle.encrypt({name:'AES-GCM',iv},key,plainBytes);return {format:ENCRYPTED_JSON_FORMAT,version:1,kdf:'PBKDF2-SHA256',iterations:ENCRYPTED_JSON_ITERATIONS,cipher:'AES-GCM',scope:meta.scope==='line'?'line':'all',exportedAt:new Date().toISOString(),salt:bytesToBase64(salt),iv:bytesToBase64(iv),payload:bytesToBase64(new Uint8Array(cipherBuf))}}
+async function decryptJsonEnvelope(envelope,password){if(!isEncryptedJsonPayload(envelope))throw new Error('Định dạng dữ liệu mã hóa không hợp lệ');const iterations=Math.max(10000,Number(envelope.iterations)||ENCRYPTED_JSON_ITERATIONS);const salt=base64ToBytes(envelope.salt),iv=base64ToBytes(envelope.iv),cipher=base64ToBytes(envelope.payload);const key=await deriveAesGcmKey(password,salt,iterations,['decrypt']);try{const plainBuf=await getWebCrypto().subtle.decrypt({name:'AES-GCM',iv},key,cipher);return JSON.parse(new TextDecoder().decode(plainBuf))}catch(err){throw new Error('Mật khẩu giải mã chưa đúng hoặc dữ liệu đã bị thay đổi')}}
 async function deriveLinePasswordHash(password,salt){if(!window.crypto?.subtle||!window.crypto?.getRandomValues)throw new Error('Trình duyệt không hỗ trợ tạo mật khẩu an toàn');const saltBytes=salt?Uint8Array.from(atob(salt),c=>c.charCodeAt(0)):window.crypto.getRandomValues(new Uint8Array(16)),key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']),bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:saltBytes,iterations:150000,hash:'SHA-256'},key,256);return {salt:salt||base64Bytes(saltBytes),hash:base64Bytes(new Uint8Array(bits))}}
+let passwordMenuTarget='',encryptJsonTarget='',pendingJsonDecrypt=null;
+function openPasswordMenu(id=cur){const targetId=String(id||cur||''),line=LN.find(x=>String(x.id)===targetId);if(!line){openEncryptJsonDialog('');return}passwordMenuTarget=String(line.id);const protectedLine=lineHasPassword(passwordMenuTarget),locked=isLineLocked(passwordMenuTarget);const desc=$('#lockChoiceDescription'),appDesc=$('#lockChoiceAppDesc'),manageBtn=$('#lockChoiceManageBtn');if(desc){const stateLabel=!protectedLine?'Chưa đặt mật khẩu trên app':locked?'Đang khóa trên app':'Đang mở khóa trên app';desc.textContent=(line.name||'Dòng truyền thừa')+' · '+stateLabel}if(appDesc){appDesc.textContent=!protectedLine?'Đặt mật khẩu khóa thao tác chỉnh sửa trong ứng dụng':locked?'Đang khóa · Nhập mật khẩu để mở khóa chỉnh sửa':'Đang mở khóa · Nhấn để khóa thao tác chỉnh sửa ngay'}if(manageBtn)manageBtn.hidden=!(protectedLine&&!locked);$('#lockChoiceModal')?.classList.add('open');setTimeout(()=>$('#lockChoiceAppBtn')?.focus(),0)}
+function closePasswordMenu(){$('#lockChoiceModal')?.classList.remove('open');passwordMenuTarget=''}
+function buildJsonExportPayload(scope='all',lineId=cur){if(cur&&!isLineLocked(cur)&&!ed)save();if(scope==='line'){const id=String(lineId||cur||''),line=LN.find(x=>String(x.id)===id);if(!line)throw new Error('Không tìm thấy dòng truyền thừa để mã hóa');const people=ALL.filter(p=>String(p.lin)===id);return {version:2,exportNotes:JSON_EXPORT_NOTES,lineages:[{...line}],people,viewState:{[id]:lineViewState(id)}}}return {version:2,exportNotes:JSON_EXPORT_NOTES,lineages:LN,people:ALL,viewState:allViewStates()}}
+function openEncryptJsonDialog(id=cur){encryptJsonTarget=String(id||cur||'');const line=encryptJsonTarget?LN.find(x=>String(x.id)===encryptJsonTarget):null,selEl=$('#encryptJsonScope'),wrap=$('#encryptJsonScopeWrap');if(selEl){const opts=[];if(line){const count=ALL.filter(p=>String(p.lin)===String(line.id)).length;opts.push(`<option value="line">Dòng hiện tại: ${esc(line.name||'Dòng truyền thừa')} (${count} vị)</option>`)}opts.push(`<option value="all">Toàn bộ dữ liệu (${LN.length} dòng · ${ALL.length} vị)</option>`);selEl.innerHTML=opts.join('');selEl.value=line?'line':'all';if(wrap)wrap.hidden=false}$('#encryptJsonPassword').value='';$('#encryptJsonConfirm').value='';const errEl=$('#encryptJsonError');if(errEl){errEl.hidden=true;errEl.textContent=''}$('#encryptJsonModal')?.classList.add('open');setTimeout(()=>$('#encryptJsonPassword')?.focus(),0)}
+function closeEncryptJsonDialog(){$('#encryptJsonModal')?.classList.remove('open');encryptJsonTarget=''}
+async function submitEncryptJson(){const pw=$('#encryptJsonPassword').value,confirm=$('#encryptJsonConfirm').value,scope=$('#encryptJsonScope')?.value||'all',errEl=$('#encryptJsonError'),btn=$('#encryptJsonSubmitBtn');const showErr=msg=>{if(errEl){errEl.textContent=msg;errEl.hidden=false}else toast(msg,'err')};if(errEl){errEl.hidden=true;errEl.textContent=''}if(pw.length<6){showErr('Mật khẩu cần có ít nhất 6 ký tự');$('#encryptJsonPassword')?.focus();return}if(pw!==confirm){showErr('Hai lần nhập mật khẩu chưa khớp');$('#encryptJsonConfirm')?.focus();return}if(btn)btn.disabled=true;try{const targetId=encryptJsonTarget||cur||'',line=scope==='line'?LN.find(x=>String(x.id)===String(targetId)):null,rawPayload=buildJsonExportPayload(scope,targetId),envelope=await encryptJsonData(rawPayload,pw,{scope}),jsonText=JSON.stringify(envelope,null,2),dateTag=new Date().toISOString().slice(0,10),fileName=(scope==='line'&&line)?`${safeName(line.name)}-khoa-du-lieu-${dateTag}.json`:`truyenthua-khoa-du-lieu-${dateTag}.json`,blob=new Blob([jsonText],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1200);markBackupDownloaded();closeEncryptJsonDialog();toast('Đã mã hóa và tải file JSON')}catch(err){showErr(err?.message||'Không thể mã hóa dữ liệu JSON')}finally{if(btn)btn.disabled=false}}
+function promptDecryptJsonObject(envelope,label=''){if(pendingJsonDecrypt)cancelDecryptJsonModal();return new Promise(resolve=>{pendingJsonDecrypt={envelope,resolve};const desc=$('#decryptJsonDescription'),errEl=$('#decryptJsonError'),pwEl=$('#decryptJsonPassword');if(desc)desc.textContent=(label?`Tệp “${label}” đang được mã hóa. `:'Tệp JSON này đang được mã hóa. ')+'Nhập mật khẩu đã dùng khi khóa dữ liệu để giải mã.';if(errEl){errEl.hidden=true;errEl.textContent=''}if(pwEl)pwEl.value='';$('#decryptJsonModal')?.classList.add('open');setTimeout(()=>pwEl?.focus(),0)})}
+function cancelDecryptJsonModal(){const pending=pendingJsonDecrypt;pendingJsonDecrypt=null;$('#decryptJsonModal')?.classList.remove('open');const errEl=$('#decryptJsonError');if(errEl){errEl.hidden=true;errEl.textContent=''}if(pending&&typeof pending.resolve==='function')pending.resolve(null)}
+async function submitDecryptJson(){if(!pendingJsonDecrypt)return;const pwEl=$('#decryptJsonPassword'),errEl=$('#decryptJsonError'),btn=$('#decryptJsonSubmitBtn'),pw=pwEl?.value||'';if(!pw){if(errEl){errEl.textContent='Vui lòng nhập mật khẩu giải mã';errEl.hidden=false}pwEl?.focus();return}if(errEl){errEl.hidden=true;errEl.textContent=''}if(btn)btn.disabled=true;try{const decrypted=await decryptJsonEnvelope(pendingJsonDecrypt.envelope,pw),resolve=pendingJsonDecrypt.resolve;pendingJsonDecrypt=null;$('#decryptJsonModal')?.classList.remove('open');resolve(decrypted)}catch(err){if(errEl){errEl.textContent=err?.message||'Mật khẩu giải mã chưa đúng hoặc dữ liệu đã bị thay đổi';errEl.hidden=false}if(pwEl){pwEl.focus();pwEl.select?.()}}finally{if(btn)btn.disabled=false}}
 function openLineLockDialog(mode,id){const line=LN.find(x=>String(x.id)===String(id));if(!line)return;lineLockMode=mode;lineLockTarget=String(line.id);const locked=mode==='unlock',isSet=mode==='set',manage=mode==='manage';$('#lockTitle').textContent=locked?'Mở khóa dòng truyền thừa':isSet?'Đặt mật khẩu cho dòng':'Đổi hoặc gỡ mật khẩu';$('#lockDescription').textContent=(line.name||'Dòng truyền thừa')+' · '+(locked?'Nhập mật khẩu để mở quyền chỉnh sửa và nhân đôi.':isSet?'Tạo mật khẩu để khóa quyền chỉnh sửa khi chưa mở khóa.':'Xác minh mật khẩu hiện tại để đổi hoặc gỡ khóa.');$('#lockCurrentWrap').hidden=isSet;$('#lockNewWrap').hidden=locked;$('#lockConfirmWrap').hidden=locked;$('#lockCurrentPassword').value='';$('#lockNewPassword').value='';$('#lockConfirmPassword').value='';const submit=$('[data-a="lineLockSubmit"]'),remove=$('[data-a="lineLockRemove"]');submit.textContent=locked?'Mở khóa':isSet?'Đặt mật khẩu':'Đổi mật khẩu';submit.dataset.op=locked?'unlock':isSet?'set':'change';if(remove)remove.hidden=!manage;$('#lockm').classList.add('open');setTimeout(()=>$(isSet?'#lockNewPassword':'#lockCurrentPassword').focus(),0)}
 const LOCK_ICON_SVG={
   unset:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.2" cy="8" r="2.8"/><path d="M8 8h5.8"/><path d="M11.8 8v2.2"/><path d="M13.8 8v1.6"/></svg>',
   locked:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="7.2" width="9.6" height="6.4" rx="1.6"/><path d="M5.4 7.2V5.3a2.6 2.6 0 0 1 5.2 0v1.9"/><circle cx="8" cy="10.4" r=".75" fill="currentColor" stroke="none"/></svg>',
   unlocked:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="7.2" width="9.6" height="6.4" rx="1.6"/><path d="M5.4 7.2V5.3a2.6 2.6 0 0 1 4.85-1.3"/><circle cx="8" cy="10.4" r=".75" fill="currentColor" stroke="none"/></svg>'
 };
-function syncCurrentLineLockUI(){const locked=isLineLocked(),protectedLine=lineHasPassword(cur),lockState=!protectedLine?'unset':locked?'locked':'unlocked',status=$('#viewOnlyStatus');if(status){status.hidden=!cur;status.dataset.l=cur||'';status.dataset.a=!protectedLine?'setLinePassword':locked?'unlockLine':'lockLine';status.dataset.lockState=lockState;status.innerHTML=LOCK_ICON_SVG[lockState];status.title=!protectedLine?'Chưa đặt mật khẩu · nhấn để đặt mật khẩu cho dòng này':locked?'Đang khóa · nhấn để nhập mật khẩu mở chỉnh sửa':'Đang mở khóa · nhấn để khóa thao tác chỉnh sửa';status.setAttribute('aria-label',status.title)}document.querySelectorAll('[data-a="addroot"],[data-a="ed"],[data-a="add"],[data-a="del"],[data-a="duplicateLine"],[data-a="importLine"],[data-a="bk"],[data-a="diffJson"]').forEach(button=>{button.disabled=locked});document.querySelectorAll('#pn [data-a="ed"],#pn [data-a="add"],#pn [data-a="del"]').forEach(button=>{button.disabled=locked})}
+function syncCurrentLineLockUI(){const locked=isLineLocked(),protectedLine=lineHasPassword(cur),lockState=!protectedLine?'unset':locked?'locked':'unlocked',status=$('#viewOnlyStatus');if(status){status.hidden=!cur;status.dataset.l=cur||'';status.dataset.a='openPasswordMenu';status.dataset.lockState=lockState;status.innerHTML=LOCK_ICON_SVG[lockState];status.title=!protectedLine?'Mật khẩu · nhấn để chọn Khoá trên app hoặc Khóa dữ liệu':locked?'Đang khóa trên app · nhấn để mở khóa hoặc Khóa dữ liệu':'Đang mở khóa · nhấn để chọn Khoá trên app hoặc Khóa dữ liệu';status.setAttribute('aria-label',status.title)}document.querySelectorAll('[data-a="addroot"],[data-a="ed"],[data-a="add"],[data-a="del"],[data-a="duplicateLine"],[data-a="importLine"],[data-a="bk"],[data-a="diffJson"]').forEach(button=>{button.disabled=locked});document.querySelectorAll('#pn [data-a="ed"],#pn [data-a="add"],#pn [data-a="del"]').forEach(button=>{button.disabled=locked})}
 function closeLineLockDialog(){$('#lockm').classList.remove('open');lineLockMode='';lineLockTarget=''}
 async function submitLineLock(operation){const line=LN.find(x=>String(x.id)===lineLockTarget);if(!line)return;const current=$('#lockCurrentPassword').value,newPassword=$('#lockNewPassword').value,confirm=$('#lockConfirmPassword').value;try{if(operation==='unlock'){const result=await deriveLinePasswordHash(current,line.passwordSalt);if(result.hash!==line.passwordHash){toast('Mật khẩu chưa đúng','err');$('#lockCurrentPassword').focus();return}unlockedLineIds.add(String(line.id));closeLineLockDialog();homeDraw();syncCurrentLineLockUI();toast('Đã mở khóa “'+line.name+'”');return}if(operation==='remove'){const result=await deriveLinePasswordHash(current,line.passwordSalt);if(result.hash!==line.passwordHash){toast('Mật khẩu hiện tại chưa đúng','err');$('#lockCurrentPassword').focus();return}delete line.passwordHash;delete line.passwordSalt;unlockedLineIds.delete(String(line.id));save();closeLineLockDialog();homeDraw();if(cur===String(line.id))syncCurrentLineLockUI();toast('Đã gỡ mật khẩu')}else{if(newPassword.length<6){toast('Mật khẩu cần có ít nhất 6 ký tự','err');$('#lockNewPassword').focus();return}if(newPassword!==confirm){toast('Hai lần nhập mật khẩu chưa khớp','err');$('#lockConfirmPassword').focus();return}if(operation==='change'){const verified=await deriveLinePasswordHash(current,line.passwordSalt);if(verified.hash!==line.passwordHash){toast('Mật khẩu hiện tại chưa đúng','err');$('#lockCurrentPassword').focus();return}}const result=await deriveLinePasswordHash(newPassword);line.passwordSalt=result.salt;line.passwordHash=result.hash;if(operation==='set')unlockedLineIds.delete(String(line.id));save();closeLineLockDialog();homeDraw();if(cur===String(line.id))syncCurrentLineLockUI();toast(operation==='set'?'Đã đặt mật khẩu; dòng hiện đã khóa':'Đã đổi mật khẩu')}}catch(error){toast(error?.message||'Không thể xử lý mật khẩu','err')}}
 
@@ -12073,6 +12185,37 @@ document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-a]');
   if(!b)return;
   const a=b.dataset.a;
+  if(a==='openPasswordMenu'){e.preventDefault();e.stopImmediatePropagation();openPasswordMenu(b.dataset.l||cur);return}
+  if(a==='closePasswordMenu'){e.preventDefault();e.stopImmediatePropagation();closePasswordMenu();return}
+  if(a==='chooseAppLock'){
+    e.preventDefault();e.stopImmediatePropagation();
+    const id=passwordMenuTarget||cur;
+    closePasswordMenu();
+    if(!id)return;
+    if(!lineHasPassword(id))openLineLockDialog('set',id);
+    else if(isLineLocked(id))openLineLockDialog('unlock',id);
+    else{unlockedLineIds.delete(String(id));homeDraw();if(cur===String(id))syncCurrentLineLockUI();toast('Đã khóa dòng truyền thừa')}
+    return;
+  }
+  if(a==='chooseAppLockManage'){
+    e.preventDefault();e.stopImmediatePropagation();
+    const id=passwordMenuTarget||cur;
+    closePasswordMenu();
+    if(id)openLineLockDialog('manage',id);
+    return;
+  }
+  if(a==='chooseDataLock'){
+    e.preventDefault();e.stopImmediatePropagation();
+    const id=passwordMenuTarget||cur;
+    closePasswordMenu();
+    openEncryptJsonDialog(id);
+    return;
+  }
+  if(a==='openEncryptJson'){e.preventDefault();e.stopImmediatePropagation();$('#settingm')?.classList.remove('open');openEncryptJsonDialog(b.dataset.l||cur);return}
+  if(a==='closeEncryptJson'){e.preventDefault();e.stopImmediatePropagation();closeEncryptJsonDialog();return}
+  if(a==='submitEncryptJson'){e.preventDefault();e.stopImmediatePropagation();submitEncryptJson();return}
+  if(a==='cancelDecryptJson'){e.preventDefault();e.stopImmediatePropagation();cancelDecryptJsonModal();return}
+  if(a==='submitDecryptJson'){e.preventDefault();e.stopImmediatePropagation();submitDecryptJson();return}
   if(a==='setLinePassword'||a==='unlockLine'||a==='manageLinePassword'||a==='lockLine'){
     e.preventDefault();e.stopImmediatePropagation();
     const mode= a==='setLinePassword'?'set':a==='unlockLine'?'unlock':a==='manageLinePassword'?'manage':'lock';
@@ -12114,6 +12257,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&(e.target.id==='lockCurrentPassword'||e.target.id==='lockNewPassword'||e.target.id==='lockConfirmPassword')){
     e.preventDefault();$('[data-a="lineLockSubmit"]').click();
+  }else if(e.key==='Enter'&&(e.target.id==='encryptJsonPassword'||e.target.id==='encryptJsonConfirm')){
+    e.preventDefault();submitEncryptJson();
+  }else if(e.key==='Enter'&&e.target.id==='decryptJsonPassword'){
+    e.preventDefault();submitDecryptJson();
   }
 },true);
 document.addEventListener('pointerdown',e=>{
@@ -12362,7 +12509,7 @@ $('#treeLeftSidebar')?.addEventListener('toggle',e=>{
 restoreSidebarSubmenuStates();
 syncSidebarTabGroups();
 syncSidebarContextUI();
-function openRecentEditTarget(btn){const type=btn.dataset.entityType||'',id=btn.dataset.entityId||'',name=btn.dataset.entityName||'';if(!cur)return;document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#guidem,#notifm,#settingm,#integritym,#sgm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));const sr=$('#searchResults');if(sr)sr.hidden=true;if(window.innerWidth<=760)setTreeSidebarOpen(false);if(type==='member'){const person=(id&&by(id))||(name&&P.find(x=>String(x.name||'').trim()===name));if(!person){toast('Không tìm thấy thành viên này trong dữ liệu hiện tại','err');return}if(['temple','hermitage','hometown','temple-history','temple-abbots'].includes(visualizationMode))setVisualizationMode('tree');if(['tree','horizontal','fan','graph3d'].includes(visualizationMode))showSearchPerson(person.id);else open(person.id);const pn=$('#pn');if(pn)pn.classList.add('open');return}if(type==='temple'||type==='hermitage'||type==='place'){const place=(id&&findTempleByIdOrName(id))||(name&&findTempleByIdOrName(name));if(place){selectedTempleId=place.id;setVisualizationMode('temple-history');return}if(type==='place'){openRecentHometownTarget(name);return}toast('Không tìm thấy địa điểm này trong danh mục','err');return}if(type==='hometown'){openRecentHometownTarget(name);return}if(type==='note'){openNotes();if(id&&lineNotes().some(n=>String(n.id)===String(id)))selectNote(id);return}if(type==='info'){openInfo()}}
+function openRecentEditTarget(btn){const type=btn.dataset.entityType||'',id=btn.dataset.entityId||'',name=btn.dataset.entityName||'';if(!cur)return;document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#changelogm,#guidem,#notifm,#settingm,#integritym,#sgm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));const sr=$('#searchResults');if(sr)sr.hidden=true;if(window.innerWidth<=760)setTreeSidebarOpen(false);if(type==='member'){const person=(id&&by(id))||(name&&P.find(x=>String(x.name||'').trim()===name));if(!person){toast('Không tìm thấy thành viên này trong dữ liệu hiện tại','err');return}if(['temple','hermitage','hometown','temple-history','temple-abbots'].includes(visualizationMode))setVisualizationMode('tree');if(['tree','horizontal','fan','graph3d'].includes(visualizationMode))showSearchPerson(person.id);else open(person.id);const pn=$('#pn');if(pn)pn.classList.add('open');return}if(type==='temple'||type==='hermitage'||type==='place'){const place=(id&&findTempleByIdOrName(id))||(name&&findTempleByIdOrName(name));if(place){selectedTempleId=place.id;setVisualizationMode('temple-history');return}if(type==='place'){openRecentHometownTarget(name);return}toast('Không tìm thấy địa điểm này trong danh mục','err');return}if(type==='hometown'){openRecentHometownTarget(name);return}if(type==='note'){openNotes();if(id&&lineNotes().some(n=>String(n.id)===String(id)))selectNote(id);return}if(type==='info'){openInfo()}}
 function openRecentHometownTarget(name){setVisualizationMode('hometown');requestAnimationFrame(()=>{let cards=[...document.querySelectorAll('#visualizationPanel .hometown-card')],target=cards.find(card=>{const label=card.dataset.hometownName||card.querySelector('h3')?.textContent||'';return label===name||(typeof hometownAddressEquivalent==='function'&&hometownAddressEquivalent(label,name))});if(!target&&q){clearSearchQuery();renderHometownDirectoryView();cards=[...document.querySelectorAll('#visualizationPanel .hometown-card')];target=cards.find(card=>{const label=card.dataset.hometownName||card.querySelector('h3')?.textContent||'';return label===name||(typeof hometownAddressEquivalent==='function'&&hometownAddressEquivalent(label,name))})}if(!target)return;const box=target.closest('.province-directory-cards');if(box&&box.hidden){box.hidden=false;const section=box.closest('.province-directory-group'),btn=section?.querySelector('[data-a="toggleProvinceCards"]');if(btn){btn.setAttribute('aria-expanded','true');btn.textContent='Ẩn '+box.querySelectorAll('.temple-entity-card').length+' mục'}requestAnimationFrame(()=>syncDirectoryCarouselNav(section))}target.classList.add('is-recent-target');target.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});setTimeout(()=>target.classList.remove('is-recent-target'),2400)})}
 const FK='truyenthua-folds';let FC=readStoredJSON(FK,{});
 let foldRanges=[];
@@ -20805,7 +20952,13 @@ function importLineJSONFile(file,assetFiles=[]){
   const reader=new FileReader();
   reader.onload=async()=>{
     try{
-      const data=JSON.parse(reader.result),sourcePeople=Array.isArray(data)?data:(data&&Array.isArray(data.people)?data.people:null);
+      let data=JSON.parse(reader.result);
+      if(isEncryptedJsonPayload(data)){
+        const decrypted=await promptDecryptJsonObject(data,file.name||'Tệp JSON');
+        if(!decrypted)return;
+        data=decrypted;
+      }
+      const sourcePeople=Array.isArray(data)?data:(data&&Array.isArray(data.people)?data.people:null);
       const sourceLines=!Array.isArray(data)&&Array.isArray(data.lineages)?data.lineages.filter(l=>l&&l.id&&l.name):[];
       if(!Array.isArray(sourcePeople)||!sourcePeople.length)throw new Error('File JSON không có danh sách thành viên.');
       if(sourceLines.length>1)throw new Error('File có nhiều dòng; hãy dùng “Sao lưu / Nạp” để nạp dữ liệu đó.');
@@ -20833,7 +20986,13 @@ function importLineJSONFile(file,assetFiles=[]){
   reader.readAsText(file);
 }
 async function applyImport(text){
-  let data;try{data=JSON.parse(text);const people=Array.isArray(data)?data:data?.people;if(!Array.isArray(people)||(people.length&&people.every(person=>!person||typeof person!=='object'||Array.isArray(person)||(!person.name&&!person.id))))throw new Error('Văn bản không đúng định dạng');data=Array.isArray(data)?people:{...data,people}}catch(error){toast('Văn bản không đúng định dạng','err');return false}
+  let data;try{data=JSON.parse(text)}catch(error){toast('Văn bản không đúng định dạng','err');return false}
+  if(isEncryptedJsonPayload(data)){
+    const decrypted=await promptDecryptJsonObject(data,'Tệp sao lưu JSON');
+    if(!decrypted)return false;
+    data=decrypted;
+  }
+  try{const people=Array.isArray(data)?data:data?.people;if(!Array.isArray(people)||(people.length&&people.every(person=>!person||typeof person!=='object'||Array.isArray(person)||(!person.name&&!person.id))))throw new Error('Văn bản không đúng định dạng');data=Array.isArray(data)?people:{...data,people}}catch(error){toast('Văn bản không đúng định dạng','err');return false}
   try{await createRecoveryPoint('Trước khi thay thế toàn bộ dữ liệu')}catch(error){toast('Đã hủy nạp; dữ liệu chưa thay đổi vì chưa tạo được điểm khôi phục. '+(error.message||''),'err');return false}
   try{applyImportedData(data);toast('Đã nạp '+ALL.length+' vị · đã lưu điểm khôi phục trước khi thay thế');return true}catch(error){toast('Không thể áp dụng file dữ liệu: '+(error.message||''),'err');return false}
 }
@@ -21266,8 +21425,8 @@ document.addEventListener('click',e=>{
   const guideJump=e.target.closest&&e.target.closest('[data-guide-go]');if(guideJump){e.preventDefault();executeGuideJump(guideJump.dataset.guideGo);return}
   const info=$('#pn');
   if(!sel||ed||!info.classList.contains('open')||info.contains(e.target)||(typeof e.composedPath==='function'&&e.composedPath().includes(info)))return;
-  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#azTourLayer,#dailyFeatureBanner,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
-  if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#jm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#hanvietm.open,#lockm.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open,#nodeCtxMenu:not([hidden])'))return;
+  if(e.target.closest&&e.target.closest('.node,.chip,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeLeftSidebar,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#azTourLayer,#dailyFeatureBanner,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
+  if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#jm.open,#backupm.open,#gdrivem.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#hanvietm.open,#lockm.open,#lockChoiceModal.open,#encryptJsonModal.open,#decryptJsonModal.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open,#nodeCtxMenu:not([hidden])'))return;
   sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));panel();updatePathButton();applyRelationHighlight();updateNavMap();if(visualizationMode==='graph3d')syncGraph3DHighlight();
 });
 $('#bf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{applyImport(r.result).then(success=>{if(success)$('#md').classList.remove('open')})};r.onerror=()=>toast('Không đọc được file','err');r.readAsText(f);e.target.value=''});
@@ -21800,7 +21959,7 @@ function card(l,psOverride,issuesCount=0,colorSigOverride='',activityTs=0){
   const timeTitle=activityTs>createdTs?`Cập nhật gần nhất · Tạo lúc ${formatLineCreatedAt(createdTs)}`:'Thời gian tạo ô truyền thừa';
   const statusNote=!locked&&issuesCount>0?`<span class="card-status-note" title="${issuesCount} mục cần rà soát">${issuesCount} rà soát</span>`:'';
   const badge=protectedLine?(locked?`<button type="button" class="line-lock-badge" data-a="unlockLine" data-l="${esc(l.id)}">${HM_SVG_LOCK}<span>Mở khóa</span></button>`:`<span class="line-lock-text">${HM_SVG_UNLOCK}<span>Đã mở</span></span>`):'';
-  const security=protectedLine?(locked?'':`<button type="button" data-a="manageLinePassword" data-l="${esc(l.id)}">${HM_SVG_KEY}<span>Đổi / Gỡ mật khẩu</span></button><button type="button" data-a="lockLine" data-l="${esc(l.id)}">${HM_SVG_LOCK}<span>Khóa</span></button>`):`<button type="button" data-a="setLinePassword" data-l="${esc(l.id)}">${HM_SVG_KEY}<span>Đặt mật khẩu</span></button>`;
+  const security=protectedLine?(locked?'':`<button type="button" data-a="manageLinePassword" data-l="${esc(l.id)}">${HM_SVG_KEY}<span>Đổi / Gỡ mật khẩu</span></button><button type="button" data-a="lockLine" data-l="${esc(l.id)}">${HM_SVG_LOCK}<span>Khóa</span></button>`):`<button type="button" data-a="openPasswordMenu" data-l="${esc(l.id)}">${HM_SVG_KEY}<span>Đặt mật khẩu</span></button>`;
   const miniHtml=!ps.length
     ?'<div class="mini"><div class="note" style="padding:32px 0;text-align:center">Chưa có thành viên</div></div>'
     :(cached.mn!==null
@@ -22282,7 +22441,7 @@ document.addEventListener('change',e=>{
   }
 });
 function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;if(typeof closeNodeCtxMenu==='function')closeNodeCtxMenu(true);cancelHomeMiniQueue();setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter=createEmptyAdvFilter();advMatchIndex=0;pathMode=false;vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();if(typeof clearSidebarToolFilter==='function'&&($('#sbToolFilter')?.value||'').trim())clearSidebarToolFilter(false);treeSidebarOpen=window.innerWidth>760?!!sidebarPrefs.pinnedOpen:false;document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}
-function goHome(){if(typeof closeNodeCtxMenu==='function')closeNodeCtxMenu(true);setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
+function goHome(){if(typeof closeNodeCtxMenu==='function')closeNodeCtxMenu(true);setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();expandedGroupedChild={};branchWindowId='';vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#gdriveConfirmModal,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
 let ldArm=null,le=null;
 function duplicateLine(id,openCopy){
   const source=LN.find(l=>l.id===id);if(!source){toast('Không tìm thấy dòng cần nhân đôi','err');return}if(!requireLineUnlocked(id))return
@@ -22388,7 +22547,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const input=e.target;if(input.id==='exportScope'){updateExportScopeControls();return}if(input.id==='printExportScope'){updatePrintScopeControls();return}if(input.id!=='diffBaseFile'&&input.id!=='diffEditFile')return;
   const file=input.files&&input.files[0];if(!file)return;
-  const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(input.id==='diffBaseFile')diffBaseData=data;else diffEditData=data;showJsonMergePlan()}catch(err){if(input.id==='diffBaseFile')diffBaseData=null;else diffEditData=null;$('#diffResult').textContent='Không đọc được JSON: '+(err.message||'sai định dạng');$('[data-a=mergeJson]').disabled=true}};reader.onerror=()=>{$('#diffResult').textContent='Không đọc được file đã chọn.';$('[data-a=mergeJson]').disabled=true};reader.readAsText(file);
+  const reader=new FileReader();reader.onload=async()=>{try{let data=JSON.parse(reader.result);if(isEncryptedJsonPayload(data)){const decrypted=await promptDecryptJsonObject(data,file.name||'JSON');if(!decrypted){input.value='';return}data=decrypted}if(input.id==='diffBaseFile')diffBaseData=data;else diffEditData=data;showJsonMergePlan()}catch(err){if(input.id==='diffBaseFile')diffBaseData=null;else diffEditData=null;$('#diffResult').textContent='Không đọc được JSON: '+(err.message||'sai định dạng');$('[data-a=mergeJson]').disabled=true}};reader.onerror=()=>{$('#diffResult').textContent='Không đọc được file đã chọn.';$('[data-a=mergeJson]').disabled=true};reader.readAsText(file);
 });
 const MODAL_CLOSE_SPECS=[
   ['memberImportConfirmModal',()=>closeMemberImportConfirmModal()],
@@ -22399,6 +22558,9 @@ const MODAL_CLOSE_SPECS=[
   ['referencem',()=>closeReferenceModal()],
   ['hanvietm',()=>closeHanVietModal()],
   ['integritym',()=>closeIntegrityModal()],
+  ['decryptJsonModal',()=>cancelDecryptJsonModal()],
+  ['encryptJsonModal',()=>closeEncryptJsonDialog()],
+  ['lockChoiceModal',()=>closePasswordMenu()],
   ['lockm',()=>closeLineLockDialog()],
   ['changelogm',()=>$('#changelogm')?.classList.remove('open')],
   ['aboutm',()=>closeAboutMeModal(true)],
