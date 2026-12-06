@@ -530,6 +530,213 @@ function runTests(): void {
     assert.ok(types.includes('Xuất gia (lần 2)'));
   });
 
+  test('6. Công tắc bật/tắt tự gom nhóm Hoàn tục đồng bộ UI, lưu localStorage và tách/nhập nhánh Xuất gia trong layout()', () => {
+    assert.match(html, /id="sbGroupHoanTucBtn"[^>]*data-a="toggleGroupHoanTuc"/);
+    assert.match(html, /id="treeLegendHoanTucBtn"[^>]*data-a="toggleGroupHoanTuc"/);
+    assert.match(html, /id="settingGroupHoanTuc"/);
+    assert.match(src, /const GROUP_HOAN_TUC_KEY='truyenthua-group-hoan-tuc'/);
+
+    const sortSlice = extractSlice(src, 'function sortDiscipleOrder(', '\nconst kids=');
+    const layoutDepsSlice = extractSlice(src, 'let shownPeople=', '\nfunction updateSiblingGroupThresholdControl(');
+    const toggleSlice = extractSlice(src, 'function syncGroupHoanTucToggle(', '\nfunction closeSiblingGroup(');
+    const resolveSlice = extractSlice(src, 'function monasticEventYear(', '\nfunction estimatedHala(');
+    const normEventsSlice = extractSlice(src, 'function normalizedMonasticEvents(', '\nfunction monasticEventLabel(');
+
+    const storage = createMemoryStorage();
+    const sbLbl = { textContent: '' };
+    const sbTrail = { textContent: '' };
+    const sbAttrs: Record<string, string> = {};
+    const sbBtn = {
+      title: '',
+      setAttribute: (k: string, v: string) => { sbAttrs[k] = v; },
+      getAttribute: (k: string) => sbAttrs[k] ?? null,
+      querySelector: (sel: string) => (sel === '.sb-item-lbl' ? sbLbl : sel === '.sb-item-trail' ? sbTrail : null),
+    };
+    const legAttrs: Record<string, string> = {};
+    const legBtn = {
+      textContent: '',
+      title: '',
+      setAttribute: (k: string, v: string) => { legAttrs[k] = v; },
+      getAttribute: (k: string) => legAttrs[k] ?? null,
+    };
+    const legLbl = { innerHTML: '' };
+    const setChk = { checked: true };
+    const els: Record<string, any> = {
+      '#sbGroupHoanTucBtn': sbBtn,
+      '#treeLegendHoanTucBtn': legBtn,
+      '#treeLegendHoanTucLabel': legLbl,
+      '#settingGroupHoanTuc': setChk,
+    };
+
+    const people = [
+      { id: 'master', name: 'Hòa thượng Bổn Sư', gender: 'Tăng' },
+      { id: 'd1', name: 'Đệ tử Tăng 1', teacher: 'master', gender: 'Tăng', monasticEvents: [{ type: 'Xuất gia', from: '1998' }] },
+      { id: 'd2', name: 'Đệ tử Ni 1', teacher: 'master', gender: 'Ni', monasticEvents: [{ type: 'Xuất gia', from: '1999' }] },
+      {
+        id: 'd3',
+        name: 'Đệ tử Hoàn tục A',
+        teacher: 'master',
+        gender: 'Tăng',
+        monasticEvents: [{ type: 'Xuất gia', from: '2000' }, { type: 'Hoàn tục', from: '2006' }],
+      },
+      {
+        id: 'd4',
+        name: 'Đệ tử Hoàn tục B',
+        teacher: 'master',
+        gender: 'Ni',
+        monasticEvents: [{ type: 'Xuất gia', from: '2001' }, { type: 'Hoàn tục', from: '2007' }],
+      },
+      { id: 'd1_sub', name: 'Cháu Pháp 1', teacher: 'd1', gender: 'Tăng' },
+      { id: 'd2_sub', name: 'Cháu Pháp 2', teacher: 'd2', gender: 'Ni' },
+      { id: 'd3_sub', name: 'Đệ tử của D3', teacher: 'd3', gender: 'Tăng' },
+      { id: 'd4_sub', name: 'Đệ tử của D4', teacher: 'd4', gender: 'Ni' },
+    ];
+    const byMap = new Map(people.map((p) => [p.id, p]));
+    const kidsMap = new Map<string, any[]>();
+    people.forEach((p) => {
+      const pid = String(p.teacher || '');
+      if (!kidsMap.has(pid)) kidsMap.set(pid, []);
+      kidsMap.get(pid)!.push(p);
+    });
+    const genMap = new Map<string, number>([
+      ['master', 0],
+      ['d1', 1],
+      ['d2', 1],
+      ['d3', 1],
+      ['d4', 1],
+      ['d1_sub', 2],
+      ['d2_sub', 2],
+      ['d3_sub', 2],
+      ['d4_sub', 2],
+    ]);
+
+    let drawCalls = 0;
+    const toasts: string[] = [];
+
+    const ctx = vm.createContext({
+      GROUP_HOAN_TUC_KEY: 'truyenthua-group-hoan-tuc',
+      groupHoanTucBranches: true,
+      cur: 'tree_1',
+      q: '',
+      localStorage: storage,
+      $: (sel: string) => els[sel] || null,
+      EMPTY_SET: new Set<string>(),
+      EMPTY_ARRAY: [] as any[],
+      GX: 24,
+      GX_ROOT: 44,
+      GY: 70,
+      H: 94,
+      L: 76,
+      siblingGroupThreshold: 6,
+      forceShowAllSiblings: false,
+      expandedGroupedChild: {} as Record<string, string>,
+      foldRanges: [] as any[],
+      peerFolds: {} as Record<number, string>,
+      col: new Set<string>(),
+      pos: {} as Record<string, any>,
+      aggregatePlans: new Map<string, any>(),
+      aggregateGroups: [] as any[],
+      aggregateGroupById: new Map<string, any>(),
+      aggregateGroupsByParent: new Map<string, any[]>(),
+      P: people,
+      by: (id: string) => byMap.get(id) || null,
+      gen: (p: any) => genMap.get(p.id) ?? 0,
+      displayParentId: (p: any) => p.teacher || '',
+      displayKidsRef: (id: string) => kidsMap.get(String(id)) || [],
+      descSet: () => new Set<string>(),
+      hasAdvancedFilter: () => false,
+      advancedVisibleIds: () => null,
+      generationWindowBounds: () => ({ from: 1, to: Infinity }),
+      branchWindowIds: () => null,
+      isFoldedGeneration: () => false,
+      tw: (t: string) => String(t || '').length * 7,
+      nw: () => 180,
+      yearFromEntry: (v: unknown) => {
+        const m = String(v || '').match(/\b(1[0-9]{3}|20[0-9]{2})\b/);
+        return m ? Number(m[1]) : null;
+      },
+      pnDateSortScore: (raw: string) => {
+        const y = String(raw || '').match(/\b(1[0-9]{3}|20[0-9]{2})\b/);
+        return y ? { hasDate: true, sort: Number(y[1]) * 10000 } : { hasDate: false, sort: 0 };
+      },
+      draw: () => {
+        drawCalls += 1;
+        (ctx.layout as () => void)();
+      },
+      toast: (msg: string) => {
+        toasts.push(msg);
+      },
+    });
+
+    vm.runInContext(
+      `
+      ${sortSlice}
+      ${normEventsSlice}
+      ${resolveSlice}
+      ${layoutDepsSlice}
+      ${toggleSlice}
+      this.getState = () => ({ groupHoanTucBranches, shownPeople, aggregateGroups });
+      this.layout = layout;
+      this.setGroupHoanTucBranches = setGroupHoanTucBranches;
+      `,
+      ctx,
+    );
+
+    // Mặc định BẬT: Hoàn tục được tách thành node nhóm riêng
+    (ctx.layout as () => void)();
+    let state = (ctx.getState as () => any)();
+    assert.equal(state.groupHoanTucBranches, true);
+    assert.equal(sbBtn.getAttribute('aria-pressed'), 'true');
+    assert.equal(sbTrail.textContent, 'Bật');
+    assert.equal(legBtn.getAttribute('aria-pressed'), 'true');
+    assert.equal(legBtn.textContent, 'Đang gom');
+    assert.equal(setChk.checked, true);
+    assert.ok(state.aggregateGroups.some((g: any) => g.id === '__sibling_group__master_Hoan_tuc'));
+    assert.ok(!state.shownPeople.some((p: any) => p.id === 'd3' || p.id === 'd4'));
+
+    // Tắt công tắc: lưu '0', gọi draw(), đồng bộ UI và hiển thị d3/d4 trở lại nhánh thường
+    (ctx.setGroupHoanTucBranches as (v: boolean) => void)(false);
+    state = (ctx.getState as () => any)();
+    assert.equal(state.groupHoanTucBranches, false);
+    assert.equal(storage.getItem('truyenthua-group-hoan-tuc'), '0');
+    assert.equal(drawCalls, 1);
+    assert.equal(sbBtn.getAttribute('aria-pressed'), 'false');
+    assert.equal(sbTrail.textContent, 'Tắt');
+    assert.equal(legBtn.getAttribute('aria-pressed'), 'false');
+    assert.equal(legBtn.textContent, 'Tắt gom');
+    assert.match(legLbl.innerHTML, /hiển thị cùng nhánh/);
+    assert.equal(setChk.checked, false);
+    assert.equal(state.aggregateGroups.some((g: any) => g.gender === 'Hoàn tục'), false);
+    assert.ok(state.shownPeople.some((p: any) => p.id === 'd3'));
+    assert.ok(state.shownPeople.some((p: any) => p.id === 'd4'));
+
+    // Bật lại công tắc: lưu '1', gom nhóm Hoàn tục trở lại
+    (ctx.setGroupHoanTucBranches as (v: boolean) => void)(true);
+    state = (ctx.getState as () => any)();
+    assert.equal(storage.getItem('truyenthua-group-hoan-tuc'), '1');
+    assert.equal(drawCalls, 2);
+    assert.equal(state.aggregateGroups.some((g: any) => g.id === '__sibling_group__master_Hoan_tuc'), true);
+    assert.equal(toasts.length, 2);
+  });
+
+  test('7. Khởi động không gọi syncCustomMonasticEventTypesFromPeople trước khi khởi tạo các hằng số sự kiện (tránh lỗi TDZ)', () => {
+    const earlyBoot = src.slice(0, src.indexOf('function applyImportedData('));
+    assert.equal(earlyBoot.includes('syncCustomMonasticEventTypesFromPeople('), false, 'Không được gọi syncCustomMonasticEventTypesFromPeople trước khi khởi tạo các hằng số');
+    const restoreCallIdx = src.indexOf('(function restore(){syncCustomMonasticEventTypesFromPeople(ALL)');
+    assert.ok(restoreCallIdx >= 0, 'Phải có lời gọi syncCustomMonasticEventTypesFromPeople(ALL) trong restore()');
+    const deps = [
+      'const MONASTIC_EVENT_TYPES=',
+      'const CUSTOM_MONASTIC_EVENTS_KEY=',
+      'const MONASTIC_ORD_NTH_VALUE=',
+      'const MONASTIC_CUSTOM_ADD_VALUE=',
+    ];
+    deps.forEach((marker) => {
+      const idx = src.indexOf(marker);
+      assert.ok(idx >= 0, `Thiếu hằng số ${marker}`);
+      assert.ok(idx < restoreCallIdx, `${marker} phải được khởi tạo trước lời gọi syncCustomMonasticEventTypesFromPeople(ALL) trong restore()`);
+    });
+  });
+
   console.log(`\nTất cả ${passed} bộ kiểm thử sự kiện đời tu & gom nhóm Hoàn tục đều ĐẠT.`);
 }
 
