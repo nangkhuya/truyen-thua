@@ -64,8 +64,20 @@ async function run() {
     assert.ok(sw.includes('__SW_VERSION__'));
     assert.ok(sw.includes('/api/'));
     assert.ok(sw.includes('SKIP_WAITING'));
+    assert.ok(sw.includes('CORE_ASSET_SET.has(url.pathname)'), 'SW phải phục vụ core assets trực tiếp từ SHELL_CACHE khi ngoại tuyến');
+    assert.ok(sw.includes('isValidAssetResponse'), 'SW phải kiểm tra content-type để tránh lưu nhầm HTML fallback vào cache asset');
+    assert.ok(sw.includes('AbortController'), 'SW phải có timeout fallback cho điều hướng offline-first');
+    assert.ok(sw.includes("request.headers.has('range')"), 'SW phải bỏ qua Range request');
+    assert.ok(sw.includes('GET_CACHE_STATUS'), 'SW phải hỗ trợ truy vấn trạng thái bộ nhớ đệm');
+    assert.ok(fs.existsSync(path.join(root, 'public/pwa-client.js')), 'Phải có bản build public/pwa-client.js');
     assert.ok(html.includes('<link rel="manifest" href="/manifest.webmanifest"'));
+    assert.ok(html.includes('__TT_DEFERRED_INSTALL_PROMPT__'), 'index.html phải bắt sớm sự kiện beforeinstallprompt trước khi script defer chạy');
     assert.ok(html.includes('<script src="/pwa-client.js" defer></script>'));
+    const pwaSrc = fs.readFileSync(path.join(root, 'src/pwaClient.ts'), 'utf8');
+    assert.ok(pwaSrc.includes('consumeEarlyInstallPrompt'), 'pwaClient.ts phải tiếp nhận __TT_DEFERRED_INSTALL_PROMPT__');
+    assert.ok(pwaSrc.includes('window-controls-overlay'), 'pwaClient.ts phải nhận diện display-mode window-controls-overlay');
+    const serverSrc = fs.readFileSync(path.join(root, 'server.ts'), 'utf8');
+    assert.ok(serverSrc.includes('STATIC_ASSET_EXT_RE'), 'server.ts phải trả 404 cho asset tĩnh bị thiếu thay vì 200 HTML');
     assert.equal(detectIsIOSFromUA('Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X)', 5), true);
     assert.equal(detectIsIOSFromUA('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5), true);
     assert.equal(detectIsIOSFromUA('Mozilla/5.0 (X11; Linux x86_64) Chrome/125.0', 0), false);
@@ -183,7 +195,35 @@ async function run() {
     assert.ok(stats.gapCounts.byCat.abbot_gap >= 1, 'Phải phát hiện gián đoạn trụ trì 20 năm');
     assert.ok(stats.gapCounts.byCat.unverified_dark >= 1, 'Phải phát hiện hồ sơ truyền thuyết thiếu nguồn (p5)');
     const md = ctx.api.buildResearchMarkdownReport(stats, sampleLine.name);
-    assert.ok(md.includes('Tổ đình Linh Sơn') && md.includes('Nhánh đứt quãng') || md.includes('nhánh đứt quãng'));
+    assert.ok(md.includes('Tổ đình Linh Sơn') && (md.includes('Nhánh đứt quãng') || md.includes('nhánh đứt quãng')));
+
+    // Verify 'research' is registered in draw() and clearIntermediateCaches() panel mode arrays
+    const drawSlice = sliceBetween(mainJs, 'function draw(){', 'if(visualizationMode===\'horizontal\'');
+    assert.ok(drawSlice.includes("'research'"), "draw() phải bao gồm 'research' trong danh sách panel trực quan hóa");
+    const clearCacheSlice = sliceBetween(mainJs, 'async function clearIntermediateCaches()', 'syncSettingsCacheStatus();');
+    assert.ok(clearCacheSlice.includes("'research'"), "clearIntermediateCaches() phải bao gồm 'research'");
+    assert.ok(clearCacheSlice.includes('tt-pwa-shell-'), 'clearIntermediateCaches() phải giữ lại cache shell PWA ngoại tuyến');
+
+    // Verify renderResearchView renders all 4 tabs and empty state without throwing
+    const fakePanel = { innerHTML: '', classList: { remove() {}, add() {}, toggle() {} } };
+    ctx.$ = (sel: string) => (sel === '#visualizationPanel' ? fakePanel : null);
+    ctx.filteredVizPeople = () => samplePeople;
+    ctx.renderBackToTreeButton = () => '<button data-a="vizMode" data-mode="tree">Quay lại cây</button>';
+    ctx.vizDisplayName = (p: any) => p.name;
+    ctx.P = samplePeople;
+    ctx.LN = [sampleLine];
+    ctx.clearInterval = clearInterval;
+    vm.runInNewContext('this.renderApi={renderResearchView,researchState};', ctx);
+    for (const tab of ['overview', 'lifespan', 'map', 'gaps']) {
+      ctx.renderApi.researchState.tab = tab;
+      ctx.renderApi.renderResearchView();
+      assert.ok(fakePanel.innerHTML.includes('Thống kê &amp; Nghiên cứu'), `Tab ${tab} phải render tiêu đề`);
+      assert.ok(!fakePanel.innerHTML.includes('Đã xảy ra lỗi'), `Tab ${tab} không được rơi vào fallback lỗi`);
+    }
+    ctx.filteredVizPeople = () => [];
+    ctx.P = [];
+    ctx.renderApi.renderResearchView();
+    assert.ok(fakePanel.innerHTML.includes('rs-empty'), 'Phạm vi rỗng phải hiển thị trạng thái trống hợp lệ');
   });
 
   await test('5. Chế độ chỉ xem công khai: lọc nhánh, xóa mật khẩu & mã hóa/giải mã URL hash', async () => {

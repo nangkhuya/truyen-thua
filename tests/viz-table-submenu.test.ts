@@ -57,11 +57,25 @@ function runTests(): void {
     assert.ok(posBranch > posMember, 'Nút "Nhánh" phải nằm sau nút "Bảng thành viên" trong menu Bảng');
     assert.ok(posBook > posBranch, 'Nút "Hệ phả" phải nằm sau nút "Nhánh" trong menu Bảng');
 
+    const posAudit = tableSubSlice.indexOf('data-a="audit"');
+    const posResearch = tableSubSlice.indexOf('data-mode="research"');
+    assert.ok(posAudit > posBook, 'Nút "Kiểm tra & duyệt hồ sơ" phải nằm trong menu Bảng');
+    assert.ok(posResearch > posAudit, 'Nút "Thống kê & Nghiên cứu" phải nằm trong menu Bảng');
+
     assert.match(tableSubSlice, /data-mode="table"[\s\S]*?<span class="sb-item-lbl">Bảng thành viên<\/span>/);
     assert.match(tableSubSlice, /data-mode="branch-report"[\s\S]*?<span class="sb-item-lbl">Nhánh<\/span>/);
     assert.match(tableSubSlice, /data-mode="lineage-book"[\s\S]*?<span class="sb-item-lbl">Hệ phả<\/span>/);
+    assert.match(tableSubSlice, /data-a="audit"[\s\S]*?<span class="sb-item-lbl">Kiểm tra &amp; duyệt hồ sơ<\/span>/);
+    assert.match(tableSubSlice, /data-mode="research"[\s\S]*?<span class="sb-item-lbl">Thống kê &amp; Nghiên cứu<\/span>/);
 
     assert.equal(catalogSubSlice.includes('data-mode="table"'), false, 'Không còn nút "Bảng thành viên" trong menu Danh mục');
+    assert.equal(catalogSubSlice.includes('data-mode="research"'), false, 'Không còn nút "Thống kê & Nghiên cứu" rời bên ngoài menu Bảng');
+
+    const lookupStart = html.indexOf('id="sbPaneLookup"');
+    const lookupEnd = html.indexOf('</section>', lookupStart);
+    const lookupHtml = html.slice(lookupStart, lookupEnd);
+    assert.equal(lookupHtml.includes('data-a="audit"'), false, 'Đã chuyển "Kiểm tra & duyệt hồ sơ" ra khỏi tab Tra cứu');
+    assert.equal(lookupHtml.includes('data-mode="research"'), false, 'Đã chuyển "Thống kê & Nghiên cứu" ra khỏi tab Tra cứu');
   });
 
   test('3. Đã đăng ký mode branch-report & lineage-book ở persistence, i18n, draw(), setVisualizationMode() và click handler', () => {

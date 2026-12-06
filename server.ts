@@ -14,6 +14,10 @@ import { handleDriveStatus } from './api/drive/status.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
+});
 const port = Number(process.env.PORT) || 3000;
 const isProd = process.env.NODE_ENV === 'production';
 
@@ -73,11 +77,47 @@ app.all('/api/drive/status', (req, res) => handleDriveStatus(req, res));
 
 app.get('/', (_req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
   res.send(renderHtml());
 });
 
-app.get('*', (_req, res) => {
+const STATIC_ASSET_EXT_RE = /\.(?:js|mjs|cjs|ts|tsx|jsx|css|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf|wav|mp3|mp4|webm|json|webmanifest|xml|txt)$/i;
+const NON_DOC_FETCH_DEST = new Set([
+  'script',
+  'worker',
+  'sharedworker',
+  'serviceworker',
+  'style',
+  'image',
+  'font',
+  'audio',
+  'video',
+  'manifest',
+  'object',
+  'embed',
+  'track',
+]);
+
+app.get('*', (req, res) => {
+  const dest = String(req.headers['sec-fetch-dest'] || '').toLowerCase();
+  const accept = String(req.headers['accept'] || '').toLowerCase();
+  const isInternalPath =
+    req.path.startsWith('/api/') ||
+    req.path.startsWith('/@') ||
+    req.path.startsWith('/__') ||
+    req.path.startsWith('/assets/') ||
+    req.path.startsWith('/node_modules/');
+  const isNonHtmlRequest =
+    STATIC_ASSET_EXT_RE.test(req.path) ||
+    NON_DOC_FETCH_DEST.has(dest) ||
+    (accept !== '' && !accept.includes('text/html') && !accept.includes('*/*'));
+
+  if (isInternalPath || isNonHtmlRequest) {
+    res.status(404).type('text/plain; charset=utf-8').send('Not Found');
+    return;
+  }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
   res.send(renderHtml());
 });
 

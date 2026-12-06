@@ -27,13 +27,26 @@ const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000; // 1 hour
 function detectIsStandalone(): boolean {
   if (typeof window === 'undefined') return false;
   try {
-    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+    if (
+      window.matchMedia &&
+      (window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: window-controls-overlay)').matches)
+    ) {
       return true;
     }
   } catch {
     // ignore
   }
   return Boolean((window.navigator as Navigator & { standalone?: boolean })?.standalone === true);
+}
+
+export interface PwaCacheStatus {
+  version: string;
+  shellCached: boolean;
+  shellCount: number;
+  expectedCoreCount: number;
+  runtimeCount: number;
+  fontCount: number;
 }
 
 export function detectIsIOSFromUA(ua: string, maxTouchPoints = 0): boolean {
@@ -151,9 +164,69 @@ async function markWaitingWorker(worker: ServiceWorker): Promise<void> {
   emit();
 }
 
+export async function getCacheStatus(): Promise<PwaCacheStatus | null> {
+  if (typeof window === 'undefined' || !state.supported) return null;
+  const worker = swRegistration?.active || navigator.serviceWorker?.controller || null;
+  if (!worker || typeof MessageChannel === 'undefined') return null;
+  return new Promise((resolve) => {
+    let settled = false;
+    const timer = window.setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        resolve(null);
+      }
+    }, 1200);
+    try {
+      const channel = new MessageChannel();
+      channel.port1.onmessage = (ev) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        const d = ev?.data;
+        if (!d || typeof d !== 'object') {
+          resolve(null);
+          return;
+        }
+        resolve({
+          version: String(d.version || ''),
+          shellCached: Boolean(d.shellCached),
+          shellCount: Number(d.shellCount) || 0,
+          expectedCoreCount: Number(d.expectedCoreCount) || 0,
+          runtimeCount: Number(d.runtimeCount) || 0,
+          fontCount: Number(d.fontCount) || 0,
+        });
+      };
+      worker.postMessage({ type: 'GET_CACHE_STATUS' }, [channel.port2]);
+    } catch {
+      if (!settled) {
+        settled = true;
+        window.clearTimeout(timer);
+        resolve(null);
+      }
+    }
+  });
+}
+
+function consumeEarlyInstallPrompt(): void {
+  if (typeof window === 'undefined') return;
+  const early = window.__TT_DEFERRED_INSTALL_PROMPT__;
+  if (early && typeof early.prompt === 'function') {
+    deferredPrompt = early;
+    state.isInstallable = !state.isInstalled && !state.isStandalone;
+    try {
+      delete window.__TT_DEFERRED_INSTALL_PROMPT__;
+    } catch {
+      window.__TT_DEFERRED_INSTALL_PROMPT__ = undefined;
+    }
+  }
+}
+
 export async function promptInstall(): Promise<'accepted' | 'dismissed' | 'ios' | 'unavailable'> {
   if (state.isInstalled || state.isStandalone) {
     return 'unavailable';
+  }
+  if (!deferredPrompt) {
+    consumeEarlyInstallPrompt();
   }
   if (deferredPrompt) {
     const promptEvent = deferredPrompt;
@@ -409,10 +482,12 @@ async function registerServiceWorker(): Promise<void> {
 export function initPwaClient(): void {
   if (typeof window === 'undefined') return;
 
+  consumeEarlyInstallPrompt();
+
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredPrompt = event as BeforeInstallPromptEvent;
-    state.isInstallable = true;
+    state.isInstallable = !state.isInstalled && !state.isStandalone;
     emit();
   });
 
@@ -424,7 +499,6 @@ export function initPwaClient(): void {
   });
 
   try {
-    const mq = window.matchMedia('(display-mode: standalone)');
     const onChange = () => {
       const standalone = detectIsStandalone();
       state.isStandalone = standalone;
@@ -434,7 +508,10 @@ export function initPwaClient(): void {
       }
       emit();
     };
-    if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onChange);
+    for (const query of ['(display-mode: standalone)', '(display-mode: window-controls-overlay)']) {
+      const mq = window.matchMedia(query);
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onChange);
+    }
   } catch {
     // ignore
   }
@@ -471,8 +548,10 @@ export function initPwaClient(): void {
 
 declare global {
   interface Window {
+    __TT_DEFERRED_INSTALL_PROMPT__?: BeforeInstallPromptEvent;
     TTPWA?: {
       getState: typeof getPwaState;
+      getCacheStatus: typeof getCacheStatus;
       subscribe: typeof subscribePwa;
       promptInstall: typeof promptInstall;
       checkForUpdate: typeof checkForUpdate;
@@ -489,6 +568,7 @@ declare global {
 if (typeof window !== 'undefined') {
   window.TTPWA = {
     getState: getPwaState,
+    getCacheStatus,
     subscribe: subscribePwa,
     promptInstall,
     checkForUpdate,
