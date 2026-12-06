@@ -268,7 +268,8 @@ function runTests(): void {
     const bookHtml: string = panelEl.innerHTML;
     assert.ok(bookHtml.includes('class="viz-book-sheet-wrap"') && bookHtml.includes('class="viz-book-sheet"'));
     assert.ok(bookHtml.includes('class="cover"'), 'Phải có bìa tộc phả');
-    assert.ok(bookHtml.includes('Thông tin dòng truyền thừa'), 'Phải có mục Thông tin dòng truyền thừa');
+    assert.equal(bookHtml.includes('Thông tin dòng truyền thừa'), false, 'Không hiển thị mục Thông tin dòng truyền thừa trong Tộc phả dạng sách');
+    assert.equal(bookHtml.includes('Thông tin sử liệu dòng truyền thừa'), false, 'Không hiển thị nội dung infoHtml trong Tộc phả dạng sách');
     assert.ok(bookHtml.includes('Mục lục theo đời'), 'Phải có Mục lục theo đời');
     assert.ok(bookHtml.includes('Mục lục theo nhánh'), 'Phải có Mục lục theo nhánh');
     assert.ok(bookHtml.includes('href="#viz-book-person-p1"'), 'Mục lục phải dùng neo #viz-book-* an toàn');
@@ -280,6 +281,8 @@ function runTests(): void {
     api.handleVizDocumentExport('vizDocPrint');
     assert.equal(previewCalls.length, 2);
     assert.equal(previewCalls[1].title, 'Tộc phả dạng sách');
+    assert.equal(previewCalls[1].html.includes('Thông tin dòng truyền thừa'), false, 'Bản xuất HTML Tộc phả dạng sách cũng bỏ Thông tin dòng truyền thừa');
+    assert.equal(src.includes('function lineageBookMarkdown') && src.slice(src.indexOf('function lineageBookMarkdown'), src.indexOf('function getCurrentVizDocumentScope')).includes('Thông tin dòng truyền thừa'), false, 'Markdown Tộc phả dạng sách cũng bỏ Thông tin dòng truyền thừa');
 
     // C. Trạng thái rỗng khi bộ lọc không khớp ai
     api.setPeople([]);
