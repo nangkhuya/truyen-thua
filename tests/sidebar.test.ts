@@ -541,6 +541,70 @@ function runTests(): void {
     assert.equal(els['#sidebarZoomMenu'].hidden, true);
   });
 
+  test('11. Sidebar auto-scroll, accordion độc lập, sticky tab và chỉ báo cuộn hoạt động chính xác', () => {
+    const fnStart = src.indexOf('function computeSidebarAutoScrollTop(');
+    const fnEnd = src.indexOf('let _sbScrollSyncRaf=0', fnStart);
+    assert.ok(fnStart >= 0 && fnEnd > fnStart, 'Thiếu hàm computeSidebarAutoScrollTop');
+    const sCtx = vm.createContext({});
+    vm.runInContext(`${src.slice(fnStart, fnEnd)}\nthis.calc = computeSidebarAutoScrollTop;`, sCtx);
+    const calc = sCtx.calc as (m: {
+      containerTop: number;
+      containerHeight: number;
+      scrollTop: number;
+      scrollHeight: number;
+      targetTop: number;
+      targetBottom: number;
+      padTop?: number;
+      padBottom?: number;
+      stickyTopInset?: number;
+    }) => number | null;
+
+    // 1. Đã nằm gọn trong vùng nhìn -> không cuộn thừa
+    assert.equal(
+      calc({ containerTop: 0, containerHeight: 600, scrollTop: 0, scrollHeight: 800, targetTop: 100, targetBottom: 420 }),
+      null
+    );
+
+    // 2. Bị cắt ở đáy nhưng vừa chiều cao sidebar -> cuộn vừa đủ lộ toàn bộ menu + padBottom
+    assert.equal(
+      calc({ containerTop: 0, containerHeight: 560, scrollTop: 0, scrollHeight: 740, targetTop: 220, targetBottom: 600, padBottom: 18 }),
+      58
+    );
+
+    // 3. Menu cao hơn toàn bộ viewport sidebar -> neo đầu menu (tab bar) lên trên cùng để tối đa vùng quan sát
+    assert.equal(
+      calc({ containerTop: 0, containerHeight: 420, scrollTop: 0, scrollHeight: 900, targetTop: 210, targetBottom: 720, padTop: 8, padBottom: 18 }),
+      202
+    );
+
+    // 4. Submenu bị che dưới sticky tab bar -> tính cả stickyTopInset khi cuộn lên
+    assert.equal(
+      calc({ containerTop: 0, containerHeight: 500, scrollTop: 180, scrollHeight: 850, targetTop: 15, targetBottom: 210, padTop: 8, stickyTopInset: 38 }),
+      149
+    );
+
+    // 5. Không vượt quá maxScroll
+    assert.equal(
+      calc({ containerTop: 0, containerHeight: 500, scrollTop: 0, scrollHeight: 620, targetTop: 300, targetBottom: 615, padBottom: 18 }),
+      120
+    );
+
+    // 6. Không tràn chiều cao -> không cuộn
+    assert.equal(
+      calc({ containerTop: 0, containerHeight: 700, scrollTop: 0, scrollHeight: 650, targetTop: 100, targetBottom: 500 }),
+      null
+    );
+
+    // Kiểm tra markup, CSS và hook sự kiện
+    assert.equal(html.includes('id="sbScrollMoreBtn"'), true);
+    assert.equal(html.includes('sb-scroll-fade-top'), true);
+    assert.equal(html.includes('sb-scroll-fade-bot'), true);
+    assert.equal(html.includes('#treeLeftSidebar .sb-pair:not(.is-collapsed)>.sb-seg-tabs{position:sticky;top:0;z-index:6}'), true);
+    assert.equal(src.includes("else if(a==='sbScrollMore')scrollSidebarMore();"), true);
+    assert.equal(src.includes("scheduleSidebarAutoScroll(sec,{kind:'group'"), true);
+    assert.equal(src.includes("scheduleSidebarAutoScroll(det,{kind:'submenu'"), true);
+  });
+
   console.log(`\nTất cả ${passed} test Sidebar đều ĐẠT.`);
 }
 

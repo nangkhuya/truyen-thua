@@ -28,6 +28,7 @@ const CORE_ASSETS = [
 const OPTIONAL_ASSETS = [
   '/hanviet-addon.js',
   '/lineage-network.js',
+  '/gedcom-import.js',
 ];
 
 const CORE_ASSET_SET = new Set(CORE_ASSETS);
