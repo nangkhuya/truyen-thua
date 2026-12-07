@@ -593,6 +593,7 @@ function runTests(): void {
       assert.ok(cssHost.includes('.ebook-prose-cont{'), 'Thiếu style .ebook-prose-cont cho các đoạn tiếp nối');
     }
     assert.ok(doc.bodyHtml.includes('class="ebook-prose ebook-prose-cont">Quê quán:'), 'Thẻ tiểu sử phải tách đoạn ghi chú thành nhiều đoạn rõ ràng');
+    assert.equal(doc.bodyHtml.includes('Tài liệu được thiết kế với bố cục trang đôi thống nhất kích thước'), false, 'Không hiển thị câu mô tả kỹ thuật mặc định ở Hậu ký');
 
     // 3. Thanh công cụ gom gọn: nút Edit icon-only & nút Menu icon-only chứa Màu, Tùy chỉnh Bìa, Xuất
     api.renderEbookView();

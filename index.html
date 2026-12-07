@@ -25518,7 +25518,7 @@ function buildEbookDocument(scope,evidenceOptions={detail:'sources',placement:'n
   const lineDesc=ebookPlainText(line.desc||'');
   const defaultPreface=lineDesc||`Ấn bản "${bookTitle}" ghi chép hệ thống truyền thừa sư đệ, niên biểu hành đạo và dấu ấn tự viện qua ${byLife.size} thế hệ liên hoàn.`;
   const bookPreface=(prefs.prefaceOverride||'').trim()||defaultPreface;
-  const defaultColophon='Tài liệu được thiết kế với bố cục trang đôi thống nhất kích thước, tự động ngắt trang theo từng thẻ hồ sơ hoàn chỉnh để đọc dạng Ebook hoặc in/xuất PDF thành sách hoàn chỉnh.';
+  const defaultColophon='';
   const bookColophon=(prefs.colophonOverride||'').trim()||defaultColophon;
   const compiledDate=new Date().toLocaleDateString('vi-VN');
   const rawChapters=buildEbookChapters(people,prefs.groupBy,lineEdits,true);
@@ -25996,7 +25996,7 @@ function buildEbookDocument(scope,evidenceOptions={detail:'sources',placement:'n
       html:`<div class="ebook-sec-head"><h2>Hậu ký &amp; Quy cách ấn bản</h2><span class="ebook-sec-kicker">COLOPHON</span></div>
         <div class="ebook-page-scroll">
           <p class="ebook-preface-body">${esc(`Ấn bản "${bookTitle}" gồm ${totalPages} trang, tổng hợp ${people.length} hồ sơ hành trạng qua ${byLife.size} đời và ${branches.length} nhánh truyền thừa.`)}</p>
-          <p class="ebook-prose">${esc(bookColophon)}</p>
+          ${bookColophon?`<p class="ebook-prose">${esc(bookColophon)}</p>`:''}
           <div class="ebook-colophon-meta"><b>Ban biên soạn:</b> ${esc(bookAuthor)}<br><b>Ngày hoàn thành:</b> ${esc(compiledDate)}<br><b>Khổ giấy mặc định:</b> ${esc((EBOOK_PAPERS.find(p=>p.id===prefs.paper)||EBOOK_PAPERS[0]).label)}<br><b>Phạm vi dữ liệu:</b> ${esc(scope.label)}</div>
         </div>
         ${footerHtml(esc(bookTitle),`<strong>${fmtFolio(colophonLeftPage)}</strong> · HẬU KÝ`)}`
