@@ -109,6 +109,11 @@ function createAddrNormTestEnv(options: { readOnly?: boolean; locked?: boolean }
     SAMPLE_TEMPLES: [],
     adminCountries: [
       { code: 'vn', name: 'Việt Nam', en: 'Vietnam', local: 'Việt Nam', aliases: ['Vietnam', 'VN'] },
+      { code: 'us', name: 'Hoa Kỳ', en: 'United States', local: 'United States', aliases: ['USA', 'US', 'America', 'Mỹ'] },
+      { code: 'jp', name: 'Nhật Bản', en: 'Japan', local: '日本', aliases: ['Japan', 'JP'] },
+      { code: 'tw', name: 'Đài Loan', en: 'Taiwan', local: '臺灣', aliases: ['Taiwan', 'TW'] },
+      { code: 'fr', name: 'Pháp', en: 'France', local: 'France', aliases: ['France', 'FR'] },
+      { code: 'th', name: 'Thái Lan', en: 'Thailand', local: 'ประเทศไทย', aliases: ['Thailand', 'TH'] },
     ],
     localStorage: { getItem: () => null, setItem: () => {} },
     document: { querySelectorAll: () => [], querySelector: () => null },
@@ -201,25 +206,17 @@ function createAddrNormTestEnv(options: { readOnly?: boolean; locked?: boolean }
   };
 }
 
-function makeMockVn3LevelCatalog() {
+function makeMockVnPostMerger2LevelCatalog() {
   return {
     meta: {
       levels: [
-        { key: 'level_0', name_local: 'Tỉnh / Thành phố', name_en: 'Province' },
-        { key: 'level_1', name_local: 'Quận / Huyện / Thị xã', name_en: 'District' },
-        { key: 'level_2', name_local: 'Phường / Xã / Thị trấn', name_en: 'Ward' },
+        { key: 'province', name_local: 'Tỉnh / Thành phố', name_en: 'Province' },
+        { key: 'ward', name_local: 'Phường / Xã / Đặc khu', name_en: 'Ward' },
       ],
     },
     data: {
-      level_0: [
+      province: [
         { id: 'kh', parent_id: null, name_local: 'Tỉnh Khánh Hòa', name_en: 'Khanh Hoa', aliases: ['KH'] },
-        {
-          id: 'brvt',
-          parent_id: null,
-          name_local: 'Tỉnh Bà Rịa - Vũng Tàu',
-          name_en: 'Ba Ria - Vung Tau',
-          aliases: ['BRVT'],
-        },
         {
           id: 'hcm',
           parent_id: null,
@@ -227,18 +224,20 @@ function makeMockVn3LevelCatalog() {
           name_en: 'Ho Chi Minh City',
           aliases: ['TP. Hồ Chí Minh', 'HCM'],
         },
+        { id: 'dn', parent_id: null, name_local: 'Thành phố Đà Nẵng', name_en: 'Da Nang' },
+        { id: 'hue', parent_id: null, name_local: 'Thành phố Huế', name_en: 'Hue' },
+        { id: 'ag', parent_id: null, name_local: 'Tỉnh An Giang', name_en: 'An Giang' },
       ],
-      level_1: [
-        { id: 'nh', parent_id: 'kh', name_local: 'Thị xã Ninh Hòa', name_en: 'Ninh Hoa' },
-        { id: 'nt', parent_id: 'kh', name_local: 'Thành phố Nha Trang', name_en: 'Nha Trang' },
-        { id: 'pm', parent_id: 'brvt', name_local: 'Thị xã Phú Mỹ', name_en: 'Phu My' },
-        { id: 'q1', parent_id: 'hcm', name_local: 'Quận 1', name_en: 'District 1' },
-      ],
-      level_2: [
-        { id: 'ht', parent_id: 'nh', name_local: 'Phường Hòa Thắng', name_en: 'Hoa Thang' },
-        { id: 'vl', parent_id: 'nt', name_local: 'Xã Vĩnh Lương', name_en: 'Vinh Luong' },
-        { id: 'th', parent_id: 'pm', name_local: 'Xã Tân Hải', name_en: 'Tan Hai' },
-        { id: 'bn', parent_id: 'q1', name_local: 'Phường Bến Nghé', name_en: 'Ben Nghe' },
+      ward: [
+        { id: 'ht', parent_id: 'kh', name_local: 'Phường Hòa Thắng', name_en: 'Hoa Thang' },
+        { id: 'vl', parent_id: 'kh', name_local: 'Phường Bắc Nha Trang', name_en: 'Bac Nha Trang' },
+        { id: 'pr', parent_id: 'kh', name_local: 'Phường Phan Rang', name_en: 'Phan Rang' },
+        { id: 'th', parent_id: 'hcm', name_local: 'Phường Tân Hải', name_en: 'Tan Hai' },
+        { id: 'bn', parent_id: 'hcm', name_local: 'Phường Sài Gòn', name_en: 'Sai Gon' },
+        { id: 'tdm', parent_id: 'hcm', name_local: 'Phường Thủ Dầu Một', name_en: 'Thu Dau Mot' },
+        { id: 'pq', parent_id: 'ag', name_local: 'Đặc khu Phú Quốc', name_en: 'Phu Quoc' },
+        { id: 'ha', parent_id: 'dn', name_local: 'Phường Hội An', name_en: 'Hoi An' },
+        { id: 'thua', parent_id: 'hue', name_local: 'Phường Thuận Hóa', name_en: 'Thuan Hoa' },
       ],
     },
   };
@@ -251,10 +250,12 @@ test('1. HTML, CSS, modal #addrNormm và nút Chuẩn hóa địa chỉ trong re
   assert.ok(env.html.includes('#addrNormm.open{display:flex}') || env.html.includes('#integritym.open,#addrNormm.open{display:flex}'));
   assert.ok(env.html.includes('.temple-norm-button'));
   assert.ok(env.html.includes("['addrNormm',()=>closeAddressNormalizeModal()]"));
+  assert.ok(env.html.includes('sau sáp nhập'));
 
   const templeNav = env.ctx.renderTempleNav('temple', null) as string;
   assert.match(templeNav, /data-a="openAddressNormalize"/);
   assert.match(templeNav, /Chuẩn hóa địa chỉ/);
+  assert.match(templeNav, /quy chuẩn từng quốc gia/);
 
   const hermitageNav = env.ctx.renderTempleNav('hermitage', null) as string;
   assert.match(hermitageNav, /data-a="openAddressNormalize"/);
@@ -269,121 +270,170 @@ test('1. HTML, CSS, modal #addrNormm và nút Chuẩn hóa địa chỉ trong re
   assert.doesNotMatch(readOnlyEnv.ctx.renderTempleNav('temple', null) as string, /data-a="openAddressNormalize"/);
 });
 
-test('2. Chuẩn hóa địa chỉ theo danh mục 3 cấp (Tỉnh, Huyện, Xã) kèm tự suy luận Huyện và viết tắt', () => {
+test('2. Việt Nam sau sáp nhập (2 cấp địa phương → lớn hơn, ánh xạ tỉnh cũ → tỉnh mới, bỏ cấp huyện cũ)', () => {
   const env = createAddrNormTestEnv();
-  env.state.adminCountryData = { vn: makeMockVn3LevelCatalog() };
+  env.state.adminCountryData = { vn: makeMockVnPostMerger2LevelCatalog() };
 
-  const reversed = env.ctx.standardizeFacilityAddress({
+  const mergedFromBrvt = env.ctx.standardizeFacilityAddress({
     id: 't1',
     name: 'Chùa Tân Hải',
-    address: 'Xã Tân Hải, Thị xã Phú Mỹ, Tỉnh Bà Rịa - Vũng Tàu',
-  }) as { changed: boolean; after: string; catalogMatched: boolean; adminPath: Array<{ name: string }> };
-  assert.equal(reversed.changed, true);
-  assert.equal(reversed.catalogMatched, true);
-  assert.equal(reversed.after, 'Tỉnh Bà Rịa - Vũng Tàu, Thị xã Phú Mỹ, Xã Tân Hải');
-  assert.equal(reversed.adminPath.length, 3);
+    address: 'Phường Tân Hải, Thị xã Phú Mỹ, Tỉnh Bà Rịa - Vũng Tàu',
+  }) as { changed: boolean; after: string; catalogMatched: boolean; migrationNote: string; adminPath: Array<{ name: string }> };
+  assert.equal(mergedFromBrvt.changed, true);
+  assert.equal(mergedFromBrvt.catalogMatched, true);
+  assert.equal(mergedFromBrvt.after, 'Phường Tân Hải, Thành phố Hồ Chí Minh');
+  assert.equal(mergedFromBrvt.adminPath.length, 2);
+  assert.match(mergedFromBrvt.migrationNote, /Sáp nhập: Tỉnh Bà Rịa - Vũng Tàu → Thành phố Hồ Chí Minh/);
+  assert.match(mergedFromBrvt.migrationNote, /Bỏ cấp huyện cũ: Thị xã Phú Mỹ/);
 
-  const unprefixed = env.ctx.standardizeFacilityAddress({
+  const mergedNinhThuan = env.ctx.standardizeFacilityAddress({
     id: 't2',
-    name: 'Tịnh thất Phước Hải',
-    address: 'Tân Hải, Phú Mỹ, BRVT',
-  }) as { changed: boolean; after: string };
-  assert.equal(unprefixed.changed, true);
-  assert.equal(unprefixed.after, 'Tỉnh Bà Rịa - Vũng Tàu, Thị xã Phú Mỹ, Xã Tân Hải');
+    name: 'Chùa Phan Rang',
+    address: 'Phan Rang, Ninh Thuận',
+  }) as { changed: boolean; after: string; migrationNote: string };
+  assert.equal(mergedNinhThuan.changed, true);
+  assert.equal(mergedNinhThuan.after, 'Phường Phan Rang, Tỉnh Khánh Hòa');
+  assert.match(mergedNinhThuan.migrationNote, /Ninh Thuận → Tỉnh Khánh Hòa/);
 
-  const shortPrefixes = env.ctx.standardizeFacilityAddress({
+  const reversedLargeToSmall = env.ctx.standardizeFacilityAddress({
     id: 't3',
-    name: 'Chùa Hòa Thắng',
-    address: 'P. Hòa Thắng, TX. Ninh Hòa, KH',
-  }) as { changed: boolean; after: string };
-  assert.equal(shortPrefixes.changed, true);
-  assert.equal(shortPrefixes.after, 'Tỉnh Khánh Hòa, Thị xã Ninh Hòa, Phường Hòa Thắng');
-
-  const missingDistrict = env.ctx.standardizeFacilityAddress({
-    id: 't4',
     name: 'Chùa Linh Phong',
-    address: 'TDP Tiên Du, phường Hòa Thắng, tỉnh Khánh Hòa.',
+    address: 'Tỉnh Khánh Hòa, Thị xã Ninh Hòa, Phường Hòa Thắng, TDP Tiên Du',
+  }) as { changed: boolean; after: string; migrationNote: string };
+  assert.equal(reversedLargeToSmall.changed, true);
+  assert.equal(reversedLargeToSmall.after, 'TDP Tiên Du, Phường Hòa Thắng, Tỉnh Khánh Hòa');
+  assert.match(reversedLargeToSmall.migrationNote, /Bỏ cấp huyện cũ: Thị xã Ninh Hòa/);
+
+  const specialZone = env.ctx.standardizeFacilityAddress({
+    id: 't4',
+    name: 'Chùa Phú Quốc',
+    address: 'ĐK Phú Quốc, Kiên Giang',
+  }) as { changed: boolean; after: string; migrationNote: string };
+  assert.equal(specialZone.changed, true);
+  assert.equal(specialZone.after, 'Đặc khu Phú Quốc, Tỉnh An Giang');
+  assert.match(specialZone.migrationNote, /Kiên Giang → Tỉnh An Giang/);
+
+  const hueMerger = env.ctx.standardizeFacilityAddress({
+    id: 't5',
+    name: 'Chùa Thuận Hóa',
+    address: 'P. Thuận Hóa, TP. Huế, Thừa Thiên Huế',
   }) as { changed: boolean; after: string };
-  assert.equal(missingDistrict.changed, true);
-  assert.equal(
-    missingDistrict.after,
-    'Tỉnh Khánh Hòa, Thị xã Ninh Hòa, Phường Hòa Thắng, TDP Tiên Du',
-  );
+  assert.equal(hueMerger.changed, true);
+  assert.equal(hueMerger.after, 'Phường Thuận Hóa, Thành phố Huế');
 
   const alreadyStd = env.ctx.standardizeFacilityAddress({
-    id: 't5',
+    id: 't6',
     name: 'Chùa Chuẩn',
-    address: 'Tỉnh Khánh Hòa, Thị xã Ninh Hòa, Phường Hòa Thắng',
+    address: 'TDP Tiên Du, Phường Hòa Thắng, Tỉnh Khánh Hòa',
   }) as { changed: boolean; after: string };
   assert.equal(alreadyStd.changed, false);
 });
 
-test('3. Hỗ trợ danh mục 2 cấp (Tỉnh, Xã/Phường) và danh mục ngoại tuyến khi không có JSON đầy đủ', () => {
-  const twoLevelEnv = createAddrNormTestEnv();
-  twoLevelEnv.state.adminCountryData = {
-    vn: {
-      meta: {
-        levels: [
-          { key: 'level_0', name_local: 'Tỉnh / Thành phố', name_en: 'Province' },
-          { key: 'level_1', name_local: 'Phường / Xã', name_en: 'Ward' },
-        ],
-      },
-      data: {
-        level_0: [{ id: 'kh', parent_id: null, name_local: 'Tỉnh Khánh Hòa', name_en: 'Khanh Hoa' }],
-        level_1: [{ id: 'ht', parent_id: 'kh', name_local: 'Phường Hòa Thắng', name_en: 'Hoa Thang' }],
-      },
-    },
-  };
-  const twoLevelRes = twoLevelEnv.ctx.standardizeFacilityAddress({
-    id: 't-2lv',
-    name: 'Chùa A',
-    address: 'Phường Hòa Thắng, Tỉnh Khánh Hòa',
-  }) as { changed: boolean; after: string };
-  assert.equal(twoLevelRes.changed, true);
-  assert.equal(twoLevelRes.after, 'Tỉnh Khánh Hòa, Phường Hòa Thắng');
-
+test('3. Hỗ trợ ngoại tuyến Việt Nam và cơ chế quy chuẩn riêng theo từng quốc gia (Mỹ, Nhật, Đài Loan, Pháp, Thái)', () => {
   const offlineEnv = createAddrNormTestEnv();
-  const off1 = offlineEnv.ctx.standardizeFacilityAddress({
+
+  const offLocalToLarge = offlineEnv.ctx.standardizeFacilityAddress({
     id: 't-off1',
     name: 'Chùa Tiên Du',
     address: 'Tiên Du, Hòa Thắng, Khánh Hòa.',
   }) as { changed: boolean; after: string; hasFullCatalog: boolean };
-  assert.equal(off1.hasFullCatalog, false);
-  assert.equal(off1.changed, true);
-  assert.equal(off1.after, 'Tỉnh Khánh Hòa, Hòa Thắng, Tiên Du');
+  assert.equal(offLocalToLarge.hasFullCatalog, false);
+  assert.equal(offLocalToLarge.changed, true);
+  assert.equal(offLocalToLarge.after, 'Tiên Du, Hòa Thắng, Tỉnh Khánh Hòa');
 
-  const off2 = offlineEnv.ctx.standardizeFacilityAddress({
+  const offDistrictOnly = offlineEnv.ctx.standardizeFacilityAddress({
     id: 't-off2',
-    name: 'Tịnh thất B',
+    name: 'Tịnh thất Q1',
     address: 'Q. 1, TP.HCM',
   }) as { changed: boolean; after: string };
-  assert.equal(off2.changed, true);
-  assert.equal(off2.after, 'Thành phố Hồ Chí Minh, Quận 1');
+  assert.equal(offDistrictOnly.changed, true);
+  assert.equal(offDistrictOnly.after, 'Quận 1, Thành phố Hồ Chí Minh');
 
-  const offAlreadyFull = offlineEnv.ctx.standardizeFacilityAddress({
+  const offWithWardDropsDistrict = offlineEnv.ctx.standardizeFacilityAddress({
     id: 't-off3',
-    name: 'Chùa C',
+    name: 'Chùa Bến Nghé',
     address: 'Thành phố Hồ Chí Minh, Quận 1, Phường Bến Nghé',
+  }) as { changed: boolean; after: string; migrationNote: string };
+  assert.equal(offWithWardDropsDistrict.changed, true);
+  assert.equal(offWithWardDropsDistrict.after, 'Phường Bến Nghé, Thành phố Hồ Chí Minh');
+  assert.match(offWithWardDropsDistrict.migrationNote, /Bỏ cấp huyện cũ: Quận 1/);
+
+  const usZip = offlineEnv.ctx.standardizeFacilityAddress({
+    id: 't-us1',
+    name: 'Chùa Bảo Quang',
+    country: 'us',
+    address: '123 Bolsa Ave, Westminster, CA 92683, USA',
+  }) as { changed: boolean; after: string; countryCode: string };
+  assert.equal(usZip.countryCode, 'us');
+  assert.equal(usZip.changed, true);
+  assert.equal(usZip.after, '123 Bolsa Ave, Westminster, California 92683, Hoa Kỳ');
+
+  const usReversed = offlineEnv.ctx.standardizeFacilityAddress({
+    id: 't-us2',
+    name: 'Chùa Điều Ngự',
+    country: 'us',
+    address: 'California, Orange County, Westminster, 14452 Chestnut St',
   }) as { changed: boolean; after: string };
-  assert.equal(offAlreadyFull.changed, false);
+  assert.equal(usReversed.changed, true);
+  assert.equal(usReversed.after, '14452 Chestnut St, Westminster, Orange County, California');
+
+  const jpSmallToLarge = offlineEnv.ctx.standardizeFacilityAddress({
+    id: 't-jp1',
+    name: 'Chùa Tokyo',
+    country: 'jp',
+    address: '代々木, 渋谷区, 東京都',
+  }) as { changed: boolean; after: string; countryCode: string };
+  assert.equal(jpSmallToLarge.countryCode, 'jp');
+  assert.equal(jpSmallToLarge.changed, true);
+  assert.equal(jpSmallToLarge.after, '東京都, 渋谷区, 代々木');
+
+  const twSmallToLarge = offlineEnv.ctx.standardizeFacilityAddress({
+    id: 't-tw1',
+    name: 'Tịnh xá Đài Bắc',
+    country: 'tw',
+    address: '大安區, 臺北市',
+  }) as { changed: boolean; after: string; countryCode: string };
+  assert.equal(twSmallToLarge.countryCode, 'tw');
+  assert.equal(twSmallToLarge.changed, true);
+  assert.equal(twSmallToLarge.after, '臺北市, 大安區');
+
+  const frReversed = offlineEnv.ctx.standardizeFacilityAddress({
+    id: 't-fr1',
+    name: 'Chùa Paris',
+    country: 'fr',
+    address: 'Île-de-France, Paris, 12 rue de la paix',
+  }) as { changed: boolean; after: string; countryCode: string };
+  assert.equal(frReversed.countryCode, 'fr');
+  assert.equal(frReversed.changed, true);
+  assert.equal(frReversed.after, '12 Rue de la Paix, Paris, Île-de-France');
+
+  const thReversed = offlineEnv.ctx.standardizeFacilityAddress({
+    id: 't-th1',
+    name: 'Wat Phra Singh',
+    country: 'th',
+    address: 'Chiang Mai, Mueang Chiang Mai District, Phra Sing',
+  }) as { changed: boolean; after: string; countryCode: string };
+  assert.equal(thReversed.countryCode, 'th');
+  assert.equal(thReversed.changed, true);
+  assert.equal(thReversed.after, 'Phra Sing, Mueang Chiang Mai District, เชียงใหม่');
 });
 
-test('4. Lập kế hoạch và áp dụng chuẩn hóa hàng loạt cho cả Chùa & Tịnh thất (kèm tách từ tên, sửa tay, undo & giữ đúng nhóm Tỉnh)', () => {
+test('4. Lập kế hoạch và áp dụng chuẩn hóa hàng loạt (tách từ tên, sáp nhập tỉnh, undo & nhóm đúng Tỉnh/TP mới)', () => {
   const env = createAddrNormTestEnv();
-  env.state.adminCountryData = { vn: makeMockVn3LevelCatalog() };
+  env.state.adminCountryData = { vn: makeMockVnPostMerger2LevelCatalog() };
   env.state.LN[0].temples = [
     { id: 'tpl1', kind: 'temple', name: 'Chùa Linh Phong, Hòa Thắng, Khánh Hòa.' },
-    { id: 'tpl2', kind: 'temple', name: 'Chùa Đã Chuẩn', address: 'Tỉnh Khánh Hòa, Thị xã Ninh Hòa, Phường Hòa Thắng' },
+    { id: 'tpl2', kind: 'temple', name: 'Chùa Đã Chuẩn', address: 'Phường Hòa Thắng, Tỉnh Khánh Hòa' },
   ];
   env.state.LN[0].hermitages = [
-    { id: 'her1', kind: 'hermitage', name: 'Tịnh thất An Lạc', address: 'Phường Bến Nghé, Quận 1, TP.HCM' },
-    { id: 'her2', kind: 'hermitage', name: 'NPĐ Từ Tâm', address: 'Xã Vĩnh Lương, TP. Nha Trang, Khánh Hòa' },
+    { id: 'her1', kind: 'hermitage', name: 'Tịnh thất An Lạc', address: 'Phường Tân Hải, Thị xã Phú Mỹ, Bà Rịa - Vũng Tàu' },
+    { id: 'her2', kind: 'hermitage', name: 'NPĐ Hoa Kỳ', country: 'us', address: 'California, Westminster, 123 Bolsa Ave' },
   ];
 
   const plan = env.ctx.planFacilityAddressNormalization(env.state.LN[0]) as {
     totalPlaces: number;
     hasFullCatalog: boolean;
-    items: Array<{ id: string; kind: string; after: string; usedEmbedded: boolean }>;
+    items: Array<{ id: string; kind: string; after: string; usedEmbedded: boolean; countryCode: string; migrationNote: string }>;
   };
   assert.equal(plan.totalPlaces, 4);
   assert.equal(plan.hasFullCatalog, true);
@@ -392,21 +442,31 @@ test('4. Lập kế hoạch và áp dụng chuẩn hóa hàng loạt cho cả Ch
   const embeddedItem = plan.items.find((x) => x.id === 'tpl1');
   assert.ok(embeddedItem);
   assert.equal(embeddedItem.usedEmbedded, true);
-  assert.equal(embeddedItem.after, 'Tỉnh Khánh Hòa, Thị xã Ninh Hòa, Phường Hòa Thắng');
+  assert.equal(embeddedItem.after, 'Phường Hòa Thắng, Tỉnh Khánh Hòa');
+
+  const mergedItem = plan.items.find((x) => x.id === 'her1');
+  assert.ok(mergedItem);
+  assert.equal(mergedItem.after, 'Phường Tân Hải, Thành phố Hồ Chí Minh');
+  assert.match(mergedItem.migrationNote, /Sáp nhập/);
+
+  const usItem = plan.items.find((x) => x.id === 'her2');
+  assert.ok(usItem);
+  assert.equal(usItem.countryCode, 'us');
+  assert.equal(usItem.after, '123 Bolsa Ave, Westminster, California');
 
   env.ctx.renderAddressNormalizeModal(plan);
   const selected = new Set(['tpl1', 'her1']);
   const customAfter = {
-    tpl1: 'Tỉnh Khánh Hòa, Thị xã Ninh Hòa, Phường Hòa Thắng, TDP Tiên Du',
-    her1: 'Thành phố Hồ Chí Minh, Quận 1, Phường Bến Nghé',
+    tpl1: 'TDP Tiên Du, Phường Hòa Thắng, Tỉnh Khánh Hòa',
+    her1: 'Phường Tân Hải, Thành phố Hồ Chí Minh',
   };
 
   const updated = env.ctx.applyFacilityAddressNormalization(env.state.LN[0], selected, customAfter);
   assert.equal(updated, 2);
-  assert.equal(env.state.LN[0].temples[0].address, 'Tỉnh Khánh Hòa, Thị xã Ninh Hòa, Phường Hòa Thắng, TDP Tiên Du');
+  assert.equal(env.state.LN[0].temples[0].address, 'TDP Tiên Du, Phường Hòa Thắng, Tỉnh Khánh Hòa');
   assert.equal(env.state.LN[0].temples[0].name, 'Chùa Linh Phong, Hòa Thắng, Khánh Hòa.', 'Không tự sửa tên cơ sở');
-  assert.equal(env.state.LN[0].hermitages[0].address, 'Thành phố Hồ Chí Minh, Quận 1, Phường Bến Nghé');
-  assert.equal(env.state.LN[0].hermitages[1].address, 'Xã Vĩnh Lương, TP. Nha Trang, Khánh Hòa', 'Mục không chọn phải giữ nguyên');
+  assert.equal(env.state.LN[0].hermitages[0].address, 'Phường Tân Hải, Thành phố Hồ Chí Minh');
+  assert.equal(env.state.LN[0].hermitages[1].address, 'California, Westminster, 123 Bolsa Ave', 'Mục không chọn phải giữ nguyên');
   assert.equal(env.getCounts().undoCount, 1);
   assert.equal(env.getCounts().saveCount, 1);
   assert.equal(env.getCounts().invalidateCount, 1);
