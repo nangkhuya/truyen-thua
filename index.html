@@ -5089,6 +5089,162 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
 @media(max-width:720px){
   .viz-report-sheet .evidence-index-columns,.viz-book-sheet .evidence-index-columns{column-count:1}
 }
+/* === EBOOK CHRONICLE & MONOGRAPH EDITION === */
+.ebook-studio-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.ebook-studio-brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.ebook-studio-brand h2{font:700 19px "Noto Serif",Georgia,serif;margin:0;color:var(--ink)}
+.ebook-studio-kicker{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ebook-studio-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ebook-ctrl-group{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:color-mix(in srgb,var(--soft) 36%,var(--card));height:34px;white-space:nowrap}
+.ebook-ctrl-group label{font-size:11.5px;font-weight:600;color:var(--mute);margin:0;white-space:nowrap}
+.ebook-ctrl-group select{border:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:500;padding:2px 2px;cursor:pointer;outline:none;max-width:170px}
+.ebook-ctrl-group select option{background:var(--card);color:var(--ink)}
+.ebook-studio-controls button{height:34px;padding:0 11px;border-radius:8px;font-size:12.5px;font-weight:500;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ebook-studio-controls button.is-active{background:color-mix(in srgb,var(--moss) 14%,var(--card));border-color:var(--moss);color:var(--moss);font-weight:600}
+.ebook-studio-controls button.pri{background:var(--moss);color:#fff;border-color:var(--moss);font-weight:600}
+.ebook-studio-controls button.pri:hover:not(:disabled){background:color-mix(in srgb,var(--moss) 84%,#000)}
+.ebook-studio-drawer{margin-bottom:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.ebook-studio-drawer[hidden]{display:none}
+.ebook-drawer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 14px;align-items:end}
+.ebook-drawer-field{display:flex;flex-direction:column;gap:4px}
+.ebook-drawer-field label{font-size:11.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.ebook-drawer-field input{height:34px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-size:13px}
+.ebook-drawer-toggles{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.ebook-toggle-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ebook-toggle-btn{height:30px;padding:0 10px;border-radius:7px;font-size:12px;font-weight:500;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;white-space:nowrap}
+.ebook-toggle-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--moss) 12%,var(--card));border-color:var(--moss);color:var(--ink);font-weight:600}
+.ebook-jump-rail{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ebook-jump-link{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ebook-jump-link:hover{border-color:var(--moss);color:var(--moss)}
+.ebook-desk{background:#dae5e4;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.8vw,34px);overflow:auto}
+:root[data-theme="dark"] .ebook-desk{background:#182123}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ebook-desk{background:#182123}}
+.ebook-sheet{--eb-paper:#ffffff;--eb-ink:#18262a;--eb-mute:#5d6f74;--eb-teal:#589396;--eb-teal-soft:#7ec6ca;--eb-gold:#e3d01e;--eb-gold-deep:#9a7b0d;--eb-line:#d8e3e3;--eb-tint:#f3f8f8;--eb-dark:#212c30;width:min(1140px,100%);margin:0 auto;display:flex;flex-direction:column;gap:clamp(18px,2.6vw,32px);color:var(--eb-ink);font:14px/1.58 "Be Vietnam Pro",system-ui,sans-serif}
+.ebook-sheet[data-ebook-palette="zen-parchment"]{--eb-paper:#fbf8f1;--eb-ink:#231e18;--eb-mute:#6b6255;--eb-teal:#3b5e4c;--eb-teal-soft:#789b87;--eb-gold:#d9b44a;--eb-gold-deep:#946b1a;--eb-line:#dfd6c5;--eb-tint:#f4efe3;--eb-dark:#2b251e}
+.ebook-sheet[data-ebook-palette="museum-ink"]{--eb-paper:#ffffff;--eb-ink:#171a1e;--eb-mute:#616870;--eb-teal:#2e3a44;--eb-teal-soft:#7b8894;--eb-gold:#b7a37e;--eb-gold-deep:#7a6848;--eb-line:#dfe2e5;--eb-tint:#f5f6f7;--eb-dark:#171a1e}
+.ebook-sheet[data-ebook-layout="single"]{width:min(820px,100%)}
+.ebook-sheet .cal-sup{font-size:.55em;vertical-align:super;line-height:0;margin-left:0;letter-spacing:0}
+.ebook-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--eb-paper);border-radius:4px;box-shadow:0 18px 46px rgba(15,28,32,.18),0 2px 8px rgba(15,28,32,.09);overflow:hidden;scroll-margin-top:16px}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread{grid-template-columns:1fr}
+.ebook-spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 0%,rgba(18,32,36,.045) 42%,rgba(18,32,36,.11) 50%,rgba(18,32,36,.045) 58%,transparent 100%);pointer-events:none;z-index:2}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread::after{display:none}
+.ebook-page{position:relative;padding:clamp(20px,3vw,38px) clamp(18px,3.2vw,40px) clamp(38px,4vw,52px);display:flex;flex-direction:column;min-width:0;background:var(--eb-paper)}
+.ebook-page-left{border-right:1px solid color-mix(in srgb,var(--eb-line) 68%,transparent)}
+.ebook-sheet[data-ebook-layout="single"] .ebook-page-left{border-right:0;border-bottom:1px solid var(--eb-line)}
+.ebook-page-full{grid-column:1 / -1;padding:clamp(22px,3.2vw,42px) clamp(20px,3.5vw,44px) clamp(40px,4vw,54px);display:flex;flex-direction:column;min-width:0;background:var(--eb-paper)}
+.ebook-page-footer{position:absolute;left:clamp(18px,3.2vw,40px);right:clamp(18px,3.2vw,40px);bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-mute);border-top:1px solid color-mix(in srgb,var(--eb-line) 72%,transparent);padding-top:7px;font-variant-numeric:tabular-nums}
+.ebook-page-footer strong{color:var(--eb-ink);font-weight:700}
+.ebook-cover-left{justify-content:space-between;background:linear-gradient(165deg,var(--eb-tint) 0%,var(--eb-paper) 64%)}
+.ebook-cover-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--eb-teal)}
+.ebook-cover-emblem{margin:24px 0 18px;display:flex;align-items:center;gap:16px}
+.ebook-cover-emblem svg{width:68px;height:68px;color:var(--eb-teal);flex:none}
+.ebook-cover-title{font:700 clamp(28px,3.6vw,44px)/1.14 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:0 0 12px;text-wrap:balance}
+.ebook-cover-sub{font:400 15px/1.55 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);margin:0 0 20px;max-width:42ch}
+.ebook-cover-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;padding-top:18px;border-top:1px solid var(--eb-line)}
+.ebook-stat-num{display:block;font:700 26px/1.1 "Noto Serif",Georgia,serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-stat-lbl{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-mute);margin-top:3px}
+.ebook-cover-right{justify-content:space-between}
+.ebook-preface-title{font:700 18px "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--eb-line)}
+.ebook-preface-body{font:14px/1.75 "Noto Serif",Georgia,serif;color:var(--eb-ink);white-space:pre-wrap;margin:0 0 18px}
+.ebook-dedication{margin-top:auto;padding-top:14px;border-top:1px solid var(--eb-line);font:italic 13px/1.6 "Noto Serif",Georgia,serif;color:var(--eb-mute)}
+.ebook-colophon-meta{font-size:12px;color:var(--eb-mute);margin-top:10px;line-height:1.6}
+.ebook-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--eb-teal);padding-bottom:8px;margin-bottom:16px}
+.ebook-sec-head h2{font:700 20px "Noto Serif",Georgia,serif;margin:0;color:var(--eb-ink);text-wrap:balance}
+.ebook-sec-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ebook-toc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.ebook-toc-item a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;text-decoration:none;color:var(--eb-ink);padding:5px 0;border-bottom:1px dotted var(--eb-line)}
+.ebook-toc-item a:hover .ebook-toc-title{color:var(--eb-teal)}
+.ebook-toc-code{font:700 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ebook-toc-title{font:600 13.5px/1.35 "Noto Serif",Georgia,serif;min-width:0}
+.ebook-toc-sub{display:block;font:400 11.5px/1.4 "Be Vietnam Pro",sans-serif;color:var(--eb-mute)}
+.ebook-toc-page{font:700 12.5px/1 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ebook-tree-outline{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.55}
+.ebook-tree-node{padding:3px 0;border-bottom:1px dotted color-mix(in srgb,var(--eb-line) 75%,transparent);display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ebook-tree-name{font-weight:600;color:var(--eb-ink)}
+.ebook-tree-meta{font-size:11px;color:var(--eb-mute);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+/* Chronicle Hero Spread (inspired by editorial chronicle spread) */
+.ebook-chronicle{position:relative}
+.ebook-chronicle-top{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ebook-sheet[data-ebook-layout="single"] .ebook-chronicle-top{grid-template-columns:1fr}
+.ebook-chronicle-top-l{padding:clamp(18px,2.8vw,34px) clamp(18px,3vw,36px) 10px;display:flex;flex-direction:column;justify-content:flex-start}
+.ebook-chronicle-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eb-mute);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.ebook-hero-year{font:400 clamp(44px,5.8vw,74px)/.92 "Anton","Noto Serif",Georgia,sans-serif;letter-spacing:.01em;color:var(--eb-teal-soft);margin:0;font-variant-numeric:tabular-nums;text-wrap:balance}
+.ebook-sheet[data-ebook-palette="zen-parchment"] .ebook-hero-year{color:var(--eb-teal)}
+.ebook-sheet[data-ebook-palette="museum-ink"] .ebook-hero-year{color:var(--eb-teal)}
+.ebook-chronicle-lead{margin:10px 0 0;font:12.5px/1.5 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);max-width:44ch}
+.ebook-chronicle-top-r{padding:clamp(18px,2.8vw,34px) clamp(18px,3vw,36px) 10px;display:grid;grid-template-columns:1fr auto;gap:12px 18px;align-items:start}
+.ebook-chronicle-title{font:300 clamp(17px,2vw,23px)/1.28 "Be Vietnam Pro",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--eb-ink);margin:0;padding-left:14px;border-left:1px solid var(--eb-teal);text-wrap:balance}
+.ebook-chronicle-title strong{font-weight:700;display:block}
+.ebook-chronicle-emblem{text-align:right;min-width:116px}
+.ebook-chronicle-emblem svg{width:46px;height:46px;color:var(--eb-dark);display:inline-block}
+.ebook-chronicle-emblem-rule{height:2px;background:var(--eb-teal-soft);margin:6px 0 5px}
+.ebook-chronicle-emblem-sub{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--eb-mute);line-height:1.35}
+.ebook-horizon-rule{height:1px;background:var(--eb-teal-soft);margin:4px clamp(18px,3vw,36px) 0;opacity:.7}
+.ebook-horizon-stage{position:relative;min-height:240px;margin:0;padding:12px clamp(18px,3vw,36px) 16px;overflow:hidden;display:flex;align-items:flex-end}
+.ebook-horizon-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.ebook-focal-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 18px;align-items:end}
+.ebook-focal-card{display:flex;flex-direction:column;gap:8px;padding:10px 11px;background:color-mix(in srgb,var(--eb-paper) 88%,transparent);backdrop-filter:blur(3px);border-top:1px solid var(--eb-line);min-width:0}
+.ebook-focal-head{display:flex;align-items:center;gap:10px;min-width:0}
+.ebook-portrait{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-teal);color:var(--eb-teal);font:700 15px "Noto Serif",Georgia,serif}
+.ebook-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.ebook-focal-yr{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eb-gold-deep);font-variant-numeric:tabular-nums}
+.ebook-focal-name{font:700 13.5px/1.28 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:1px 0 0}
+.ebook-focal-note{font-size:11.5px;line-height:1.48;color:var(--eb-ink);margin:0}
+.ebook-strip-wrap{padding:14px clamp(18px,3vw,36px) 44px;border-top:1px solid var(--eb-line);background:var(--eb-paper)}
+.ebook-strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px 10px;align-items:start}
+.ebook-strip-item{text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.ebook-strip-yr{font:700 11px/1 "Be Vietnam Pro",sans-serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-strip-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--eb-tint);border:1px solid var(--eb-line);overflow:hidden;color:var(--eb-dark);font:700 13px "Noto Serif",Georgia,serif}
+.ebook-strip-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.ebook-strip-icon svg{width:24px;height:24px}
+.ebook-strip-title{font:700 11px/1.25 "Be Vietnam Pro",sans-serif;color:var(--eb-ink);overflow-wrap:anywhere}
+.ebook-strip-desc{font:400 10px/1.38 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);overflow-wrap:anywhere}
+.ebook-strip-seal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.ebook-seal-badge{width:54px;height:54px;border-radius:50%;background:var(--eb-dark);color:#fff;display:grid;place-items:center;padding:6px;font:700 9.5px/1.15 "Be Vietnam Pro",sans-serif;letter-spacing:.04em;text-transform:uppercase;border:2px solid var(--eb-gold)}
+.ebook-seal-caption{font:700 10px/1.25 "Be Vietnam Pro",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--eb-ink)}
+/* Monograph Two-Column Biography Pages */
+.ebook-bio-cols{column-count:2;column-gap:30px;column-rule:1px solid var(--eb-line)}
+.ebook-sheet[data-ebook-layout="single"] .ebook-bio-cols{column-count:2}
+.ebook-bio{display:inline-block;width:100%;break-inside:avoid;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--eb-line);vertical-align:top;scroll-margin-top:16px}
+.ebook-bio-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:8px}
+.ebook-bio-portrait{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-line);color:var(--eb-teal);font:700 14px "Noto Serif",Georgia,serif}
+.ebook-bio-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.ebook-bio-kicker{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;margin-bottom:2px}
+.ebook-bio-name{font:700 16px/1.25 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:0}
+.ebook-bio-sub{font-size:12px;color:var(--eb-mute);margin-top:2px}
+.ebook-dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:7px 0;font-size:12px;line-height:1.45}
+.ebook-dl dt{font-weight:600;color:var(--eb-mute);white-space:nowrap}
+.ebook-dl dd{margin:0;color:var(--eb-ink);overflow-wrap:anywhere}
+.ebook-prose{font:12.5px/1.58 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:6px 0 0;overflow-wrap:anywhere}
+.ebook-prose b{font-family:"Be Vietnam Pro",sans-serif;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--eb-mute);margin-right:4px}
+.ebook-dropcap::first-letter{float:left;font:700 32px/.86 "Noto Serif",Georgia,serif;color:var(--eb-teal);padding-right:6px;padding-top:2px}
+#visualizationPanel .ebook-person-btn{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:inline;min-height:0;box-shadow:none}
+#visualizationPanel .ebook-person-btn:hover,#visualizationPanel .ebook-person-btn[aria-current="true"]{color:var(--eb-teal);text-decoration:underline}
+.ebook-sheet .evidence-export{margin:8px 0 0;padding:7px 10px;background:var(--eb-tint);border-top:1px solid var(--eb-line);font:11.5px/1.5 "Be Vietnam Pro",sans-serif;overflow-wrap:anywhere}
+.ebook-sheet .evidence-citation{margin:3px 0;white-space:pre-wrap}
+.ebook-sheet .evidence-citation blockquote{margin:3px 0 3px 8px;padding-left:8px;border-left:1.5px solid var(--eb-line);color:var(--eb-mute)}
+.ebook-appendix-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.ebook-appendix-table th,.ebook-appendix-table td{padding:7px 8px;border-bottom:1px solid var(--eb-line);text-align:left;vertical-align:top}
+.ebook-appendix-table th{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-mute);border-bottom:1.5px solid var(--eb-teal)}
+.ebook-appendix-table td:last-child,.ebook-appendix-table th:last-child{font-variant-numeric:tabular-nums}
+@media(max-width:980px){
+  .ebook-spread,.ebook-chronicle-top{grid-template-columns:1fr}
+  .ebook-spread::after{display:none}
+  .ebook-page-left{border-right:0;border-bottom:1px solid var(--eb-line)}
+}
+@media(max-width:720px){
+  .ebook-bio-cols,.ebook-sheet[data-ebook-layout="single"] .ebook-bio-cols{column-count:1}
+  .ebook-chronicle-top-r{grid-template-columns:1fr}
+  .ebook-chronicle-emblem{text-align:left}
+  .ebook-studio-controls{width:100%}
+  .ebook-ctrl-group{flex:1 1 auto}
+}
+@media print{
+  .ebook-studio-bar,.ebook-studio-drawer,.ebook-jump-rail{display:none!important}
+  .ebook-desk{background:#fff!important;border:0!important;padding:0!important}
+  .ebook-spread{box-shadow:none!important;border-radius:0!important;break-inside:avoid-page}
+  .ebook-spread::after{display:none!important}
+}
 /* === NODE LONG-PRESS & CONTEXT MENU (ULTRA-MAX) === */
 #cv .node,#cv .node *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #visualizationPanel .viz-table tbody tr[data-a="vizOpen"]{-webkit-touch-callout:none}
@@ -5589,7 +5745,7 @@ body.public-readonly.public-is-static #treeDashboardBtn{display:none!important}
           <hr class="tool-menu-divider" aria-hidden="true">
           <button type="button" data-a="vizMode" data-mode="graph3d" data-sb-keywords="khong gian 3d cau truc"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 13 5v6l-5 2.8L3 11V5l5-2.8z"/><path d="M3 5l5 2.8L13 5M8 7.8v6"/></svg><span class="sb-item-lbl">3D</span></button>
           <hr class="tool-menu-divider" aria-hidden="true">
-          <details class="tool-submenu" data-sb-submenu="vizTable"><summary><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.4"/><path d="M2.5 6.5h11M6.5 6.5v6.5"/></svg><span class="sb-item-lbl">Bảng</span></summary><div class="tool-submenu-panel"><button type="button" data-a="vizMode" data-mode="table" data-sb-keywords="bang thanh vien danh sach"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.4"/><path d="M2.5 6.5h11M6.5 6.5v6.5"/></svg><span class="sb-item-lbl">Bảng thành viên</span></button><button type="button" data-a="vizMode" data-mode="branch-report" data-sb-keywords="bang nhanh ke khai tieu su tu lieu in"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3v10M4.5 6.5h4.2a2 2 0 0 1 2 2V13M4.5 10.5h3.5"/><circle cx="4.5" cy="3" r="1.1"/><circle cx="10.7" cy="13" r="1.1"/></svg><span class="sb-item-lbl">Nhánh</span></button><button type="button" data-a="vizMode" data-mode="lineage-book" data-sb-keywords="bang he pha toc pha sach muc luc theo doi nhanh"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 2.8h8.4a1.4 1.4 0 0 1 1.4 1.4v9H4.6a1.4 1.4 0 0 0-1.4 1.4V2.8z"/><path d="M3.2 12.2a1.4 1.4 0 0 1 1.4-1.4H13"/><path d="M6 5.6h4.6M6 8h3.4"/></svg><span class="sb-item-lbl">Hệ phả</span></button><button type="button" data-a="audit" data-sb-keywords="kiem tra loi thieu du lieu toan ven kiem chung duyet tu lieu bang"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 13 4.2v3.6c0 3.1-2.1 5.3-5 6-2.9-.7-5-2.9-5-6V4.2L8 2.2z"/><path d="m5.8 8.1 1.5 1.5 3-3.1"/></svg><span class="sb-item-lbl">Kiểm tra &amp; duyệt hồ sơ</span></button><button type="button" data-a="vizMode" data-mode="research" title="Phân tích số đệ tử theo đời, tuổi thọ, phân bố địa lý và nhánh đứt quãng" data-sb-keywords="thong ke nghien cuu tuoi tho de tu theo doi ban do nhanh dut quang bang"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13h11M4.2 13V8.2M8 13V4.5M11.8 13V6.6"/></svg><span class="sb-item-lbl">Thống kê &amp; Nghiên cứu</span></button></div></details>
+          <details class="tool-submenu" data-sb-submenu="vizTable"><summary><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.4"/><path d="M2.5 6.5h11M6.5 6.5v6.5"/></svg><span class="sb-item-lbl">Bảng</span></summary><div class="tool-submenu-panel"><button type="button" data-a="vizMode" data-mode="table" data-sb-keywords="bang thanh vien danh sach"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.4"/><path d="M2.5 6.5h11M6.5 6.5v6.5"/></svg><span class="sb-item-lbl">Bảng thành viên</span></button><button type="button" data-a="vizMode" data-mode="branch-report" data-sb-keywords="bang nhanh ke khai tieu su tu lieu in"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3v10M4.5 6.5h4.2a2 2 0 0 1 2 2V13M4.5 10.5h3.5"/><circle cx="4.5" cy="3" r="1.1"/><circle cx="10.7" cy="13" r="1.1"/></svg><span class="sb-item-lbl">Nhánh</span></button><button type="button" data-a="vizMode" data-mode="lineage-book" data-sb-keywords="bang he pha toc pha sach muc luc theo doi nhanh"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 2.8h8.4a1.4 1.4 0 0 1 1.4 1.4v9H4.6a1.4 1.4 0 0 0-1.4 1.4V2.8z"/><path d="M3.2 12.2a1.4 1.4 0 0 1 1.4-1.4H13"/><path d="M6 5.6h4.6M6 8h3.4"/></svg><span class="sb-item-lbl">Hệ phả</span></button><button type="button" data-a="vizMode" data-mode="ebook" title="Biên soạn và xuất Ebook ấn bản sách in hai trang đôi kèm niên biểu minh họa" data-sb-keywords="ebook sach in an ban nien bieu pdf html trang doi muc luc"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2c-1.4-1-3.3-1.2-5.2-.7v8.8c1.9-.5 3.8-.3 5.2.7 1.4-1 3.3-1.2 5.2-.7V3.5c-1.9-.5-3.8-.3-5.2.7z"/><path d="M8 4.2V13"/></svg><span class="sb-item-lbl">Ebook</span></button><button type="button" data-a="audit" data-sb-keywords="kiem tra loi thieu du lieu toan ven kiem chung duyet tu lieu bang"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 13 4.2v3.6c0 3.1-2.1 5.3-5 6-2.9-.7-5-2.9-5-6V4.2L8 2.2z"/><path d="m5.8 8.1 1.5 1.5 3-3.1"/></svg><span class="sb-item-lbl">Kiểm tra &amp; duyệt hồ sơ</span></button><button type="button" data-a="vizMode" data-mode="research" title="Phân tích số đệ tử theo đời, tuổi thọ, phân bố địa lý và nhánh đứt quãng" data-sb-keywords="thong ke nghien cuu tuoi tho de tu theo doi ban do nhanh dut quang bang"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13h11M4.2 13V8.2M8 13V4.5M11.8 13V6.6"/></svg><span class="sb-item-lbl">Thống kê &amp; Nghiên cứu</span></button></div></details>
           <hr class="tool-menu-divider" aria-hidden="true">
           <details class="tool-submenu" data-sb-submenu="vizCatalog"><summary><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.2h10M3 8h10M3 11.8h10"/></svg><span class="sb-item-lbl">Danh mục</span></summary><div class="tool-submenu-panel"><button type="button" data-a="vizMode" data-mode="temple" data-sb-keywords="danh muc chua tu vien"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10l-1-3.2H4L3 7zM4 7v5.8M12 7v5.8M2.5 12.8h11M7 12.8V9.6h2v3.2"/></svg><span class="sb-item-lbl">Danh mục Chùa</span></button><button type="button" data-a="vizMode" data-mode="hermitage" data-sb-keywords="danh muc tinh that niem phat duong"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.6 2.8 6.8h10.4L8 2.6z"/><path d="M4.2 6.8v6h7.6v-6"/></svg><span class="sb-item-lbl">Danh mục Tịnh thất / Niệm Phật Đường</span></button><button type="button" data-a="vizMode" data-mode="hometown" data-sb-keywords="danh muc que quan dia chi"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5s4-3.4 4-6.7a4 4 0 1 0-8 0c0 3.3 4 6.7 4 6.7z"/><circle cx="8" cy="6.8" r="1.4"/></svg><span class="sb-item-lbl">Danh mục Quê Quán</span></button><button type="button" data-a="vizMode" data-mode="temple-history" data-sb-keywords="danh sach cong tru lich su chua"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.8h8v10.4H4z"/><path d="M6 5.5h4M6 8h4M6 10.5h2.5"/></svg><span class="sb-item-lbl">Danh sách cộng trú</span></button><button type="button" data-a="vizMode" data-mode="temple-abbots" data-sb-keywords="danh sach tru tri vien chu"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 4.2 5l3.8 3 3.8-3 1.2 6.5H3z"/></svg><span class="sb-item-lbl">Danh sách trụ trì</span></button></div></details>
           <hr class="tool-menu-divider" aria-hidden="true">
@@ -6160,7 +6316,7 @@ const ADV_CRITERIA_KEYS=['keyword','generation','genTo','gender','liveness','ran
 function createEmptyAdvFilter(){return {keyword:'',generation:'',genTo:'',gender:'',liveness:'',rank:'',degree:'',country:'',site:'',admin:'',branch:'',roleType:'',eventType:'',lineageStatus:'',reliability:'',reviewStatus:'',completeness:'',media:'',bornFrom:'',bornTo:'',diedFrom:'',diedTo:'',matchMode:'and',invert:false,contextMode:'ancestors'}}
 const SHOW_PROGRESS_KEY='truyenthua-show-progress';let showEvidence=false,showProgress=false,fresh=false,ALL=[],LN=[],cur=null,P=[],sel=null,ed=null,pendingYishiSave=null,zoom=1,col=new Set(),q='',pos={},photo=null,adminCountries=null,adminCountryData={},anniversaryKind='death',advFilter=createEmptyAdvFilter(),advMatchIndex=0,pathMode=false,diffBaseData=null,diffEditData=null,pendingJsonMerge=null,selectedTempleId=null;try{if(localStorage.getItem(SHOW_PROGRESS_KEY)==='1')showProgress=true}catch(e){}
 ALL=load();
-const VISUALIZATION_KEY='truyenthua-visualization-mode',TREE_COLOR_KEY='truyenthua-tree-color-mode',TREE_EDGE_STYLE_KEY='truyenthua-tree-edge-style',CARD_SIZE_KEY='truyenthua-card-size-mode',VIZ_SORT_STORAGE_KEY='truyenthua-viz-table-sort',VIZ_SORT_KEYS=['name','generation','teacher','life','place','role'];let visualizationMode='tree',treeColorMode='branch',treeEdgeStyle='ortho',cardSizeMode='detail',activeCardDensity='detail',vizSortKey='generation',vizSortDirection=1,vizTableQuery='',vizTableGenFrom='',vizTableGenTo='',leafletMap=null,leafletPromise=null,mapRenderSequence=0,lineageMapYear=new Date().getFullYear();try{visualizationMode=localStorage.getItem(VISUALIZATION_KEY)||'tree';if(!['tree','horizontal','sprout','table','branch-report','lineage-book','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','research'].includes(visualizationMode))visualizationMode='tree';treeColorMode=localStorage.getItem(TREE_COLOR_KEY)||'branch';if(!['generation','branch','temple'].includes(treeColorMode))treeColorMode='branch';const savedEdgeStyle=localStorage.getItem(TREE_EDGE_STYLE_KEY);if(savedEdgeStyle==='ortho'||savedEdgeStyle==='curve')treeEdgeStyle=savedEdgeStyle;cardSizeMode=localStorage.getItem(CARD_SIZE_KEY)||'detail';if(!['auto','compact','photo','detail'].includes(cardSizeMode))cardSizeMode='detail';const savedSort=JSON.parse(localStorage.getItem(VIZ_SORT_STORAGE_KEY)||'null');if(savedSort&&VIZ_SORT_KEYS.includes(savedSort.key)){vizSortKey=savedSort.key;vizSortDirection=savedSort.dir===-1?-1:1}}catch(e){}
+const VISUALIZATION_KEY='truyenthua-visualization-mode',TREE_COLOR_KEY='truyenthua-tree-color-mode',TREE_EDGE_STYLE_KEY='truyenthua-tree-edge-style',CARD_SIZE_KEY='truyenthua-card-size-mode',VIZ_SORT_STORAGE_KEY='truyenthua-viz-table-sort',VIZ_SORT_KEYS=['name','generation','teacher','life','place','role'];let visualizationMode='tree',treeColorMode='branch',treeEdgeStyle='ortho',cardSizeMode='detail',activeCardDensity='detail',vizSortKey='generation',vizSortDirection=1,vizTableQuery='',vizTableGenFrom='',vizTableGenTo='',leafletMap=null,leafletPromise=null,mapRenderSequence=0,lineageMapYear=new Date().getFullYear();try{visualizationMode=localStorage.getItem(VISUALIZATION_KEY)||'tree';if(!['tree','horizontal','sprout','table','branch-report','lineage-book','ebook','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','research'].includes(visualizationMode))visualizationMode='tree';treeColorMode=localStorage.getItem(TREE_COLOR_KEY)||'branch';if(!['generation','branch','temple'].includes(treeColorMode))treeColorMode='branch';const savedEdgeStyle=localStorage.getItem(TREE_EDGE_STYLE_KEY);if(savedEdgeStyle==='ortho'||savedEdgeStyle==='curve')treeEdgeStyle=savedEdgeStyle;cardSizeMode=localStorage.getItem(CARD_SIZE_KEY)||'detail';if(!['auto','compact','photo','detail'].includes(cardSizeMode))cardSizeMode='detail';const savedSort=JSON.parse(localStorage.getItem(VIZ_SORT_STORAGE_KEY)||'null');if(savedSort&&VIZ_SORT_KEYS.includes(savedSort.key)){vizSortKey=savedSort.key;vizSortDirection=savedSort.dir===-1?-1:1}}catch(e){}
 function saveVizSortState(){try{localStorage.setItem(VIZ_SORT_STORAGE_KEY,JSON.stringify({key:vizSortKey,dir:vizSortDirection}))}catch(e){}}
 const APP_THEME_KEY='truyenthua-app-theme';const APP_THEMES=['default','old','mint','clean'];const APP_THEME_LABELS={default:'Mặc định',old:'old',mint:'mint',clean:'clean'};let appTheme='default',presentationMode=false,presentationPeople=[],presentationIndex=0,presentationSession=null;
 try{localStorage.removeItem('truyenthua-paper-ink-theme');const storedTheme=localStorage.getItem(APP_THEME_KEY);if(APP_THEMES.includes(storedTheme))appTheme=storedTheme;else if(storedTheme==='paper')localStorage.setItem(APP_THEME_KEY,'default')}catch(e){}
@@ -6289,6 +6445,7 @@ const UI_I18N_EN={
   'Bảng thành viên':'Member table',
   'Nhánh':'Branch report',
   'Hệ phả':'Lineage book',
+  'Ebook':'Print Ebook',
   'Danh mục Chùa':'Temples directory',
   'Danh mục Tịnh thất / Niệm Phật Đường':'Hermitages / Practice Halls',
   'Danh mục Quê Quán':'Hometowns directory',
@@ -6954,6 +7111,7 @@ const UI_I18N_ZH_HANT={
   'Bảng thành viên':'法眷名錄表',
   'Nhánh':'宗支略傳表',
   'Hệ phả':'宗門世系譜',
+  'Ebook':'電子書印本',
   'Danh mục Chùa':'寺院錄',
   'Danh mục Tịnh thất / Niệm Phật Đường':'靜室／念佛堂錄',
   'Danh mục Quê Quán':'籍貫錄',
@@ -7619,6 +7777,7 @@ const UI_I18N_ZH_HANS={
   'Bảng thành viên':'成员汇总表',
   'Nhánh':'宗支略传表',
   'Hệ phả':'宗门世系谱',
+  'Ebook':'电子书印本',
   'Danh mục Chùa':'寺院名录',
   'Danh mục Tịnh thất / Niệm Phật Đường':'静室 / 念佛堂名录',
   'Danh mục Quê Quán':'籍贯名录',
@@ -10823,7 +10982,7 @@ async function clearIntermediateCaches(){
   if(typeof updateStorageUsage==='function')updateStorageUsage();
   if(typeof scheduleNotifBadgeRefresh==='function')scheduleNotifBadgeRefresh();
   if(typeof cur!=='undefined'&&cur){
-    if(typeof visualizationMode!=='undefined'&&['table','branch-report','lineage-book','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','research'].includes(visualizationMode)){
+    if(typeof visualizationMode!=='undefined'&&['table','branch-report','lineage-book','ebook','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','research'].includes(visualizationMode)){
       if(typeof renderVisualizationPanel==='function')renderVisualizationPanel();
     }else if(typeof draw==='function'){
       draw();
@@ -18110,11 +18269,11 @@ function renderResearchView(){
   }
 }
 
-function renderVisualizationPanel(){if(visualizationMode!=='research'&&typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();if(visualizationMode==='table')renderMemberTable();else if(visualizationMode==='branch-report')renderBranchReportView();else if(visualizationMode==='lineage-book')renderLineageBookView();else if(visualizationMode==='temple')renderTempleDirectoryView('temple');else if(visualizationMode==='hermitage')renderTempleDirectoryView('hermitage');else if(visualizationMode==='hometown')renderHometownDirectoryView();else if(visualizationMode==='temple-history')renderTempleHistoryView();else if(visualizationMode==='temple-abbots')renderTempleAbbotsView();else if(visualizationMode==='timeline')renderLifespanTimeline();else if(visualizationMode==='map')renderLineageMap();else if(visualizationMode==='graph3d')renderGraph3D();else if(visualizationMode==='research')renderResearchView()}
+function renderVisualizationPanel(){if(visualizationMode!=='research'&&typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();if(visualizationMode==='table')renderMemberTable();else if(visualizationMode==='branch-report')renderBranchReportView();else if(visualizationMode==='lineage-book')renderLineageBookView();else if(visualizationMode==='ebook')renderEbookView();else if(visualizationMode==='temple')renderTempleDirectoryView('temple');else if(visualizationMode==='hermitage')renderTempleDirectoryView('hermitage');else if(visualizationMode==='hometown')renderHometownDirectoryView();else if(visualizationMode==='temple-history')renderTempleHistoryView();else if(visualizationMode==='temple-abbots')renderTempleAbbotsView();else if(visualizationMode==='timeline')renderLifespanTimeline();else if(visualizationMode==='map')renderLineageMap();else if(visualizationMode==='graph3d')renderGraph3D();else if(visualizationMode==='research')renderResearchView()}
 function closeProfileSheetOnMobile(allowWhenEditing=false){if(window.innerWidth>760)return;if(ed&&!allowWhenEditing)return;const profile=$('#pn');if(!sel&&!ed&&(!profile||!profile.classList.contains('open')))return;if(allowWhenEditing)ed=null;sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(node=>node.classList.remove('sel'));if(profile){profile.className='';profile.innerHTML=''}syncTreeBottomBarMetrics()}
-function setVisualizationMode(mode){if(!['tree','horizontal','sprout','table','branch-report','lineage-book','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','research'].includes(mode))return;const prevMode=visualizationMode;visualizationMode=mode;if(!(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode())){try{localStorage.setItem(VISUALIZATION_KEY,mode)}catch(e){}}const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;document.querySelectorAll('[data-a="vizMode"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));if(mode!=='map'&&leafletMap){leafletMap.remove();leafletMap=null;mapRenderSequence++}if(mode!=='graph3d')destroyGraph3D();if(mode!=='research'&&typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();closeProfileSheetOnMobile(true);if(typeof setTreeSidebarOpen==='function'&&window.innerWidth<=760&&!['tree','horizontal','sprout'].includes(mode))setTreeSidebarOpen(false);draw();updateSearchHighlights({hideResults:true});if(!['tree','horizontal','sprout','graph3d'].includes(mode)&&prevMode!==mode){const vp=$('#visualizationPanel');if(vp)vp.scrollTop=0}if((mode==='horizontal'||mode==='sprout')&&prevMode!==mode){const cv=$('#cv');if(cv){const selNode=sel&&cv.querySelector(`.node[data-id="${CSS.escape(String(sel))}"]`);if(selNode)selNode.scrollIntoView({block:'center',inline:'center'});else if(mode==='sprout'){const svg=cv.querySelector('svg'),sw=parseFloat(svg?.getAttribute('width')||'0'),sh=parseFloat(svg?.getAttribute('height')||'0');cv.scrollTo({left:Math.max(0,(sw-cv.clientWidth)/2),top:Math.max(0,sh-cv.clientHeight)})}else cv.scrollTo({left:0,top:0})}}}
-document.addEventListener('input',e=>{if(e.target.id==='vizTableSearchInput'){vizTableQuery=e.target.value;updateMemberTableContent();return}if(e.target.id==='hometownSearch'){const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.hometown-card').forEach(card=>card.hidden=!!q&&!card.dataset.search.includes(q));return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);const label=$('#vizMapYearLabel');if(label)label.value=String(lineageMapYear)}});document.addEventListener('keydown',e=>{if(e.target?.id==='vizTableSearchInput'&&e.key==='Escape'){e.preventDefault();e.stopPropagation();if(vizTableQuery){vizTableQuery='';e.target.value='';updateMemberTableContent()}}else if((e.target?.id==='vizTableGenFrom'||e.target?.id==='vizTableGenTo')&&e.key==='Escape'){if(vizTableGenFrom||vizTableGenTo){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent()}}});document.addEventListener('change',e=>{if(e.target.id==='vizTableGenFrom'||e.target.id==='vizTableGenTo'){setVizTableGenRange(e.target.id);return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);renderLineageMap()}});
-document.addEventListener('click',e=>{const tocLink=e.target.closest&&e.target.closest('#visualizationPanel .viz-book-sheet a[href^="#viz-book-"]');if(tocLink){e.preventDefault();e.stopPropagation();const targetId=tocLink.getAttribute('href').slice(1),targetEl=targetId?document.getElementById(targetId):null;if(targetEl)targetEl.scrollIntoView({behavior:'smooth',block:'start'});return}const button=e.target.closest&&e.target.closest('[data-a=vizMode],[data-a=vizOpen],[data-a=vizSort],[data-a=vizTableClear],[data-a=vizTableGenClear],[data-a=vizTableClearAll],[data-a=vizDocPrint],[data-a=vizDocHtml],[data-a=vizDocMd]');if(!button)return;const action=button.dataset.a;if(action==='vizMode'){e.preventDefault();e.stopPropagation();setVisualizationMode(button.dataset.mode);return}if(action==='vizDocPrint'||action==='vizDocHtml'||action==='vizDocMd'){e.preventDefault();e.stopPropagation();handleVizDocumentExport(action);return}if(action==='vizTableClear'){e.preventDefault();e.stopPropagation();vizTableQuery='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizTableGenClear'){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent();$('#vizTableGenFrom')?.focus();return}if(action==='vizTableClearAll'){e.preventDefault();e.stopPropagation();vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizOpen'){e.preventDefault();e.stopPropagation();open(button.dataset.id);const profile=$('#pn');if(profile)profile.classList.add('open');document.querySelectorAll('.viz-table tr.selected').forEach(row=>row.classList.remove('selected'));const row=button.closest('.viz-table tr');if(row)row.classList.add('selected');document.querySelectorAll('.viz-table [aria-current="true"],#visualizationPanel .viz-doc-person-btn[aria-current="true"],#visualizationPanel .viz-book-person-btn[aria-current="true"]').forEach(item=>item.setAttribute('aria-current','false'));document.querySelectorAll(`.viz-table button[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .viz-doc-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .viz-book-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"]`).forEach(item=>item.setAttribute('aria-current','true'));return}if(action==='vizSort'){e.preventDefault();e.stopPropagation();const key=button.dataset.key;if(!VIZ_SORT_KEYS.includes(key))return;if(vizSortKey===key)vizSortDirection*=-1;else{vizSortKey=key;vizSortDirection=1}saveVizSortState();renderMemberTable()}});
+function setVisualizationMode(mode){if(!['tree','horizontal','sprout','table','branch-report','lineage-book','ebook','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','research'].includes(mode))return;const prevMode=visualizationMode;visualizationMode=mode;if(!(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode())){try{localStorage.setItem(VISUALIZATION_KEY,mode)}catch(e){}}const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;document.querySelectorAll('[data-a="vizMode"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));if(mode!=='map'&&leafletMap){leafletMap.remove();leafletMap=null;mapRenderSequence++}if(mode!=='graph3d')destroyGraph3D();if(mode!=='research'&&typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();closeProfileSheetOnMobile(true);if(typeof setTreeSidebarOpen==='function'&&window.innerWidth<=760&&!['tree','horizontal','sprout'].includes(mode))setTreeSidebarOpen(false);draw();updateSearchHighlights({hideResults:true});if(!['tree','horizontal','sprout','graph3d'].includes(mode)&&prevMode!==mode){const vp=$('#visualizationPanel');if(vp)vp.scrollTop=0}if((mode==='horizontal'||mode==='sprout')&&prevMode!==mode){const cv=$('#cv');if(cv){const selNode=sel&&cv.querySelector(`.node[data-id="${CSS.escape(String(sel))}"]`);if(selNode)selNode.scrollIntoView({block:'center',inline:'center'});else if(mode==='sprout'){const svg=cv.querySelector('svg'),sw=parseFloat(svg?.getAttribute('width')||'0'),sh=parseFloat(svg?.getAttribute('height')||'0');cv.scrollTo({left:Math.max(0,(sw-cv.clientWidth)/2),top:Math.max(0,sh-cv.clientHeight)})}else cv.scrollTo({left:0,top:0})}}}
+document.addEventListener('input',e=>{if(e.target.id==='vizTableSearchInput'){vizTableQuery=e.target.value;updateMemberTableContent();return}if(e.target.id==='hometownSearch'){const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.hometown-card').forEach(card=>card.hidden=!!q&&!card.dataset.search.includes(q));return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);const label=$('#vizMapYearLabel');if(label)label.value=String(lineageMapYear);return}if(e.target.dataset&&e.target.dataset.ebookMeta){const k=e.target.dataset.ebookMeta;if(typeof ebookPrefs!=='undefined'&&k in ebookPrefs){ebookPrefs[k]=e.target.value;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof refreshEbookContentOnly==='function')refreshEbookContentOnly()}}});document.addEventListener('keydown',e=>{if(e.target?.id==='vizTableSearchInput'&&e.key==='Escape'){e.preventDefault();e.stopPropagation();if(vizTableQuery){vizTableQuery='';e.target.value='';updateMemberTableContent()}}else if((e.target?.id==='vizTableGenFrom'||e.target?.id==='vizTableGenTo')&&e.key==='Escape'){if(vizTableGenFrom||vizTableGenTo){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent()}}});document.addEventListener('change',e=>{if(e.target.id==='vizTableGenFrom'||e.target.id==='vizTableGenTo'){setVizTableGenRange(e.target.id);return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);renderLineageMap();return}if(e.target.dataset&&e.target.dataset.ebookSelect){const k=e.target.dataset.ebookSelect;if(typeof ebookPrefs!=='undefined'&&k in ebookPrefs){ebookPrefs[k]=e.target.value;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}}});
+document.addEventListener('click',e=>{const tocLink=e.target.closest&&e.target.closest('#visualizationPanel .viz-book-sheet a[href^="#viz-book-"],#visualizationPanel .ebook-sheet a[href^="#viz-ebook-"],#visualizationPanel .ebook-jump-rail a[href^="#viz-ebook-"]');if(tocLink){e.preventDefault();e.stopPropagation();const targetId=tocLink.getAttribute('href').slice(1),targetEl=targetId?document.getElementById(targetId):null;if(targetEl)targetEl.scrollIntoView({behavior:'smooth',block:'start'});return}const ebBtn=e.target.closest&&e.target.closest('[data-a=ebookToggleStudio],[data-a=ebookToggleSection],[data-a=ebookLayoutToggle],[data-a=ebookResetMeta]');if(ebBtn){e.preventDefault();e.stopPropagation();const ea=ebBtn.dataset.a;if(ea==='ebookToggleStudio'){ebookPrefs.studioOpen=!ebookPrefs.studioOpen;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}else if(ea==='ebookToggleSection'){const sk=ebBtn.dataset.section;if(sk&&sk in ebookPrefs){ebookPrefs[sk]=!ebookPrefs[sk];if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}}else if(ea==='ebookLayoutToggle'){ebookPrefs.layout=ebookPrefs.layout==='single'?'spread':'single';if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}else if(ea==='ebookResetMeta'){ebookPrefs.titleOverride='';ebookPrefs.subtitleOverride='';ebookPrefs.authorOverride='';ebookPrefs.dedicationOverride='';if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}return}const button=e.target.closest&&e.target.closest('[data-a=vizMode],[data-a=vizOpen],[data-a=vizSort],[data-a=vizTableClear],[data-a=vizTableGenClear],[data-a=vizTableClearAll],[data-a=vizDocPrint],[data-a=vizDocHtml],[data-a=vizDocMd]');if(!button)return;const action=button.dataset.a;if(action==='vizMode'){e.preventDefault();e.stopPropagation();setVisualizationMode(button.dataset.mode);return}if(action==='vizDocPrint'||action==='vizDocHtml'||action==='vizDocMd'){e.preventDefault();e.stopPropagation();handleVizDocumentExport(action);return}if(action==='vizTableClear'){e.preventDefault();e.stopPropagation();vizTableQuery='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizTableGenClear'){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent();$('#vizTableGenFrom')?.focus();return}if(action==='vizTableClearAll'){e.preventDefault();e.stopPropagation();vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizOpen'){e.preventDefault();e.stopPropagation();open(button.dataset.id);const profile=$('#pn');if(profile)profile.classList.add('open');document.querySelectorAll('.viz-table tr.selected').forEach(row=>row.classList.remove('selected'));const row=button.closest('.viz-table tr');if(row)row.classList.add('selected');document.querySelectorAll('.viz-table [aria-current="true"],#visualizationPanel .viz-doc-person-btn[aria-current="true"],#visualizationPanel .viz-book-person-btn[aria-current="true"],#visualizationPanel .ebook-person-btn[aria-current="true"]').forEach(item=>item.setAttribute('aria-current','false'));document.querySelectorAll(`.viz-table button[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .viz-doc-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .viz-book-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .ebook-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"]`).forEach(item=>item.setAttribute('aria-current','true'));return}if(action==='vizSort'){e.preventDefault();e.stopPropagation();const key=button.dataset.key;if(!VIZ_SORT_KEYS.includes(key))return;if(vizSortKey===key)vizSortDirection*=-1;else{vizSortKey=key;vizSortDirection=1}saveVizSortState();renderMemberTable()}});
 function buildTreeEdgePath(x1,y1,x2,y2,yBus,style=treeEdgeStyle){
   if(Math.abs(x2-x1)<1.5)return `M${x1} ${y1} L${x2} ${y2}`;
   if(style==='ortho'&&y2>y1+24){
@@ -19062,7 +19221,7 @@ function renderAlternateTree(n){
 
 function draw(){
   ensureDefaultGenerationColors();updateCardDensity();const n=layout(),rows=displayRows;
-  if(['table','branch-report','lineage-book','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','research'].includes(visualizationMode)){const cv=$('#cv'),panel=$('#visualizationPanel');if(cv){cv.hidden=true;cv.classList.remove('is-horizontal-tree','is-sprout-tree')}if(panel){panel.hidden=false;panel.classList.toggle('is-graph3d',visualizationMode==='graph3d');panel.classList.toggle('is-table-view',visualizationMode==='table')}if(visualizationMode!=='graph3d')destroyGraph3D();$('#treeLegend').hidden=true;$('#legendRestore').hidden=true;$('#miniMapRestore').hidden=true;renderVisualizationPanel();updateGenerationRail(rows,true);updateNavMap();updateGenerationWindowControls();if(!(q&&q.trim()&&['temple','hermitage','hometown'].includes(visualizationMode))){const dm=P.length?getIndex().maxGen:0,filtered=hasAdvancedFilter();$('#st').textContent=P.length+' vị · '+(P.length?dm+1:0)+' đời'+(filtered?' · '+P.filter(matchesAdvanced).length+' vị phù hợp':'')}if(typeof syncSidebarContextUI==='function')syncSidebarContextUI();return}else{destroyGraph3D();const cv=$('#cv'),panel=$('#visualizationPanel');if(cv)cv.hidden=false;if(panel){panel.hidden=true;panel.classList.remove('is-table-view','is-graph3d')}}
+  if(['table','branch-report','lineage-book','ebook','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','research'].includes(visualizationMode)){const cv=$('#cv'),panel=$('#visualizationPanel');if(cv){cv.hidden=true;cv.classList.remove('is-horizontal-tree','is-sprout-tree')}if(panel){panel.hidden=false;panel.classList.toggle('is-graph3d',visualizationMode==='graph3d');panel.classList.toggle('is-table-view',visualizationMode==='table')}if(visualizationMode!=='graph3d')destroyGraph3D();$('#treeLegend').hidden=true;$('#legendRestore').hidden=true;$('#miniMapRestore').hidden=true;renderVisualizationPanel();updateGenerationRail(rows,true);updateNavMap();updateGenerationWindowControls();if(!(q&&q.trim()&&['temple','hermitage','hometown'].includes(visualizationMode))){const dm=P.length?getIndex().maxGen:0,filtered=hasAdvancedFilter();$('#st').textContent=P.length+' vị · '+(P.length?dm+1:0)+' đời'+(filtered?' · '+P.filter(matchesAdvanced).length+' vị phù hợp':'')}if(typeof syncSidebarContextUI==='function')syncSidebarContextUI();return}else{destroyGraph3D();const cv=$('#cv'),panel=$('#visualizationPanel');if(cv)cv.hidden=false;if(panel){panel.hidden=true;panel.classList.remove('is-table-view','is-graph3d')}}
   if(visualizationMode==='horizontal'||visualizationMode==='sprout'||visualizationMode==='fan'){syncTreeLegendUI();$('#miniMapRestore').hidden=true;renderAlternateTree(n);return}else{$('#cv')?.classList.remove('is-horizontal-tree','is-sprout-tree');syncTreeLegendUI();syncMiniMapToggle()}
   const routeIds=pathMode&&sel?lineageRoute(sel):EMPTY_SET,backflowIds=sel?lineageRoute(sel):EMPTY_SET,relationFocus=selectedRelationContext(sel),activeFilter=hasAdvancedFilter(),filterMatches=activeFilter?new Set(P.filter(matchesAdvanced).map(p=>p.id)):EMPTY_SET,hasQuery=!!q.trim(),hitIds=hasQuery?new Set(P.filter(match).map(p=>String(p.id))):EMPTY_SET,vizCtx={routeIds,relationFocus,filterMatches,activeFilter,hitIds,hasQuery};
   const X=p=>L+p.cx-p.w/2,Y=p=>20+rowIdxOfGen(p.d)*(H+GY),w=L+Math.max(n,1)+28,h=40+rows.length*(H+GY);
@@ -20989,7 +21148,7 @@ function syncStoredAdministrativeNames(code){const countryCode=String(code||'').
 async function getAdminData(code){const clean=String(code||'').trim().toLowerCase();if(!clean)return null;if(adminCountryData[clean])return adminCountryData[clean];if(!adminDataPromises[clean]){adminDataPromises[clean]=(async()=>{try{const res=await fetch(ADMIN_API+'/countries/'+encodeURIComponent(clean)+'.json');if(!res.ok)throw Error();const data=await res.json();if(!data.meta?.levels||!data.data)throw Error();adminCountryData[clean]=data;bumpAdminCatalogVersion();saveAdminTopCache(clean,data);if(!syncedAdminCountries.has(clean)){syncedAdminCountries.add(clean);syncStoredAdministrativeNames(clean)}return data}catch(e){return offlineAdminFallbackData(clean)}finally{delete adminDataPromises[clean]}})()}return adminDataPromises[clean]}
 function detectCurrentLineCountryCodes(){const codes=new Set();P.forEach(person=>{const pCode=detectAdminCountryCode('',person.adminPath,person.countryName||person.country);if(pCode)codes.add(pCode);(Array.isArray(person.hometownStays)?person.hometownStays:[]).forEach(stay=>{const sCode=detectAdminCountryCode(stay.location||stay.detail,stay.adminPath,stay.countryName||stay.country);if(sCode)codes.add(sCode)})});const line=LN.find(x=>String(x.id)===String(cur));if(line){[...(line.temples||[]),...(line.hermitages||[])].forEach(place=>{const tCode=detectAdminCountryCode(place.address,place.adminPath,place.countryName||place.country);if(tCode)codes.add(tCode)});(line.hometowns||[]).forEach(home=>{const hCode=detectAdminCountryCode(home.name,home.adminPath,home.country);if(hCode)codes.add(hCode)})}if(!codes.size&&(P.length||(line&&(line.temples?.length||line.hermitages?.length))))codes.add('vn');return [...codes]}
 let adminSyncQueued=false;
-function ensureAdminDataForCurrentData(){if(adminSyncQueued)return;adminSyncQueued=true;Promise.resolve().then(async()=>{adminSyncQueued=false;try{await getCountries();const codes=detectCurrentLineCountryCodes(),pending=codes.filter(code=>!adminCountryData[code]);if(!pending.length)return;const results=await Promise.all(pending.map(code=>getAdminData(code)));if(results.some(Boolean)&&cur){if(['table','branch-report','lineage-book','temple','hermitage','hometown','temple-history','temple-abbots','map'].includes(visualizationMode))renderVisualizationPanel();else if(sel&&!ed)panel();else if(activeCardDensity==='detail')draw()}}catch(e){}})}
+function ensureAdminDataForCurrentData(){if(adminSyncQueued)return;adminSyncQueued=true;Promise.resolve().then(async()=>{adminSyncQueued=false;try{await getCountries();const codes=detectCurrentLineCountryCodes(),pending=codes.filter(code=>!adminCountryData[code]);if(!pending.length)return;const results=await Promise.all(pending.map(code=>getAdminData(code)));if(results.some(Boolean)&&cur){if(['table','branch-report','lineage-book','ebook','temple','hermitage','hometown','temple-history','temple-abbots','map'].includes(visualizationMode))renderVisualizationPanel();else if(sel&&!ed)panel();else if(activeCardDensity==='detail')draw()}}catch(e){}})}
 function adminRows(data,key){const rows=data?.data?.[key];return Array.isArray(rows)?rows:[]}
 function adminRecord(id,level,key){return {id:String(id.id),level,key,name:String(id.name_local||id.name_en||''),lat:id.lat!==null&&id.lat!==undefined&&id.lat!==''&&Number.isFinite(Number(id.lat))?Number(id.lat):null,lon:id.lon!==null&&id.lon!==undefined&&id.lon!==''&&Number.isFinite(Number(id.lon))?Number(id.lon):null}}
 function primaryHometownStay(stays){const rows=(stays||[]).filter(stay=>stay&&(stay.country||(Array.isArray(stay.adminPath)&&stay.adminPath.length)||stay.location||stay.detail));return rows.find(stay=>!String(stay.to||'').trim())||rows[rows.length-1]||null}
@@ -23256,15 +23415,16 @@ function renderLineageBookView(){
 function handleVizDocumentExport(action){
   const scope=getCurrentVizDocumentScope();
   if(!scope.people.length){toast('Không có dữ liệu trong phạm vi hiện tại','err');return}
-  const evidenceOptions=getCurrentVizEvidenceOptions(),isBook=visualizationMode==='lineage-book';
-  const doc=isBook?buildLineageBookDocument(scope,evidenceOptions,{interactive:false}):buildMemberReportDocument(scope,evidenceOptions,{interactive:false});
-  const filename=scopeFileName({...scope,title:isBook?`${scope.title} - Toc pha`:`${scope.title} - Bang ke`},'html');
+  const evidenceOptions=getCurrentVizEvidenceOptions(),isBook=visualizationMode==='lineage-book',isEbook=visualizationMode==='ebook';
+  const doc=isEbook?buildEbookDocument(scope,evidenceOptions,{interactive:false}):isBook?buildLineageBookDocument(scope,evidenceOptions,{interactive:false}):buildMemberReportDocument(scope,evidenceOptions,{interactive:false});
+  const suffix=isEbook?'Ebook':isBook?'Toc pha':'Bang ke';
+  const filename=scopeFileName({...scope,title:`${scope.title} - ${suffix}`},'html');
   if(action==='vizDocPrint'){
-    openExportPreview(doc.fullHtml,filename,isBook?'Tộc phả dạng sách':'Bảng kê tiểu sử / tư liệu',doc.markdown);
-    toast(isBook?'Bản xem trước tộc phả đã sẵn sàng · bấm In / Lưu PDF':'Bản xem trước đã sẵn sàng · thành viên được nhóm theo nhánh và đời');
+    openExportPreview(doc.fullHtml,filename,isEbook?'Ebook Tộc phả · Ấn bản in sách':isBook?'Tộc phả dạng sách':'Bảng kê tiểu sử / tư liệu',doc.markdown);
+    toast(isEbook?'Bản Ebook in sách đã sẵn sàng · bấm In / Lưu PDF để xuất sách':isBook?'Bản xem trước tộc phả đã sẵn sàng · bấm In / Lưu PDF':'Bản xem trước đã sẵn sàng · thành viên được nhóm theo nhánh và đời');
   }else if(action==='vizDocHtml'){
     downloadNoteFile(new Blob([doc.fullHtml],{type:'text/html;charset=utf-8'}),filename);
-    toast('Đã tải file HTML');
+    toast(isEbook?'Đã tải Ebook HTML (mở trên trình duyệt và bấm In để thành sách)':'Đã tải file HTML');
   }else if(action==='vizDocMd'){
     downloadMarkdownFile(doc.markdown,filename);
     toast('Đã tải file Markdown (.md)');
@@ -23281,6 +23441,795 @@ function exportLineageBook(){
   const doc=buildLineageBookDocument(scope,getPrintEvidenceOptions(),{interactive:false});
   openExportPreview(doc.fullHtml,doc.filename,'Tộc phả dạng sách',doc.markdown);
   toast('Bản xem trước tộc phả đã sẵn sàng · bấm In / Lưu PDF');
+}
+const EBOOK_PREFS_KEY='truyenthua-ebook-prefs';
+const EBOOK_PALETTES=[
+  {id:'emerald-gold',label:'Thanh Nhã · Ngọc & Vàng'},
+  {id:'zen-parchment',label:'Thiền Cổ · Giấy Dó'},
+  {id:'museum-ink',label:'Bảo Tàng · Mực Trắng'}
+];
+const EBOOK_GROUP_MODES=[
+  {id:'decade',label:'Theo Thập kỷ (Niên sử)'},
+  {id:'generation',label:'Theo Đời truyền thừa'},
+  {id:'branch',label:'Theo Nhánh khai sơn'}
+];
+const EBOOK_PAPERS=[
+  {id:'a4-spread',label:'A4 Ngang · Trang đôi',pageCss:'A4 landscape',marginCss:'10mm',spreadPrint:true},
+  {id:'a4-portrait',label:'A4 Dọc · Đóng sách',pageCss:'A4 portrait',marginCss:'14mm',spreadPrint:false},
+  {id:'b5-book',label:'B5 · Sách in (176×250)',pageCss:'176mm 250mm',marginCss:'13mm',spreadPrint:false}
+];
+const ebookPrefs={
+  palette:'emerald-gold',
+  groupBy:'decade',
+  paper:'a4-spread',
+  layout:'spread',
+  showChronicle:true,
+  showBios:true,
+  showTreeOutline:true,
+  showTemples:true,
+  studioOpen:false,
+  titleOverride:'',
+  subtitleOverride:'',
+  authorOverride:'',
+  dedicationOverride:''
+};
+try{
+  if(typeof localStorage!=='undefined'){
+    const raw=JSON.parse(localStorage.getItem(EBOOK_PREFS_KEY)||'null');
+    if(raw&&typeof raw==='object'){
+      if(EBOOK_PALETTES.some(x=>x.id===raw.palette))ebookPrefs.palette=raw.palette;
+      if(EBOOK_GROUP_MODES.some(x=>x.id===raw.groupBy))ebookPrefs.groupBy=raw.groupBy;
+      if(EBOOK_PAPERS.some(x=>x.id===raw.paper))ebookPrefs.paper=raw.paper;
+      if(raw.layout==='single'||raw.layout==='spread')ebookPrefs.layout=raw.layout;
+      ['showChronicle','showBios','showTreeOutline','showTemples','studioOpen'].forEach(k=>{if(typeof raw[k]==='boolean')ebookPrefs[k]=raw[k]});
+      ['titleOverride','subtitleOverride','authorOverride','dedicationOverride'].forEach(k=>{if(typeof raw[k]==='string')ebookPrefs[k]=raw[k]});
+    }
+  }
+}catch(e){}
+function saveEbookPrefs(){
+  try{if(typeof localStorage!=='undefined')localStorage.setItem(EBOOK_PREFS_KEY,JSON.stringify(ebookPrefs))}catch(e){}
+}
+function ebookPlainText(v){
+  const s=String(v||'');
+  if(!s)return '';
+  if(!s.includes('<'))return s.trim();
+  try{if(typeof DOMParser!=='undefined')return String(new DOMParser().parseFromString(s,'text/html').body.textContent||'').trim()}catch(e){}
+  return s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+}
+function ebookExtractYear(raw){
+  const s=String(raw||'').trim();
+  if(!s)return null;
+  const m=s.match(/(?:^|[^\d])([1-9]\d{2,3})(?:$|[^\d])/);
+  if(m){
+    const y=Number(m[1]);
+    if(Number.isFinite(y)&&y>=100&&y<=2100)return y;
+  }
+  return typeof yearFromEntry==='function'?yearFromEntry(s):null;
+}
+function ebookInitials(name){
+  const words=String(name||'T').trim().split(/\s+/).filter(Boolean);
+  if(!words.length)return 'T';
+  if(words.length===1)return words[0].slice(0,2).toUpperCase();
+  return (words[words.length-2][0]+words[words.length-1][0]).toUpperCase();
+}
+function ebookPortraitMarkup(person,cls='ebook-portrait'){
+  const label=esc(rankPrefix(person)+(person.name||'Chưa rõ pháp danh'));
+  const init=esc(ebookInitials(person.name||'T'));
+  if(person&&person.photo){
+    return `<div class="${cls}"><img src="${esc(person.photo)}" alt="${label}" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.hidden=false"><span hidden>${init}</span></div>`;
+  }
+  return `<div class="${cls}"><span>${init}</span></div>`;
+}
+function ebookEmblemSvg(kind='wheel'){
+  if(kind==='lotus')return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8c4.5 6.8 6 12.5 0 21-6-8.5-4.5-14.2 0-21z"/><path d="M18.2 27.5C11.2 24.4 8 18.8 9.2 12c5.4 2.5 8.8 6.4 10.6 11.4"/><path d="M29.8 27.5C36.8 24.4 40 18.8 38.8 12c-5.4 2.5-8.8 6.4-10.6 11.4"/><path d="M10 31.5c8.4-2.4 19.6-2.4 28 0-3.2 4.6-8.4 6.5-14 6.5s-10.8-1.9-14-6.5z"/><path d="M13 40h22"/></svg>';
+  if(kind==='temple')return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h32l-4.5-6.5h-23L8 20z"/><path d="M15 13.5 24 7l9 6.5"/><path d="M13 20v16M35 20v16M20 36v-9h8v9M9 36h30"/></svg>';
+  if(kind==='scroll')return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 10h20a4 4 0 0 1 4 4v21a3 3 0 0 1-3 3H15a4 4 0 0 1-4-4V12a2 2 0 0 1 2-2z"/><path d="M18 17h12M18 23h12M18 29h8"/></svg>';
+  if(kind==='lamp')return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8c3.6 4.2 3.8 8.2 0 11.5-3.8-3.3-3.6-7.3 0-11.5z"/><path d="M16 23h16l-2.2 12H18.2L16 23z"/><path d="M14 39h20"/></svg>';
+  return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="3.5"/><path d="M24 6v14.5M24 27.5V42M6 24h14.5M27.5 24H42M11.3 11.3l10.2 10.2M26.5 26.5l10.2 10.2M36.7 11.3 26.5 21.5M21.5 26.5 11.3 36.7"/></svg>';
+}
+function ebookHorizonSvg(seed=0){
+  const shift=(seed%3)*26;
+  return `<svg class="ebook-horizon-svg" viewBox="0 0 1120 260" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="150" y1="0" x2="150" y2="260" stroke="var(--eb-line)" stroke-width="1"/>
+    <line x1="420" y1="0" x2="420" y2="260" stroke="var(--eb-line)" stroke-width="1"/>
+    <line x1="710" y1="0" x2="710" y2="260" stroke="var(--eb-line)" stroke-width="1"/>
+    <line x1="940" y1="0" x2="940" y2="260" stroke="var(--eb-line)" stroke-width="1"/>
+    <path d="M0 260 L0 128 Q ${95+shift} 24, ${245+shift} 162 T 480 260 Z" fill="var(--eb-gold)" opacity="0.82"/>
+    <path d="M265 260 Q 430 ${56+shift/2}, 595 190 T 795 260 Z" fill="var(--eb-dark)" opacity="0.86"/>
+    <path d="M590 260 Q 750 82, 910 185 T 1120 132 L 1120 260 Z" fill="var(--eb-gold)" opacity="0.72"/>
+    <path d="M770 260 Q 940 94, 1120 146 L 1120 260 Z" fill="var(--eb-teal)" opacity="0.88"/>
+    <path d="M0 258 Q 280 218, 560 240 T 1120 214 L 1120 260 L 0 260 Z" fill="var(--eb-teal-soft)" opacity="0.35"/>
+  </svg>`;
+}
+function collectEbookMilestones(people){
+  const events=[];
+  const addEv=(person,year,kind,verb,detail)=>{
+    if(!person||!year)return;
+    events.push({
+      id:`${person.id}-${kind}-${year}-${events.length}`,
+      person,
+      year,
+      kind,
+      verb,
+      detail:String(detail||'').trim()
+    });
+  };
+  people.forEach(p=>{
+    const bornY=ebookExtractYear(p.born||p.dateDetails?.born?.year);
+    const diedY=ebookExtractYear(p.died||p.dateDetails?.died?.year);
+    const foundY=ebookExtractYear(p.founding||p.dateDetails?.founding?.year);
+    if(bornY)addEv(p,bornY,'lotus','Đản sanh',p.hometown||p.place||'');
+    const mEvents=typeof normalizedMonasticEvents==='function'?normalizedMonasticEvents(p):[];
+    mEvents.forEach(ev=>{
+      const ey=ebookExtractYear(ev.from||ev.to);
+      if(!ey)return;
+      const typ=String(ev.type||'Hành đạo');
+      const k=/trụ trì|khai sơn/i.test(typ)?'temple':/tấn phong|học/i.test(typ)?'scroll':'wheel';
+      addEv(p,ey,k,typ,ev.temple||p.place||'');
+    });
+    if(foundY)addEv(p,foundY,'temple','Khai sơn',p.place||'');
+    if(diedY)addEv(p,diedY,'lamp','Viên tịch',p.place||'');
+  });
+  events.sort((a,b)=>(a.year-b.year)||(gen(a.person)-gen(b.person)));
+  return events;
+}
+function buildEbookChapters(people,groupBy){
+  const branches=exportBranchGroups(people);
+  const byOrder=(a,b)=>(gen(a)-gen(b))||exportTreeCompare(a,b);
+  const allMilestones=collectEbookMilestones(people);
+  const milestonesByPerson=new Map();
+  allMilestones.forEach(ev=>{
+    const pid=String(ev.person.id);
+    if(!milestonesByPerson.has(pid))milestonesByPerson.set(pid,[]);
+    milestonesByPerson.get(pid).push(ev);
+  });
+  const roman=n=>['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'][n]||(String(n+1));
+  if(groupBy==='branch'){
+    return branches.map((g,i)=>{
+      const gPeople=g.people.slice().sort(byOrder);
+      const yrs=gPeople.flatMap(p=>[ebookExtractYear(p.born),ebookExtractYear(p.died),ebookExtractYear(p.founding)].filter(Boolean));
+      const minY=yrs.length?Math.min(...yrs):null,maxY=yrs.length?Math.max(...yrs):null;
+      const gEvents=gPeople.flatMap(p=>milestonesByPerson.get(String(p.id))||[]).sort((a,b)=>a.year-b.year);
+      const rootTitle=g.root?.name||'Nhánh truyền thừa';
+      const heading=g.marked?`Nhánh khai sơn · ${rootTitle}`:g.isRoot?`Dòng chính · ${rootTitle}`:`Nhánh · ${rootTitle}`;
+      return {
+        key:`branch-${i+1}`,
+        code:`CHƯƠNG ${roman(i)}`,
+        heroNum:minY&&maxY&&minY!==maxY?`${minY}–${maxY}`:minY?String(minY):`NHÁNH ${String(i+1).padStart(2,'0')}`,
+        eyebrow:`CHƯƠNG ${roman(i)} · PHẢ HỆ THEO NHÁNH`,
+        titleStrong:heading,
+        titleRest:minY&&maxY?`Niên đại ${minY} – ${maxY}`:`${gPeople.length} hồ sơ truyền thừa`,
+        emblemSub:`${gPeople.length} VỊ · ĐỜI ${Math.min(...gPeople.map(p=>gen(p)+1))}–${Math.max(...gPeople.map(p=>gen(p)+1))}`,
+        lead:`Tổng hợp hành trạng và pháp mạch từ ${rootTitle} qua ${gPeople.length} vị đệ tử kế thừa.`,
+        people:gPeople,
+        milestones:gEvents
+      };
+    });
+  }
+  if(groupBy==='generation'){
+    const byLife=new Map();
+    people.forEach(p=>{const n=gen(p)+1;if(!byLife.has(n))byLife.set(n,[]);byLife.get(n).push(p)});
+    return [...byLife].sort((a,b)=>a[0]-b[0]).map(([lifeNo,ps],i)=>{
+      const gPeople=ps.slice().sort(byOrder);
+      const yrs=gPeople.flatMap(p=>[ebookExtractYear(p.born),ebookExtractYear(p.died)].filter(Boolean));
+      const minY=yrs.length?Math.min(...yrs):null,maxY=yrs.length?Math.max(...yrs):null;
+      const gEvents=gPeople.flatMap(p=>milestonesByPerson.get(String(p.id))||[]).sort((a,b)=>a.year-b.year);
+      return {
+        key:`gen-${lifeNo}`,
+        code:`CHƯƠNG ${roman(i)}`,
+        heroNum:`ĐỜI ${String(lifeNo).padStart(2,'0')}`,
+        eyebrow:`CHƯƠNG ${roman(i)} · TRUYỀN THỪA THEO ĐỜI`,
+        titleStrong:`Thế hệ thứ ${lifeNo}`,
+        titleRest:minY&&maxY?`Giai đoạn ${minY} – ${maxY}`:`Hành trạng ${gPeople.length} vị`,
+        emblemSub:`${gPeople.length} HỒ SƠ ĐỜI ${lifeNo}`,
+        lead:`Chân dung và dấu ấn hoằng pháp của ${gPeople.length} vị thuộc Đời thứ ${lifeNo} trong tông môn.`,
+        people:gPeople,
+        milestones:gEvents
+      };
+    });
+  }
+  // Default: decade chronicle buckets (falls back cleanly to generation if no years exist)
+  const decadeBuckets=new Map();
+  const undated=[];
+  people.forEach(p=>{
+    const anchorY=ebookExtractYear(p.born)||ebookExtractYear(p.xg)||ebookExtractYear(p.founding)||ebookExtractYear(p.died);
+    if(anchorY){
+      const span=Math.floor(anchorY/20)*20;
+      if(!decadeBuckets.has(span))decadeBuckets.set(span,[]);
+      decadeBuckets.get(span).push(p);
+    }else{
+      undated.push(p);
+    }
+  });
+  if(!decadeBuckets.size)return buildEbookChapters(people,'generation');
+  const sortedSpans=[...decadeBuckets].sort((a,b)=>a[0]-b[0]);
+  const chapters=sortedSpans.map(([spanStart,ps],i)=>{
+    const gPeople=ps.slice().sort(byOrder);
+    const spanEnd=spanStart+19;
+    const gEvents=allMilestones.filter(ev=>ev.year>=spanStart&&ev.year<=spanEnd);
+    const fallbackEvents=gEvents.length?gEvents:gPeople.flatMap(p=>milestonesByPerson.get(String(p.id))||[]).sort((a,b)=>a.year-b.year);
+    const minLife=Math.min(...gPeople.map(p=>gen(p)+1)),maxLife=Math.max(...gPeople.map(p=>gen(p)+1));
+    return {
+      key:`era-${spanStart}`,
+      code:`CHƯƠNG ${roman(i)}`,
+      heroNum:`${spanStart}`,
+      eyebrow:`CHƯƠNG ${roman(i)} · NIÊN SỬ ${spanStart}–${spanEnd}`,
+      titleStrong:`Thời kỳ ${spanStart} – ${spanEnd}`,
+      titleRest:`Tiếp nối đạo mạch & kiến lập tự viện`,
+      emblemSub:`${gPeople.length} VỊ · ĐỜI ${minLife}${maxLife!==minLife?`–${maxLife}`:''}`,
+      lead:`Niên biểu các bậc tôn túc và sự kiện trọng yếu trong giai đoạn ${spanStart} – ${spanEnd} (${fallbackEvents.length} mốc sử liệu).`,
+      people:gPeople,
+      milestones:fallbackEvents
+    };
+  });
+  if(undated.length){
+    const idx=chapters.length;
+    chapters.push({
+      key:'era-undated',
+      code:`CHƯƠNG ${roman(idx)}`,
+      heroNum:'TỤNG CỔ',
+      eyebrow:`CHƯƠNG ${roman(idx)} · TƯ LIỆU KHẢO CỨU`,
+      titleStrong:'Chư vị chưa định niên đại',
+      titleRest:'Hồ sơ truyền khẩu & chờ bổ sung niên biểu',
+      emblemSub:`${undated.length} HỒ SƠ`,
+      lead:'Các hồ sơ hiện chưa xác định năm sinh hoặc niên đại hành đạo cụ thể.',
+      people:undated.slice().sort(byOrder),
+      milestones:[]
+    });
+  }
+  return chapters;
+}
+function buildEbookTreeOutlineHtml(people,interactive=false){
+  const ids=new Set(people.map(p=>String(p.id))),children=new Map();
+  people.forEach(p=>{const par=typeof exportParentId==='function'?exportParentId(p,ids):String(p.teacher||'');if(ids.has(par)){if(!children.has(par))children.set(par,[]);children.get(par).push(p)}});
+  const roots=people.filter(p=>!ids.has(typeof exportParentId==='function'?exportParentId(p,ids):String(p.teacher||''))).sort((a,b)=>(gen(a)-gen(b))||exportTreeCompare(a,b));
+  const out=[],seen=new Set();
+  const visit=(p,depth)=>{
+    const id=String(p.id);if(seen.has(id))return;seen.add(id);
+    const dates=[structuredDateText(p.born,p.dateDetails?.born),structuredDateText(p.died,p.dateDetails?.died)].filter(Boolean).join('–');
+    const lbl=esc(rankPrefix(p)+(p.name||'Chưa rõ pháp danh'));
+    const btn=interactive?`<button type="button" class="ebook-person-btn" data-a="vizOpen" data-id="${esc(p.id)}">${lbl}</button>`:lbl;
+    const indent=Math.min(depth,6)*16;
+    out.push(`<li class="ebook-tree-node" style="padding-left:${indent}px"><span class="ebook-tree-name">Đời ${gen(p)+1} · ${btn}</span><span class="ebook-tree-meta">${esc([dates,p.place].filter(Boolean).join(' · ')||'—')}</span></li>`);
+    const kids=(children.get(id)||[]).slice();
+    if(typeof sortDiscipleOrder==='function')sortDiscipleOrder(kids,p);else kids.sort(exportTreeCompare);
+    kids.forEach(c=>visit(c,depth+1));
+  };
+  roots.forEach(r=>visit(r,0));
+  people.filter(p=>!seen.has(String(p.id))).forEach(r=>visit(r,0));
+  return `<ul class="ebook-tree-outline">${out.join('')}</ul>`;
+}
+function ebookPersonCardHtml(p,byId,people,sourceIndex,evidenceOptions,interactive=false,isLead=false){
+  const teacher=byId.get(String(p.teacher||''));
+  const linSt=typeof resolveDiscipleLineageState==='function'?resolveDiscipleLineageState(p,teacher):{isFormer:false};
+  const dates=[structuredDateText(p.born,p.dateDetails?.born),structuredDateText(p.died,p.dateDetails?.died)].filter(Boolean).join(' – ')||'Chưa ghi niên đại';
+  const location=exportSectResidenceCountry(p);
+  const relText=personDisplayRelations(p,people,id=>byId.get(String(id)),{excludePrimaryTreeYishi:true}).map(r=>`${r.type}: ${r.other?.name||''}`).filter(Boolean).join(' · ');
+  const {father:pFather,mother:pMother}=typeof normalizedParents==='function'?normalizedParents(p):{father:{},mother:{}};
+  const pFatherTxt=[pFather.name,pFather.years,pFather.hometown].filter(Boolean).join(' · ');
+  const pMotherTxt=[pMother.name,pMother.years,pMother.hometown].filter(Boolean).join(' · ');
+  const roles=typeof discipleRoleLabels==='function'?discipleRoleLabels(p):[];
+  const kicker=[`Đời ${gen(p)+1}`,...roles,linSt.isFormer?`Đã rời nhánh (${linSt.edgeLabel||linSt.reasonLabel})`:'',dates].filter(Boolean).join(' · ');
+  const dlPairs=[
+    ['Pháp tự / hiệu',p.hao],
+    ['Bổn sư',teacher?.name||(p.teacherStatus==='unknown'?'Chưa Rõ':p.teacherStatus==='other-line'?'Thuộc dòng khác':'')],
+    ['Học vị',degTxt(p)],
+    ['Trú xứ & tông phái',location],
+    ['Thân Phụ',pFatherTxt],
+    ['Thân Mẫu',pMotherTxt],
+    ['Khai sơn',structuredDateText(p.founding,p.dateDetails?.founding)],
+    ['Đời tu & nhiệm kỳ',monasticEventSummary(p,false)],
+    ['Quan hệ khác',relText],
+    ['Nguồn tư liệu',p.source]
+  ].filter(([,v])=>String(v||'').trim());
+  const contribFull=[typeof contribEventSummary==='function'?contribEventSummary(p).replace(/\n+/g,' · '):'',ebookPlainText(p.contrib)].filter(Boolean).join(' · ');
+  const notesTxt=ebookPlainText(p.notes);
+  const evidence=evidenceOptions.placement==='member'?evidenceExportMarkup(p,sourceIndex,evidenceOptions.detail):'';
+  const titleTxt=esc(rankPrefix(p)+(p.name||'Chưa rõ pháp danh'));
+  const heading=interactive?`<button type="button" class="ebook-person-btn" data-a="vizOpen" data-id="${esc(p.id)}" aria-current="${sel===p.id?'true':'false'}">${titleTxt}</button>`:titleTxt;
+  const anchorId=`viz-ebook-person-${String(p.id||'').replace(/[^a-zA-Z0-9_-]/g,'-')}`;
+  return `<article class="ebook-bio" id="${anchorId}">
+    <div class="ebook-bio-head">
+      ${ebookPortraitMarkup(p,'ebook-bio-portrait')}
+      <div>
+        <div class="ebook-bio-kicker">${formatDateCalSupHtml(kicker)}</div>
+        <h3 class="ebook-bio-name">${heading}</h3>
+        ${p.secular?`<div class="ebook-bio-sub">Thế danh: ${esc(p.secular)}</div>`:''}
+      </div>
+    </div>
+    ${dlPairs.length?`<dl class="ebook-dl">${dlPairs.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${formatDateCalSupHtml(String(v))}</dd>`).join('')}</dl>`:''}
+    ${contribFull?`<p class="ebook-prose${isLead?' ebook-dropcap':''}"><b>Cống hiến:</b> ${esc(contribFull)}</p>`:''}
+    ${notesTxt?`<p class="ebook-prose${(!contribFull&&isLead)?' ebook-dropcap':''}"><b>Ghi chú:</b> ${esc(notesTxt)}</p>`:''}
+    ${evidence?`<div class="evidence-export">${evidence}</div>`:''}
+  </article>`;
+}
+function ebookMarkdown(scope,evidenceOptions,prefs=ebookPrefs){
+  const line=LN.find(x=>x.id===cur)||{name:'Dòng truyền thừa'};
+  const people=scope.people.slice(),byId=new Map(people.map(p=>[String(p.id),p]));
+  const sourceIndex=new Map((line.sources||[]).map(source=>[String(source.id),source]));
+  const chapters=buildEbookChapters(people,prefs.groupBy);
+  const title=(prefs.titleOverride||'').trim()||scope.title;
+  const subtitle=(prefs.subtitleOverride||'').trim()||`Ấn bản Tộc phả · ${scope.label}`;
+  const author=(prefs.authorOverride||'').trim()||'Ban Biên Soạn Tông Môn';
+  const out=[`# ${title}`,`*${subtitle} · Biên soạn: ${author} · Ngày xuất: ${new Date().toLocaleDateString('vi-VN')}*`];
+  if(line.desc)out.push(typeof htmlToMarkdown==='function'?htmlToMarkdown(line.desc):ebookPlainText(line.desc));
+  if((prefs.dedicationOverride||'').trim())out.push(`> *${prefs.dedicationOverride.trim()}*`);
+  out.push('## Mục lục\n\n'+chapters.map((c,i)=>`${i+1}. **${c.code} · ${c.titleStrong}** (${c.people.length} vị)`).join('\n'));
+  if(prefs.showTreeOutline&&typeof buildTreeOutlineMarkdown==='function'){
+    out.push('## Sơ đồ truyền thừa tổng quan\n\n'+buildTreeOutlineMarkdown(people));
+  }
+  chapters.forEach(c=>{
+    const sec=[`## ${c.code} · ${c.titleStrong}\n\n*${c.lead}*`];
+    if(prefs.showChronicle&&c.milestones.length){
+      sec.push('### Niên biểu sự kiện\n\n'+c.milestones.slice(0,12).map(ev=>`- **${ev.year}** — ${rankPrefix(ev.person)+(ev.person.name||'')}: ${ev.verb}${ev.detail?` (${ev.detail})`:''}`).join('\n'));
+    }
+    if(prefs.showBios){
+      sec.push(c.people.map((p,idx)=>typeof personBiographyMarkdown==='function'?personBiographyMarkdown(p,byId,people,sourceIndex,evidenceOptions,idx+1,true,'###'):`### ${rankPrefix(p)+(p.name||'')}`).join('\n\n'));
+    }
+    out.push(sec.join('\n\n'));
+  });
+  if(prefs.showTemples){
+    const places=typeof allLinePlaces==='function'?allLinePlaces(line):[];
+    if(places.length){
+      out.push('## Phụ lục Tự viện & Trú xứ\n\n'+places.map((pl,i)=>`${i+1}. **${pl.name||'Chưa đặt tên'}**${pl.address?` — ${pl.address}`:''}`).join('\n'));
+    }
+  }
+  if(evidenceOptions?.placement==='index'&&typeof evidenceIndexMarkdown==='function'){
+    out.push(evidenceIndexMarkdown(people,sourceIndex,evidenceOptions.detail));
+  }
+  return out.join('\n\n---\n\n')+'\n';
+}
+function buildEbookDocument(scope,evidenceOptions={detail:'sources',placement:'none'},opts={}){
+  const interactive=!!opts.interactive;
+  const prefs={...ebookPrefs,...(opts.prefs||{})};
+  const line=LN.find(x=>x.id===cur)||{name:'Dòng truyền thừa'};
+  const people=scope.people.slice();
+  const byId=new Map(people.map(p=>[String(p.id),p]));
+  const sourceIndex=new Map((line.sources||[]).map(source=>[String(source.id),source]));
+  const branches=exportBranchGroups(people);
+  const byLife=new Map();
+  people.forEach(p=>{const n=gen(p)+1;if(!byLife.has(n))byLife.set(n,[]);byLife.get(n).push(p)});
+  const placesList=typeof allLinePlaces==='function'?allLinePlaces(line):[];
+  const staysByPlace=new Map();
+  people.forEach(p=>{
+    const stays=typeof getPersonTempleStays==='function'?getPersonTempleStays(p):(p.place?[{temple:p.place,role:p.role||'Trú xứ',isAbbot:/trụ trì/i.test(p.role||'')}]:[]);
+    stays.forEach(st=>{
+      const key=String(st.temple||'').trim().toLowerCase();
+      if(!key)return;
+      if(!staysByPlace.has(key))staysByPlace.set(key,{name:st.temple.trim(),members:new Set(),abbots:new Set()});
+      const rec=staysByPlace.get(key);
+      rec.members.add(String(p.id));
+      if(st.isAbbot)rec.abbots.add(rankPrefix(p)+(p.name||''));
+    });
+  });
+  const templeRows=placesList.length?placesList.map(pl=>{
+    const rec=staysByPlace.get(String(pl.name||'').trim().toLowerCase());
+    return {name:pl.name||'Chưa đặt tên',type:pl.kind==='hermitage'?'Tịnh thất / NPĐ':'Chùa / Tổ đình',address:pl.address||'—',count:rec?rec.members.size:0,abbots:rec&&rec.abbots.size?[...rec.abbots].join(', '):'—'};
+  }):[...staysByPlace.values()].map(rec=>({name:rec.name,type:'Trú xứ',address:'—',count:rec.members.size,abbots:rec.abbots.size?[...rec.abbots].join(', '):'—'}));
+
+  const bookTitle=(prefs.titleOverride||'').trim()||scope.title;
+  const bookSubtitle=(prefs.subtitleOverride||'').trim()||`Ấn bản Niên sử & Hành trạng Tông môn · ${scope.label}`;
+  const bookAuthor=(prefs.authorOverride||'').trim()||'Ban Biên Soạn Truyền Thừa';
+  const bookDedication=(prefs.dedicationOverride||'').trim()||'Thành kính tri ân chư Tổ sư đã khai sơn, hộ trì và tiếp nối huệ mạng tông phong.';
+  const lineDesc=ebookPlainText(line.desc||'');
+  const compiledDate=new Date().toLocaleDateString('vi-VN');
+  const chapters=buildEbookChapters(people,prefs.groupBy);
+
+  // Pre-calculate folio page numbers accurately
+  let pageCursor=1;
+  const coverLeftPage=pageCursor++,coverRightPage=pageCursor++;
+  const tocLeftPage=pageCursor++,tocRightPage=pageCursor++;
+  const chapterMeta=chapters.map(ch=>{
+    const startPage=pageCursor;
+    if(prefs.showChronicle)pageCursor+=2;
+    const bioChunks=[];
+    if(prefs.showBios){
+      for(let i=0;i<ch.people.length;i+=6)bioChunks.push(ch.people.slice(i,i+6));
+      if(!bioChunks.length)bioChunks.push([]);
+      pageCursor+=bioChunks.length;
+    }
+    return {ch,startPage,bioChunks};
+  });
+  const templePage=prefs.showTemples&&templeRows.length?pageCursor++:0;
+  const evidencePage=evidenceOptions.placement==='index'?pageCursor++:0;
+  const colophonPage=pageCursor++;
+  const totalPages=pageCursor-1;
+  const fmtFolio=n=>String(n).padStart(2,'0');
+  const footerHtml=(leftText,rightText)=>`<footer class="ebook-page-footer"><span>${leftText}</span><span>${rightText}</span></footer>`;
+
+  // 1. Cover Spread
+  const coverSpread=`<article class="ebook-spread" id="viz-ebook-cover">
+    <section class="ebook-page ebook-page-left ebook-cover-left">
+      <div>
+        <div class="ebook-cover-kicker">PHẢ HỆ ẤN BẢN SÁCH IN · ${esc(scope.label)}</div>
+        <div class="ebook-cover-emblem">${ebookEmblemSvg('wheel')}</div>
+        <h1 class="ebook-cover-title">${esc(bookTitle)}</h1>
+        <p class="ebook-cover-sub">${esc(bookSubtitle)}</p>
+      </div>
+      <div class="ebook-cover-stats">
+        <div><span class="ebook-stat-num">${people.length}</span><span class="ebook-stat-lbl">Hành trạng chư vị</span></div>
+        <div><span class="ebook-stat-num">${byLife.size}</span><span class="ebook-stat-lbl">Đời truyền thừa</span></div>
+        <div><span class="ebook-stat-num">${branches.length}</span><span class="ebook-stat-lbl">Nhánh tông phong</span></div>
+        <div><span class="ebook-stat-num">${templeRows.length}</span><span class="ebook-stat-lbl">Tự viện &amp; trú xứ</span></div>
+      </div>
+      ${footerHtml(`<strong>${fmtFolio(coverLeftPage)}</strong> · ${esc(bookTitle)}`,esc(bookAuthor))}
+    </section>
+    <section class="ebook-page ebook-cover-right">
+      <div>
+        <div class="ebook-sec-head"><h2>Lời tựa ấn bản</h2><span class="ebook-sec-kicker">TIỂU DẪN</span></div>
+        <p class="ebook-preface-body">${esc(lineDesc||`Ấn bản "${bookTitle}" ghi chép hệ thống truyền thừa sư đệ, niên biểu hành đạo và dấu ấn tự viện qua ${byLife.size} thế hệ liên hoàn.`)}</p>
+      </div>
+      <div>
+        <div class="ebook-dedication">${esc(bookDedication)}</div>
+        <div class="ebook-colophon-meta"><b>Biên soạn:</b> ${esc(bookAuthor)} · <b>Ngày xuất bản:</b> ${esc(compiledDate)}<br><b>Số trang dự kiến:</b> ${totalPages} trang (${chapters.length} chương)</div>
+      </div>
+      ${footerHtml('TỔNG QUAN ẤN BẢN',`<strong>${fmtFolio(coverRightPage)}</strong>`)}
+    </section>
+  </article>`;
+
+  // 2. Table of Contents + Lineage Outline Spread
+  const tocItems=chapterMeta.map(({ch,startPage})=>`<li class="ebook-toc-item"><a href="#viz-ebook-ch-${esc(ch.key)}"><span class="ebook-toc-code">${esc(ch.code)}</span><span class="ebook-toc-title">${esc(ch.titleStrong)}<span class="ebook-toc-sub">${esc(ch.titleRest)} · ${ch.people.length} vị</span></span><span class="ebook-toc-page">tr. ${fmtFolio(startPage)}</span></a></li>`).join('')
+    +(templePage?`<li class="ebook-toc-item"><a href="#viz-ebook-temples"><span class="ebook-toc-code">PHỤ LỤC</span><span class="ebook-toc-title">Tự viện &amp; Trú xứ tông môn<span class="ebook-toc-sub">${templeRows.length} cơ sở được ghi nhận</span></span><span class="ebook-toc-page">tr. ${fmtFolio(templePage)}</span></a></li>`:'')
+    +(evidencePage?`<li class="ebook-toc-item"><a href="#viz-ebook-evidence"><span class="ebook-toc-code">TRA CỨU</span><span class="ebook-toc-title">Bảng Index dẫn chứng tư liệu</span><span class="ebook-toc-page">tr. ${fmtFolio(evidencePage)}</span></a></li>`:'')
+    +`<li class="ebook-toc-item"><a href="#viz-ebook-colophon"><span class="ebook-toc-code">HẬU KÝ</span><span class="ebook-toc-title">Thông tin ấn bản &amp; Quy cách in sách</span><span class="ebook-toc-page">tr. ${fmtFolio(colophonPage)}</span></a></li>`;
+
+  const tocSpread=`<article class="ebook-spread" id="viz-ebook-toc">
+    <section class="ebook-page ebook-page-left">
+      <div class="ebook-sec-head"><h2>Mục lục ấn bản</h2><span class="ebook-sec-kicker">${chapters.length} CHƯƠNG</span></div>
+      <ol class="ebook-toc-list">${tocItems}</ol>
+      ${footerHtml(`<strong>${fmtFolio(tocLeftPage)}</strong> · MỤC LỤC`,esc(bookTitle))}
+    </section>
+    <section class="ebook-page">
+      <div class="ebook-sec-head"><h2>Sơ đồ truyền thừa</h2><span class="ebook-sec-kicker">${people.length} VỊ · ${byLife.size} ĐỜI</span></div>
+      ${prefs.showTreeOutline?buildEbookTreeOutlineHtml(people,interactive):'<p class="ebook-prose">Sơ đồ truyền thừa đang được ẩn theo tùy chọn hiển thị.</p>'}
+      ${footerHtml('MẠCH TRUYỀN TỔNG QUAN',`<strong>${fmtFolio(tocRightPage)}</strong>`)}
+    </section>
+  </article>`;
+
+  // 3. Chapter Chronicle + Monograph Biography Spreads
+  let curPageNo=tocRightPage+1;
+  const chapterHtml=chapterMeta.map(({ch},chIdx)=>{
+    const blocks=[];
+    if(prefs.showChronicle){
+      const leftFolio=curPageNo++,rightFolio=curPageNo++;
+      // Pick up to 4 focal historical figures for the horizon wave stage
+      const focals=ch.people.slice().sort((a,b)=>(Number(!!b.photo)-Number(!!a.photo))||((b.contrib?1:0)-(a.contrib?1:0))||(gen(a)-gen(b))).slice(0,4);
+      const focalCards=focals.map(p=>{
+        const yr=[ebookExtractYear(p.born),ebookExtractYear(p.died)].filter(Boolean).join('–')||`ĐỜI ${gen(p)+1}`;
+        const rawDesc=ebookPlainText(p.contrib)||ebookPlainText(p.notes)||p.role||p.place||`Truyền thừa Đời thứ ${gen(p)+1}.`;
+        const shortDesc=rawDesc.length>125?rawDesc.slice(0,122).trim()+'…':rawDesc;
+        const pLabel=esc(rankPrefix(p)+(p.name||'Chưa rõ pháp danh'));
+        const nameHtml=interactive?`<button type="button" class="ebook-person-btn" data-a="vizOpen" data-id="${esc(p.id)}">${pLabel}</button>`:pLabel;
+        return `<div class="ebook-focal-card">
+          <div class="ebook-focal-head">
+            ${ebookPortraitMarkup(p,'ebook-portrait')}
+            <div>
+              <div class="ebook-focal-yr">${esc(yr)}</div>
+              <div class="ebook-focal-name">${nameHtml}</div>
+            </div>
+          </div>
+          <p class="ebook-focal-note">${esc(shortDesc)}</p>
+        </div>`;
+      }).join('');
+
+      // Pick up to 8 chronological milestones flanking a central chapter seal (like image_f54728e5.png)
+      const stripEvents=ch.milestones.slice(0,8);
+      const stripItems=stripEvents.length?stripEvents:ch.people.slice(0,6).map(p=>({
+        person:p,
+        year:ebookExtractYear(p.born)||ebookExtractYear(p.died)||`Đời ${gen(p)+1}`,
+        kind:'wheel',
+        verb:p.role||`Đời thứ ${gen(p)+1}`,
+        detail:p.place||''
+      }));
+      const midIdx=Math.ceil(stripItems.length/2);
+      const renderStripCard=ev=>{
+        const pLabel=esc(rankPrefix(ev.person)+(ev.person.name||'Chưa rõ pháp danh'));
+        const nameBtn=interactive?`<button type="button" class="ebook-person-btn" data-a="vizOpen" data-id="${esc(ev.person.id)}">${pLabel}</button>`:pLabel;
+        const iconHtml=ev.person.photo
+          ?`<div class="ebook-strip-icon"><img src="${esc(ev.person.photo)}" alt="${pLabel}" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.hidden=false"><span hidden>${ebookEmblemSvg(ev.kind)}</span></div>`
+          :`<div class="ebook-strip-icon">${ebookEmblemSvg(ev.kind)}</div>`;
+        return `<div class="ebook-strip-item">
+          <div class="ebook-strip-yr">${esc(String(ev.year))}</div>
+          ${iconHtml}
+          <div class="ebook-strip-title">${nameBtn}</div>
+          <div class="ebook-strip-desc">${esc([ev.verb,ev.detail].filter(Boolean).join(' · '))}</div>
+        </div>`;
+      };
+      const sealHtml=`<div class="ebook-strip-seal">
+        <div class="ebook-seal-badge">${esc(ch.code)}</div>
+        <div class="ebook-seal-caption">${esc(ch.heroNum)}</div>
+      </div>`;
+      const stripRow=[
+        ...stripItems.slice(0,midIdx).map(renderStripCard),
+        sealHtml,
+        ...stripItems.slice(midIdx).map(renderStripCard)
+      ].join('');
+
+      blocks.push(`<article class="ebook-spread ebook-chronicle" id="viz-ebook-ch-${esc(ch.key)}">
+        <div class="ebook-page-full" style="padding:0">
+          <div class="ebook-chronicle-top">
+            <div class="ebook-chronicle-top-l">
+              <div class="ebook-chronicle-eyebrow">${esc(ch.eyebrow)}</div>
+              <h2 class="ebook-hero-year">${esc(ch.heroNum)}</h2>
+              <p class="ebook-chronicle-lead">${esc(ch.lead)}</p>
+            </div>
+            <div class="ebook-chronicle-top-r">
+              <h3 class="ebook-chronicle-title">${esc(ch.titleRest)}<strong>${esc(ch.titleStrong)}</strong></h3>
+              <div class="ebook-chronicle-emblem">
+                ${ebookEmblemSvg(chIdx%2===0?'wheel':'lotus')}
+                <div class="ebook-chronicle-emblem-rule"></div>
+                <div class="ebook-chronicle-emblem-sub">${esc(ch.emblemSub)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="ebook-horizon-rule"></div>
+          <div class="ebook-horizon-stage">
+            ${ebookHorizonSvg(chIdx)}
+            <div class="ebook-focal-grid">${focalCards}</div>
+          </div>
+          <div class="ebook-strip-wrap">
+            <div class="ebook-strip-grid">${stripRow}</div>
+          </div>
+          ${footerHtml(`<strong>${fmtFolio(leftFolio)}</strong> · ${esc(bookTitle)}`,`${esc(ch.code)} · <strong>${fmtFolio(rightFolio)}</strong>`)}
+        </div>
+      </article>`);
+    }
+
+    if(prefs.showBios){
+      const bioAnchor=!prefs.showChronicle?` id="viz-ebook-ch-${esc(ch.key)}"`:'';
+      const perSpread=6;
+      for(let i=0;i<ch.people.length;i+=perSpread){
+        const chunk=ch.people.slice(i,i+perSpread);
+        const pageNo=curPageNo++;
+        const cards=chunk.map((p,idx)=>ebookPersonCardHtml(p,byId,people,sourceIndex,evidenceOptions,interactive,i===0&&idx===0)).join('');
+        blocks.push(`<article class="ebook-spread"${i===0?bioAnchor:''}>
+          <section class="ebook-page-full">
+            <div class="ebook-sec-head">
+              <h2>${esc(ch.titleStrong)} · Hành trạng chư vị</h2>
+              <span class="ebook-sec-kicker">${esc(ch.code)} · ${i+1}–${i+chunk.length} / ${ch.people.length}</span>
+            </div>
+            <div class="ebook-bio-cols">${cards}</div>
+            ${footerHtml(`<strong>${fmtFolio(pageNo)}</strong> · ${esc(ch.titleStrong)}`,esc(bookTitle))}
+          </section>
+        </article>`);
+      }
+    }
+    return blocks.join('');
+  }).join('');
+
+  // 4. Temple Appendix Spread
+  const templeHtml=(prefs.showTemples&&templeRows.length)?`<article class="ebook-spread" id="viz-ebook-temples">
+    <section class="ebook-page-full">
+      <div class="ebook-sec-head"><h2>Phụ lục Tự viện &amp; Trú xứ</h2><span class="ebook-sec-kicker">${templeRows.length} CƠ SỞ</span></div>
+      <table class="ebook-appendix-table">
+        <thead><tr><th>Tự viện / Cơ sở</th><th>Loại hình</th><th>Địa chỉ</th><th>Chư vị trụ trì</th><th>Số vị</th></tr></thead>
+        <tbody>${templeRows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.type)}</td><td>${esc(r.address)}</td><td>${esc(r.abbots)}</td><td>${r.count}</td></tr>`).join('')}</tbody>
+      </table>
+      ${footerHtml(`<strong>${fmtFolio(templePage)}</strong> · PHỤ LỤC TỰ VIỆN`,esc(bookTitle))}
+    </section>
+  </article>`:'';
+
+  // 5. Evidence Index (when showEvidence placement === 'index')
+  const evidenceHtml=evidenceOptions.placement==='index'?`<article class="ebook-spread" id="viz-ebook-evidence">
+    <section class="ebook-page-full">
+      ${evidenceIndexMarkup(people,sourceIndex,evidenceOptions.detail)}
+      ${footerHtml(`<strong>${fmtFolio(evidencePage)}</strong> · BẢNG DẪN CHỨNG`,esc(bookTitle))}
+    </section>
+  </article>`:'';
+
+  // 6. Colophon
+  const colophonHtml=`<article class="ebook-spread" id="viz-ebook-colophon">
+    <section class="ebook-page-full">
+      <div class="ebook-sec-head"><h2>Hậu ký &amp; Quy cách ấn bản</h2><span class="ebook-sec-kicker">COLOPHON</span></div>
+      <p class="ebook-preface-body">${esc(`Ấn bản "${bookTitle}" gồm ${totalPages} trang, tổng hợp ${people.length} hồ sơ hành trạng qua ${byLife.size} đời và ${branches.length} nhánh truyền thừa. Tài liệu được thiết kế để đọc trực tiếp dạng Ebook hoặc in/xuất PDF thành sách hoàn chỉnh (${(EBOOK_PAPERS.find(p=>p.id===prefs.paper)||EBOOK_PAPERS[0]).label}).`)}</p>
+      <div class="ebook-colophon-meta"><b>Ban biên soạn:</b> ${esc(bookAuthor)} · <b>Ngày hoàn thành:</b> ${esc(compiledDate)}<br><b>Phạm vi dữ liệu:</b> ${esc(scope.label)}</div>
+      ${footerHtml(esc(bookTitle),`<strong>${fmtFolio(colophonPage)}</strong> · HẬU KÝ`)}
+    </section>
+  </article>`;
+
+  const bodyHtml=`<div class="ebook-sheet" data-ebook-palette="${esc(prefs.palette)}" data-ebook-layout="${esc(prefs.layout)}">${coverSpread}${tocSpread}${chapterHtml}${templeHtml}${evidenceHtml}${colophonHtml}</div>`;
+  const paperObj=EBOOK_PAPERS.find(p=>p.id===prefs.paper)||EBOOK_PAPERS[0];
+  const chapterJumpOptions=chapters.map(c=>`<option value="#viz-ebook-ch-${esc(c.key)}">${esc(c.code)} · ${esc(c.titleStrong)}</option>`).join('');
+  const paletteOptions=EBOOK_PALETTES.map(p=>`<option value="${p.id}"${p.id===prefs.palette?' selected':''}>${esc(p.label)}</option>`).join('');
+  const printLayoutRule=paperObj.spreadPrint
+    ?'.ebook-spread{break-after:page;page-break-after:always;box-shadow:none!important}'
+    :'.ebook-spread{grid-template-columns:1fr!important;box-shadow:none!important}.ebook-spread::after{display:none!important}.ebook-page,.ebook-page-full{break-after:page;page-break-after:always;border-right:0!important;border-bottom:0!important}';
+
+  const fullHtml=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(bookTitle)} — Ebook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#dae5e4;color:#18262a;font:14px/1.58 "Be Vietnam Pro",system-ui,sans-serif}
+.eb-reader-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#1c282c;color:#f5f8f8;border-bottom:1px solid #35474d}
+.eb-reader-bar .eb-title{font:700 14px "Noto Serif",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.eb-reader-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eb-reader-actions select,.eb-reader-actions button{height:32px;border:1px solid #4d6269;border-radius:6px;background:#26353a;color:#fff;padding:0 10px;font:500 12.5px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.eb-reader-actions button.pri{background:#589396;border-color:#589396;font-weight:700}
+.ebook-desk{padding:26px 18px 48px}
+.ebook-sheet{--eb-paper:#ffffff;--eb-ink:#18262a;--eb-mute:#5d6f74;--eb-teal:#589396;--eb-teal-soft:#7ec6ca;--eb-gold:#e3d01e;--eb-gold-deep:#9a7b0d;--eb-line:#d8e3e3;--eb-tint:#f3f8f8;--eb-dark:#212c30;width:min(1140px,100%);margin:0 auto;display:flex;flex-direction:column;gap:28px;color:var(--eb-ink)}
+.ebook-sheet[data-ebook-palette="zen-parchment"]{--eb-paper:#fbf8f1;--eb-ink:#231e18;--eb-mute:#6b6255;--eb-teal:#3b5e4c;--eb-teal-soft:#789b87;--eb-gold:#d9b44a;--eb-gold-deep:#946b1a;--eb-line:#dfd6c5;--eb-tint:#f4efe3;--eb-dark:#2b251e}
+.ebook-sheet[data-ebook-palette="museum-ink"]{--eb-paper:#ffffff;--eb-ink:#171a1e;--eb-mute:#616870;--eb-teal:#2e3a44;--eb-teal-soft:#7b8894;--eb-gold:#b7a37e;--eb-gold-deep:#7a6848;--eb-line:#dfe2e5;--eb-tint:#f5f6f7;--eb-dark:#171a1e}
+.ebook-sheet[data-ebook-layout="single"]{width:min(820px,100%)}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread,.ebook-sheet[data-ebook-layout="single"] .ebook-chronicle-top{grid-template-columns:1fr}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread::after{display:none}
+.ebook-sheet[data-ebook-layout="single"] .ebook-page-left{border-right:0;border-bottom:1px solid var(--eb-line)}
+.cal-sup{font-size:.55em;vertical-align:super;line-height:0}
+.ebook-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--eb-paper);border-radius:4px;box-shadow:0 18px 44px rgba(15,28,32,.18);overflow:hidden}
+.ebook-spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:42px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 0%,rgba(18,32,36,.045) 42%,rgba(18,32,36,.10) 50%,rgba(18,32,36,.045) 58%,transparent 100%);pointer-events:none;z-index:2}
+.ebook-page{position:relative;padding:32px 34px 48px;display:flex;flex-direction:column;min-width:0;background:var(--eb-paper)}
+.ebook-page-left{border-right:1px solid color-mix(in srgb,var(--eb-line) 68%,transparent)}
+.ebook-page-full{grid-column:1/-1;position:relative;padding:34px 38px 50px;display:flex;flex-direction:column;min-width:0;background:var(--eb-paper)}
+.ebook-page-footer{position:absolute;left:34px;right:34px;bottom:14px;display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-mute);border-top:1px solid var(--eb-line);padding-top:6px;font-variant-numeric:tabular-nums}
+.ebook-page-footer strong{color:var(--eb-ink)}
+.ebook-cover-left{justify-content:space-between;background:linear-gradient(165deg,var(--eb-tint) 0%,var(--eb-paper) 64%)}
+.ebook-cover-kicker{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--eb-teal)}
+.ebook-cover-emblem{margin:20px 0 14px}.ebook-cover-emblem svg{width:64px;height:64px;color:var(--eb-teal)}
+.ebook-cover-title{font:700 36px/1.14 "Noto Serif",Georgia,serif;margin:0 0 12px;text-wrap:balance}
+.ebook-cover-sub{font-size:14.5px;color:var(--eb-mute);margin:0 0 18px;max-width:42ch}
+.ebook-cover-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding-top:16px;border-top:1px solid var(--eb-line)}
+.ebook-stat-num{display:block;font:700 24px/1.1 "Noto Serif",Georgia,serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-stat-lbl{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-mute);margin-top:2px}
+.ebook-cover-right{justify-content:space-between}
+.ebook-preface-body{font:13.5px/1.7 "Noto Serif",Georgia,serif;white-space:pre-wrap;margin:0 0 16px}
+.ebook-dedication{margin-top:auto;padding-top:12px;border-top:1px solid var(--eb-line);font:italic 12.5px/1.6 "Noto Serif",Georgia,serif;color:var(--eb-mute)}
+.ebook-colophon-meta{font-size:11.5px;color:var(--eb-mute);margin-top:8px;line-height:1.55}
+.ebook-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--eb-teal);padding-bottom:7px;margin-bottom:14px}
+.ebook-sec-head h2{font:700 19px "Noto Serif",Georgia,serif;margin:0;text-wrap:balance}
+.ebook-sec-kicker{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ebook-toc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.ebook-toc-item a{display:grid;grid-template-columns:auto 1fr auto;gap:10px;text-decoration:none;color:var(--eb-ink);padding:4px 0;border-bottom:1px dotted var(--eb-line)}
+.ebook-toc-code{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-toc-title{font:600 13px/1.35 "Noto Serif",Georgia,serif}
+.ebook-toc-sub{display:block;font:400 11px/1.35 "Be Vietnam Pro",sans-serif;color:var(--eb-mute)}
+.ebook-toc-page{font:700 12px/1 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);font-variant-numeric:tabular-nums}
+.ebook-tree-outline{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.5}
+.ebook-tree-node{padding:3px 0;border-bottom:1px dotted var(--eb-line);display:flex;justify-content:space-between;gap:8px}
+.ebook-tree-name{font-weight:600}.ebook-tree-meta{font-size:10.5px;color:var(--eb-mute);font-variant-numeric:tabular-nums}
+.ebook-chronicle-top{display:grid;grid-template-columns:1fr 1fr}
+.ebook-chronicle-top-l{padding:28px 32px 10px}
+.ebook-chronicle-eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eb-mute);margin-bottom:4px}
+.ebook-hero-year{font:400 62px/.92 "Anton","Noto Serif",Georgia,sans-serif;color:var(--eb-teal-soft);margin:0;font-variant-numeric:tabular-nums}
+.ebook-sheet[data-ebook-palette="zen-parchment"] .ebook-hero-year,.ebook-sheet[data-ebook-palette="museum-ink"] .ebook-hero-year{color:var(--eb-teal)}
+.ebook-chronicle-lead{margin:8px 0 0;font-size:12px;color:var(--eb-mute);max-width:44ch}
+.ebook-chronicle-top-r{padding:28px 32px 10px;display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:start}
+.ebook-chronicle-title{font:300 20px/1.28 "Be Vietnam Pro",sans-serif;text-transform:uppercase;margin:0;padding-left:12px;border-left:1px solid var(--eb-teal)}
+.ebook-chronicle-title strong{font-weight:700;display:block}
+.ebook-chronicle-emblem{text-align:right;min-width:110px}.ebook-chronicle-emblem svg{width:42px;height:42px;color:var(--eb-dark)}
+.ebook-chronicle-emblem-rule{height:2px;background:var(--eb-teal-soft);margin:5px 0}.ebook-chronicle-emblem-sub{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--eb-mute)}
+.ebook-horizon-rule{height:1px;background:var(--eb-teal-soft);margin:4px 32px 0;opacity:.7}
+.ebook-horizon-stage{position:relative;min-height:220px;padding:12px 32px 14px;display:flex;align-items:flex-end;overflow:hidden}
+.ebook-horizon-svg{position:absolute;inset:0;width:100%;height:100%}
+.ebook-focal-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px 16px;align-items:end}
+.ebook-focal-card{display:flex;flex-direction:column;gap:6px;padding:9px 10px;background:color-mix(in srgb,var(--eb-paper) 90%,transparent);border-top:1px solid var(--eb-line)}
+.ebook-focal-head{display:flex;align-items:center;gap:9px}
+.ebook-portrait{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-teal);color:var(--eb-teal);font:700 14px "Noto Serif",Georgia,serif}
+.ebook-portrait img{width:100%;height:100%;object-fit:cover}
+.ebook-focal-yr{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eb-gold-deep);font-variant-numeric:tabular-nums}
+.ebook-focal-name{font:700 13px/1.25 "Noto Serif",Georgia,serif}
+.ebook-focal-note{font-size:11px;line-height:1.45;margin:0}
+.ebook-strip-wrap{padding:12px 32px 42px;border-top:1px solid var(--eb-line);background:var(--eb-paper)}
+.ebook-strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px 8px;align-items:start}
+.ebook-strip-item{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ebook-strip-yr{font:700 10.5px/1 "Be Vietnam Pro",sans-serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-strip-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--eb-tint);border:1px solid var(--eb-line);overflow:hidden;color:var(--eb-dark)}
+.ebook-strip-icon img{width:100%;height:100%;object-fit:cover}.ebook-strip-icon svg{width:22px;height:22px}
+.ebook-strip-title{font:700 10.5px/1.25 "Be Vietnam Pro",sans-serif}
+.ebook-strip-desc{font-size:9.5px;line-height:1.35;color:var(--eb-mute)}
+.ebook-strip-seal{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.ebook-seal-badge{width:50px;height:50px;border-radius:50%;background:var(--eb-dark);color:#fff;display:grid;place-items:center;font:700 9px/1.15 "Be Vietnam Pro",sans-serif;letter-spacing:.04em;text-transform:uppercase;border:2px solid var(--eb-gold)}
+.ebook-seal-caption{font:700 9.5px/1.2 "Be Vietnam Pro",sans-serif;text-transform:uppercase}
+.ebook-bio-cols{column-count:2;column-gap:28px;column-rule:1px solid var(--eb-line)}
+.ebook-bio{display:inline-block;width:100%;break-inside:avoid;padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--eb-line)}
+.ebook-bio-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.ebook-bio-portrait{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-line);color:var(--eb-teal);font:700 13px "Noto Serif",Georgia,serif}
+.ebook-bio-portrait img{width:100%;height:100%;object-fit:cover}
+.ebook-bio-kicker{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-bio-name{font:700 15px/1.25 "Noto Serif",Georgia,serif;margin:0}
+.ebook-bio-sub{font-size:11.5px;color:var(--eb-mute)}
+.ebook-dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0;font-size:11.5px;line-height:1.45}
+.ebook-dl dt{font-weight:600;color:var(--eb-mute);white-space:nowrap}.ebook-dl dd{margin:0}
+.ebook-prose{font:12px/1.55 "Noto Serif",Georgia,serif;margin:5px 0 0}
+.ebook-prose b{font-family:"Be Vietnam Pro",sans-serif;font-size:11px;text-transform:uppercase;color:var(--eb-mute);margin-right:4px}
+.ebook-dropcap::first-letter{float:left;font:700 28px/.86 "Noto Serif",Georgia,serif;color:var(--eb-teal);padding-right:5px}
+.evidence-export{margin:7px 0 0;padding:6px 9px;background:var(--eb-tint);border-top:1px solid var(--eb-line);font-size:11px;overflow-wrap:anywhere}
+.ebook-appendix-table{width:100%;border-collapse:collapse;font-size:12px}
+.ebook-appendix-table th,.ebook-appendix-table td{padding:6px 7px;border-bottom:1px solid var(--eb-line);text-align:left}
+.ebook-appendix-table th{font-size:10.5px;text-transform:uppercase;color:var(--eb-mute);border-bottom:1.5px solid var(--eb-teal)}
+@page{size:${paperObj.pageCss};margin:${paperObj.marginCss}}
+@media print{
+  body{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .eb-reader-bar{display:none!important}
+  .ebook-desk{padding:0!important;background:#fff!important}
+  .ebook-sheet{width:100%!important;gap:0!important}
+  ${printLayoutRule}
+  a{color:inherit;text-decoration:none}
+}
+</style></head><body>
+<div class="eb-reader-bar">
+  <div class="eb-title">${esc(bookTitle)} · Ebook (${totalPages} trang)</div>
+  <div class="eb-reader-actions">
+    <select onchange="if(this.value){document.querySelector(this.value)?.scrollIntoView({behavior:'smooth'});this.selectedIndex=0}" aria-label="Đi tới chương"><option value="">Đi tới chương…</option>${chapterJumpOptions}</select>
+    <select onchange="document.querySelector('.ebook-sheet').setAttribute('data-ebook-palette',this.value)" aria-label="Tông màu sách">${paletteOptions}</select>
+    <button type="button" onclick="var s=document.querySelector('.ebook-sheet');var cur=s.getAttribute('data-ebook-layout')||'spread';s.setAttribute('data-ebook-layout',cur==='spread'?'single':'spread')">Đổi trang đôi / đơn</button>
+    <button type="button" class="pri" onclick="window.print()">In / Lưu PDF thành sách</button>
+  </div>
+</div>
+<main class="ebook-desk">${bodyHtml}</main>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#viz-ebook-"]');if(!a)return;e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+${'<' + '/script>'}</body></html>`;
+
+  return {
+    bodyHtml,
+    fullHtml,
+    markdown:ebookMarkdown(scope,evidenceOptions,prefs),
+    filename:scopeFileName({...scope,title:`${bookTitle} - Ebook`},'html'),
+    stats:{
+      chapterCount:chapters.length,
+      pageCount:totalPages,
+      branchCount:branches.length,
+      lifeCount:byLife.size,
+      templeCount:templeRows.length
+    },
+    chapters,
+    defaults:{title:scope.title,subtitle:`Ấn bản Niên sử & Hành trạng Tông môn · ${scope.label}`,author:'Ban Biên Soạn Truyền Thừa',dedication:'Thành kính tri ân chư Tổ sư đã khai sơn, hộ trì và tiếp nối huệ mạng tông phong.'}
+  };
+}
+function renderEbookControlsMarkup(doc,scope){
+  const chapters=doc.chapters||[];
+  const jumpStrip=chapters.length?`<div class="ebook-jump-rail" aria-label="Đi tới chương trong Ebook"><a class="ebook-jump-link" href="#viz-ebook-cover">Bìa &amp; Lời tựa</a><a class="ebook-jump-link" href="#viz-ebook-toc">Mục lục</a>${chapters.map(c=>`<a class="ebook-jump-link" href="#viz-ebook-ch-${esc(c.key)}">${esc(c.code)} · ${esc(c.heroNum)}</a>`).join('')}${ebookPrefs.showTemples&&doc.stats?.templeCount?'<a class="ebook-jump-link" href="#viz-ebook-temples">Phụ lục Tự viện</a>':''}<a class="ebook-jump-link" href="#viz-ebook-colophon">Hậu ký</a></div>`:'';
+  const drawer=`<div class="ebook-studio-drawer"${ebookPrefs.studioOpen?'':' hidden'}>
+    <div class="ebook-drawer-grid">
+      <div class="ebook-drawer-field"><label for="ebookMetaTitle">Nhan đề bìa sách</label><input id="ebookMetaTitle" type="text" data-ebook-meta="titleOverride" value="${esc(ebookPrefs.titleOverride)}" placeholder="${esc(doc.defaults?.title||scope.title)}"></div>
+      <div class="ebook-drawer-field"><label for="ebookMetaSubtitle">Phụ đề ấn bản</label><input id="ebookMetaSubtitle" type="text" data-ebook-meta="subtitleOverride" value="${esc(ebookPrefs.subtitleOverride)}" placeholder="${esc(doc.defaults?.subtitle||'')}"></div>
+      <div class="ebook-drawer-field"><label for="ebookMetaAuthor">Ban biên soạn / Tác giả</label><input id="ebookMetaAuthor" type="text" data-ebook-meta="authorOverride" value="${esc(ebookPrefs.authorOverride)}" placeholder="${esc(doc.defaults?.author||'')}"></div>
+      <div class="ebook-drawer-field"><label for="ebookMetaDedication">Lời đề tặng trang đầu</label><input id="ebookMetaDedication" type="text" data-ebook-meta="dedicationOverride" value="${esc(ebookPrefs.dedicationOverride)}" placeholder="${esc(doc.defaults?.dedication||'')}"></div>
+    </div>
+    <div class="ebook-drawer-toggles">
+      <div class="ebook-toggle-row">
+        <button type="button" class="ebook-toggle-btn" data-a="ebookToggleSection" data-section="showChronicle" aria-pressed="${ebookPrefs.showChronicle}">Minh họa dòng chảy</button>
+        <button type="button" class="ebook-toggle-btn" data-a="ebookToggleSection" data-section="showBios" aria-pressed="${ebookPrefs.showBios}">Tiểu sử chi tiết</button>
+        <button type="button" class="ebook-toggle-btn" data-a="ebookToggleSection" data-section="showTreeOutline" aria-pressed="${ebookPrefs.showTreeOutline}">Sơ đồ tổng quan</button>
+        <button type="button" class="ebook-toggle-btn" data-a="ebookToggleSection" data-section="showTemples" aria-pressed="${ebookPrefs.showTemples}">Phụ lục Tự viện</button>
+      </div>
+      <button type="button" class="ebook-toggle-btn" data-a="ebookResetMeta">Khôi phục bìa mặc định</button>
+    </div>
+  </div>`;
+  return {jumpStrip,drawer};
+}
+function refreshEbookContentOnly(){
+  const mount=$('#ebookDocMount');
+  if(!mount||visualizationMode!=='ebook')return;
+  const scope=getCurrentVizDocumentScope(),evidenceOptions=getCurrentVizEvidenceOptions();
+  if(!scope.people.length)return;
+  const doc=buildEbookDocument(scope,evidenceOptions,{interactive:true});
+  mount.innerHTML=doc.bodyHtml;
+  const metaKicker=$('#ebookStudioKicker');
+  if(metaKicker)metaKicker.textContent=`${scope.people.length} vị · ${doc.stats.lifeCount} đời · ${doc.stats.chapterCount} chương · ${doc.stats.pageCount} trang`;
+}
+function renderEbookView(){
+  const panel=$('#visualizationPanel');if(!panel)return;
+  panel.classList.remove('is-table-view','is-graph3d');
+  const scope=getCurrentVizDocumentScope(),evidenceOptions=getCurrentVizEvidenceOptions();
+  const doc=scope.people.length
+    ?buildEbookDocument(scope,evidenceOptions,{interactive:true})
+    :{bodyHtml:'',stats:{chapterCount:0,pageCount:0,branchCount:0,lifeCount:0,templeCount:0},chapters:[],defaults:{title:scope.title,subtitle:'',author:'',dedication:''}};
+  const {jumpStrip,drawer}=renderEbookControlsMarkup(doc,scope);
+  panel.innerHTML=`<div class="ebook-studio-bar">
+    <div class="ebook-studio-brand">
+      <h2>Ebook Tộc phả · Ấn bản Sách in</h2>
+      <span id="ebookStudioKicker" class="ebook-studio-kicker">${scope.people.length} vị · ${doc.stats.lifeCount} đời · ${doc.stats.chapterCount} chương · ${doc.stats.pageCount} trang</span>
+    </div>
+    <div class="ebook-studio-controls">
+      <div class="ebook-ctrl-group"><label for="ebookPaletteSel">Màu</label><select id="ebookPaletteSel" data-ebook-select="palette">${EBOOK_PALETTES.map(p=>`<option value="${p.id}"${p.id===ebookPrefs.palette?' selected':''}>${esc(p.label)}</option>`).join('')}</select></div>
+      <div class="ebook-ctrl-group"><label for="ebookGroupSel">Chương</label><select id="ebookGroupSel" data-ebook-select="groupBy">${EBOOK_GROUP_MODES.map(g=>`<option value="${g.id}"${g.id===ebookPrefs.groupBy?' selected':''}>${esc(g.label)}</option>`).join('')}</select></div>
+      <div class="ebook-ctrl-group"><label for="ebookPaperSel">Khổ in</label><select id="ebookPaperSel" data-ebook-select="paper">${EBOOK_PAPERS.map(p=>`<option value="${p.id}"${p.id===ebookPrefs.paper?' selected':''}>${esc(p.label)}</option>`).join('')}</select></div>
+      <button type="button" data-a="ebookLayoutToggle" class="${ebookPrefs.layout==='spread'?'is-active':''}" title="Chuyển xem trang đôi hoặc trang đơn">${ebookPrefs.layout==='spread'?'Trang đôi':'Trang đơn'}</button>
+      <button type="button" data-a="ebookToggleStudio" class="${ebookPrefs.studioOpen?'is-active':''}" aria-expanded="${ebookPrefs.studioOpen}">Tùy chỉnh Bìa</button>
+      <button type="button" class="pri" data-a="vizDocPrint"${scope.people.length?'':' disabled'}>In / Lưu PDF</button>
+      <button type="button" data-a="vizDocHtml"${scope.people.length?'':' disabled'}>Tải Ebook HTML</button>
+      <button type="button" data-a="vizDocMd"${scope.people.length?'':' disabled'}>Tải .md</button>
+    </div>
+  </div>${drawer}${jumpStrip}${scope.people.length?`<div id="ebookDocMount" class="ebook-desk">${doc.bodyHtml}</div>`:'<div class="viz-temple"><b>Chưa có hồ sơ trong phạm vi hiển thị để biên soạn Ebook.</b></div>'}`;
 }
 
 
