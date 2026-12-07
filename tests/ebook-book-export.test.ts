@@ -52,7 +52,7 @@ function runTests(): void {
     assert.match(tableSubSlice, /data-mode="ebook"[\s\S]*?<span class="sb-item-lbl">Ebook<\/span>/);
   });
 
-  test('3. Đã đăng ký mode ebook ở persistence, cache, draw(), setVisualizationMode(), adminSync và i18n', () => {
+  test('3. Đã đăng ký mode ebook, đóng mở bìa, lật trang (< >), chạm trang & phím mũi tên', () => {
     assert.match(src, /VISUALIZATION_KEY[\s\S]{0,240}'lineage-book','ebook'/);
     assert.match(src, /clearIntermediateCaches[\s\S]*'lineage-book','ebook'/);
     assert.match(src, /function renderVisualizationPanel\(\)\{[\s\S]*visualizationMode==='ebook'[\s\S]*renderEbookView\(\)/);
@@ -60,11 +60,16 @@ function runTests(): void {
     assert.match(src, /function draw\(\)\{[\s\S]{0,280}'lineage-book','ebook'/);
     assert.match(src, /function ensureAdminDataForCurrentData\(\)\{[\s\S]{0,500}'lineage-book','ebook'/);
     assert.match(src, /#visualizationPanel \.ebook-sheet a\[href\^="#viz-ebook-"\]/);
+    assert.match(src, /ea==='ebookCoverOpen'[\s\S]*goToEbookSpread\(1,'next',0\)/);
+    assert.match(src, /ea==='ebookFlipPrev'[\s\S]*stepEbookReader\(-1\)/);
+    assert.match(src, /ea==='ebookFlipNext'[\s\S]*stepEbookReader\(1\)/);
+    assert.match(src, /visualizationMode==='ebook'&&\(e\.key==='ArrowLeft'\|\|e\.key==='ArrowRight'\)/);
+    assert.match(src, /#visualizationPanel \.ebook-page, #visualizationPanel \.ebook-page-full/);
     const ebookI18n = src.match(/'Ebook':'[^']+'/g) || [];
     assert.ok(ebookI18n.length >= 3, 'Từ điển i18n phải có mục Ebook cho cả 3 ngôn ngữ');
   });
 
-  test('4. buildEbookDocument & renderEbookView tạo ấn bản sách đôi, mục lục, chronicle horizon, phụ lục chùa và xuất PDF/HTML/MD', () => {
+  test('4. Closed Cover, Flipbook đồng bộ kích thước trang, ngắt trang thông minh & xuất HTML/PDF/MD', () => {
     const docSlice = extractSlice(src, 'function getCurrentVizDocumentScope(){', '\nfunction svgForExport(){');
 
     const root = {
@@ -103,13 +108,29 @@ function runTests(): void {
       role: 'Tri sự',
       monasticEvents: [{ id: 'e2', type: 'Thọ cụ túc', from: '1994', temple: 'Chùa Linh Sơn' }],
     };
-    const people = [root, disc1, disc2];
+    const extraDisciples = Array.from({ length: 14 }, (_, idx) => ({
+      id: `px${idx + 1}`,
+      name: `Thích Đạo Hạnh ${idx + 1}`,
+      teacher: 'p2',
+      generation: 3 + (idx % 2),
+      born: String(1971 + idx),
+      place: idx % 2 === 0 ? 'Chùa Linh Sơn' : 'Tịnh thất An Lạc',
+      role: 'Hành đạo & hoằng pháp',
+      contrib: 'Tham gia giảng dạy giáo lý, trùng tu tự viện và tiếp tăng độ chúng tại địa phương.',
+    }));
+    const people = [root, disc1, disc2, ...extraDisciples];
+    const extraTemples = Array.from({ length: 14 }, (_, idx) => ({
+      id: `tx${idx + 1}`,
+      name: `Chùa Phổ Quang ${idx + 1}`,
+      address: `Khánh Hòa (${idx + 1})`,
+      kind: idx % 3 === 0 ? 'hermitage' : 'temple',
+    }));
     const line = {
       id: 'l1',
       name: 'Tổ Đình Linh Sơn',
       desc: 'Tài liệu lưu trữ truyền thừa qua các thế hệ.',
       sources: [{ id: 's1', title: 'Kỷ yếu Tổ đình 2010', creator: 'Ban Biên Tập' }],
-      temples: [{ id: 't1', name: 'Chùa Linh Sơn', address: 'Nha Trang, Khánh Hòa', kind: 'temple' }],
+      temples: [{ id: 't1', name: 'Chùa Linh Sơn', address: 'Nha Trang, Khánh Hòa', kind: 'temple' }, ...extraTemples],
       hermitages: [{ id: 'h1', name: 'Tịnh thất An Lạc', address: 'Diên Khánh, Khánh Hòa', kind: 'hermitage' }],
     };
 
@@ -168,7 +189,7 @@ function runTests(): void {
       sanitize: (s: string) => String(s || ''),
       resolveDiscipleLineageState: () => ({ isFormer: false }),
       exportBranchGroups: (list: any[]) => [{ root, people: list, isRoot: true, marked: false }],
-      exportDiscipleGroups: () => [{ key: 'tang', label: 'Đệ tử Tăng', people: [disc1, disc2] }],
+      exportDiscipleGroups: () => [{ key: 'tang', label: 'Đệ tử Tăng', people: [disc1, disc2, ...extraDisciples] }],
       exportTreeCompare: (a: any, b: any) => String(a.id).localeCompare(String(b.id)),
       buildTreeOutlineMarkdown: () => '- Thích Tịnh Quang',
       personBiographyMarkdown: (p: any) => `### ${p.name}`,
@@ -201,7 +222,7 @@ function runTests(): void {
 
     vm.runInContext(
       docSlice +
-        '\nthis.api = { ebookPrefs, renderEbookView, buildEbookDocument, handleVizDocumentExport, getCurrentVizDocumentScope, setPeople: (arr)=>{ filteredVizPeople=()=>arr; } };',
+        '\nthis.api = { ebookPrefs, ebookReaderState, renderEbookView, buildEbookDocument, handleVizDocumentExport, getCurrentVizDocumentScope, setPeople: (arr)=>{ filteredVizPeople=()=>arr; } };',
       ctx
     );
 
@@ -209,17 +230,33 @@ function runTests(): void {
     api.renderEbookView();
     const viewHtml: string = panelEl.innerHTML;
     assert.ok(viewHtml.includes('class="ebook-studio-bar"'), 'Phải có Studio Toolbar');
-    assert.ok(viewHtml.includes('class="ebook-sheet" data-ebook-palette="emerald-gold"'), 'Phải có bảng màu mặc định Thanh Nhã');
+    assert.ok(viewHtml.includes('class="ebook-sheet is-flip-mode" data-ebook-palette="emerald-gold"'), 'Phải bật chế độ lật trang Flipbook mặc định');
+    assert.ok(viewHtml.includes('id="viz-ebook-cover-front"'), 'Phải có trang bìa đóng (Closed Cover)');
+    assert.ok(viewHtml.includes('data-a="ebookCoverOpen"'), 'Trang bìa phải có nút chạm để mở Ebook');
+    assert.ok(viewHtml.includes('data-spread-index="0" class="ebook-spread is-cover-spread is-active"'), 'Khi mở Ebook phải bắt đầu từ bìa sách đóng');
+    assert.ok(viewHtml.includes('data-a="ebookFlipPrev"') && viewHtml.includes('data-a="ebookFlipNext"'), 'Phải có nút mũi tên lật trang < >');
+    assert.ok(viewHtml.includes('class="ebook-pager-bar"'), 'Phải có thanh trạng thái & điều hướng trang');
     assert.ok(viewHtml.includes('class="ebook-spread ebook-chronicle"'), 'Phải có trang đôi Chronicle spread');
     assert.ok(viewHtml.includes('class="ebook-horizon-svg"'), 'Phải có minh họa SVG dòng chảy thời gian');
-    assert.ok(viewHtml.includes('class="ebook-strip-grid"'), 'Phải có dải niên biểu cột mốc dưới đáy trang đôi');
-    assert.ok(viewHtml.includes('class="ebook-bio-cols"'), 'Phải có tiểu sử 2 cột Monograph');
+    assert.ok(viewHtml.includes('class="ebook-strip-grid"'), 'Phải có dải niên biểu cột mốc');
+    assert.ok(viewHtml.includes('class="ebook-bio-stack"'), 'Phải dùng từng stack thẻ rời chống ngắt nửa chừng');
     assert.ok(viewHtml.includes('id="viz-ebook-temples"'), 'Phải có phụ lục Tự viện & Trú xứ');
     assert.ok(viewHtml.includes('id="viz-ebook-colophon"'), 'Phải có trang Hậu ký');
     assert.ok(viewHtml.includes('referrerpolicy="no-referrer"'), 'Ảnh chân dung phải dùng referrerpolicy="no-referrer"');
 
-    // Kiểm tra đổi nhóm chương (generation / branch), màu sắc, khổ giấy in & tùy chỉnh bìa
+    // Kiểm tra ngắt trang thông minh: không dồn 17 tiểu sử hoặc 16 tự viện vào 1 trang kéo dài lê thê
     const scope = api.getCurrentVizDocumentScope();
+    const spreadDoc = api.buildEbookDocument(scope, { detail: 'sources', placement: 'none' }, { interactive: true });
+    const bioStacks = spreadDoc.bodyHtml.match(/<div class="ebook-bio-stack">[\s\S]*?<\/div>\s*<\/div>/g) || [];
+    assert.ok(bioStacks.length >= 6, `17 hồ sơ phải được tách thành nhiều trang cân đối (hiện có ${bioStacks.length} trang tiểu sử)`);
+    bioStacks.forEach((stackHtml: string) => {
+      const cardCount = (stackHtml.match(/class="ebook-bio"/g) || []).length;
+      assert.ok(cardCount >= 1 && cardCount <= 3, `Mỗi trang tiểu sử chỉ chứa 1–3 thẻ hoàn chỉnh, thực tế ${cardCount}`);
+    });
+    const templeTables = spreadDoc.bodyHtml.match(/<table class="ebook-appendix-table">[\s\S]*?<\/table>/g) || [];
+    assert.ok(templeTables.length >= 3, `16 tự viện phải được phân thành nhiều trang phụ lục (hiện có ${templeTables.length})`);
+
+    // Kiểm tra đổi nhóm chương, màu sắc, khổ giấy in & bản HTML flipbook độc lập
     const genDoc = api.buildEbookDocument(scope, { detail: 'details', placement: 'index' }, {
       interactive: false,
       prefs: {
@@ -238,6 +275,8 @@ function runTests(): void {
     assert.ok(genDoc.bodyHtml.includes('Ban Biên Tập Chùa Linh Sơn'));
     assert.ok(genDoc.bodyHtml.includes('id="viz-ebook-evidence"'));
     assert.ok(genDoc.fullHtml.includes('@page{size:176mm 250mm;margin:13mm}'), 'Khổ in B5 phải sinh @page 176mm 250mm');
+    assert.ok(genDoc.fullHtml.includes('function ebStep('), 'Bản HTML xuất ra phải có chế độ lật trang');
+    assert.ok(genDoc.fullHtml.includes('.ebook-sheet.is-flip-mode .ebook-spread{display:grid!important'), 'Khi In / PDF phải mở toàn bộ các trang để in thành sách');
     assert.ok(genDoc.fullHtml.includes('window.print()'), 'Bản HTML độc lập phải có nút in thành sách');
     assert.ok(genDoc.fullHtml.includes('</script>'), 'Bản HTML xuất ra phải đóng script hợp lệ');
 

@@ -5089,7 +5089,7 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
 @media(max-width:720px){
   .viz-report-sheet .evidence-index-columns,.viz-book-sheet .evidence-index-columns{column-count:1}
 }
-/* === EBOOK CHRONICLE & MONOGRAPH EDITION === */
+/* === EBOOK CHRONICLE & MONOGRAPH EDITION (ULTRA-LEVEL FLIPBOOK) === */
 .ebook-studio-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .ebook-studio-brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
 .ebook-studio-brand h2{font:700 19px "Noto Serif",Georgia,serif;margin:0;color:var(--ink)}
@@ -5114,135 +5114,199 @@ body.clean-mode .notes-reminder button[data-a="noteReminderClear"]:hover:not(:di
 .ebook-toggle-btn{height:30px;padding:0 10px;border-radius:7px;font-size:12px;font-weight:500;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;white-space:nowrap}
 .ebook-toggle-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--moss) 12%,var(--card));border-color:var(--moss);color:var(--ink);font-weight:600}
 .ebook-jump-rail{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
-.ebook-jump-link{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ebook-jump-link:hover{border-color:var(--moss);color:var(--moss)}
-.ebook-desk{background:#dae5e4;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.8vw,34px);overflow:auto}
-:root[data-theme="dark"] .ebook-desk{background:#182123}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ebook-desk{background:#182123}}
-.ebook-sheet{--eb-paper:#ffffff;--eb-ink:#18262a;--eb-mute:#5d6f74;--eb-teal:#589396;--eb-teal-soft:#7ec6ca;--eb-gold:#e3d01e;--eb-gold-deep:#9a7b0d;--eb-line:#d8e3e3;--eb-tint:#f3f8f8;--eb-dark:#212c30;width:min(1140px,100%);margin:0 auto;display:flex;flex-direction:column;gap:clamp(18px,2.6vw,32px);color:var(--eb-ink);font:14px/1.58 "Be Vietnam Pro",system-ui,sans-serif}
-.ebook-sheet[data-ebook-palette="zen-parchment"]{--eb-paper:#fbf8f1;--eb-ink:#231e18;--eb-mute:#6b6255;--eb-teal:#3b5e4c;--eb-teal-soft:#789b87;--eb-gold:#d9b44a;--eb-gold-deep:#946b1a;--eb-line:#dfd6c5;--eb-tint:#f4efe3;--eb-dark:#2b251e}
-.ebook-sheet[data-ebook-palette="museum-ink"]{--eb-paper:#ffffff;--eb-ink:#171a1e;--eb-mute:#616870;--eb-teal:#2e3a44;--eb-teal-soft:#7b8894;--eb-gold:#b7a37e;--eb-gold-deep:#7a6848;--eb-line:#dfe2e5;--eb-tint:#f5f6f7;--eb-dark:#171a1e}
-.ebook-sheet[data-ebook-layout="single"]{width:min(820px,100%)}
+.ebook-jump-link{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:12px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer}
+.ebook-jump-link:hover,.ebook-jump-link.is-active{border-color:var(--moss);color:var(--moss);background:color-mix(in srgb,var(--moss) 8%,var(--card));font-weight:600}
+.ebook-desk{position:relative;background:radial-gradient(circle at 50% 24%,#e7efee 0%,#cfdddd 100%);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.4vw,26px) clamp(12px,2vw,24px) 18px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:14px}
+:root[data-theme="dark"] .ebook-desk{background:radial-gradient(circle at 50% 24%,#1d272a 0%,#12191b 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ebook-desk{background:radial-gradient(circle at 50% 24%,#1d272a 0%,#12191b 100%)}}
+.ebook-stage-row{width:100%;display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.4vw,18px);perspective:2000px}
+.ebook-nav-arrow{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 16%,var(--line));background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,28,32,.14);transition:transform .16s ease,border-color .16s ease,background-color .16s ease,opacity .16s ease;z-index:4}
+.ebook-nav-arrow:hover:not(:disabled){border-color:var(--moss);color:var(--moss);transform:scale(1.06);background:var(--card)}
+.ebook-nav-arrow:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+.ebook-sheet{--eb-paper:#ffffff;--eb-ink:#18262a;--eb-mute:#5d6f74;--eb-teal:#589396;--eb-teal-soft:#7ec6ca;--eb-gold:#e3d01e;--eb-gold-deep:#9a7b0d;--eb-line:#d8e3e3;--eb-tint:#f3f8f8;--eb-dark:#212c30;--eb-cover-bg:#213d40;--eb-cover-ink:#f6f5ef;--eb-cover-gold:#e6ce75;flex:1 1 auto;max-width:1040px;min-width:0;display:flex;flex-direction:column;color:var(--eb-ink);font:13.5px/1.54 "Be Vietnam Pro",system-ui,sans-serif;overflow-wrap:break-word;word-break:normal;hyphens:none}
+.ebook-sheet[data-ebook-palette="zen-parchment"]{--eb-paper:#fbf8f1;--eb-ink:#231e18;--eb-mute:#6b6255;--eb-teal:#3b5e4c;--eb-teal-soft:#789b87;--eb-gold:#d9b44a;--eb-gold-deep:#946b1a;--eb-line:#dfd6c5;--eb-tint:#f4efe3;--eb-dark:#2b251e;--eb-cover-bg:#2d3d31;--eb-cover-ink:#fbf8f1;--eb-cover-gold:#e2c26b}
+.ebook-sheet[data-ebook-palette="museum-ink"]{--eb-paper:#ffffff;--eb-ink:#171a1e;--eb-mute:#616870;--eb-teal:#2e3a44;--eb-teal-soft:#7b8894;--eb-gold:#b7a37e;--eb-gold-deep:#7a6848;--eb-line:#dfe2e5;--eb-tint:#f5f6f7;--eb-dark:#171a1e;--eb-cover-bg:#1c2126;--eb-cover-ink:#f7f7f5;--eb-cover-gold:#cbb78f}
+.ebook-sheet[data-ebook-layout="single"]{max-width:560px}
 .ebook-sheet .cal-sup{font-size:.55em;vertical-align:super;line-height:0;margin-left:0;letter-spacing:0}
-.ebook-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--eb-paper);border-radius:4px;box-shadow:0 18px 46px rgba(15,28,32,.18),0 2px 8px rgba(15,28,32,.09);overflow:hidden;scroll-margin-top:16px}
-.ebook-sheet[data-ebook-layout="single"] .ebook-spread{grid-template-columns:1fr}
-.ebook-spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 0%,rgba(18,32,36,.045) 42%,rgba(18,32,36,.11) 50%,rgba(18,32,36,.045) 58%,transparent 100%);pointer-events:none;z-index:2}
-.ebook-sheet[data-ebook-layout="single"] .ebook-spread::after{display:none}
-.ebook-page{position:relative;padding:clamp(20px,3vw,38px) clamp(18px,3.2vw,40px) clamp(38px,4vw,52px);display:flex;flex-direction:column;min-width:0;background:var(--eb-paper)}
+/* Interactive Flipbook Mode: exactly one active spread visible at uniform height */
+.ebook-sheet.is-flip-mode .ebook-spread{display:none}
+.ebook-sheet.is-flip-mode .ebook-spread.is-active{display:grid;animation:ebookFadeTurn .26s cubic-bezier(.22,1,.36,1)}
+.ebook-sheet.is-flip-mode .ebook-spread.is-active.is-turn-next{animation:ebookTurnNext .3s cubic-bezier(.22,1,.36,1)}
+.ebook-sheet.is-flip-mode .ebook-spread.is-active.is-turn-prev{animation:ebookTurnPrev .3s cubic-bezier(.22,1,.36,1)}
+.ebook-sheet.is-flip-mode .ebook-spread.is-active.is-cover-spread{display:flex}
+@keyframes ebookFadeTurn{from{opacity:.55;transform:scale(.99)}to{opacity:1;transform:none}}
+@keyframes ebookTurnNext{from{opacity:.45;transform:perspective(1800px) rotateY(-4deg) translateX(14px)}to{opacity:1;transform:none}}
+@keyframes ebookTurnPrev{from{opacity:.45;transform:perspective(1800px) rotateY(4deg) translateX(-14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ebook-sheet.is-flip-mode .ebook-spread.is-active{animation:none!important}}
+/* Uniform Fixed-Proportion Spreads (never stretch erratically) */
+.ebook-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;height:clamp(540px,69vh,664px);background:var(--eb-paper);border-radius:4px;box-shadow:0 20px 48px rgba(15,28,32,.20),0 2px 10px rgba(15,28,32,.10);overflow:hidden;scroll-margin-top:16px}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread{grid-template-columns:1fr;height:clamp(520px,66vh,650px)}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread:not(.is-cover-spread):not(.ebook-chronicle)>.ebook-page{display:none}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread:not(.is-cover-spread):not(.ebook-chronicle)>.ebook-page.is-subpage-active{display:flex}
+.ebook-sheet[data-ebook-layout="single"] .ebook-chronicle .ebook-page-full{overflow-y:auto;scrollbar-width:thin}
+.ebook-spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 0%,rgba(18,32,36,.045) 42%,rgba(18,32,36,.12) 50%,rgba(18,32,36,.045) 58%,transparent 100%);pointer-events:none;z-index:2}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread::after,.ebook-spread.is-cover-spread::after{display:none}
+/* Closed Hardcover Front Cover (Spread 0) */
+.ebook-spread.is-cover-spread{display:flex;justify-content:center;align-items:stretch;width:min(520px,100%);height:clamp(540px,69vh,664px);margin:0 auto;background:transparent;box-shadow:none;overflow:visible}
+.ebook-closed-cover{position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(26px,3.6vw,42px) clamp(26px,3.8vw,44px) clamp(24px,3.2vw,34px);background:radial-gradient(circle at 76% 18%,rgba(255,255,255,.08) 0%,transparent 48%),linear-gradient(155deg,color-mix(in srgb,var(--eb-cover-bg) 88%,#fff) 0%,var(--eb-cover-bg) 56%,color-mix(in srgb,var(--eb-cover-bg) 82%,#000) 100%);color:var(--eb-cover-ink);border-radius:3px 10px 10px 3px;box-shadow:8px 8px 0 -2px #f2efe7,11px 11px 0 -2px rgba(20,32,36,.24),0 24px 52px rgba(10,20,24,.34);cursor:pointer;text-align:left;border:0;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease;overflow:hidden}
+.ebook-closed-cover::before{content:"";position:absolute;top:0;bottom:0;left:0;width:22px;background:linear-gradient(90deg,rgba(255,255,255,.16) 0%,rgba(0,0,0,.22) 52%,rgba(255,255,255,.07) 100%);pointer-events:none}
+.ebook-closed-cover::after{content:"";position:absolute;inset:14px 14px 14px 28px;border:1px solid color-mix(in srgb,var(--eb-cover-gold) 44%,transparent);pointer-events:none}
+.ebook-closed-cover:hover{transform:translateY(-3px) rotateY(-2deg);box-shadow:10px 10px 0 -2px #f2efe7,14px 14px 0 -2px rgba(20,32,36,.28),0 28px 56px rgba(10,20,24,.38)}
+.ebook-closed-cover:focus-visible{outline:2px solid var(--eb-cover-gold);outline-offset:4px}
+.ebook-cover-body{position:relative;z-index:1;padding-left:12px;display:flex;flex-direction:column;height:100%;justify-content:space-between}
+.ebook-closed-kicker{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--eb-cover-gold)}
+.ebook-closed-emblem{width:76px;height:76px;color:var(--eb-cover-gold);margin:16px 0}
+.ebook-closed-title{font:700 clamp(26px,3.2vw,36px)/1.18 "Noto Serif",Georgia,serif;color:var(--eb-cover-ink);margin:0 0 12px;text-wrap:balance}
+.ebook-closed-sub{font:400 13.5px/1.55 "Be Vietnam Pro",sans-serif;color:color-mix(in srgb,var(--eb-cover-ink) 80%,transparent);margin:0;max-width:34ch;text-wrap:pretty}
+.ebook-closed-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--eb-cover-gold) 32%,transparent);border-bottom:1px solid color-mix(in srgb,var(--eb-cover-gold) 32%,transparent)}
+.ebook-closed-stat-n{display:block;font:700 20px/1.1 "Noto Serif",Georgia,serif;color:var(--eb-cover-gold);font-variant-numeric:tabular-nums}
+.ebook-closed-stat-l{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--eb-cover-ink) 74%,transparent);margin-top:2px}
+.ebook-closed-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11.5px;color:color-mix(in srgb,var(--eb-cover-ink) 86%,transparent)}
+.ebook-closed-cta{display:inline-flex;align-items:center;gap:6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--eb-cover-gold)}
+/* Pages inside every Spread */
+.ebook-page{position:relative;height:100%;padding:clamp(18px,2.4vw,30px) clamp(18px,2.6vw,34px) 44px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--eb-paper);cursor:pointer}
 .ebook-page-left{border-right:1px solid color-mix(in srgb,var(--eb-line) 68%,transparent)}
-.ebook-sheet[data-ebook-layout="single"] .ebook-page-left{border-right:0;border-bottom:1px solid var(--eb-line)}
-.ebook-page-full{grid-column:1 / -1;padding:clamp(22px,3.2vw,42px) clamp(20px,3.5vw,44px) clamp(40px,4vw,54px);display:flex;flex-direction:column;min-width:0;background:var(--eb-paper)}
-.ebook-page-footer{position:absolute;left:clamp(18px,3.2vw,40px);right:clamp(18px,3.2vw,40px);bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-mute);border-top:1px solid color-mix(in srgb,var(--eb-line) 72%,transparent);padding-top:7px;font-variant-numeric:tabular-nums}
+.ebook-sheet[data-ebook-layout="single"] .ebook-page-left{border-right:0}
+.ebook-page-full{grid-column:1 / -1;position:relative;height:100%;padding:clamp(18px,2.4vw,30px) clamp(18px,2.6vw,34px) 44px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--eb-paper);cursor:pointer}
+.ebook-page-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+.ebook-chapter-tail-page{justify-content:space-between;background:linear-gradient(160deg,var(--eb-paper) 45%,var(--eb-tint) 100%)}
+.ebook-tail-card{margin:auto 0;padding:22px 20px;border-top:1.5px solid var(--eb-teal);border-bottom:1px solid var(--eb-line);background:color-mix(in srgb,var(--eb-tint) 65%,var(--eb-paper))}
+.ebook-tail-card svg{width:40px;height:40px;color:var(--eb-teal);margin-bottom:10px}
+.ebook-tail-quote{font:italic 13.5px/1.65 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:0 0 8px;text-wrap:pretty}
+.ebook-tail-meta{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--eb-mute);font-variant-numeric:tabular-nums}
+.ebook-page-footer{position:absolute;left:clamp(18px,2.6vw,34px);right:clamp(18px,2.6vw,34px);bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-mute);border-top:1px solid color-mix(in srgb,var(--eb-line) 72%,transparent);padding-top:6px;font-variant-numeric:tabular-nums;background:var(--eb-paper)}
 .ebook-page-footer strong{color:var(--eb-ink);font-weight:700}
+.ebook-pager-bar{width:100%;max-width:1040px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 4px 0}
+.ebook-pager-meta{font-size:12px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.ebook-pager-hint{font-size:11.5px;color:var(--mute);font-weight:400}
+.ebook-pager-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ebook-pager-btns button{height:30px;padding:0 10px;border-radius:7px;font-size:12px;font-weight:500;white-space:nowrap}
+.ebook-pager-track{flex:1 1 160px;min-width:120px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.ebook-pager-fill{height:100%;background:var(--moss);border-radius:99px;transition:width .24s ease}
+/* Inside Cover / Foreword */
 .ebook-cover-left{justify-content:space-between;background:linear-gradient(165deg,var(--eb-tint) 0%,var(--eb-paper) 64%)}
-.ebook-cover-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--eb-teal)}
-.ebook-cover-emblem{margin:24px 0 18px;display:flex;align-items:center;gap:16px}
-.ebook-cover-emblem svg{width:68px;height:68px;color:var(--eb-teal);flex:none}
-.ebook-cover-title{font:700 clamp(28px,3.6vw,44px)/1.14 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:0 0 12px;text-wrap:balance}
-.ebook-cover-sub{font:400 15px/1.55 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);margin:0 0 20px;max-width:42ch}
-.ebook-cover-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;padding-top:18px;border-top:1px solid var(--eb-line)}
-.ebook-stat-num{display:block;font:700 26px/1.1 "Noto Serif",Georgia,serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
-.ebook-stat-lbl{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-mute);margin-top:3px}
+.ebook-cover-kicker{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--eb-teal)}
+.ebook-cover-emblem{margin:14px 0 12px;display:flex;align-items:center;gap:14px}
+.ebook-cover-emblem svg{width:54px;height:54px;color:var(--eb-teal);flex:none}
+.ebook-cover-title{font:700 clamp(22px,2.7vw,32px)/1.18 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:0 0 10px;text-wrap:balance}
+.ebook-cover-sub{font:400 13.5px/1.55 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);margin:0 0 14px;max-width:40ch;text-wrap:pretty}
+.ebook-cover-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;padding-top:14px;border-top:1px solid var(--eb-line)}
+.ebook-stat-num{display:block;font:700 22px/1.1 "Noto Serif",Georgia,serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-stat-lbl{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-mute);margin-top:2px}
 .ebook-cover-right{justify-content:space-between}
-.ebook-preface-title{font:700 18px "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--eb-line)}
-.ebook-preface-body{font:14px/1.75 "Noto Serif",Georgia,serif;color:var(--eb-ink);white-space:pre-wrap;margin:0 0 18px}
-.ebook-dedication{margin-top:auto;padding-top:14px;border-top:1px solid var(--eb-line);font:italic 13px/1.6 "Noto Serif",Georgia,serif;color:var(--eb-mute)}
-.ebook-colophon-meta{font-size:12px;color:var(--eb-mute);margin-top:10px;line-height:1.6}
-.ebook-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--eb-teal);padding-bottom:8px;margin-bottom:16px}
-.ebook-sec-head h2{font:700 20px "Noto Serif",Georgia,serif;margin:0;color:var(--eb-ink);text-wrap:balance}
-.ebook-sec-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ebook-toc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
-.ebook-toc-item a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;text-decoration:none;color:var(--eb-ink);padding:5px 0;border-bottom:1px dotted var(--eb-line)}
+.ebook-preface-body{font:13.5px/1.68 "Noto Serif",Georgia,serif;color:var(--eb-ink);white-space:pre-wrap;margin:0 0 14px;text-wrap:pretty}
+.ebook-dedication{margin-top:auto;padding-top:12px;border-top:1px solid var(--eb-line);font:italic 12.5px/1.6 "Noto Serif",Georgia,serif;color:var(--eb-mute);text-wrap:pretty}
+.ebook-colophon-meta{font-size:11.5px;color:var(--eb-mute);margin-top:8px;line-height:1.55}
+/* Section Headers, TOC & Tree Outline */
+.ebook-sec-head{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--eb-teal);padding-bottom:7px;margin-bottom:12px}
+.ebook-sec-head h2{font:700 17.5px/1.25 "Noto Serif",Georgia,serif;margin:0;color:var(--eb-ink);text-wrap:balance}
+.ebook-sec-kicker{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ebook-toc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.ebook-toc-item{break-inside:avoid}
+.ebook-toc-item a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:8px 10px;text-decoration:none;color:var(--eb-ink);padding:5px 0;border-bottom:1px dotted var(--eb-line)}
 .ebook-toc-item a:hover .ebook-toc-title{color:var(--eb-teal)}
-.ebook-toc-code{font:700 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ebook-toc-title{font:600 13.5px/1.35 "Noto Serif",Georgia,serif;min-width:0}
-.ebook-toc-sub{display:block;font:400 11.5px/1.4 "Be Vietnam Pro",sans-serif;color:var(--eb-mute)}
-.ebook-toc-page{font:700 12.5px/1 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ebook-tree-outline{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.55}
-.ebook-tree-node{padding:3px 0;border-bottom:1px dotted color-mix(in srgb,var(--eb-line) 75%,transparent);display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.ebook-tree-name{font-weight:600;color:var(--eb-ink)}
-.ebook-tree-meta{font-size:11px;color:var(--eb-mute);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-/* Chronicle Hero Spread (inspired by editorial chronicle spread) */
-.ebook-chronicle{position:relative}
+.ebook-toc-code{font:700 11px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ebook-toc-title{font:600 13px/1.35 "Noto Serif",Georgia,serif;min-width:0;text-wrap:balance}
+.ebook-toc-sub{display:block;font:400 11px/1.38 "Be Vietnam Pro",sans-serif;color:var(--eb-mute)}
+.ebook-toc-page{font:700 12px/1 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ebook-tree-outline{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.48}
+.ebook-tree-node{padding:4px 0;border-bottom:1px dotted color-mix(in srgb,var(--eb-line) 75%,transparent);display:flex;align-items:baseline;justify-content:space-between;gap:8px;break-inside:avoid}
+.ebook-tree-name{font-weight:600;color:var(--eb-ink);min-width:0}
+.ebook-tree-meta{font-size:10.5px;color:var(--eb-mute);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;flex:none}
+/* Chronicle Hero Spread (Fixed-height balanced grid) */
+.ebook-chronicle-frame{height:100%;display:grid;grid-template-rows:auto 1px minmax(168px,1fr) auto;min-height:0;padding-bottom:36px}
 .ebook-chronicle-top{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .ebook-sheet[data-ebook-layout="single"] .ebook-chronicle-top{grid-template-columns:1fr}
-.ebook-chronicle-top-l{padding:clamp(18px,2.8vw,34px) clamp(18px,3vw,36px) 10px;display:flex;flex-direction:column;justify-content:flex-start}
-.ebook-chronicle-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eb-mute);margin-bottom:4px;font-variant-numeric:tabular-nums}
-.ebook-hero-year{font:400 clamp(44px,5.8vw,74px)/.92 "Anton","Noto Serif",Georgia,sans-serif;letter-spacing:.01em;color:var(--eb-teal-soft);margin:0;font-variant-numeric:tabular-nums;text-wrap:balance}
-.ebook-sheet[data-ebook-palette="zen-parchment"] .ebook-hero-year{color:var(--eb-teal)}
-.ebook-sheet[data-ebook-palette="museum-ink"] .ebook-hero-year{color:var(--eb-teal)}
-.ebook-chronicle-lead{margin:10px 0 0;font:12.5px/1.5 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);max-width:44ch}
-.ebook-chronicle-top-r{padding:clamp(18px,2.8vw,34px) clamp(18px,3vw,36px) 10px;display:grid;grid-template-columns:1fr auto;gap:12px 18px;align-items:start}
-.ebook-chronicle-title{font:300 clamp(17px,2vw,23px)/1.28 "Be Vietnam Pro",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--eb-ink);margin:0;padding-left:14px;border-left:1px solid var(--eb-teal);text-wrap:balance}
+.ebook-chronicle-top-l{padding:clamp(16px,2.2vw,26px) clamp(18px,2.6vw,32px) 8px;display:flex;flex-direction:column;justify-content:flex-start}
+.ebook-chronicle-eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eb-mute);margin-bottom:3px;font-variant-numeric:tabular-nums}
+.ebook-hero-year{font:400 clamp(38px,4.8vw,60px)/.94 "Anton","Noto Serif",Georgia,sans-serif;letter-spacing:.01em;color:var(--eb-teal-soft);margin:0;font-variant-numeric:tabular-nums;text-wrap:balance}
+.ebook-sheet[data-ebook-palette="zen-parchment"] .ebook-hero-year,.ebook-sheet[data-ebook-palette="museum-ink"] .ebook-hero-year{color:var(--eb-teal)}
+.ebook-chronicle-lead{margin:6px 0 0;font:12px/1.45 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);max-width:44ch;text-wrap:pretty}
+.ebook-chronicle-top-r{padding:clamp(16px,2.2vw,26px) clamp(18px,2.6vw,32px) 8px;display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:start}
+.ebook-chronicle-title{font:300 clamp(15px,1.7vw,20px)/1.28 "Be Vietnam Pro",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--eb-ink);margin:0;padding-left:12px;border-left:1px solid var(--eb-teal);text-wrap:balance}
 .ebook-chronicle-title strong{font-weight:700;display:block}
-.ebook-chronicle-emblem{text-align:right;min-width:116px}
-.ebook-chronicle-emblem svg{width:46px;height:46px;color:var(--eb-dark);display:inline-block}
-.ebook-chronicle-emblem-rule{height:2px;background:var(--eb-teal-soft);margin:6px 0 5px}
-.ebook-chronicle-emblem-sub{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--eb-mute);line-height:1.35}
-.ebook-horizon-rule{height:1px;background:var(--eb-teal-soft);margin:4px clamp(18px,3vw,36px) 0;opacity:.7}
-.ebook-horizon-stage{position:relative;min-height:240px;margin:0;padding:12px clamp(18px,3vw,36px) 16px;overflow:hidden;display:flex;align-items:flex-end}
+.ebook-chronicle-emblem{text-align:right;min-width:104px}
+.ebook-chronicle-emblem svg{width:38px;height:38px;color:var(--eb-dark);display:inline-block}
+.ebook-chronicle-emblem-rule{height:2px;background:var(--eb-teal-soft);margin:4px 0}
+.ebook-chronicle-emblem-sub{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--eb-mute);line-height:1.3}
+.ebook-horizon-rule{height:1px;background:var(--eb-teal-soft);margin:0 clamp(18px,2.6vw,32px);opacity:.7}
+.ebook-horizon-stage{position:relative;min-height:0;padding:10px clamp(18px,2.6vw,32px) 12px;overflow:hidden;display:flex;align-items:flex-end}
 .ebook-horizon-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.ebook-focal-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 18px;align-items:end}
-.ebook-focal-card{display:flex;flex-direction:column;gap:8px;padding:10px 11px;background:color-mix(in srgb,var(--eb-paper) 88%,transparent);backdrop-filter:blur(3px);border-top:1px solid var(--eb-line);min-width:0}
-.ebook-focal-head{display:flex;align-items:center;gap:10px;min-width:0}
-.ebook-portrait{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-teal);color:var(--eb-teal);font:700 15px "Noto Serif",Georgia,serif}
+.ebook-focal-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px 14px;align-items:end}
+.ebook-focal-card{display:flex;flex-direction:column;gap:5px;padding:8px 10px;background:color-mix(in srgb,var(--eb-paper) 90%,transparent);backdrop-filter:blur(3px);border-top:1px solid var(--eb-line);min-width:0;break-inside:avoid}
+.ebook-focal-head{display:flex;align-items:center;gap:8px;min-width:0}
+.ebook-portrait{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-teal);color:var(--eb-teal);font:700 13px "Noto Serif",Georgia,serif}
 .ebook-portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.ebook-focal-yr{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eb-gold-deep);font-variant-numeric:tabular-nums}
-.ebook-focal-name{font:700 13.5px/1.28 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:1px 0 0}
-.ebook-focal-note{font-size:11.5px;line-height:1.48;color:var(--eb-ink);margin:0}
-.ebook-strip-wrap{padding:14px clamp(18px,3vw,36px) 44px;border-top:1px solid var(--eb-line);background:var(--eb-paper)}
-.ebook-strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px 10px;align-items:start}
-.ebook-strip-item{text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
-.ebook-strip-yr{font:700 11px/1 "Be Vietnam Pro",sans-serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
-.ebook-strip-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--eb-tint);border:1px solid var(--eb-line);overflow:hidden;color:var(--eb-dark);font:700 13px "Noto Serif",Georgia,serif}
+.ebook-focal-yr{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eb-gold-deep);font-variant-numeric:tabular-nums}
+.ebook-focal-name{font:700 12.5px/1.24 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:1px 0 0;text-wrap:balance}
+.ebook-focal-note{font-size:11px;line-height:1.42;color:var(--eb-ink);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
+.ebook-strip-wrap{padding:10px clamp(18px,2.6vw,32px) 8px;border-top:1px solid var(--eb-line);background:var(--eb-paper)}
+.ebook-strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px 8px;align-items:start}
+.ebook-strip-item{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.ebook-strip-yr{font:700 10.5px/1 "Be Vietnam Pro",sans-serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-strip-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--eb-tint);border:1px solid var(--eb-line);overflow:hidden;color:var(--eb-dark);font:700 12px "Noto Serif",Georgia,serif}
 .ebook-strip-icon img{width:100%;height:100%;object-fit:cover;display:block}
-.ebook-strip-icon svg{width:24px;height:24px}
-.ebook-strip-title{font:700 11px/1.25 "Be Vietnam Pro",sans-serif;color:var(--eb-ink);overflow-wrap:anywhere}
-.ebook-strip-desc{font:400 10px/1.38 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);overflow-wrap:anywhere}
-.ebook-strip-seal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-.ebook-seal-badge{width:54px;height:54px;border-radius:50%;background:var(--eb-dark);color:#fff;display:grid;place-items:center;padding:6px;font:700 9.5px/1.15 "Be Vietnam Pro",sans-serif;letter-spacing:.04em;text-transform:uppercase;border:2px solid var(--eb-gold)}
-.ebook-seal-caption{font:700 10px/1.25 "Be Vietnam Pro",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--eb-ink)}
-/* Monograph Two-Column Biography Pages */
-.ebook-bio-cols{column-count:2;column-gap:30px;column-rule:1px solid var(--eb-line)}
-.ebook-sheet[data-ebook-layout="single"] .ebook-bio-cols{column-count:2}
-.ebook-bio{display:inline-block;width:100%;break-inside:avoid;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--eb-line);vertical-align:top;scroll-margin-top:16px}
-.ebook-bio-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:8px}
-.ebook-bio-portrait{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-line);color:var(--eb-teal);font:700 14px "Noto Serif",Georgia,serif}
+.ebook-strip-icon svg{width:20px;height:20px}
+.ebook-strip-title{font:700 10.5px/1.22 "Be Vietnam Pro",sans-serif;color:var(--eb-ink);text-wrap:balance}
+.ebook-strip-desc{font:400 9.5px/1.32 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ebook-strip-seal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.ebook-seal-badge{width:46px;height:46px;border-radius:50%;background:var(--eb-dark);color:#fff;display:grid;place-items:center;padding:5px;font:700 8.5px/1.15 "Be Vietnam Pro",sans-serif;letter-spacing:.04em;text-transform:uppercase;border:2px solid var(--eb-gold)}
+.ebook-seal-caption{font:700 9.5px/1.2 "Be Vietnam Pro",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--eb-ink)}
+/* Monograph Biography Stack (Atomic cards per page, zero ragged column splits) */
+.ebook-bio-stack{display:flex;flex-direction:column;gap:10px}
+.ebook-bio{break-inside:avoid;page-break-inside:avoid;padding:0 0 10px;border-bottom:1px solid var(--eb-line);scroll-margin-top:16px}
+.ebook-bio:last-child{border-bottom:0;padding-bottom:0}
+.ebook-bio-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.ebook-bio-portrait{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-line);color:var(--eb-teal);font:700 13px "Noto Serif",Georgia,serif}
 .ebook-bio-portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.ebook-bio-kicker{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;margin-bottom:2px}
-.ebook-bio-name{font:700 16px/1.25 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:0}
-.ebook-bio-sub{font-size:12px;color:var(--eb-mute);margin-top:2px}
-.ebook-dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:7px 0;font-size:12px;line-height:1.45}
+.ebook-bio-kicker{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;margin-bottom:1px}
+.ebook-bio-name{font:700 15px/1.24 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:0;text-wrap:balance}
+.ebook-bio-sub{font-size:11.5px;color:var(--eb-mute);margin-top:1px}
+.ebook-dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:5px 0;font-size:11.5px;line-height:1.42}
 .ebook-dl dt{font-weight:600;color:var(--eb-mute);white-space:nowrap}
-.ebook-dl dd{margin:0;color:var(--eb-ink);overflow-wrap:anywhere}
-.ebook-prose{font:12.5px/1.58 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:6px 0 0;overflow-wrap:anywhere}
-.ebook-prose b{font-family:"Be Vietnam Pro",sans-serif;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--eb-mute);margin-right:4px}
-.ebook-dropcap::first-letter{float:left;font:700 32px/.86 "Noto Serif",Georgia,serif;color:var(--eb-teal);padding-right:6px;padding-top:2px}
+.ebook-dl dd{margin:0;color:var(--eb-ink);overflow-wrap:break-word;word-break:normal}
+.ebook-prose{font:12px/1.52 "Noto Serif",Georgia,serif;color:var(--eb-ink);margin:4px 0 0;overflow-wrap:break-word;word-break:normal;text-wrap:pretty}
+.ebook-prose b{font-family:"Be Vietnam Pro",sans-serif;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--eb-mute);margin-right:4px}
+.ebook-dropcap::first-letter{float:left;font:700 28px/.86 "Noto Serif",Georgia,serif;color:var(--eb-teal);padding-right:5px;padding-top:2px}
 #visualizationPanel .ebook-person-btn{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:inline;min-height:0;box-shadow:none}
 #visualizationPanel .ebook-person-btn:hover,#visualizationPanel .ebook-person-btn[aria-current="true"]{color:var(--eb-teal);text-decoration:underline}
-.ebook-sheet .evidence-export{margin:8px 0 0;padding:7px 10px;background:var(--eb-tint);border-top:1px solid var(--eb-line);font:11.5px/1.5 "Be Vietnam Pro",sans-serif;overflow-wrap:anywhere}
-.ebook-sheet .evidence-citation{margin:3px 0;white-space:pre-wrap}
-.ebook-sheet .evidence-citation blockquote{margin:3px 0 3px 8px;padding-left:8px;border-left:1.5px solid var(--eb-line);color:var(--eb-mute)}
-.ebook-appendix-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
-.ebook-appendix-table th,.ebook-appendix-table td{padding:7px 8px;border-bottom:1px solid var(--eb-line);text-align:left;vertical-align:top}
-.ebook-appendix-table th{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-mute);border-bottom:1.5px solid var(--eb-teal)}
-.ebook-appendix-table td:last-child,.ebook-appendix-table th:last-child{font-variant-numeric:tabular-nums}
+.ebook-sheet .evidence-export{margin:6px 0 0;padding:6px 9px;background:var(--eb-tint);border-top:1px solid var(--eb-line);font:11px/1.45 "Be Vietnam Pro",sans-serif;overflow-wrap:break-word;break-inside:avoid}
+.ebook-sheet .evidence-citation{margin:2px 0;white-space:pre-wrap}
+.ebook-sheet .evidence-citation blockquote{margin:2px 0 2px 8px;padding-left:8px;border-left:1.5px solid var(--eb-line);color:var(--eb-mute)}
+.ebook-sheet .evidence-index h2{font:700 17px "Noto Serif",Georgia,serif;margin:0 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--eb-teal)}
+.ebook-sheet .evidence-index-columns{display:flex;flex-direction:column;gap:8px}
+.ebook-sheet .evidence-index-person{break-inside:avoid;padding-bottom:6px;border-bottom:1px dotted var(--eb-line)}
+.ebook-sheet .evidence-index-person h3{font-size:12.5px;margin:0 0 3px}
+.ebook-appendix-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px;table-layout:fixed}
+.ebook-appendix-table th,.ebook-appendix-table td{padding:6px 7px;border-bottom:1px solid var(--eb-line);text-align:left;vertical-align:top;overflow-wrap:break-word;word-break:normal}
+.ebook-appendix-table tr{break-inside:avoid}
+.ebook-appendix-table th{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-mute);border-bottom:1.5px solid var(--eb-teal)}
+.ebook-appendix-table td:last-child,.ebook-appendix-table th:last-child{font-variant-numeric:tabular-nums;width:54px;text-align:right}
 @media(max-width:980px){
   .ebook-spread,.ebook-chronicle-top{grid-template-columns:1fr}
+  .ebook-spread{height:clamp(520px,68vh,650px)}
   .ebook-spread::after{display:none}
-  .ebook-page-left{border-right:0;border-bottom:1px solid var(--eb-line)}
+  .ebook-spread:not(.is-cover-spread):not(.ebook-chronicle)>.ebook-page{display:none}
+  .ebook-spread:not(.is-cover-spread):not(.ebook-chronicle)>.ebook-page.is-subpage-active{display:flex}
+  .ebook-chronicle .ebook-page-full{overflow-y:auto;scrollbar-width:thin}
+  .ebook-page-left{border-right:0}
+  .ebook-chronicle-frame{height:auto;grid-template-rows:auto 1px auto auto}
 }
 @media(max-width:720px){
-  .ebook-bio-cols,.ebook-sheet[data-ebook-layout="single"] .ebook-bio-cols{column-count:1}
+  .ebook-nav-arrow{width:34px;height:34px}
   .ebook-chronicle-top-r{grid-template-columns:1fr}
   .ebook-chronicle-emblem{text-align:left}
   .ebook-studio-controls{width:100%}
   .ebook-ctrl-group{flex:1 1 auto}
+  .ebook-closed-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media print{
-  .ebook-studio-bar,.ebook-studio-drawer,.ebook-jump-rail{display:none!important}
+  .ebook-studio-bar,.ebook-studio-drawer,.ebook-jump-rail,.ebook-nav-arrow,.ebook-pager-bar{display:none!important}
   .ebook-desk{background:#fff!important;border:0!important;padding:0!important}
-  .ebook-spread{box-shadow:none!important;border-radius:0!important;break-inside:avoid-page}
+  .ebook-sheet.is-flip-mode .ebook-spread{display:grid!important;animation:none!important;margin-bottom:0;height:auto!important}
+  .ebook-sheet.is-flip-mode .ebook-spread.is-cover-spread{display:flex!important}
+  .ebook-sheet .ebook-spread>.ebook-page{display:flex!important}
+  .ebook-spread{box-shadow:none!important;border-radius:0!important;break-inside:avoid-page;break-after:page}
   .ebook-spread::after{display:none!important}
 }
 /* === NODE LONG-PRESS & CONTEXT MENU (ULTRA-MAX) === */
@@ -18272,8 +18336,8 @@ function renderResearchView(){
 function renderVisualizationPanel(){if(visualizationMode!=='research'&&typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();if(visualizationMode==='table')renderMemberTable();else if(visualizationMode==='branch-report')renderBranchReportView();else if(visualizationMode==='lineage-book')renderLineageBookView();else if(visualizationMode==='ebook')renderEbookView();else if(visualizationMode==='temple')renderTempleDirectoryView('temple');else if(visualizationMode==='hermitage')renderTempleDirectoryView('hermitage');else if(visualizationMode==='hometown')renderHometownDirectoryView();else if(visualizationMode==='temple-history')renderTempleHistoryView();else if(visualizationMode==='temple-abbots')renderTempleAbbotsView();else if(visualizationMode==='timeline')renderLifespanTimeline();else if(visualizationMode==='map')renderLineageMap();else if(visualizationMode==='graph3d')renderGraph3D();else if(visualizationMode==='research')renderResearchView()}
 function closeProfileSheetOnMobile(allowWhenEditing=false){if(window.innerWidth>760)return;if(ed&&!allowWhenEditing)return;const profile=$('#pn');if(!sel&&!ed&&(!profile||!profile.classList.contains('open')))return;if(allowWhenEditing)ed=null;sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(node=>node.classList.remove('sel'));if(profile){profile.className='';profile.innerHTML=''}syncTreeBottomBarMetrics()}
 function setVisualizationMode(mode){if(!['tree','horizontal','sprout','table','branch-report','lineage-book','ebook','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','research'].includes(mode))return;const prevMode=visualizationMode;visualizationMode=mode;if(!(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode())){try{localStorage.setItem(VISUALIZATION_KEY,mode)}catch(e){}}const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;document.querySelectorAll('[data-a="vizMode"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));if(mode!=='map'&&leafletMap){leafletMap.remove();leafletMap=null;mapRenderSequence++}if(mode!=='graph3d')destroyGraph3D();if(mode!=='research'&&typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();closeProfileSheetOnMobile(true);if(typeof setTreeSidebarOpen==='function'&&window.innerWidth<=760&&!['tree','horizontal','sprout'].includes(mode))setTreeSidebarOpen(false);draw();updateSearchHighlights({hideResults:true});if(!['tree','horizontal','sprout','graph3d'].includes(mode)&&prevMode!==mode){const vp=$('#visualizationPanel');if(vp)vp.scrollTop=0}if((mode==='horizontal'||mode==='sprout')&&prevMode!==mode){const cv=$('#cv');if(cv){const selNode=sel&&cv.querySelector(`.node[data-id="${CSS.escape(String(sel))}"]`);if(selNode)selNode.scrollIntoView({block:'center',inline:'center'});else if(mode==='sprout'){const svg=cv.querySelector('svg'),sw=parseFloat(svg?.getAttribute('width')||'0'),sh=parseFloat(svg?.getAttribute('height')||'0');cv.scrollTo({left:Math.max(0,(sw-cv.clientWidth)/2),top:Math.max(0,sh-cv.clientHeight)})}else cv.scrollTo({left:0,top:0})}}}
-document.addEventListener('input',e=>{if(e.target.id==='vizTableSearchInput'){vizTableQuery=e.target.value;updateMemberTableContent();return}if(e.target.id==='hometownSearch'){const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.hometown-card').forEach(card=>card.hidden=!!q&&!card.dataset.search.includes(q));return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);const label=$('#vizMapYearLabel');if(label)label.value=String(lineageMapYear);return}if(e.target.dataset&&e.target.dataset.ebookMeta){const k=e.target.dataset.ebookMeta;if(typeof ebookPrefs!=='undefined'&&k in ebookPrefs){ebookPrefs[k]=e.target.value;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof refreshEbookContentOnly==='function')refreshEbookContentOnly()}}});document.addEventListener('keydown',e=>{if(e.target?.id==='vizTableSearchInput'&&e.key==='Escape'){e.preventDefault();e.stopPropagation();if(vizTableQuery){vizTableQuery='';e.target.value='';updateMemberTableContent()}}else if((e.target?.id==='vizTableGenFrom'||e.target?.id==='vizTableGenTo')&&e.key==='Escape'){if(vizTableGenFrom||vizTableGenTo){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent()}}});document.addEventListener('change',e=>{if(e.target.id==='vizTableGenFrom'||e.target.id==='vizTableGenTo'){setVizTableGenRange(e.target.id);return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);renderLineageMap();return}if(e.target.dataset&&e.target.dataset.ebookSelect){const k=e.target.dataset.ebookSelect;if(typeof ebookPrefs!=='undefined'&&k in ebookPrefs){ebookPrefs[k]=e.target.value;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}}});
-document.addEventListener('click',e=>{const tocLink=e.target.closest&&e.target.closest('#visualizationPanel .viz-book-sheet a[href^="#viz-book-"],#visualizationPanel .ebook-sheet a[href^="#viz-ebook-"],#visualizationPanel .ebook-jump-rail a[href^="#viz-ebook-"]');if(tocLink){e.preventDefault();e.stopPropagation();const targetId=tocLink.getAttribute('href').slice(1),targetEl=targetId?document.getElementById(targetId):null;if(targetEl)targetEl.scrollIntoView({behavior:'smooth',block:'start'});return}const ebBtn=e.target.closest&&e.target.closest('[data-a=ebookToggleStudio],[data-a=ebookToggleSection],[data-a=ebookLayoutToggle],[data-a=ebookResetMeta]');if(ebBtn){e.preventDefault();e.stopPropagation();const ea=ebBtn.dataset.a;if(ea==='ebookToggleStudio'){ebookPrefs.studioOpen=!ebookPrefs.studioOpen;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}else if(ea==='ebookToggleSection'){const sk=ebBtn.dataset.section;if(sk&&sk in ebookPrefs){ebookPrefs[sk]=!ebookPrefs[sk];if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}}else if(ea==='ebookLayoutToggle'){ebookPrefs.layout=ebookPrefs.layout==='single'?'spread':'single';if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}else if(ea==='ebookResetMeta'){ebookPrefs.titleOverride='';ebookPrefs.subtitleOverride='';ebookPrefs.authorOverride='';ebookPrefs.dedicationOverride='';if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}return}const button=e.target.closest&&e.target.closest('[data-a=vizMode],[data-a=vizOpen],[data-a=vizSort],[data-a=vizTableClear],[data-a=vizTableGenClear],[data-a=vizTableClearAll],[data-a=vizDocPrint],[data-a=vizDocHtml],[data-a=vizDocMd]');if(!button)return;const action=button.dataset.a;if(action==='vizMode'){e.preventDefault();e.stopPropagation();setVisualizationMode(button.dataset.mode);return}if(action==='vizDocPrint'||action==='vizDocHtml'||action==='vizDocMd'){e.preventDefault();e.stopPropagation();handleVizDocumentExport(action);return}if(action==='vizTableClear'){e.preventDefault();e.stopPropagation();vizTableQuery='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizTableGenClear'){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent();$('#vizTableGenFrom')?.focus();return}if(action==='vizTableClearAll'){e.preventDefault();e.stopPropagation();vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizOpen'){e.preventDefault();e.stopPropagation();open(button.dataset.id);const profile=$('#pn');if(profile)profile.classList.add('open');document.querySelectorAll('.viz-table tr.selected').forEach(row=>row.classList.remove('selected'));const row=button.closest('.viz-table tr');if(row)row.classList.add('selected');document.querySelectorAll('.viz-table [aria-current="true"],#visualizationPanel .viz-doc-person-btn[aria-current="true"],#visualizationPanel .viz-book-person-btn[aria-current="true"],#visualizationPanel .ebook-person-btn[aria-current="true"]').forEach(item=>item.setAttribute('aria-current','false'));document.querySelectorAll(`.viz-table button[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .viz-doc-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .viz-book-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .ebook-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"]`).forEach(item=>item.setAttribute('aria-current','true'));return}if(action==='vizSort'){e.preventDefault();e.stopPropagation();const key=button.dataset.key;if(!VIZ_SORT_KEYS.includes(key))return;if(vizSortKey===key)vizSortDirection*=-1;else{vizSortKey=key;vizSortDirection=1}saveVizSortState();renderMemberTable()}});
+document.addEventListener('input',e=>{if(e.target.id==='vizTableSearchInput'){vizTableQuery=e.target.value;updateMemberTableContent();return}if(e.target.id==='hometownSearch'){const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.hometown-card').forEach(card=>card.hidden=!!q&&!card.dataset.search.includes(q));return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);const label=$('#vizMapYearLabel');if(label)label.value=String(lineageMapYear);return}if(e.target.dataset&&e.target.dataset.ebookMeta){const k=e.target.dataset.ebookMeta;if(typeof ebookPrefs!=='undefined'&&k in ebookPrefs){ebookPrefs[k]=e.target.value;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof refreshEbookContentOnly==='function')refreshEbookContentOnly()}}});document.addEventListener('keydown',e=>{if(e.target?.id==='vizTableSearchInput'&&e.key==='Escape'){e.preventDefault();e.stopPropagation();if(vizTableQuery){vizTableQuery='';e.target.value='';updateMemberTableContent()}}else if((e.target?.id==='vizTableGenFrom'||e.target?.id==='vizTableGenTo')&&e.key==='Escape'){if(vizTableGenFrom||vizTableGenTo){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent()}}else if(visualizationMode==='ebook'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const tag=e.target?.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||e.target?.isContentEditable)return;if(document.querySelector('.modal.open,.pop.open'))return;e.preventDefault();if(typeof stepEbookReader==='function')stepEbookReader(e.key==='ArrowRight'?1:-1)}});document.addEventListener('change',e=>{if(e.target.id==='vizTableGenFrom'||e.target.id==='vizTableGenTo'){setVizTableGenRange(e.target.id);return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);renderLineageMap();return}if(e.target.dataset&&e.target.dataset.ebookSelect){const k=e.target.dataset.ebookSelect;if(typeof ebookPrefs!=='undefined'&&k in ebookPrefs){ebookPrefs[k]=e.target.value;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}}});
+document.addEventListener('click',e=>{const tocLink=e.target.closest&&e.target.closest('#visualizationPanel .viz-book-sheet a[href^="#viz-book-"],#visualizationPanel .ebook-sheet a[href^="#viz-ebook-"],#visualizationPanel .ebook-jump-rail a[href^="#viz-ebook-"]');if(tocLink){e.preventDefault();e.stopPropagation();const targetId=tocLink.getAttribute('href').slice(1);if(targetId.startsWith('viz-ebook-')&&typeof jumpToEbookTarget==='function'){jumpToEbookTarget(targetId);return}const targetEl=targetId?document.getElementById(targetId):null;if(targetEl)targetEl.scrollIntoView({behavior:'smooth',block:'start'});return}const ebBtn=e.target.closest&&e.target.closest('[data-a=ebookToggleStudio],[data-a=ebookToggleSection],[data-a=ebookLayoutToggle],[data-a=ebookResetMeta],[data-a=ebookCoverOpen],[data-a=ebookFlipPrev],[data-a=ebookFlipNext],[data-a=ebookGoCover]');if(ebBtn){e.preventDefault();e.stopPropagation();const ea=ebBtn.dataset.a;if(ea==='ebookCoverOpen'){if(typeof goToEbookSpread==='function')goToEbookSpread(1,'next',0);return}if(ea==='ebookFlipPrev'){if(typeof stepEbookReader==='function')stepEbookReader(-1);return}if(ea==='ebookFlipNext'){if(typeof stepEbookReader==='function')stepEbookReader(1);return}if(ea==='ebookGoCover'){if(typeof goToEbookSpread==='function')goToEbookSpread(0,'prev',0);return}if(ea==='ebookToggleStudio'){ebookPrefs.studioOpen=!ebookPrefs.studioOpen;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}else if(ea==='ebookToggleSection'){const sk=ebBtn.dataset.section;if(sk&&sk in ebookPrefs){ebookPrefs[sk]=!ebookPrefs[sk];if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}}else if(ea==='ebookLayoutToggle'){ebookPrefs.layout=ebookPrefs.layout==='single'?'spread':'single';if(typeof ebookReaderState!=='undefined')ebookReaderState.subPage=0;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}else if(ea==='ebookResetMeta'){ebookPrefs.titleOverride='';ebookPrefs.subtitleOverride='';ebookPrefs.authorOverride='';ebookPrefs.dedicationOverride='';if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}return}const button=e.target.closest&&e.target.closest('[data-a=vizMode],[data-a=vizOpen],[data-a=vizSort],[data-a=vizTableClear],[data-a=vizTableGenClear],[data-a=vizTableClearAll],[data-a=vizDocPrint],[data-a=vizDocHtml],[data-a=vizDocMd]');if(!button){const ebPage=e.target.closest&&e.target.closest('#visualizationPanel .ebook-page, #visualizationPanel .ebook-page-full');if(ebPage&&visualizationMode==='ebook'){if(e.target.closest('a,button,input,select,textarea,label,[data-a]'))return;if(window.getSelection&&String(window.getSelection()).trim())return;const singleView=typeof isEbookSinglePageView==='function'?isEbookSinglePageView():false;if(singleView||ebPage.classList.contains('ebook-page-full')){const rect=ebPage.getBoundingClientRect();const isPrevZone=rect.width?e.clientX<rect.left+rect.width*0.42:false;if(typeof stepEbookReader==='function')stepEbookReader(isPrevZone?-1:1)}else{if(typeof stepEbookReader==='function')stepEbookReader(ebPage.classList.contains('ebook-page-left')?-1:1)}}return}const action=button.dataset.a;if(action==='vizMode'){e.preventDefault();e.stopPropagation();setVisualizationMode(button.dataset.mode);return}if(action==='vizDocPrint'||action==='vizDocHtml'||action==='vizDocMd'){e.preventDefault();e.stopPropagation();handleVizDocumentExport(action);return}if(action==='vizTableClear'){e.preventDefault();e.stopPropagation();vizTableQuery='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizTableGenClear'){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent();$('#vizTableGenFrom')?.focus();return}if(action==='vizTableClearAll'){e.preventDefault();e.stopPropagation();vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizOpen'){e.preventDefault();e.stopPropagation();open(button.dataset.id);const profile=$('#pn');if(profile)profile.classList.add('open');document.querySelectorAll('.viz-table tr.selected').forEach(row=>row.classList.remove('selected'));const row=button.closest('.viz-table tr');if(row)row.classList.add('selected');document.querySelectorAll('.viz-table [aria-current="true"],#visualizationPanel .viz-doc-person-btn[aria-current="true"],#visualizationPanel .viz-book-person-btn[aria-current="true"],#visualizationPanel .ebook-person-btn[aria-current="true"]').forEach(item=>item.setAttribute('aria-current','false'));document.querySelectorAll(`.viz-table button[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .viz-doc-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .viz-book-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .ebook-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"]`).forEach(item=>item.setAttribute('aria-current','true'));return}if(action==='vizSort'){e.preventDefault();e.stopPropagation();const key=button.dataset.key;if(!VIZ_SORT_KEYS.includes(key))return;if(vizSortKey===key)vizSortDirection*=-1;else{vizSortKey=key;vizSortDirection=1}saveVizSortState();renderMemberTable()}});
 function buildTreeEdgePath(x1,y1,x2,y2,yBus,style=treeEdgeStyle){
   if(Math.abs(x2-x1)<1.5)return `M${x1} ${y1} L${x2} ${y2}`;
   if(style==='ortho'&&y2>y1+24){
@@ -23473,6 +23537,13 @@ const ebookPrefs={
   authorOverride:'',
   dedicationOverride:''
 };
+const ebookReaderState={
+  lineId:'',
+  spreadIndex:0,
+  subPage:0,
+  totalSpreads:1,
+  turnDir:''
+};
 try{
   if(typeof localStorage!=='undefined'){
     const raw=JSON.parse(localStorage.getItem(EBOOK_PREFS_KEY)||'null');
@@ -23488,6 +23559,11 @@ try{
 }catch(e){}
 function saveEbookPrefs(){
   try{if(typeof localStorage!=='undefined')localStorage.setItem(EBOOK_PREFS_KEY,JSON.stringify(ebookPrefs))}catch(e){}
+}
+function isEbookSinglePageView(){
+  if(ebookPrefs.layout==='single')return true;
+  if(typeof window!=='undefined'&&window.innerWidth<=980)return true;
+  return false;
 }
 function ebookPlainText(v){
   const s=String(v||'');
@@ -23511,6 +23587,11 @@ function ebookInitials(name){
   if(!words.length)return 'T';
   if(words.length===1)return words[0].slice(0,2).toUpperCase();
   return (words[words.length-2][0]+words[words.length-1][0]).toUpperCase();
+}
+function ebookChunkArray(list,size){
+  const n=Math.max(1,Number(size)||1),out=[];
+  for(let i=0;i<list.length;i+=n)out.push(list.slice(i,i+n));
+  return out;
 }
 function ebookPortraitMarkup(person,cls='ebook-portrait'){
   const label=esc(rankPrefix(person)+(person.name||'Chưa rõ pháp danh'));
@@ -23555,9 +23636,9 @@ function collectEbookMilestones(people){
     });
   };
   people.forEach(p=>{
-    const bornY=ebookExtractYear(p.born||p.dateDetails?.born?.year);
-    const diedY=ebookExtractYear(p.died||p.dateDetails?.died?.year);
-    const foundY=ebookExtractYear(p.founding||p.dateDetails?.founding?.year);
+    const bornY=ebookExtractYear(p.born||p.dateDetails?.born);
+    const diedY=ebookExtractYear(p.died||p.dateDetails?.died);
+    const foundY=ebookExtractYear(p.founding||p.dateDetails?.founding);
     if(bornY)addEv(p,bornY,'lotus','Đản sanh',p.hometown||p.place||'');
     const mEvents=typeof normalizedMonasticEvents==='function'?normalizedMonasticEvents(p):[];
     mEvents.forEach(ev=>{
@@ -23628,7 +23709,6 @@ function buildEbookChapters(people,groupBy){
       };
     });
   }
-  // Default: decade chronicle buckets (falls back cleanly to generation if no years exist)
   const decadeBuckets=new Map();
   const undated=[];
   people.forEach(p=>{
@@ -23679,7 +23759,7 @@ function buildEbookChapters(people,groupBy){
   }
   return chapters;
 }
-function buildEbookTreeOutlineHtml(people,interactive=false){
+function collectEbookTreeNodes(people,interactive=false){
   const ids=new Set(people.map(p=>String(p.id))),children=new Map();
   people.forEach(p=>{const par=typeof exportParentId==='function'?exportParentId(p,ids):String(p.teacher||'');if(ids.has(par)){if(!children.has(par))children.set(par,[]);children.get(par).push(p)}});
   const roots=people.filter(p=>!ids.has(typeof exportParentId==='function'?exportParentId(p,ids):String(p.teacher||''))).sort((a,b)=>(gen(a)-gen(b))||exportTreeCompare(a,b));
@@ -23689,7 +23769,7 @@ function buildEbookTreeOutlineHtml(people,interactive=false){
     const dates=[structuredDateText(p.born,p.dateDetails?.born),structuredDateText(p.died,p.dateDetails?.died)].filter(Boolean).join('–');
     const lbl=esc(rankPrefix(p)+(p.name||'Chưa rõ pháp danh'));
     const btn=interactive?`<button type="button" class="ebook-person-btn" data-a="vizOpen" data-id="${esc(p.id)}">${lbl}</button>`:lbl;
-    const indent=Math.min(depth,6)*16;
+    const indent=Math.min(depth,5)*14;
     out.push(`<li class="ebook-tree-node" style="padding-left:${indent}px"><span class="ebook-tree-name">Đời ${gen(p)+1} · ${btn}</span><span class="ebook-tree-meta">${esc([dates,p.place].filter(Boolean).join(' · ')||'—')}</span></li>`);
     const kids=(children.get(id)||[]).slice();
     if(typeof sortDiscipleOrder==='function')sortDiscipleOrder(kids,p);else kids.sort(exportTreeCompare);
@@ -23697,9 +23777,9 @@ function buildEbookTreeOutlineHtml(people,interactive=false){
   };
   roots.forEach(r=>visit(r,0));
   people.filter(p=>!seen.has(String(p.id))).forEach(r=>visit(r,0));
-  return `<ul class="ebook-tree-outline">${out.join('')}</ul>`;
+  return out;
 }
-function ebookPersonCardHtml(p,byId,people,sourceIndex,evidenceOptions,interactive=false,isLead=false){
+function ebookPersonCardData(p,byId,people,sourceIndex,evidenceOptions,interactive=false,isLead=false){
   const teacher=byId.get(String(p.teacher||''));
   const linSt=typeof resolveDiscipleLineageState==='function'?resolveDiscipleLineageState(p,teacher):{isFormer:false};
   const dates=[structuredDateText(p.born,p.dateDetails?.born),structuredDateText(p.died,p.dateDetails?.died)].filter(Boolean).join(' – ')||'Chưa ghi niên đại';
@@ -23728,7 +23808,8 @@ function ebookPersonCardHtml(p,byId,people,sourceIndex,evidenceOptions,interacti
   const titleTxt=esc(rankPrefix(p)+(p.name||'Chưa rõ pháp danh'));
   const heading=interactive?`<button type="button" class="ebook-person-btn" data-a="vizOpen" data-id="${esc(p.id)}" aria-current="${sel===p.id?'true':'false'}">${titleTxt}</button>`:titleTxt;
   const anchorId=`viz-ebook-person-${String(p.id||'').replace(/[^a-zA-Z0-9_-]/g,'-')}`;
-  return `<article class="ebook-bio" id="${anchorId}">
+  const weight=2.4+(dlPairs.length*0.52)+Math.min(3.4,Math.ceil(contribFull.length/72)*0.65)+Math.min(2.8,Math.ceil(notesTxt.length/72)*0.6)+(evidence?2.4:0);
+  const html=`<article class="ebook-bio" id="${anchorId}">
     <div class="ebook-bio-head">
       ${ebookPortraitMarkup(p,'ebook-bio-portrait')}
       <div>
@@ -23742,6 +23823,24 @@ function ebookPersonCardHtml(p,byId,people,sourceIndex,evidenceOptions,interacti
     ${notesTxt?`<p class="ebook-prose${(!contribFull&&isLead)?' ebook-dropcap':''}"><b>Ghi chú:</b> ${esc(notesTxt)}</p>`:''}
     ${evidence?`<div class="evidence-export">${evidence}</div>`:''}
   </article>`;
+  return {person:p,weight,html};
+}
+function paginateEbookBioPages(people,byId,allPeople,sourceIndex,evidenceOptions,interactive=false){
+  const PAGE_BUDGET=9.8,MAX_CARDS=3;
+  const pages=[];
+  let curItems=[],curWeight=0;
+  people.forEach((p,idx)=>{
+    const card=ebookPersonCardData(p,byId,allPeople,sourceIndex,evidenceOptions,interactive,idx===0);
+    if(curItems.length&&(curItems.length>=MAX_CARDS||curWeight+card.weight>PAGE_BUDGET)){
+      pages.push(curItems);
+      curItems=[];
+      curWeight=0;
+    }
+    curItems.push(card);
+    curWeight+=card.weight;
+  });
+  if(curItems.length)pages.push(curItems);
+  return pages;
 }
 function ebookMarkdown(scope,evidenceOptions,prefs=ebookPrefs){
   const line=LN.find(x=>x.id===cur)||{name:'Dòng truyền thừa'};
@@ -23783,6 +23882,12 @@ function buildEbookDocument(scope,evidenceOptions={detail:'sources',placement:'n
   const interactive=!!opts.interactive;
   const prefs={...ebookPrefs,...(opts.prefs||{})};
   const line=LN.find(x=>x.id===cur)||{name:'Dòng truyền thừa'};
+  if(interactive&&ebookReaderState.lineId!==String(cur||'')){
+    ebookReaderState.lineId=String(cur||'');
+    ebookReaderState.spreadIndex=0;
+    ebookReaderState.subPage=0;
+    ebookReaderState.turnDir='';
+  }
   const people=scope.people.slice();
   const byId=new Map(people.map(p=>[String(p.id),p]));
   const sourceIndex=new Map((line.sources||[]).map(source=>[String(source.id),source]));
@@ -23815,89 +23920,183 @@ function buildEbookDocument(scope,evidenceOptions={detail:'sources',placement:'n
   const compiledDate=new Date().toLocaleDateString('vi-VN');
   const chapters=buildEbookChapters(people,prefs.groupBy);
 
-  // Pre-calculate folio page numbers accurately
-  let pageCursor=1;
-  const coverLeftPage=pageCursor++,coverRightPage=pageCursor++;
-  const tocLeftPage=pageCursor++,tocRightPage=pageCursor++;
-  const chapterMeta=chapters.map(ch=>{
-    const startPage=pageCursor;
-    if(prefs.showChronicle)pageCursor+=2;
-    const bioChunks=[];
-    if(prefs.showBios){
-      for(let i=0;i<ch.people.length;i+=6)bioChunks.push(ch.people.slice(i,i+6));
-      if(!bioChunks.length)bioChunks.push([]);
-      pageCursor+=bioChunks.length;
-    }
-    return {ch,startPage,bioChunks};
-  });
-  const templePage=prefs.showTemples&&templeRows.length?pageCursor++:0;
-  const evidencePage=evidenceOptions.placement==='index'?pageCursor++:0;
-  const colophonPage=pageCursor++;
-  const totalPages=pageCursor-1;
   const fmtFolio=n=>String(n).padStart(2,'0');
   const footerHtml=(leftText,rightText)=>`<footer class="ebook-page-footer"><span>${leftText}</span><span>${rightText}</span></footer>`;
 
-  // 1. Cover Spread
-  const coverSpread=`<article class="ebook-spread" id="viz-ebook-cover">
-    <section class="ebook-page ebook-page-left ebook-cover-left">
-      <div>
-        <div class="ebook-cover-kicker">PHẢ HỆ ẤN BẢN SÁCH IN · ${esc(scope.label)}</div>
-        <div class="ebook-cover-emblem">${ebookEmblemSvg('wheel')}</div>
-        <h1 class="ebook-cover-title">${esc(bookTitle)}</h1>
-        <p class="ebook-cover-sub">${esc(bookSubtitle)}</p>
+  // Pre-build chapter paginated bio pages so folio page numbers are 100% exact
+  const treeNodes=prefs.showTreeOutline?collectEbookTreeNodes(people,interactive):[];
+  const treeChunks=treeNodes.length?ebookChunkArray(treeNodes,12):[];
+  const templeChunks=prefs.showTemples&&templeRows.length?ebookChunkArray(templeRows,7):[];
+  const hasGranularEvidence=evidenceOptions.placement==='index'&&typeof exportEvidenceItems==='function'&&typeof orderExportPeople==='function'&&typeof evidenceExportMarkup==='function';
+  const evidenceRecords=hasGranularEvidence?orderExportPeople(people).filter(p=>exportEvidenceItems(p).length):[];
+  const evidenceChunks=hasGranularEvidence?ebookChunkArray(evidenceRecords,4):[];
+
+  const chapterPlans=chapters.map(ch=>{
+    const bioPages=prefs.showBios&&ch.people.length?paginateEbookBioPages(ch.people,byId,people,sourceIndex,evidenceOptions,interactive):[];
+    return {ch,bioPages};
+  });
+
+  // Estimate TOC chunk count iteratively (normally 1-3 pages of 8 items)
+  const rawTocCount=chapters.length+(templeChunks.length?1:0)+(evidenceOptions.placement==='index'?1:0)+1;
+  const tocPageCount=Math.max(1,Math.ceil(rawTocCount/8));
+  const frontmatterSingleCount=tocPageCount+treeChunks.length;
+  const frontmatterSpreadsCount=Math.ceil(frontmatterSingleCount/2);
+
+  let pageCursor=1;
+  const insideLeftPage=pageCursor++,insideRightPage=pageCursor++;
+  pageCursor+=frontmatterSpreadsCount*2;
+
+  chapterPlans.forEach(plan=>{
+    plan.startPage=pageCursor;
+    if(prefs.showChronicle)pageCursor+=2;
+    if(plan.bioPages.length){
+      plan.bioStartPage=pageCursor;
+      const bioSpreads=Math.ceil(plan.bioPages.length/2);
+      pageCursor+=bioSpreads*2;
+    }
+  });
+  const templeStartPage=templeChunks.length?pageCursor:0;
+  if(templeChunks.length)pageCursor+=Math.ceil(templeChunks.length/2)*2;
+  const evidenceStartPage=evidenceOptions.placement==='index'?pageCursor:0;
+  if(evidenceOptions.placement==='index')pageCursor+=(evidenceChunks.length?Math.ceil(evidenceChunks.length/2)*2:1);
+  const colophonLeftPage=pageCursor++,colophonRightPage=pageCursor++;
+  const totalPages=pageCursor-1;
+
+  // Build uniform Spread objects
+  const spreads=[];
+  const makeTwoPageSpread=(leftPage,rightPage,optsSpread={})=>{
+    const idAttr=optsSpread.id?` id="${esc(optsSpread.id)}"`:'';
+    const jumpKey=optsSpread.jumpKey||'';
+    const label=optsSpread.label||`Trang ${fmtFolio(leftPage.folio)}–${fmtFolio(rightPage.folio)}`;
+    const html=`<article class="ebook-spread"${idAttr} data-jump-key="${esc(jumpKey)}" data-spread-label="${esc(label)}">
+      <section class="ebook-page ebook-page-left${leftPage.cls?' '+leftPage.cls:''}"${leftPage.id?` id="${esc(leftPage.id)}"`:''}>${leftPage.html}</section>
+      <section class="ebook-page${rightPage.cls?' '+rightPage.cls:''}"${rightPage.id?` id="${esc(rightPage.id)}"`:''}>${rightPage.html}</section>
+    </article>`;
+    spreads.push({jumpKey,label,html});
+  };
+  const makeTailPage=(folio,kicker,quote,meta)=>({
+    folio,
+    cls:'ebook-chapter-tail-page',
+    html:`<div class="ebook-sec-head"><h2>${esc(kicker)}</h2><span class="ebook-sec-kicker">TIẾT LỤC</span></div>
+      <div class="ebook-tail-card">
+        ${ebookEmblemSvg('lotus')}
+        <p class="ebook-tail-quote">${esc(quote)}</p>
+        <div class="ebook-tail-meta">${esc(meta)}</div>
       </div>
-      <div class="ebook-cover-stats">
-        <div><span class="ebook-stat-num">${people.length}</span><span class="ebook-stat-lbl">Hành trạng chư vị</span></div>
-        <div><span class="ebook-stat-num">${byLife.size}</span><span class="ebook-stat-lbl">Đời truyền thừa</span></div>
-        <div><span class="ebook-stat-num">${branches.length}</span><span class="ebook-stat-lbl">Nhánh tông phong</span></div>
-        <div><span class="ebook-stat-num">${templeRows.length}</span><span class="ebook-stat-lbl">Tự viện &amp; trú xứ</span></div>
+      ${footerHtml(esc(bookTitle),`<strong>${fmtFolio(folio)}</strong>`)}`
+  });
+
+  // SPREAD 0: Closed Hardcover Front Cover (Touch to Open)
+  const coverOpenArrow='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+  const closedCoverHtml=`<article class="ebook-spread is-cover-spread" id="viz-ebook-cover-front" data-ebook-role="cover" data-jump-key="cover" data-spread-label="Bìa sách · Chạm để mở Ebook">
+    <button type="button" class="ebook-closed-cover" data-a="ebookCoverOpen" aria-label="Chạm vào bìa sách để mở Ebook">
+      <div class="ebook-cover-body">
+        <div>
+          <div class="ebook-closed-kicker">ẤN BẢN TRUYỀN THỪA · ${esc(scope.label)}</div>
+          <div class="ebook-closed-emblem">${ebookEmblemSvg('wheel')}</div>
+          <h1 class="ebook-closed-title">${esc(bookTitle)}</h1>
+          <p class="ebook-closed-sub">${esc(bookSubtitle)}</p>
+        </div>
+        <div class="ebook-closed-stats">
+          <div><span class="ebook-closed-stat-n">${people.length}</span><span class="ebook-closed-stat-l">Vị</span></div>
+          <div><span class="ebook-closed-stat-n">${byLife.size}</span><span class="ebook-closed-stat-l">Đời</span></div>
+          <div><span class="ebook-closed-stat-n">${branches.length}</span><span class="ebook-closed-stat-l">Nhánh</span></div>
+          <div><span class="ebook-closed-stat-n">${totalPages}</span><span class="ebook-closed-stat-l">Trang</span></div>
+        </div>
+        <div class="ebook-closed-foot">
+          <span>Biên soạn: <strong>${esc(bookAuthor)}</strong></span>
+          <span class="ebook-closed-cta">Chạm để mở sách ${coverOpenArrow}</span>
+        </div>
       </div>
-      ${footerHtml(`<strong>${fmtFolio(coverLeftPage)}</strong> · ${esc(bookTitle)}`,esc(bookAuthor))}
-    </section>
-    <section class="ebook-page ebook-cover-right">
-      <div>
-        <div class="ebook-sec-head"><h2>Lời tựa ấn bản</h2><span class="ebook-sec-kicker">TIỂU DẪN</span></div>
-        <p class="ebook-preface-body">${esc(lineDesc||`Ấn bản "${bookTitle}" ghi chép hệ thống truyền thừa sư đệ, niên biểu hành đạo và dấu ấn tự viện qua ${byLife.size} thế hệ liên hoàn.`)}</p>
-      </div>
-      <div>
-        <div class="ebook-dedication">${esc(bookDedication)}</div>
-        <div class="ebook-colophon-meta"><b>Biên soạn:</b> ${esc(bookAuthor)} · <b>Ngày xuất bản:</b> ${esc(compiledDate)}<br><b>Số trang dự kiến:</b> ${totalPages} trang (${chapters.length} chương)</div>
-      </div>
-      ${footerHtml('TỔNG QUAN ẤN BẢN',`<strong>${fmtFolio(coverRightPage)}</strong>`)}
-    </section>
+    </button>
   </article>`;
+  spreads.push({jumpKey:'cover',label:'Bìa sách · Chạm để mở Ebook',html:closedCoverHtml});
 
-  // 2. Table of Contents + Lineage Outline Spread
-  const tocItems=chapterMeta.map(({ch,startPage})=>`<li class="ebook-toc-item"><a href="#viz-ebook-ch-${esc(ch.key)}"><span class="ebook-toc-code">${esc(ch.code)}</span><span class="ebook-toc-title">${esc(ch.titleStrong)}<span class="ebook-toc-sub">${esc(ch.titleRest)} · ${ch.people.length} vị</span></span><span class="ebook-toc-page">tr. ${fmtFolio(startPage)}</span></a></li>`).join('')
-    +(templePage?`<li class="ebook-toc-item"><a href="#viz-ebook-temples"><span class="ebook-toc-code">PHỤ LỤC</span><span class="ebook-toc-title">Tự viện &amp; Trú xứ tông môn<span class="ebook-toc-sub">${templeRows.length} cơ sở được ghi nhận</span></span><span class="ebook-toc-page">tr. ${fmtFolio(templePage)}</span></a></li>`:'')
-    +(evidencePage?`<li class="ebook-toc-item"><a href="#viz-ebook-evidence"><span class="ebook-toc-code">TRA CỨU</span><span class="ebook-toc-title">Bảng Index dẫn chứng tư liệu</span><span class="ebook-toc-page">tr. ${fmtFolio(evidencePage)}</span></a></li>`:'')
-    +`<li class="ebook-toc-item"><a href="#viz-ebook-colophon"><span class="ebook-toc-code">HẬU KÝ</span><span class="ebook-toc-title">Thông tin ấn bản &amp; Quy cách in sách</span><span class="ebook-toc-page">tr. ${fmtFolio(colophonPage)}</span></a></li>`;
+  // SPREAD 1: Inside Title Page + Foreword / Dedication
+  makeTwoPageSpread(
+    {
+      folio:insideLeftPage,
+      cls:'ebook-cover-left',
+      html:`<div>
+          <div class="ebook-cover-kicker">PHẢ HỆ ẤN BẢN SÁCH IN · ${esc(scope.label)}</div>
+          <div class="ebook-cover-emblem">${ebookEmblemSvg('wheel')}</div>
+          <h2 class="ebook-cover-title">${esc(bookTitle)}</h2>
+          <p class="ebook-cover-sub">${esc(bookSubtitle)}</p>
+        </div>
+        <div class="ebook-cover-stats">
+          <div><span class="ebook-stat-num">${people.length}</span><span class="ebook-stat-lbl">Hành trạng chư vị</span></div>
+          <div><span class="ebook-stat-num">${byLife.size}</span><span class="ebook-stat-lbl">Đời truyền thừa</span></div>
+          <div><span class="ebook-stat-num">${branches.length}</span><span class="ebook-stat-lbl">Nhánh tông phong</span></div>
+          <div><span class="ebook-stat-num">${templeRows.length}</span><span class="ebook-stat-lbl">Tự viện &amp; trú xứ</span></div>
+        </div>
+        ${footerHtml(`<strong>${fmtFolio(insideLeftPage)}</strong> · ${esc(bookTitle)}`,esc(bookAuthor))}`
+    },
+    {
+      folio:insideRightPage,
+      cls:'ebook-cover-right',
+      html:`<div class="ebook-page-scroll">
+          <div class="ebook-sec-head"><h2>Lời tựa ấn bản</h2><span class="ebook-sec-kicker">TIỂU DẪN</span></div>
+          <p class="ebook-preface-body">${esc(lineDesc||`Ấn bản "${bookTitle}" ghi chép hệ thống truyền thừa sư đệ, niên biểu hành đạo và dấu ấn tự viện qua ${byLife.size} thế hệ liên hoàn.`)}</p>
+        </div>
+        <div>
+          <div class="ebook-dedication">${esc(bookDedication)}</div>
+          <div class="ebook-colophon-meta"><b>Biên soạn:</b> ${esc(bookAuthor)} · <b>Ngày xuất bản:</b> ${esc(compiledDate)}<br><b>Quy mô sách:</b> ${totalPages} trang · ${chapters.length} chương</div>
+        </div>
+        ${footerHtml('TỔNG QUAN ẤN BẢN',`<strong>${fmtFolio(insideRightPage)}</strong>`)}`
+    },
+    {id:'viz-ebook-cover',jumpKey:'inside',label:`Trang ${fmtFolio(insideLeftPage)}–${fmtFolio(insideRightPage)} · Lời tựa`}
+  );
 
-  const tocSpread=`<article class="ebook-spread" id="viz-ebook-toc">
-    <section class="ebook-page ebook-page-left">
-      <div class="ebook-sec-head"><h2>Mục lục ấn bản</h2><span class="ebook-sec-kicker">${chapters.length} CHƯƠNG</span></div>
-      <ol class="ebook-toc-list">${tocItems}</ol>
-      ${footerHtml(`<strong>${fmtFolio(tocLeftPage)}</strong> · MỤC LỤC`,esc(bookTitle))}
-    </section>
-    <section class="ebook-page">
-      <div class="ebook-sec-head"><h2>Sơ đồ truyền thừa</h2><span class="ebook-sec-kicker">${people.length} VỊ · ${byLife.size} ĐỜI</span></div>
-      ${prefs.showTreeOutline?buildEbookTreeOutlineHtml(people,interactive):'<p class="ebook-prose">Sơ đồ truyền thừa đang được ẩn theo tùy chọn hiển thị.</p>'}
-      ${footerHtml('MẠCH TRUYỀN TỔNG QUAN',`<strong>${fmtFolio(tocRightPage)}</strong>`)}
-    </section>
-  </article>`;
+  // SPREADS 2+: Paginated TOC + Paginated Tree Outline (paired evenly Left + Right)
+  const tocEntryItems=[
+    ...chapterPlans.map(({ch,startPage})=>`<li class="ebook-toc-item"><a href="#viz-ebook-ch-${esc(ch.key)}"><span class="ebook-toc-code">${esc(ch.code)}</span><span class="ebook-toc-title">${esc(ch.titleStrong)}<span class="ebook-toc-sub">${esc(ch.titleRest)} · ${ch.people.length} vị</span></span><span class="ebook-toc-page">tr. ${fmtFolio(startPage)}</span></a></li>`),
+    ...(templeStartPage?[`<li class="ebook-toc-item"><a href="#viz-ebook-temples"><span class="ebook-toc-code">PHỤ LỤC</span><span class="ebook-toc-title">Tự viện &amp; Trú xứ tông môn<span class="ebook-toc-sub">${templeRows.length} cơ sở được ghi nhận</span></span><span class="ebook-toc-page">tr. ${fmtFolio(templeStartPage)}</span></a></li>`]:[]),
+    ...(evidenceStartPage?[`<li class="ebook-toc-item"><a href="#viz-ebook-evidence"><span class="ebook-toc-code">TRA CỨU</span><span class="ebook-toc-title">Bảng Index dẫn chứng tư liệu</span><span class="ebook-toc-page">tr. ${fmtFolio(evidenceStartPage)}</span></a></li>`]:[]),
+    `<li class="ebook-toc-item"><a href="#viz-ebook-colophon"><span class="ebook-toc-code">HẬU KÝ</span><span class="ebook-toc-title">Thông tin ấn bản &amp; Quy cách in sách</span><span class="ebook-toc-page">tr. ${fmtFolio(colophonLeftPage)}</span></a></li>`
+  ];
+  const tocChunks=ebookChunkArray(tocEntryItems,8);
+  let fmFolio=3;
+  const frontSinglePages=[];
+  tocChunks.forEach((items,idx)=>{
+    const fNo=fmFolio++;
+    frontSinglePages.push({
+      folio:fNo,
+      id:idx===0?'viz-ebook-toc':'',
+      jumpKey:'toc',
+      html:`<div class="ebook-sec-head"><h2>Mục lục ấn bản${tocChunks.length>1?` (${idx+1}/${tocChunks.length})`:''}</h2><span class="ebook-sec-kicker">${chapters.length} CHƯƠNG</span></div>
+        <div class="ebook-page-scroll"><ol class="ebook-toc-list">${items.join('')}</ol></div>
+        ${footerHtml(`<strong>${fmtFolio(fNo)}</strong> · MỤC LỤC`,esc(bookTitle))}`
+    });
+  });
+  treeChunks.forEach((nodes,idx)=>{
+    const fNo=fmFolio++;
+    frontSinglePages.push({
+      folio:fNo,
+      jumpKey:'toc',
+      html:`<div class="ebook-sec-head"><h2>Sơ đồ truyền thừa${treeChunks.length>1?` (${idx+1}/${treeChunks.length})`:''}</h2><span class="ebook-sec-kicker">${people.length} VỊ · ${byLife.size} ĐỜI</span></div>
+        <div class="ebook-page-scroll"><ul class="ebook-tree-outline">${nodes.join('')}</ul></div>
+        ${footerHtml('MẠCH TRUYỀN TỔNG QUAN',`<strong>${fmtFolio(fNo)}</strong>`)}`
+    });
+  });
+  for(let i=0;i<frontSinglePages.length;i+=2){
+    const leftP=frontSinglePages[i];
+    const rightP=frontSinglePages[i+1]||makeTailPage(fmFolio++,'Mạch Truyền Thừa',bookDedication,`${people.length} vị · ${byLife.size} đời · ${branches.length} nhánh`);
+    makeTwoPageSpread(leftP,rightP,{
+      jumpKey:'toc',
+      label:`Trang ${fmtFolio(leftP.folio)}–${fmtFolio(rightP.folio)} · Mục lục & Sơ đồ`
+    });
+  }
 
-  // 3. Chapter Chronicle + Monograph Biography Spreads
-  let curPageNo=tocRightPage+1;
-  const chapterHtml=chapterMeta.map(({ch},chIdx)=>{
-    const blocks=[];
+  // CHAPTER CHRONICLE + BALANCED BIOGRAPHY SPREADS
+  chapterPlans.forEach(({ch,bioPages},chIdx)=>{
+    let chFolio=ch.startPage||chapterPlans[chIdx].startPage;
     if(prefs.showChronicle){
-      const leftFolio=curPageNo++,rightFolio=curPageNo++;
-      // Pick up to 4 focal historical figures for the horizon wave stage
-      const focals=ch.people.slice().sort((a,b)=>(Number(!!b.photo)-Number(!!a.photo))||((b.contrib?1:0)-(a.contrib?1:0))||(gen(a)-gen(b))).slice(0,4);
+      const leftFolio=chFolio++,rightFolio=chFolio++;
+      const focals=ch.people.slice().sort((a,b)=>(Number(!!b.photo)-Number(!!a.photo))||((b.contrib?1:0)-(a.contrib?1:0))||(gen(a)-gen(b))).slice(0,3);
       const focalCards=focals.map(p=>{
         const yr=[ebookExtractYear(p.born),ebookExtractYear(p.died)].filter(Boolean).join('–')||`ĐỜI ${gen(p)+1}`;
         const rawDesc=ebookPlainText(p.contrib)||ebookPlainText(p.notes)||p.role||p.place||`Truyền thừa Đời thứ ${gen(p)+1}.`;
-        const shortDesc=rawDesc.length>125?rawDesc.slice(0,122).trim()+'…':rawDesc;
+        const shortDesc=rawDesc.length>108?rawDesc.slice(0,105).trim()+'…':rawDesc;
         const pLabel=esc(rankPrefix(p)+(p.name||'Chưa rõ pháp danh'));
         const nameHtml=interactive?`<button type="button" class="ebook-person-btn" data-a="vizOpen" data-id="${esc(p.id)}">${pLabel}</button>`:pLabel;
         return `<div class="ebook-focal-card">
@@ -23912,8 +24111,7 @@ function buildEbookDocument(scope,evidenceOptions={detail:'sources',placement:'n
         </div>`;
       }).join('');
 
-      // Pick up to 8 chronological milestones flanking a central chapter seal (like image_f54728e5.png)
-      const stripEvents=ch.milestones.slice(0,8);
+      const stripEvents=ch.milestones.slice(0,6);
       const stripItems=stripEvents.length?stripEvents:ch.people.slice(0,6).map(p=>({
         person:p,
         year:ebookExtractYear(p.born)||ebookExtractYear(p.died)||`Đời ${gen(p)+1}`,
@@ -23945,201 +24143,341 @@ function buildEbookDocument(scope,evidenceOptions={detail:'sources',placement:'n
         ...stripItems.slice(midIdx).map(renderStripCard)
       ].join('');
 
-      blocks.push(`<article class="ebook-spread ebook-chronicle" id="viz-ebook-ch-${esc(ch.key)}">
+      const chronicleHtml=`<article class="ebook-spread ebook-chronicle" id="viz-ebook-ch-${esc(ch.key)}" data-jump-key="ch-${esc(ch.key)}" data-spread-label="Trang ${fmtFolio(leftFolio)}–${fmtFolio(rightFolio)} · ${esc(ch.code)}">
         <div class="ebook-page-full" style="padding:0">
-          <div class="ebook-chronicle-top">
-            <div class="ebook-chronicle-top-l">
-              <div class="ebook-chronicle-eyebrow">${esc(ch.eyebrow)}</div>
-              <h2 class="ebook-hero-year">${esc(ch.heroNum)}</h2>
-              <p class="ebook-chronicle-lead">${esc(ch.lead)}</p>
-            </div>
-            <div class="ebook-chronicle-top-r">
-              <h3 class="ebook-chronicle-title">${esc(ch.titleRest)}<strong>${esc(ch.titleStrong)}</strong></h3>
-              <div class="ebook-chronicle-emblem">
-                ${ebookEmblemSvg(chIdx%2===0?'wheel':'lotus')}
-                <div class="ebook-chronicle-emblem-rule"></div>
-                <div class="ebook-chronicle-emblem-sub">${esc(ch.emblemSub)}</div>
+          <div class="ebook-chronicle-frame">
+            <div class="ebook-chronicle-top">
+              <div class="ebook-chronicle-top-l">
+                <div class="ebook-chronicle-eyebrow">${esc(ch.eyebrow)}</div>
+                <h2 class="ebook-hero-year">${esc(ch.heroNum)}</h2>
+                <p class="ebook-chronicle-lead">${esc(ch.lead)}</p>
+              </div>
+              <div class="ebook-chronicle-top-r">
+                <h3 class="ebook-chronicle-title">${esc(ch.titleRest)}<strong>${esc(ch.titleStrong)}</strong></h3>
+                <div class="ebook-chronicle-emblem">
+                  ${ebookEmblemSvg(chIdx%2===0?'wheel':'lotus')}
+                  <div class="ebook-chronicle-emblem-rule"></div>
+                  <div class="ebook-chronicle-emblem-sub">${esc(ch.emblemSub)}</div>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="ebook-horizon-rule"></div>
-          <div class="ebook-horizon-stage">
-            ${ebookHorizonSvg(chIdx)}
-            <div class="ebook-focal-grid">${focalCards}</div>
-          </div>
-          <div class="ebook-strip-wrap">
-            <div class="ebook-strip-grid">${stripRow}</div>
+            <div class="ebook-horizon-rule"></div>
+            <div class="ebook-horizon-stage">
+              ${ebookHorizonSvg(chIdx)}
+              <div class="ebook-focal-grid">${focalCards}</div>
+            </div>
+            <div class="ebook-strip-wrap">
+              <div class="ebook-strip-grid">${stripRow}</div>
+            </div>
           </div>
           ${footerHtml(`<strong>${fmtFolio(leftFolio)}</strong> · ${esc(bookTitle)}`,`${esc(ch.code)} · <strong>${fmtFolio(rightFolio)}</strong>`)}
         </div>
-      </article>`);
+      </article>`;
+      spreads.push({jumpKey:`ch-${ch.key}`,label:`Trang ${fmtFolio(leftFolio)}–${fmtFolio(rightFolio)} · ${ch.code}`,html:chronicleHtml});
     }
 
-    if(prefs.showBios){
-      const bioAnchor=!prefs.showChronicle?` id="viz-ebook-ch-${esc(ch.key)}"`:'';
-      const perSpread=6;
-      for(let i=0;i<ch.people.length;i+=perSpread){
-        const chunk=ch.people.slice(i,i+perSpread);
-        const pageNo=curPageNo++;
-        const cards=chunk.map((p,idx)=>ebookPersonCardHtml(p,byId,people,sourceIndex,evidenceOptions,interactive,i===0&&idx===0)).join('');
-        blocks.push(`<article class="ebook-spread"${i===0?bioAnchor:''}>
-          <section class="ebook-page-full">
-            <div class="ebook-sec-head">
-              <h2>${esc(ch.titleStrong)} · Hành trạng chư vị</h2>
-              <span class="ebook-sec-kicker">${esc(ch.code)} · ${i+1}–${i+chunk.length} / ${ch.people.length}</span>
+    if(prefs.showBios&&bioPages.length){
+      const singleBioPages=bioPages.map((cards,pageIdx)=>{
+        const fNo=chFolio++;
+        const firstIdx=bioPages.slice(0,pageIdx).reduce((s,a)=>s+a.length,0)+1;
+        const lastIdx=firstIdx+cards.length-1;
+        return {
+          folio:fNo,
+          id:!prefs.showChronicle&&pageIdx===0?`viz-ebook-ch-${ch.key}`:'',
+          html:`<div class="ebook-sec-head">
+              <h2>${esc(ch.titleStrong)}</h2>
+              <span class="ebook-sec-kicker">${esc(ch.code)} · HỒ SƠ ${firstIdx}${lastIdx>firstIdx?`–${lastIdx}`:''}/${ch.people.length}</span>
             </div>
-            <div class="ebook-bio-cols">${cards}</div>
-            ${footerHtml(`<strong>${fmtFolio(pageNo)}</strong> · ${esc(ch.titleStrong)}`,esc(bookTitle))}
-          </section>
-        </article>`);
+            <div class="ebook-page-scroll">
+              <div class="ebook-bio-stack">${cards.map(c=>c.html).join('')}</div>
+            </div>
+            ${footerHtml(`<strong>${fmtFolio(fNo)}</strong> · ${esc(ch.titleStrong)}`,esc(bookTitle))}`
+        };
+      });
+      for(let i=0;i<singleBioPages.length;i+=2){
+        const leftP=singleBioPages[i];
+        const rightP=singleBioPages[i+1]||makeTailPage(chFolio++,`Tiết lục ${ch.code}`,ch.lead,`${ch.people.length} vị · ${ch.milestones.length} mốc niên sử`);
+        makeTwoPageSpread(leftP,rightP,{
+          jumpKey:`ch-${ch.key}`,
+          label:`Trang ${fmtFolio(leftP.folio)}–${fmtFolio(rightP.folio)} · ${ch.code} Hành trạng`
+        });
       }
     }
-    return blocks.join('');
+  });
+
+  // TEMPLE APPENDIX SPREADS (paginated cleanly 7 rows per page)
+  if(templeChunks.length){
+    let tFolio=templeStartPage;
+    const templeSinglePages=templeChunks.map((rows,idx)=>{
+      const fNo=tFolio++;
+      return {
+        folio:fNo,
+        id:idx===0?'viz-ebook-temples':'',
+        html:`<div class="ebook-sec-head"><h2>Phụ lục Tự viện &amp; Trú xứ${templeChunks.length>1?` (${idx+1}/${templeChunks.length})`:''}</h2><span class="ebook-sec-kicker">${templeRows.length} CƠ SỞ</span></div>
+          <div class="ebook-page-scroll">
+            <table class="ebook-appendix-table">
+              <thead><tr><th>Tự viện / Cơ sở</th><th>Loại hình</th><th>Địa chỉ</th><th>Trụ trì</th><th>Vị</th></tr></thead>
+              <tbody>${rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.type)}</td><td>${esc(r.address)}</td><td>${esc(r.abbots)}</td><td>${r.count}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+          ${footerHtml(`<strong>${fmtFolio(fNo)}</strong> · PHỤ LỤC TỰ VIỆN`,esc(bookTitle))}`
+      };
+    });
+    for(let i=0;i<templeSinglePages.length;i+=2){
+      const leftP=templeSinglePages[i];
+      const rightP=templeSinglePages[i+1]||makeTailPage(tFolio++,'Tự viện & Trú xứ','Danh mục tự viện, tổ đình và tịnh thất nơi chư tôn túc hành đạo và hoằng hóa qua các thời kỳ.',`${templeRows.length} cơ sở được ghi nhận`);
+      makeTwoPageSpread(leftP,rightP,{
+        jumpKey:'temples',
+        label:`Trang ${fmtFolio(leftP.folio)}–${fmtFolio(rightP.folio)} · Phụ lục Tự viện`
+      });
+    }
+  }
+
+  // EVIDENCE INDEX SPREADS
+  if(evidenceOptions.placement==='index'){
+    if(evidenceChunks.length){
+      let eFolio=evidenceStartPage;
+      const evPages=evidenceChunks.map((recs,idx)=>{
+        const fNo=eFolio++;
+        const baseOrdinal=idx*4;
+        return {
+          folio:fNo,
+          id:idx===0?'viz-ebook-evidence':'',
+          html:`<div class="ebook-sec-head"><h2>Bảng Index dẫn chứng${evidenceChunks.length>1?` (${idx+1}/${evidenceChunks.length})`:''}</h2><span class="ebook-sec-kicker">${evidenceRecords.length} HỒ SƠ</span></div>
+            <div class="ebook-page-scroll">
+              <div class="evidence-index-columns">${recs.map((person,rIdx)=>`<article class="evidence-index-person"><h3><span>${baseOrdinal+rIdx+1}.</span> ${esc(rankPrefix(person)+(person.name||'Chưa rõ pháp danh'))} · Đời ${gen(person)+1}</h3>${evidenceExportMarkup(person,sourceIndex,evidenceOptions.detail)}</article>`).join('')}</div>
+            </div>
+            ${footerHtml(`<strong>${fmtFolio(fNo)}</strong> · BẢNG DẪN CHỨNG`,esc(bookTitle))}`
+        };
+      });
+      for(let i=0;i<evPages.length;i+=2){
+        const leftP=evPages[i];
+        const rightP=evPages[i+1]||makeTailPage(eFolio++,'Ghi chú Khảo cứu','Mỗi trích dẫn tư liệu đều giữ nguyên xuất xứ, niên đại gốc và liên kết tham khảo để tiện kiểm chứng.',`${evidenceRecords.length} hồ sơ có dẫn chứng`);
+        makeTwoPageSpread(leftP,rightP,{
+          jumpKey:'evidence',
+          label:`Trang ${fmtFolio(leftP.folio)}–${fmtFolio(rightP.folio)} · Dẫn chứng`
+        });
+      }
+    }else{
+      spreads.push({
+        jumpKey:'evidence',
+        label:`Trang ${fmtFolio(evidenceStartPage)} · Bảng Index dẫn chứng`,
+        html:`<article class="ebook-spread" id="viz-ebook-evidence" data-jump-key="evidence" data-spread-label="Trang ${fmtFolio(evidenceStartPage)} · Bảng Index dẫn chứng">
+          <section class="ebook-page-full">
+            <div class="ebook-page-scroll">${evidenceIndexMarkup(people,sourceIndex,evidenceOptions.detail)}</div>
+            ${footerHtml(`<strong>${fmtFolio(evidenceStartPage)}</strong> · BẢNG DẪN CHỨNG`,esc(bookTitle))}
+          </section>
+        </article>`
+      });
+    }
+  }
+
+  // COLOPHON SPREAD
+  makeTwoPageSpread(
+    {
+      folio:colophonLeftPage,
+      html:`<div class="ebook-sec-head"><h2>Hậu ký &amp; Quy cách ấn bản</h2><span class="ebook-sec-kicker">COLOPHON</span></div>
+        <div class="ebook-page-scroll">
+          <p class="ebook-preface-body">${esc(`Ấn bản "${bookTitle}" gồm ${totalPages} trang, tổng hợp ${people.length} hồ sơ hành trạng qua ${byLife.size} đời và ${branches.length} nhánh truyền thừa.`)}</p>
+          <p class="ebook-prose">Tài liệu được thiết kế với bố cục trang đôi thống nhất kích thước, tự động ngắt trang theo từng thẻ hồ sơ hoàn chỉnh để đọc dạng Ebook hoặc in/xuất PDF thành sách hoàn chỉnh.</p>
+          <div class="ebook-colophon-meta"><b>Ban biên soạn:</b> ${esc(bookAuthor)}<br><b>Ngày hoàn thành:</b> ${esc(compiledDate)}<br><b>Khổ giấy mặc định:</b> ${esc((EBOOK_PAPERS.find(p=>p.id===prefs.paper)||EBOOK_PAPERS[0]).label)}<br><b>Phạm vi dữ liệu:</b> ${esc(scope.label)}</div>
+        </div>
+        ${footerHtml(esc(bookTitle),`<strong>${fmtFolio(colophonLeftPage)}</strong> · HẬU KÝ`)}`
+    },
+    {
+      folio:colophonRightPage,
+      cls:'ebook-chapter-tail-page',
+      html:`<div class="ebook-sec-head"><h2>Kết thúc ấn bản</h2><span class="ebook-sec-kicker">HOÀN MÃN</span></div>
+        <div class="ebook-tail-card">
+          ${ebookEmblemSvg('wheel')}
+          <p class="ebook-tail-quote">${esc(bookDedication)}</p>
+          <div class="ebook-tail-meta">${esc(bookTitle)} · ${totalPages} trang</div>
+        </div>
+        ${interactive?'<div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button type="button" data-a="ebookGoCover">Đóng sách · Về trang bìa</button></div>':''}
+        ${footerHtml('LƯU HÀNH NỘI BỘ &amp; NGHIÊN CỨU',`<strong>${fmtFolio(colophonRightPage)}</strong>`)}`
+    },
+    {id:'viz-ebook-colophon',jumpKey:'colophon',label:`Trang ${fmtFolio(colophonLeftPage)}–${fmtFolio(colophonRightPage)} · Hậu ký`}
+  );
+
+  // Assign data-spread-index and initial active spread
+  const totalSpreads=spreads.length;
+  const activeIdx=interactive?Math.max(0,Math.min(totalSpreads-1,ebookReaderState.spreadIndex)):0;
+  if(interactive){
+    ebookReaderState.spreadIndex=activeIdx;
+    ebookReaderState.totalSpreads=totalSpreads;
+  }
+  const annotatedSpreads=spreads.map((sp,idx)=>{
+    const activeToken=idx===activeIdx?' is-active':'';
+    let h=sp.html.replace(/^<article class="([^"]+)"/,`<article data-spread-index="${idx}" class="$1${activeToken}"`);
+    if(idx===activeIdx){
+      const subPages=(h.match(/class="ebook-page(?:\s|")/g)||[]).length;
+      const safeSub=interactive&&subPages?Math.max(0,Math.min(subPages-1,ebookReaderState.subPage)):0;
+      let pSeen=0;
+      h=h.replace(/class="(ebook-page(?:\s+ebook-page-left|\s+ebook-chapter-tail-page|\s+ebook-cover-left|\s+ebook-cover-right)*)"/g,(m,cls)=>{
+        const curIdx=pSeen++;
+        return `class="${cls}${curIdx===safeSub?' is-subpage-active':''}"`;
+      });
+    }else{
+      let firstSet=false;
+      h=h.replace(/class="(ebook-page(?:\s+ebook-page-left|\s+ebook-chapter-tail-page|\s+ebook-cover-left|\s+ebook-cover-right)*)"/g,(m,cls)=>{
+        if(!firstSet){firstSet=true;return `class="${cls} is-subpage-active"`;}
+        return m;
+      });
+    }
+    return h;
   }).join('');
 
-  // 4. Temple Appendix Spread
-  const templeHtml=(prefs.showTemples&&templeRows.length)?`<article class="ebook-spread" id="viz-ebook-temples">
-    <section class="ebook-page-full">
-      <div class="ebook-sec-head"><h2>Phụ lục Tự viện &amp; Trú xứ</h2><span class="ebook-sec-kicker">${templeRows.length} CƠ SỞ</span></div>
-      <table class="ebook-appendix-table">
-        <thead><tr><th>Tự viện / Cơ sở</th><th>Loại hình</th><th>Địa chỉ</th><th>Chư vị trụ trì</th><th>Số vị</th></tr></thead>
-        <tbody>${templeRows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.type)}</td><td>${esc(r.address)}</td><td>${esc(r.abbots)}</td><td>${r.count}</td></tr>`).join('')}</tbody>
-      </table>
-      ${footerHtml(`<strong>${fmtFolio(templePage)}</strong> · PHỤ LỤC TỰ VIỆN`,esc(bookTitle))}
-    </section>
-  </article>`:'';
-
-  // 5. Evidence Index (when showEvidence placement === 'index')
-  const evidenceHtml=evidenceOptions.placement==='index'?`<article class="ebook-spread" id="viz-ebook-evidence">
-    <section class="ebook-page-full">
-      ${evidenceIndexMarkup(people,sourceIndex,evidenceOptions.detail)}
-      ${footerHtml(`<strong>${fmtFolio(evidencePage)}</strong> · BẢNG DẪN CHỨNG`,esc(bookTitle))}
-    </section>
-  </article>`:'';
-
-  // 6. Colophon
-  const colophonHtml=`<article class="ebook-spread" id="viz-ebook-colophon">
-    <section class="ebook-page-full">
-      <div class="ebook-sec-head"><h2>Hậu ký &amp; Quy cách ấn bản</h2><span class="ebook-sec-kicker">COLOPHON</span></div>
-      <p class="ebook-preface-body">${esc(`Ấn bản "${bookTitle}" gồm ${totalPages} trang, tổng hợp ${people.length} hồ sơ hành trạng qua ${byLife.size} đời và ${branches.length} nhánh truyền thừa. Tài liệu được thiết kế để đọc trực tiếp dạng Ebook hoặc in/xuất PDF thành sách hoàn chỉnh (${(EBOOK_PAPERS.find(p=>p.id===prefs.paper)||EBOOK_PAPERS[0]).label}).`)}</p>
-      <div class="ebook-colophon-meta"><b>Ban biên soạn:</b> ${esc(bookAuthor)} · <b>Ngày hoàn thành:</b> ${esc(compiledDate)}<br><b>Phạm vi dữ liệu:</b> ${esc(scope.label)}</div>
-      ${footerHtml(esc(bookTitle),`<strong>${fmtFolio(colophonPage)}</strong> · HẬU KÝ`)}
-    </section>
-  </article>`;
-
-  const bodyHtml=`<div class="ebook-sheet" data-ebook-palette="${esc(prefs.palette)}" data-ebook-layout="${esc(prefs.layout)}">${coverSpread}${tocSpread}${chapterHtml}${templeHtml}${evidenceHtml}${colophonHtml}</div>`;
+  const bodyHtml=`<div class="ebook-sheet is-flip-mode" data-ebook-palette="${esc(prefs.palette)}" data-ebook-layout="${esc(prefs.layout)}">${annotatedSpreads}</div>`;
   const paperObj=EBOOK_PAPERS.find(p=>p.id===prefs.paper)||EBOOK_PAPERS[0];
   const chapterJumpOptions=chapters.map(c=>`<option value="#viz-ebook-ch-${esc(c.key)}">${esc(c.code)} · ${esc(c.titleStrong)}</option>`).join('');
   const paletteOptions=EBOOK_PALETTES.map(p=>`<option value="${p.id}"${p.id===prefs.palette?' selected':''}>${esc(p.label)}</option>`).join('');
   const printLayoutRule=paperObj.spreadPrint
-    ?'.ebook-spread{break-after:page;page-break-after:always;box-shadow:none!important}'
-    :'.ebook-spread{grid-template-columns:1fr!important;box-shadow:none!important}.ebook-spread::after{display:none!important}.ebook-page,.ebook-page-full{break-after:page;page-break-after:always;border-right:0!important;border-bottom:0!important}';
+    ?'.ebook-spread{break-after:page;page-break-after:always;box-shadow:none!important;height:auto!important}'
+    :'.ebook-spread{grid-template-columns:1fr!important;box-shadow:none!important;height:auto!important}.ebook-spread::after{display:none!important}.ebook-page,.ebook-page-full{break-after:page;page-break-after:always;border-right:0!important;border-bottom:0!important}';
 
   const fullHtml=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(bookTitle)} — Ebook</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#dae5e4;color:#18262a;font:14px/1.58 "Be Vietnam Pro",system-ui,sans-serif}
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#d3e0df;color:#18262a;font:13.5px/1.54 "Be Vietnam Pro",system-ui,sans-serif;overflow-wrap:break-word;word-break:normal}
 .eb-reader-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#1c282c;color:#f5f8f8;border-bottom:1px solid #35474d}
-.eb-reader-bar .eb-title{font:700 14px "Noto Serif",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.eb-reader-bar .eb-title{font:700 14px "Noto Serif",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
 .eb-reader-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .eb-reader-actions select,.eb-reader-actions button{height:32px;border:1px solid #4d6269;border-radius:6px;background:#26353a;color:#fff;padding:0 10px;font:500 12.5px "Be Vietnam Pro",sans-serif;cursor:pointer}
 .eb-reader-actions button.pri{background:#589396;border-color:#589396;font-weight:700}
-.ebook-desk{padding:26px 18px 48px}
-.ebook-sheet{--eb-paper:#ffffff;--eb-ink:#18262a;--eb-mute:#5d6f74;--eb-teal:#589396;--eb-teal-soft:#7ec6ca;--eb-gold:#e3d01e;--eb-gold-deep:#9a7b0d;--eb-line:#d8e3e3;--eb-tint:#f3f8f8;--eb-dark:#212c30;width:min(1140px,100%);margin:0 auto;display:flex;flex-direction:column;gap:28px;color:var(--eb-ink)}
-.ebook-sheet[data-ebook-palette="zen-parchment"]{--eb-paper:#fbf8f1;--eb-ink:#231e18;--eb-mute:#6b6255;--eb-teal:#3b5e4c;--eb-teal-soft:#789b87;--eb-gold:#d9b44a;--eb-gold-deep:#946b1a;--eb-line:#dfd6c5;--eb-tint:#f4efe3;--eb-dark:#2b251e}
-.ebook-sheet[data-ebook-palette="museum-ink"]{--eb-paper:#ffffff;--eb-ink:#171a1e;--eb-mute:#616870;--eb-teal:#2e3a44;--eb-teal-soft:#7b8894;--eb-gold:#b7a37e;--eb-gold-deep:#7a6848;--eb-line:#dfe2e5;--eb-tint:#f5f6f7;--eb-dark:#171a1e}
-.ebook-sheet[data-ebook-layout="single"]{width:min(820px,100%)}
-.ebook-sheet[data-ebook-layout="single"] .ebook-spread,.ebook-sheet[data-ebook-layout="single"] .ebook-chronicle-top{grid-template-columns:1fr}
-.ebook-sheet[data-ebook-layout="single"] .ebook-spread::after{display:none}
-.ebook-sheet[data-ebook-layout="single"] .ebook-page-left{border-right:0;border-bottom:1px solid var(--eb-line)}
+.ebook-desk{padding:22px 18px 28px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ebook-stage-row{width:100%;max-width:1160px;display:flex;align-items:center;justify-content:center;gap:16px;perspective:2000px}
+.ebook-nav-arrow{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #b8c9ca;background:#ffffffeb;color:#18262a;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,28,32,.14)}
+.ebook-nav-arrow:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
+.ebook-sheet{--eb-paper:#ffffff;--eb-ink:#18262a;--eb-mute:#5d6f74;--eb-teal:#589396;--eb-teal-soft:#7ec6ca;--eb-gold:#e3d01e;--eb-gold-deep:#9a7b0d;--eb-line:#d8e3e3;--eb-tint:#f3f8f8;--eb-dark:#212c30;--eb-cover-bg:#213d40;--eb-cover-ink:#f6f5ef;--eb-cover-gold:#e6ce75;flex:1 1 auto;max-width:1040px;min-width:0;display:flex;flex-direction:column;gap:24px;color:var(--eb-ink)}
+.ebook-sheet[data-ebook-palette="zen-parchment"]{--eb-paper:#fbf8f1;--eb-ink:#231e18;--eb-mute:#6b6255;--eb-teal:#3b5e4c;--eb-teal-soft:#789b87;--eb-gold:#d9b44a;--eb-gold-deep:#946b1a;--eb-line:#dfd6c5;--eb-tint:#f4efe3;--eb-dark:#2b251e;--eb-cover-bg:#2d3d31;--eb-cover-ink:#fbf8f1;--eb-cover-gold:#e2c26b}
+.ebook-sheet[data-ebook-palette="museum-ink"]{--eb-paper:#ffffff;--eb-ink:#171a1e;--eb-mute:#616870;--eb-teal:#2e3a44;--eb-teal-soft:#7b8894;--eb-gold:#b7a37e;--eb-gold-deep:#7a6848;--eb-line:#dfe2e5;--eb-tint:#f5f6f7;--eb-dark:#171a1e;--eb-cover-bg:#1c2126;--eb-cover-ink:#f7f7f5;--eb-cover-gold:#cbb78f}
+.ebook-sheet[data-ebook-layout="single"]{max-width:560px}
+.ebook-sheet.is-flip-mode .ebook-spread{display:none}
+.ebook-sheet.is-flip-mode .ebook-spread.is-active{display:grid;animation:ebTurn .26s ease}
+.ebook-sheet.is-flip-mode .ebook-spread.is-active.is-cover-spread{display:flex}
+@keyframes ebTurn{from{opacity:.5;transform:scale(.99)}to{opacity:1;transform:none}}
 .cal-sup{font-size:.55em;vertical-align:super;line-height:0}
-.ebook-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--eb-paper);border-radius:4px;box-shadow:0 18px 44px rgba(15,28,32,.18);overflow:hidden}
+.ebook-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;height:clamp(540px,70vh,664px);background:var(--eb-paper);border-radius:4px;box-shadow:0 18px 44px rgba(15,28,32,.2);overflow:hidden}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread{grid-template-columns:1fr;height:clamp(520px,68vh,650px)}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread:not(.is-cover-spread):not(.ebook-chronicle)>.ebook-page{display:none}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread:not(.is-cover-spread):not(.ebook-chronicle)>.ebook-page.is-subpage-active{display:flex}
 .ebook-spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:42px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 0%,rgba(18,32,36,.045) 42%,rgba(18,32,36,.10) 50%,rgba(18,32,36,.045) 58%,transparent 100%);pointer-events:none;z-index:2}
-.ebook-page{position:relative;padding:32px 34px 48px;display:flex;flex-direction:column;min-width:0;background:var(--eb-paper)}
+.ebook-sheet[data-ebook-layout="single"] .ebook-spread::after,.ebook-spread.is-cover-spread::after{display:none}
+.ebook-spread.is-cover-spread{display:flex;justify-content:center;width:min(520px,100%);height:clamp(540px,70vh,664px);margin:0 auto;background:transparent;box-shadow:none;overflow:visible}
+.ebook-closed-cover{position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:38px 40px 30px;background:radial-gradient(circle at 76% 18%,rgba(255,255,255,.08) 0%,transparent 48%),linear-gradient(155deg,color-mix(in srgb,var(--eb-cover-bg) 88%,#fff) 0%,var(--eb-cover-bg) 56%,color-mix(in srgb,var(--eb-cover-bg) 82%,#000) 100%);color:var(--eb-cover-ink);border-radius:3px 10px 10px 3px;box-shadow:8px 8px 0 -2px #f2efe7,11px 11px 0 -2px rgba(20,32,36,.24),0 24px 52px rgba(10,20,24,.34);cursor:pointer;text-align:left;border:0;overflow:hidden}
+.ebook-closed-cover::before{content:"";position:absolute;top:0;bottom:0;left:0;width:22px;background:linear-gradient(90deg,rgba(255,255,255,.16) 0%,rgba(0,0,0,.22) 52%,rgba(255,255,255,.07) 100%)}
+.ebook-closed-cover::after{content:"";position:absolute;inset:14px 14px 14px 28px;border:1px solid color-mix(in srgb,var(--eb-cover-gold) 44%,transparent);pointer-events:none}
+.ebook-cover-body{position:relative;z-index:1;padding-left:12px;display:flex;flex-direction:column;height:100%;justify-content:space-between}
+.ebook-closed-kicker{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--eb-cover-gold)}
+.ebook-closed-emblem{width:76px;height:76px;color:var(--eb-cover-gold);margin:16px 0}
+.ebook-closed-title{font:700 34px/1.16 "Noto Serif",Georgia,serif;color:var(--eb-cover-ink);margin:0 0 12px;text-wrap:balance}
+.ebook-closed-sub{font-size:13.5px;color:color-mix(in srgb,var(--eb-cover-ink) 80%,transparent);margin:0;max-width:34ch}
+.ebook-closed-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--eb-cover-gold) 32%,transparent);border-bottom:1px solid color-mix(in srgb,var(--eb-cover-gold) 32%,transparent)}
+.ebook-closed-stat-n{display:block;font:700 20px/1.1 "Noto Serif",Georgia,serif;color:var(--eb-cover-gold)}
+.ebook-closed-stat-l{display:block;font-size:9.5px;text-transform:uppercase;color:color-mix(in srgb,var(--eb-cover-ink) 74%,transparent)}
+.ebook-closed-foot{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:color-mix(in srgb,var(--eb-cover-ink) 86%,transparent)}
+.ebook-closed-cta{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-transform:uppercase;font-size:11px;color:var(--eb-cover-gold)}
+.ebook-page{position:relative;height:100%;padding:26px 32px 44px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--eb-paper);cursor:pointer}
 .ebook-page-left{border-right:1px solid color-mix(in srgb,var(--eb-line) 68%,transparent)}
-.ebook-page-full{grid-column:1/-1;position:relative;padding:34px 38px 50px;display:flex;flex-direction:column;min-width:0;background:var(--eb-paper)}
-.ebook-page-footer{position:absolute;left:34px;right:34px;bottom:14px;display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-mute);border-top:1px solid var(--eb-line);padding-top:6px;font-variant-numeric:tabular-nums}
+.ebook-sheet[data-ebook-layout="single"] .ebook-page-left{border-right:0}
+.ebook-page-full{grid-column:1/-1;position:relative;height:100%;padding:26px 34px 44px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--eb-paper);cursor:pointer}
+.ebook-page-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.ebook-chapter-tail-page{justify-content:space-between;background:linear-gradient(160deg,var(--eb-paper) 45%,var(--eb-tint) 100%)}
+.ebook-tail-card{margin:auto 0;padding:22px 20px;border-top:1.5px solid var(--eb-teal);border-bottom:1px solid var(--eb-line);background:color-mix(in srgb,var(--eb-tint) 65%,var(--eb-paper))}
+.ebook-tail-card svg{width:40px;height:40px;color:var(--eb-teal);margin-bottom:10px}
+.ebook-tail-quote{font:italic 13.5px/1.65 "Noto Serif",Georgia,serif;margin:0 0 8px}
+.ebook-tail-meta{font-size:11px;text-transform:uppercase;color:var(--eb-mute)}
+.ebook-page-footer{position:absolute;left:32px;right:32px;bottom:13px;display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-mute);border-top:1px solid var(--eb-line);padding-top:6px;font-variant-numeric:tabular-nums;background:var(--eb-paper)}
 .ebook-page-footer strong{color:var(--eb-ink)}
+.ebook-pager-bar{width:100%;max-width:1040px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
+.ebook-pager-track{flex:1 1 160px;height:4px;border-radius:99px;background:rgba(24,38,42,.14);overflow:hidden}
+.ebook-pager-fill{height:100%;background:#589396;transition:width .24s ease}
 .ebook-cover-left{justify-content:space-between;background:linear-gradient(165deg,var(--eb-tint) 0%,var(--eb-paper) 64%)}
 .ebook-cover-kicker{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--eb-teal)}
-.ebook-cover-emblem{margin:20px 0 14px}.ebook-cover-emblem svg{width:64px;height:64px;color:var(--eb-teal)}
-.ebook-cover-title{font:700 36px/1.14 "Noto Serif",Georgia,serif;margin:0 0 12px;text-wrap:balance}
-.ebook-cover-sub{font-size:14.5px;color:var(--eb-mute);margin:0 0 18px;max-width:42ch}
-.ebook-cover-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding-top:16px;border-top:1px solid var(--eb-line)}
-.ebook-stat-num{display:block;font:700 24px/1.1 "Noto Serif",Georgia,serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
-.ebook-stat-lbl{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-mute);margin-top:2px}
+.ebook-cover-emblem{margin:14px 0 12px}.ebook-cover-emblem svg{width:54px;height:54px;color:var(--eb-teal)}
+.ebook-cover-title{font:700 30px/1.18 "Noto Serif",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.ebook-cover-sub{font-size:13.5px;color:var(--eb-mute);margin:0 0 14px;max-width:40ch}
+.ebook-cover-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding-top:14px;border-top:1px solid var(--eb-line)}
+.ebook-stat-num{display:block;font:700 22px/1.1 "Noto Serif",Georgia,serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-stat-lbl{display:block;font-size:10px;text-transform:uppercase;color:var(--eb-mute);margin-top:2px}
 .ebook-cover-right{justify-content:space-between}
-.ebook-preface-body{font:13.5px/1.7 "Noto Serif",Georgia,serif;white-space:pre-wrap;margin:0 0 16px}
+.ebook-preface-body{font:13.5px/1.68 "Noto Serif",Georgia,serif;white-space:pre-wrap;margin:0 0 14px}
 .ebook-dedication{margin-top:auto;padding-top:12px;border-top:1px solid var(--eb-line);font:italic 12.5px/1.6 "Noto Serif",Georgia,serif;color:var(--eb-mute)}
 .ebook-colophon-meta{font-size:11.5px;color:var(--eb-mute);margin-top:8px;line-height:1.55}
-.ebook-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--eb-teal);padding-bottom:7px;margin-bottom:14px}
-.ebook-sec-head h2{font:700 19px "Noto Serif",Georgia,serif;margin:0;text-wrap:balance}
-.ebook-sec-kicker{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ebook-toc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
-.ebook-toc-item a{display:grid;grid-template-columns:auto 1fr auto;gap:10px;text-decoration:none;color:var(--eb-ink);padding:4px 0;border-bottom:1px dotted var(--eb-line)}
-.ebook-toc-code{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-sec-head{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--eb-teal);padding-bottom:7px;margin-bottom:12px}
+.ebook-sec-head h2{font:700 17.5px "Noto Serif",Georgia,serif;margin:0;text-wrap:balance}
+.ebook-sec-kicker{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ebook-toc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.ebook-toc-item a{display:grid;grid-template-columns:auto 1fr auto;gap:10px;text-decoration:none;color:var(--eb-ink);padding:5px 0;border-bottom:1px dotted var(--eb-line)}
+.ebook-toc-code{font-size:11px;font-weight:700;color:var(--eb-teal);font-variant-numeric:tabular-nums}
 .ebook-toc-title{font:600 13px/1.35 "Noto Serif",Georgia,serif}
-.ebook-toc-sub{display:block;font:400 11px/1.35 "Be Vietnam Pro",sans-serif;color:var(--eb-mute)}
+.ebook-toc-sub{display:block;font:400 11px/1.38 "Be Vietnam Pro",sans-serif;color:var(--eb-mute)}
 .ebook-toc-page{font:700 12px/1 "Be Vietnam Pro",sans-serif;color:var(--eb-mute);font-variant-numeric:tabular-nums}
-.ebook-tree-outline{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.5}
-.ebook-tree-node{padding:3px 0;border-bottom:1px dotted var(--eb-line);display:flex;justify-content:space-between;gap:8px}
-.ebook-tree-name{font-weight:600}.ebook-tree-meta{font-size:10.5px;color:var(--eb-mute);font-variant-numeric:tabular-nums}
+.ebook-tree-outline{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.48}
+.ebook-tree-node{padding:4px 0;border-bottom:1px dotted var(--eb-line);display:flex;justify-content:space-between;gap:8px;break-inside:avoid}
+.ebook-tree-name{font-weight:600}.ebook-tree-meta{font-size:10.5px;color:var(--eb-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ebook-chronicle-frame{height:100%;display:grid;grid-template-rows:auto 1px minmax(168px,1fr) auto;min-height:0;padding-bottom:36px}
 .ebook-chronicle-top{display:grid;grid-template-columns:1fr 1fr}
-.ebook-chronicle-top-l{padding:28px 32px 10px}
-.ebook-chronicle-eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eb-mute);margin-bottom:4px}
-.ebook-hero-year{font:400 62px/.92 "Anton","Noto Serif",Georgia,sans-serif;color:var(--eb-teal-soft);margin:0;font-variant-numeric:tabular-nums}
+.ebook-chronicle-top-l{padding:22px 30px 8px}
+.ebook-chronicle-eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eb-mute);margin-bottom:3px}
+.ebook-hero-year{font:400 56px/.94 "Anton","Noto Serif",Georgia,sans-serif;color:var(--eb-teal-soft);margin:0;font-variant-numeric:tabular-nums}
 .ebook-sheet[data-ebook-palette="zen-parchment"] .ebook-hero-year,.ebook-sheet[data-ebook-palette="museum-ink"] .ebook-hero-year{color:var(--eb-teal)}
-.ebook-chronicle-lead{margin:8px 0 0;font-size:12px;color:var(--eb-mute);max-width:44ch}
-.ebook-chronicle-top-r{padding:28px 32px 10px;display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:start}
-.ebook-chronicle-title{font:300 20px/1.28 "Be Vietnam Pro",sans-serif;text-transform:uppercase;margin:0;padding-left:12px;border-left:1px solid var(--eb-teal)}
+.ebook-chronicle-lead{margin:6px 0 0;font-size:12px;color:var(--eb-mute);max-width:44ch}
+.ebook-chronicle-top-r{padding:22px 30px 8px;display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:start}
+.ebook-chronicle-title{font:300 18px/1.28 "Be Vietnam Pro",sans-serif;text-transform:uppercase;margin:0;padding-left:12px;border-left:1px solid var(--eb-teal)}
 .ebook-chronicle-title strong{font-weight:700;display:block}
-.ebook-chronicle-emblem{text-align:right;min-width:110px}.ebook-chronicle-emblem svg{width:42px;height:42px;color:var(--eb-dark)}
-.ebook-chronicle-emblem-rule{height:2px;background:var(--eb-teal-soft);margin:5px 0}.ebook-chronicle-emblem-sub{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--eb-mute)}
-.ebook-horizon-rule{height:1px;background:var(--eb-teal-soft);margin:4px 32px 0;opacity:.7}
-.ebook-horizon-stage{position:relative;min-height:220px;padding:12px 32px 14px;display:flex;align-items:flex-end;overflow:hidden}
+.ebook-chronicle-emblem{text-align:right;min-width:104px}.ebook-chronicle-emblem svg{width:38px;height:38px;color:var(--eb-dark)}
+.ebook-chronicle-emblem-rule{height:2px;background:var(--eb-teal-soft);margin:4px 0}.ebook-chronicle-emblem-sub{font-size:9.5px;font-weight:600;text-transform:uppercase;color:var(--eb-mute)}
+.ebook-horizon-rule{height:1px;background:var(--eb-teal-soft);margin:0 30px;opacity:.7}
+.ebook-horizon-stage{position:relative;min-height:0;padding:10px 30px 12px;display:flex;align-items:flex-end;overflow:hidden}
 .ebook-horizon-svg{position:absolute;inset:0;width:100%;height:100%}
-.ebook-focal-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px 16px;align-items:end}
-.ebook-focal-card{display:flex;flex-direction:column;gap:6px;padding:9px 10px;background:color-mix(in srgb,var(--eb-paper) 90%,transparent);border-top:1px solid var(--eb-line)}
-.ebook-focal-head{display:flex;align-items:center;gap:9px}
-.ebook-portrait{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-teal);color:var(--eb-teal);font:700 14px "Noto Serif",Georgia,serif}
+.ebook-focal-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px 14px;align-items:end}
+.ebook-focal-card{display:flex;flex-direction:column;gap:5px;padding:8px 10px;background:color-mix(in srgb,var(--eb-paper) 90%,transparent);border-top:1px solid var(--eb-line);break-inside:avoid}
+.ebook-focal-head{display:flex;align-items:center;gap:8px}
+.ebook-portrait{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-teal);color:var(--eb-teal);font:700 13px "Noto Serif",Georgia,serif}
 .ebook-portrait img{width:100%;height:100%;object-fit:cover}
-.ebook-focal-yr{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eb-gold-deep);font-variant-numeric:tabular-nums}
-.ebook-focal-name{font:700 13px/1.25 "Noto Serif",Georgia,serif}
-.ebook-focal-note{font-size:11px;line-height:1.45;margin:0}
-.ebook-strip-wrap{padding:12px 32px 42px;border-top:1px solid var(--eb-line);background:var(--eb-paper)}
-.ebook-strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px 8px;align-items:start}
+.ebook-focal-yr{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--eb-gold-deep)}
+.ebook-focal-name{font:700 12.5px/1.24 "Noto Serif",Georgia,serif}
+.ebook-focal-note{font-size:11px;line-height:1.42;margin:0}
+.ebook-strip-wrap{padding:10px 30px 8px;border-top:1px solid var(--eb-line);background:var(--eb-paper)}
+.ebook-strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;align-items:start}
 .ebook-strip-item{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 .ebook-strip-yr{font:700 10.5px/1 "Be Vietnam Pro",sans-serif;color:var(--eb-teal);font-variant-numeric:tabular-nums}
-.ebook-strip-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--eb-tint);border:1px solid var(--eb-line);overflow:hidden;color:var(--eb-dark)}
-.ebook-strip-icon img{width:100%;height:100%;object-fit:cover}.ebook-strip-icon svg{width:22px;height:22px}
-.ebook-strip-title{font:700 10.5px/1.25 "Be Vietnam Pro",sans-serif}
-.ebook-strip-desc{font-size:9.5px;line-height:1.35;color:var(--eb-mute)}
-.ebook-strip-seal{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
-.ebook-seal-badge{width:50px;height:50px;border-radius:50%;background:var(--eb-dark);color:#fff;display:grid;place-items:center;font:700 9px/1.15 "Be Vietnam Pro",sans-serif;letter-spacing:.04em;text-transform:uppercase;border:2px solid var(--eb-gold)}
+.ebook-strip-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--eb-tint);border:1px solid var(--eb-line);overflow:hidden;color:var(--eb-dark)}
+.ebook-strip-icon img{width:100%;height:100%;object-fit:cover}.ebook-strip-icon svg{width:20px;height:20px}
+.ebook-strip-title{font:700 10.5px/1.22 "Be Vietnam Pro",sans-serif}
+.ebook-strip-desc{font-size:9.5px;line-height:1.32;color:var(--eb-mute)}
+.ebook-strip-seal{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.ebook-seal-badge{width:46px;height:46px;border-radius:50%;background:var(--eb-dark);color:#fff;display:grid;place-items:center;font:700 8.5px/1.15 "Be Vietnam Pro",sans-serif;text-transform:uppercase;border:2px solid var(--eb-gold)}
 .ebook-seal-caption{font:700 9.5px/1.2 "Be Vietnam Pro",sans-serif;text-transform:uppercase}
-.ebook-bio-cols{column-count:2;column-gap:28px;column-rule:1px solid var(--eb-line)}
-.ebook-bio{display:inline-block;width:100%;break-inside:avoid;padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--eb-line)}
+.ebook-bio-stack{display:flex;flex-direction:column;gap:10px}
+.ebook-bio{break-inside:avoid;padding:0 0 10px;border-bottom:1px solid var(--eb-line)}
+.ebook-bio:last-child{border-bottom:0;padding-bottom:0}
 .ebook-bio-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
 .ebook-bio-portrait{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--eb-tint);border:1.5px solid var(--eb-line);color:var(--eb-teal);font:700 13px "Noto Serif",Georgia,serif}
 .ebook-bio-portrait img{width:100%;height:100%;object-fit:cover}
-.ebook-bio-kicker{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums}
-.ebook-bio-name{font:700 15px/1.25 "Noto Serif",Georgia,serif;margin:0}
+.ebook-bio-kicker{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--eb-teal);font-variant-numeric:tabular-nums}
+.ebook-bio-name{font:700 15px/1.24 "Noto Serif",Georgia,serif;margin:0}
 .ebook-bio-sub{font-size:11.5px;color:var(--eb-mute)}
-.ebook-dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0;font-size:11.5px;line-height:1.45}
+.ebook-dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:5px 0;font-size:11.5px;line-height:1.42}
 .ebook-dl dt{font-weight:600;color:var(--eb-mute);white-space:nowrap}.ebook-dl dd{margin:0}
-.ebook-prose{font:12px/1.55 "Noto Serif",Georgia,serif;margin:5px 0 0}
-.ebook-prose b{font-family:"Be Vietnam Pro",sans-serif;font-size:11px;text-transform:uppercase;color:var(--eb-mute);margin-right:4px}
+.ebook-prose{font:12px/1.52 "Noto Serif",Georgia,serif;margin:4px 0 0}
+.ebook-prose b{font-family:"Be Vietnam Pro",sans-serif;font-size:10.5px;text-transform:uppercase;color:var(--eb-mute);margin-right:4px}
 .ebook-dropcap::first-letter{float:left;font:700 28px/.86 "Noto Serif",Georgia,serif;color:var(--eb-teal);padding-right:5px}
-.evidence-export{margin:7px 0 0;padding:6px 9px;background:var(--eb-tint);border-top:1px solid var(--eb-line);font-size:11px;overflow-wrap:anywhere}
-.ebook-appendix-table{width:100%;border-collapse:collapse;font-size:12px}
-.ebook-appendix-table th,.ebook-appendix-table td{padding:6px 7px;border-bottom:1px solid var(--eb-line);text-align:left}
+.evidence-export{margin:6px 0 0;padding:6px 9px;background:var(--eb-tint);border-top:1px solid var(--eb-line);font-size:11px;overflow-wrap:break-word}
+.ebook-appendix-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.ebook-appendix-table th,.ebook-appendix-table td{padding:6px 7px;border-bottom:1px solid var(--eb-line);text-align:left;vertical-align:top}
 .ebook-appendix-table th{font-size:10.5px;text-transform:uppercase;color:var(--eb-mute);border-bottom:1.5px solid var(--eb-teal)}
+.ebook-appendix-table td:last-child,.ebook-appendix-table th:last-child{width:54px;text-align:right;font-variant-numeric:tabular-nums}
 @page{size:${paperObj.pageCss};margin:${paperObj.marginCss}}
 @media print{
   body{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  .eb-reader-bar{display:none!important}
+  .eb-reader-bar,.ebook-nav-arrow,.ebook-pager-bar{display:none!important}
   .ebook-desk{padding:0!important;background:#fff!important}
-  .ebook-sheet{width:100%!important;gap:0!important}
+  .ebook-sheet{width:100%!important;max-width:none!important;gap:0!important}
+  .ebook-sheet.is-flip-mode .ebook-spread{display:grid!important;animation:none!important}
+  .ebook-sheet.is-flip-mode .ebook-spread.is-cover-spread{display:flex!important;width:min(520px,100%)!important}
+  .ebook-sheet .ebook-spread>.ebook-page{display:flex!important}
   ${printLayoutRule}
   a{color:inherit;text-decoration:none}
 }
@@ -24147,15 +24485,80 @@ function buildEbookDocument(scope,evidenceOptions={detail:'sources',placement:'n
 <div class="eb-reader-bar">
   <div class="eb-title">${esc(bookTitle)} · Ebook (${totalPages} trang)</div>
   <div class="eb-reader-actions">
-    <select onchange="if(this.value){document.querySelector(this.value)?.scrollIntoView({behavior:'smooth'});this.selectedIndex=0}" aria-label="Đi tới chương"><option value="">Đi tới chương…</option>${chapterJumpOptions}</select>
+    <select onchange="if(this.value){ebJumpToId(this.value.slice(1));this.selectedIndex=0}" aria-label="Đi tới chương"><option value="">Đi tới chương…</option>${chapterJumpOptions}</select>
     <select onchange="document.querySelector('.ebook-sheet').setAttribute('data-ebook-palette',this.value)" aria-label="Tông màu sách">${paletteOptions}</select>
-    <button type="button" onclick="var s=document.querySelector('.ebook-sheet');var cur=s.getAttribute('data-ebook-layout')||'spread';s.setAttribute('data-ebook-layout',cur==='spread'?'single':'spread')">Đổi trang đôi / đơn</button>
+    <button type="button" onclick="var s=document.querySelector('.ebook-sheet');s.classList.toggle('is-flip-mode');ebSyncUi()">Lật trang / Toàn sách</button>
+    <button type="button" onclick="var s=document.querySelector('.ebook-sheet');var cur=s.getAttribute('data-ebook-layout')||'spread';s.setAttribute('data-ebook-layout',cur==='spread'?'single':'spread');ebSyncUi()">Đổi trang đôi / đơn</button>
     <button type="button" class="pri" onclick="window.print()">In / Lưu PDF thành sách</button>
   </div>
 </div>
-<main class="ebook-desk">${bodyHtml}</main>
+<main class="ebook-desk">
+  <div class="ebook-stage-row">
+    <button type="button" class="ebook-nav-arrow" id="ebPrevBtn" aria-label="Trang trước" onclick="ebStep(-1)">‹</button>
+    ${bodyHtml}
+    <button type="button" class="ebook-nav-arrow" id="ebNextBtn" aria-label="Trang sau" onclick="ebStep(1)">›</button>
+  </div>
+  <div class="ebook-pager-bar">
+    <button type="button" onclick="ebGo(0)" style="height:28px;border:1px solid #8ea2a4;border-radius:6px;background:#fff;padding:0 10px;cursor:pointer">Về bìa sách</button>
+    <span id="ebPagerLabel" style="font-weight:600">Bìa sách · Chạm để mở</span>
+    <div class="ebook-pager-track"><div id="ebPagerFill" class="ebook-pager-fill" style="width:0%"></div></div>
+    <span style="color:#5d6f74">Chạm bìa mở sách · Chạm trang hoặc phím ← → để lật</span>
+  </div>
+</main>
 <script>
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#viz-ebook-"]');if(!a)return;e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+var ebIdx=0,ebSub=0;
+function ebIsSingle(){var s=document.querySelector('.ebook-sheet');return (s&&s.getAttribute('data-ebook-layout')==='single')||window.innerWidth<=980;}
+function ebSyncUi(){
+  var s=document.querySelector('.ebook-sheet');if(!s)return;
+  var spreads=[].slice.call(s.querySelectorAll('.ebook-spread'));
+  ebIdx=Math.max(0,Math.min(spreads.length-1,ebIdx));
+  spreads.forEach(function(sp,i){
+    sp.classList.toggle('is-active',i===ebIdx);
+    var pgs=[].slice.call(sp.children).filter(function(c){return c.classList&&c.classList.contains('ebook-page')});
+    var safe=pgs.length?Math.max(0,Math.min(pgs.length-1,ebSub)):0;
+    if(i===ebIdx)ebSub=safe;
+    pgs.forEach(function(pg,pi){pg.classList.toggle('is-subpage-active',pi===safe)});
+  });
+  var act=spreads[ebIdx],lbl=document.getElementById('ebPagerLabel'),fill=document.getElementById('ebPagerFill'),prev=document.getElementById('ebPrevBtn'),next=document.getElementById('ebNextBtn');
+  if(lbl&&act)lbl.textContent=(act.getAttribute('data-spread-label')||('Trang '+(ebIdx)))+' ('+(ebIdx)+'/'+(spreads.length-1)+')';
+  if(fill)fill.style.width=(spreads.length>1?Math.round((ebIdx/(spreads.length-1))*100):100)+'%';
+  var actPgs=act?[].slice.call(act.children).filter(function(c){return c.classList&&c.classList.contains('ebook-page')}):[];
+  if(prev)prev.disabled=(ebIdx===0&&ebSub===0);
+  if(next)next.disabled=(ebIdx>=spreads.length-1&&(!ebIsSingle()||actPgs.length<=1||ebSub>=actPgs.length-1));
+}
+function ebGo(idx,sub){ebIdx=idx;ebSub=sub||0;ebSyncUi();}
+function ebStep(d){
+  var s=document.querySelector('.ebook-sheet');if(!s)return;
+  var spreads=[].slice.call(s.querySelectorAll('.ebook-spread'));
+  var act=spreads[ebIdx];
+  var pgs=act?[].slice.call(act.children).filter(function(c){return c.classList&&c.classList.contains('ebook-page')}):[];
+  if(ebIsSingle()){
+    if(d>0&&pgs.length===2&&ebSub===0){ebGo(ebIdx,1);return;}
+    if(d<0&&pgs.length===2&&ebSub===1){ebGo(ebIdx,0);return;}
+    if(d<0&&ebIdx>0){var prevPgs=[].slice.call(spreads[ebIdx-1].children).filter(function(c){return c.classList&&c.classList.contains('ebook-page')});ebGo(ebIdx-1,prevPgs.length>1?prevPgs.length-1:0);return;}
+  }
+  ebGo(ebIdx+d,0);
+}
+function ebJumpToId(id){
+  var el=document.getElementById(id);if(!el)return;
+  var sp=el.closest('.ebook-spread');if(!sp)return;
+  var idx=Number(sp.getAttribute('data-spread-index')||0);
+  var pg=el.closest('.ebook-page');var sub=pg&&sp.children[1]===pg?1:0;
+  ebGo(idx,sub);
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('[data-a="ebookCoverOpen"]')){e.preventDefault();ebGo(1,0);return;}
+  var a=e.target.closest&&e.target.closest('a[href^="#viz-ebook-"]');
+  if(a){e.preventDefault();ebJumpToId(a.getAttribute('href').slice(1));return;}
+  var pg=e.target.closest&&e.target.closest('.ebook-page,.ebook-page-full');
+  if(pg&&document.querySelector('.ebook-sheet.is-flip-mode')){
+    if(e.target.closest('a,button,select,input'))return;
+    if(ebIsSingle()||pg.classList.contains('ebook-page-full')){var r=pg.getBoundingClientRect();ebStep(e.clientX<r.left+r.width*0.42?-1:1);}
+    else ebStep(pg.classList.contains('ebook-page-left')?-1:1);
+  }
+});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')ebStep(-1);else if(e.key==='ArrowRight')ebStep(1);});
+ebSyncUi();
 ${'<' + '/script>'}</body></html>`;
 
   return {
@@ -24174,9 +24577,104 @@ ${'<' + '/script>'}</body></html>`;
     defaults:{title:scope.title,subtitle:`Ấn bản Niên sử & Hành trạng Tông môn · ${scope.label}`,author:'Ban Biên Soạn Truyền Thừa',dedication:'Thành kính tri ân chư Tổ sư đã khai sơn, hộ trì và tiếp nối huệ mạng tông phong.'}
   };
 }
+function syncEbookFlipUI(dir=''){
+  if(typeof document==='undefined')return;
+  const host=$('#ebookSheetHost')||$('#ebookDocMount');
+  if(!host||typeof host.querySelectorAll!=='function')return;
+  const spreads=[...host.querySelectorAll('.ebook-spread')];
+  if(!spreads.length)return;
+  const idx=Math.max(0,Math.min(spreads.length-1,ebookReaderState.spreadIndex));
+  ebookReaderState.spreadIndex=idx;
+  ebookReaderState.totalSpreads=spreads.length;
+  spreads.forEach((sp,i)=>{
+    const isAct=i===idx;
+    sp.classList.toggle('is-active',isAct);
+    sp.classList.remove('is-turn-next','is-turn-prev');
+    if(isAct&&dir){
+      void sp.offsetWidth;
+      sp.classList.add(dir==='prev'?'is-turn-prev':'is-turn-next');
+    }
+    const pages=[...sp.children].filter(el=>el.classList&&el.classList.contains('ebook-page'));
+    const safeSub=pages.length?Math.max(0,Math.min(pages.length-1,ebookReaderState.subPage)):0;
+    if(isAct)ebookReaderState.subPage=safeSub;
+    pages.forEach((pg,pi)=>pg.classList.toggle('is-subpage-active',pi===safeSub));
+    if(isAct){
+      sp.querySelectorAll('.ebook-page-scroll').forEach(sc=>{sc.scrollTop=0});
+    }
+  });
+  const activeSpread=spreads[idx];
+  const activePages=[...activeSpread.children].filter(el=>el.classList&&el.classList.contains('ebook-page'));
+  const singleView=isEbookSinglePageView();
+  const atStart=idx===0&&ebookReaderState.subPage===0;
+  const atEnd=idx>=spreads.length-1&&(!singleView||activePages.length<=1||ebookReaderState.subPage>=activePages.length-1);
+  document.querySelectorAll('#visualizationPanel [data-a="ebookFlipPrev"]').forEach(b=>{b.disabled=atStart});
+  document.querySelectorAll('#visualizationPanel [data-a="ebookFlipNext"]').forEach(b=>{b.disabled=atEnd});
+  document.querySelectorAll('#visualizationPanel [data-a="ebookGoCover"]').forEach(b=>{b.disabled=idx===0});
+  const lbl=document.querySelector('#visualizationPanel [data-ebook-pager-label]');
+  if(lbl){
+    const spLabel=activeSpread.dataset.spreadLabel||(idx===0?'Bìa sách':'Trang');
+    lbl.textContent=idx===0?spLabel:`${spLabel} · Tờ ${idx}/${spreads.length-1}`;
+  }
+  const fill=document.querySelector('#visualizationPanel [data-ebook-pager-fill]');
+  if(fill){
+    const pct=spreads.length>1?Math.round((idx/(spreads.length-1))*100):100;
+    fill.style.width=`${pct}%`;
+  }
+  const jumpKey=activeSpread.dataset.jumpKey||'';
+  document.querySelectorAll('#visualizationPanel .ebook-jump-link').forEach(lnk=>{
+    const href=(lnk.getAttribute('href')||'').slice(1);
+    const match=(jumpKey==='cover'&&href==='viz-ebook-cover-front')||(jumpKey==='inside'&&href==='viz-ebook-cover')||(jumpKey==='toc'&&href==='viz-ebook-toc')||(jumpKey==='temples'&&href==='viz-ebook-temples')||(jumpKey==='evidence'&&href==='viz-ebook-evidence')||(jumpKey==='colophon'&&href==='viz-ebook-colophon')||(jumpKey.startsWith('ch-')&&href===`viz-ebook-${jumpKey}`);
+    lnk.classList.toggle('is-active',!!match);
+  });
+}
+function goToEbookSpread(targetIdx,dir='',subPage=0){
+  const nextIdx=Number(targetIdx)||0;
+  const prevIdx=ebookReaderState.spreadIndex;
+  ebookReaderState.spreadIndex=Math.max(0,Math.min((ebookReaderState.totalSpreads||1)-1,nextIdx));
+  ebookReaderState.subPage=Math.max(0,Number(subPage)||0);
+  const turnDir=dir||(nextIdx>prevIdx?'next':nextIdx<prevIdx?'prev':'');
+  syncEbookFlipUI(turnDir);
+}
+function stepEbookReader(delta){
+  const step=delta>=0?1:-1;
+  if(typeof document==='undefined')return;
+  const host=$('#ebookSheetHost')||$('#ebookDocMount');
+  const spreads=host&&typeof host.querySelectorAll==='function'?[...host.querySelectorAll('.ebook-spread')]:[];
+  if(!spreads.length)return;
+  const act=spreads[ebookReaderState.spreadIndex];
+  const pages=act?[...act.children].filter(el=>el.classList&&el.classList.contains('ebook-page')):[];
+  if(isEbookSinglePageView()){
+    if(step>0&&pages.length===2&&ebookReaderState.subPage===0){
+      goToEbookSpread(ebookReaderState.spreadIndex,'next',1);
+      return;
+    }
+    if(step<0&&pages.length===2&&ebookReaderState.subPage===1){
+      goToEbookSpread(ebookReaderState.spreadIndex,'prev',0);
+      return;
+    }
+    if(step<0&&ebookReaderState.spreadIndex>0){
+      const prevSp=spreads[ebookReaderState.spreadIndex-1];
+      const prevPages=[...prevSp.children].filter(el=>el.classList&&el.classList.contains('ebook-page'));
+      goToEbookSpread(ebookReaderState.spreadIndex-1,'prev',prevPages.length>1?prevPages.length-1:0);
+      return;
+    }
+  }
+  goToEbookSpread(ebookReaderState.spreadIndex+step,step>0?'next':'prev',0);
+}
+function jumpToEbookTarget(targetId){
+  if(typeof document==='undefined'||!targetId)return;
+  const targetEl=document.getElementById(targetId);
+  if(!targetEl)return;
+  const spreadEl=targetEl.closest('.ebook-spread');
+  if(!spreadEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const idx=Number(spreadEl.dataset.spreadIndex||0);
+  const pageEl=targetEl.closest('.ebook-page');
+  const sub=pageEl&&spreadEl.children[1]===pageEl?1:0;
+  goToEbookSpread(idx,idx>=ebookReaderState.spreadIndex?'next':'prev',sub);
+}
 function renderEbookControlsMarkup(doc,scope){
   const chapters=doc.chapters||[];
-  const jumpStrip=chapters.length?`<div class="ebook-jump-rail" aria-label="Đi tới chương trong Ebook"><a class="ebook-jump-link" href="#viz-ebook-cover">Bìa &amp; Lời tựa</a><a class="ebook-jump-link" href="#viz-ebook-toc">Mục lục</a>${chapters.map(c=>`<a class="ebook-jump-link" href="#viz-ebook-ch-${esc(c.key)}">${esc(c.code)} · ${esc(c.heroNum)}</a>`).join('')}${ebookPrefs.showTemples&&doc.stats?.templeCount?'<a class="ebook-jump-link" href="#viz-ebook-temples">Phụ lục Tự viện</a>':''}<a class="ebook-jump-link" href="#viz-ebook-colophon">Hậu ký</a></div>`:'';
+  const jumpStrip=chapters.length?`<div class="ebook-jump-rail" aria-label="Đi tới chương trong Ebook"><a class="ebook-jump-link" href="#viz-ebook-cover-front">Bìa sách</a><a class="ebook-jump-link" href="#viz-ebook-cover">Lời tựa</a><a class="ebook-jump-link" href="#viz-ebook-toc">Mục lục</a>${chapters.map(c=>`<a class="ebook-jump-link" href="#viz-ebook-ch-${esc(c.key)}">${esc(c.code)} · ${esc(c.heroNum)}</a>`).join('')}${ebookPrefs.showTemples&&doc.stats?.templeCount?'<a class="ebook-jump-link" href="#viz-ebook-temples">Phụ lục Tự viện</a>':''}<a class="ebook-jump-link" href="#viz-ebook-colophon">Hậu ký</a></div>`:'';
   const drawer=`<div class="ebook-studio-drawer"${ebookPrefs.studioOpen?'':' hidden'}>
     <div class="ebook-drawer-grid">
       <div class="ebook-drawer-field"><label for="ebookMetaTitle">Nhan đề bìa sách</label><input id="ebookMetaTitle" type="text" data-ebook-meta="titleOverride" value="${esc(ebookPrefs.titleOverride)}" placeholder="${esc(doc.defaults?.title||scope.title)}"></div>
@@ -24197,14 +24695,15 @@ function renderEbookControlsMarkup(doc,scope){
   return {jumpStrip,drawer};
 }
 function refreshEbookContentOnly(){
-  const mount=$('#ebookDocMount');
-  if(!mount||visualizationMode!=='ebook')return;
+  const host=$('#ebookSheetHost')||$('#ebookDocMount');
+  if(!host||visualizationMode!=='ebook')return;
   const scope=getCurrentVizDocumentScope(),evidenceOptions=getCurrentVizEvidenceOptions();
   if(!scope.people.length)return;
   const doc=buildEbookDocument(scope,evidenceOptions,{interactive:true});
-  mount.innerHTML=doc.bodyHtml;
+  host.innerHTML=doc.bodyHtml;
   const metaKicker=$('#ebookStudioKicker');
   if(metaKicker)metaKicker.textContent=`${scope.people.length} vị · ${doc.stats.lifeCount} đời · ${doc.stats.chapterCount} chương · ${doc.stats.pageCount} trang`;
+  syncEbookFlipUI();
 }
 function renderEbookView(){
   const panel=$('#visualizationPanel');if(!panel)return;
@@ -24214,6 +24713,26 @@ function renderEbookView(){
     ?buildEbookDocument(scope,evidenceOptions,{interactive:true})
     :{bodyHtml:'',stats:{chapterCount:0,pageCount:0,branchCount:0,lifeCount:0,templeCount:0},chapters:[],defaults:{title:scope.title,subtitle:'',author:'',dedication:''}};
   const {jumpStrip,drawer}=renderEbookControlsMarkup(doc,scope);
+  const prevSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+  const nextSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  const bookStageHtml=scope.people.length
+    ?`<div id="ebookDocMount" class="ebook-desk">
+        <div class="ebook-stage-row">
+          <button type="button" class="ebook-nav-arrow" data-a="ebookFlipPrev" aria-label="Lật trang trước" title="Lật trang trước (←)">${prevSvg}</button>
+          <div id="ebookSheetHost" style="flex:1 1 auto;min-width:0;display:flex;justify-content:center">${doc.bodyHtml}</div>
+          <button type="button" class="ebook-nav-arrow" data-a="ebookFlipNext" aria-label="Lật trang tiếp" title="Lật trang tiếp (→)">${nextSvg}</button>
+        </div>
+        <div class="ebook-pager-bar">
+          <button type="button" data-a="ebookGoCover">Về bìa sách</button>
+          <span class="ebook-pager-meta"><span data-ebook-pager-label>Bìa sách · Chạm để mở</span><span class="ebook-pager-hint">Chạm bìa để mở · Chạm trang trái/phải hoặc phím ← → để lật</span></span>
+          <div class="ebook-pager-track" aria-hidden="true"><div class="ebook-pager-fill" data-ebook-pager-fill style="width:0%"></div></div>
+          <div class="ebook-pager-btns">
+            <button type="button" data-a="ebookFlipPrev" aria-label="Trang trước">&lsaquo; Trước</button>
+            <button type="button" data-a="ebookFlipNext" aria-label="Trang sau">Sau &rsaquo;</button>
+          </div>
+        </div>
+      </div>`
+    :'<div class="viz-temple"><b>Chưa có hồ sơ trong phạm vi hiển thị để biên soạn Ebook.</b></div>';
   panel.innerHTML=`<div class="ebook-studio-bar">
     <div class="ebook-studio-brand">
       <h2>Ebook Tộc phả · Ấn bản Sách in</h2>
@@ -24229,8 +24748,10 @@ function renderEbookView(){
       <button type="button" data-a="vizDocHtml"${scope.people.length?'':' disabled'}>Tải Ebook HTML</button>
       <button type="button" data-a="vizDocMd"${scope.people.length?'':' disabled'}>Tải .md</button>
     </div>
-  </div>${drawer}${jumpStrip}${scope.people.length?`<div id="ebookDocMount" class="ebook-desk">${doc.bodyHtml}</div>`:'<div class="viz-temple"><b>Chưa có hồ sơ trong phạm vi hiển thị để biên soạn Ebook.</b></div>'}`;
+  </div>${drawer}${jumpStrip}${bookStageHtml}`;
+  if(scope.people.length)syncEbookFlipUI();
 }
+
 
 
 function svgForExport(){
