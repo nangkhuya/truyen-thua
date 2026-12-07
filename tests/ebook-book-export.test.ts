@@ -305,6 +305,125 @@ function runTests(): void {
     assert.ok(panelEl.innerHTML.includes('Chưa có hồ sơ trong phạm vi hiển thị để biên soạn Ebook'));
   });
 
+  test('5. Bảo vệ gáy sách (gutter) trang đôi A4 & bố cục 2 tầng Phả hệ không co cụm chữ', () => {
+    const docSlice = extractSlice(src, 'function getCurrentVizDocumentScope(){', '\nfunction svgForExport(){');
+
+    const longPeople = Array.from({ length: 11 }, (_, i) => ({
+      id: `gt${i + 1}`,
+      name: `HT. Thích Tâm Phương Đời Thứ ${i + 1}`,
+      teacher: i === 0 ? '' : `gt${i}`,
+      generation: 36 + i,
+      born: '1932 (Nhâm Thân)',
+      died: '2021 (Tân Sửu)',
+      place: 'Chùa Linh Sơn Tân Long, Xã Cam Thành Bắc, Huyện Cam Lâm, Khánh Hòa',
+      role: 'Trụ trì đời thứ ' + (i + 1),
+      contrib: 'Hoằng dương Phật pháp và trùng tu chốn Tổ.',
+    }));
+    const line = {
+      id: 'l-gutter',
+      name: 'Tổ Đình Linh Sơn Tân Long',
+      desc: 'Kiểm tra gáy sách và bố cục Sơ đồ truyền thừa.',
+      sources: [],
+      temples: [{ id: 't1', name: 'Chùa Linh Sơn Tân Long', address: 'Cam Lâm, Khánh Hòa', kind: 'temple' }],
+      hermitages: [],
+    };
+    const panelEl: any = { innerHTML: '', classList: { add() {}, remove() {} } };
+
+    const ctx = vm.createContext({
+      cur: 'l-gutter',
+      LN: [line],
+      P: longPeople,
+      sel: 'gt1',
+      showEvidence: false,
+      branchWindowId: '',
+      generationWindow: { from: '', to: '' },
+      formerLineageViewMode: 'dashed',
+      visualizationMode: 'ebook',
+      $: (s: string) => (s === '#visualizationPanel' ? panelEl : null),
+      by: (id: string) => longPeople.find((x) => x.id === id) || null,
+      filteredVizPeople: () => longPeople.slice(),
+      generationWindowBounds: () => ({ from: 36, to: 46 }),
+      hasAdvancedFilter: () => false,
+      esc: (v: unknown) =>
+        String(v ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;'),
+      gen: (p: any) => Math.max(0, Number(p.generation || 1) - 1),
+      rankPrefix: () => '',
+      degTxt: () => '',
+      exportSectResidenceCountry: (p: any) => p.place || '',
+      structuredDateText: (d: string) => d || '',
+      formatDateCalSupHtml: (s: string) => String(s || ''),
+      discipleRoleMarkup: () => '',
+      discipleRoleLabels: () => [],
+      normalizedParents: () => ({ father: {}, mother: {} }),
+      normalizedMonasticEvents: () => [],
+      allLinePlaces: (l: any) => [...(l.temples || [])],
+      getPersonTempleStays: (p: any) => [{ temple: p.place, role: p.role, isAbbot: true }],
+      monasticEventSummary: () => '',
+      contribEventSummary: () => '',
+      personDisplayRelations: () => [],
+      evidenceExportMarkup: () => '',
+      evidenceIndexMarkup: () => '',
+      evidenceIndexMarkdown: () => '',
+      sanitize: (s: string) => String(s || ''),
+      resolveDiscipleLineageState: () => ({ isFormer: false }),
+      exportBranchGroups: (list: any[]) => [{ root: longPeople[0], people: list, isRoot: true, marked: false }],
+      exportDiscipleGroups: () => [],
+      exportTreeCompare: (a: any, b: any) => a.generation - b.generation,
+      buildTreeOutlineMarkdown: () => '- HT. Thích Tâm Phương',
+      personBiographyMarkdown: (p: any) => `### ${p.name}`,
+      htmlToMarkdown: (s: string) => s,
+      memberReportMarkdown: () => '',
+      lineageBookMarkdown: () => '',
+      scopeFileName: () => 'test.html',
+      openExportPreview() {},
+      downloadNoteFile() {},
+      downloadMarkdownFile() {},
+      Blob: class MockBlob { constructor(public parts: any[]) {} },
+      toast() {},
+      DOMParser: class MockDOMParser { parseFromString(str: string) { return { body: { textContent: str } }; } },
+    });
+
+    vm.runInContext(
+      docSlice + '\nthis.api = { buildEbookDocument, getCurrentVizDocumentScope };',
+      ctx
+    );
+
+    const api = ctx.api as any;
+    const scope = api.getCurrentVizDocumentScope();
+    const doc = api.buildEbookDocument(scope, { detail: 'sources', placement: 'none' }, { interactive: true });
+
+    // 1. Lề bất đối xứng bảo vệ gáy sách trong CSS chính & bản xuất HTML
+    for (const cssHost of [html, doc.fullHtml]) {
+      assert.ok(cssHost.includes('--eb-m-gutter:'), 'Thiếu biến lề gáy sách --eb-m-gutter');
+      assert.ok(cssHost.includes('--eb-m-outer:'), 'Thiếu biến lề ngoài --eb-m-outer');
+      assert.ok(cssHost.includes('.ebook-page-footer-l') && cssHost.includes('.ebook-page-footer-r'), 'Footer trang đôi Chronicle phải tách trái/phải khỏi gáy sách');
+      assert.ok(cssHost.includes('.ebook-seal-kicker') && cssHost.includes('.ebook-seal-roman'), 'Con dấu Chương phải tách 2 dòng để không đụng viền tròn');
+      const datesCssMatch = cssHost.match(/\.ebook-tree-dates\{[^}]*\}/);
+      assert.ok(datesCssMatch && !datesCssMatch[0].includes('white-space:nowrap'), '.ebook-tree-dates không được ép nowrap làm nát cột tên');
+      assert.ok(cssHost.includes('.ebook-tree-place{'), 'Phải có style riêng cho dòng địa danh .ebook-tree-place');
+    }
+
+    // 2. Trang đôi Chronicle tách sạch 2 nửa qua gáy sách
+    assert.ok(doc.bodyHtml.includes('data-ebook-paper="a4-spread"'), 'Phải gắn data-ebook-paper lên .ebook-sheet');
+    assert.ok(doc.bodyHtml.includes('<div class="ebook-horizon-rule"><span></span><span></span></div>'), 'Đường kẻ chân trời phải ngắt quãng qua gáy sách');
+    assert.ok(doc.bodyHtml.includes('class="ebook-focal-col ebook-focal-col-l"') && doc.bodyHtml.includes('class="ebook-focal-col ebook-focal-col-r"'), 'Thẻ tiêu điểm phải chia 2 vùng trái/phải độc lập');
+    assert.ok(doc.bodyHtml.includes('class="ebook-strip-half ebook-strip-half-l"') && doc.bodyHtml.includes('class="ebook-strip-half ebook-strip-half-r"'), 'Dải niên biểu phải chia 2 vùng trái/phải qua gáy sách');
+    assert.ok(doc.bodyHtml.includes('class="ebook-seal-kicker"') && doc.bodyHtml.includes('class="ebook-seal-roman"'), 'Markup con dấu phải dùng .ebook-seal-kicker + .ebook-seal-roman');
+
+    // 3. Sơ đồ truyền thừa dùng cấu trúc 2 tầng và phân trang <= 9 mục/trang
+    const treeOutlines = doc.bodyHtml.match(/<ul class="ebook-tree-outline">[\s\S]*?<\/ul>/g) || [];
+    assert.ok(treeOutlines.length >= 2, `11 nhân vật phả hệ phải chia ít nhất 2 trang (hiện có ${treeOutlines.length})`);
+    treeOutlines.forEach((ulHtml: string) => {
+      const nodeCount = (ulHtml.match(/class="ebook-tree-node"/g) || []).length;
+      assert.ok(nodeCount >= 1 && nodeCount <= 9, `Mỗi trang phả hệ chỉ chứa <= 9 dòng để thoáng và không tràn mép, thực tế ${nodeCount}`);
+    });
+    assert.ok(doc.bodyHtml.includes('class="ebook-tree-row"') && doc.bodyHtml.includes('class="ebook-tree-place"'), 'Mục phả hệ phải dùng bố cục 2 tầng .ebook-tree-row và .ebook-tree-place');
+  });
+
   console.log(`\nTất cả ${passed} kiểm thử tính năng Ebook đều ĐẠT.`);
 }
 
