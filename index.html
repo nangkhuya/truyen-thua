@@ -1806,6 +1806,7 @@ header.app-header #guideQuickBtn.is-banner-spotlight,header.app-header #homeTool
 @media print{
   @page{margin:10mm}
   header,#treeLeftSidebar,#treeSidebarBackdrop,#treeBottomDock,#treeBottomBar,#advBottomBar,#homeBottomBar,aside,#hm,.home-about-btn,#visualizationPanel,#navMap,#miniMapRestore,#treeLegend,#legendRestore,#generationRail,#md,#cm,#lm,#em,#im,#gm,#infom,#notesm,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#sgm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#authm,#schemaDocm,#gedcomImportModal,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#backupm,#gdrivem,#jsonImportm,#gdriveConfirmModal,#addrNormm,#hometownm,#integritym,#personCardModal,#toast,#dailyFeatureBanner,#azTourLayer,#sm,.tg,#changelogm,#aboutm,#nodeCtxBackdrop,#nodeCtxMenu,#nodeLpRing{display:none!important}
+  #treeDndLayer,#treeDndLive{display:none!important}
   html,body{height:auto!important;overflow:visible!important}
   body{background:#fff!important}
   #cv{overflow:visible!important}
@@ -5595,6 +5596,85 @@ body.clean-mode button.node-ctx-tile:hover:not(:disabled),body.clean-mode button
 @media(prefers-reduced-motion:reduce){
   .node .in,.node-lp-ring,.node-ctx-backdrop,.node-ctx-menu,button.node-ctx-tile,button.node-ctx-item{transition:none!important}
 }
+/* ============ TREE NODE DRAG & DROP ============ */
+body.is-tree-dnd-ready #cv .node[data-id]{cursor:grab}
+body.is-tree-dnd-active,body.is-tree-dnd-active #cv,body.is-tree-dnd-active #cv .node[data-id]{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+body.is-tree-dnd-active.is-tree-dnd-invalid,body.is-tree-dnd-active.is-tree-dnd-invalid #cv,body.is-tree-dnd-active.is-tree-dnd-invalid #cv .node[data-id]{cursor:not-allowed!important}
+#cv .node.is-dnd-source{opacity:.38;transition:opacity .12s ease}
+#cv .node.is-dnd-source rect,#cv .node.hnode.is-dnd-source .hnode-bg,#cv .node.snode.is-dnd-source .snode-bg{stroke-dasharray:5 3!important;stroke:var(--mute)!important}
+#cv .node.is-dnd-subtree{opacity:.26;transition:opacity .12s ease}
+#cv .edge.is-dnd-subtree,#cv .sprout-leaf.is-dnd-subtree,#cv .xl.is-dnd-subtree{opacity:.18!important;transition:opacity .12s ease}
+#cv .node.is-dnd-target-child .in{transform:scale(1.022)}
+#cv .node.is-dnd-target-child rect{stroke:var(--moss)!important;stroke-width:2.6!important;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--moss) 48%,transparent))!important}
+#cv .node.hnode.is-dnd-target-child .hnode-bg{fill:color-mix(in srgb,var(--moss) 13%,var(--card))!important;stroke:var(--moss)!important;stroke-width:2!important}
+#cv .node.hnode.is-dnd-target-child .hnode-ring{stroke:var(--moss)!important;stroke-width:2.6!important}
+#cv .node.snode.is-dnd-target-child .snode-bg{fill:color-mix(in srgb,var(--moss) 14%,var(--card))!important;stroke:var(--moss)!important;stroke-width:2!important}
+#cv .sibling-group.is-dnd-target-child rect{stroke:var(--moss)!important;stroke-width:2.4!important;fill:color-mix(in srgb,var(--moss) 10%,var(--card))!important}
+#cv .node.is-dnd-target-sibling rect,#cv .node.hnode.is-dnd-target-sibling .hnode-bg,#cv .node.snode.is-dnd-target-sibling .snode-bg{stroke:color-mix(in srgb,var(--moss) 74%,var(--line))!important;stroke-width:1.9!important}
+#cv .node.is-dnd-target-invalid rect{stroke:#c23b2b!important;stroke-width:2.4!important;filter:drop-shadow(0 0 8px rgba(194,59,43,.42))!important}
+#cv .node.hnode.is-dnd-target-invalid .hnode-bg,#cv .node.snode.is-dnd-target-invalid .snode-bg{fill:rgba(194,59,43,.1)!important;stroke:#c23b2b!important;stroke-width:2!important}
+#cv .node.hnode.is-dnd-target-invalid .hnode-ring{stroke:#c23b2b!important;stroke-width:2.5!important}
+#cv .node.is-dnd-unfolding rect,#cv .node.hnode.is-dnd-unfolding .hnode-bg,#cv .node.snode.is-dnd-unfolding .snode-bg{stroke:var(--gold)!important;stroke-dasharray:6 3!important;stroke-width:2.4!important}
+@keyframes treeDndSettle{0%{filter:drop-shadow(0 0 0 color-mix(in srgb,var(--moss) 0%,transparent))}35%{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--moss) 68%,transparent))}100%{filter:drop-shadow(0 0 0 color-mix(in srgb,var(--moss) 0%,transparent))}}
+#cv .node.is-dnd-settled rect,#cv .node.hnode.is-dnd-settled .hnode-bg,#cv .node.snode.is-dnd-settled .snode-bg{stroke:var(--moss)!important;stroke-width:2.5!important;animation:treeDndSettle .72s cubic-bezier(.22,1,.36,1)}
+@keyframes treeDndDash{to{stroke-dashoffset:-22}}
+.tree-dnd-layer{position:fixed;inset:0;pointer-events:none;z-index:138}
+.tree-dnd-layer[hidden]{display:none!important}
+.tree-dnd-svg{position:fixed;inset:0;width:100vw;height:100vh;overflow:visible;pointer-events:none}
+.tree-dnd-edge-preview{fill:none;stroke:var(--moss);stroke-width:2.25;stroke-linecap:round;stroke-dasharray:6 5;opacity:.88;animation:treeDndDash .7s linear infinite;filter:drop-shadow(0 1px 3px rgba(0,0,0,.18))}
+.tree-dnd-edge-preview.is-invalid{stroke:#c23b2b;stroke-dasharray:4 4;opacity:.75;animation:none}
+.tree-dnd-edge-preview.is-root{stroke:var(--gold)}
+.tree-dnd-edge-dot{fill:var(--moss)}
+.tree-dnd-edge-dot.is-invalid{fill:#c23b2b}
+.tree-dnd-edge-dot.is-root{fill:var(--gold)}
+.tree-dnd-insert-bar{position:fixed;left:0;top:0;border-radius:999px;background:var(--moss);box-shadow:0 0 0 2px color-mix(in srgb,var(--card) 86%,transparent),0 0 10px color-mix(in srgb,var(--moss) 56%,transparent);pointer-events:none;will-change:transform,width,height}
+.tree-dnd-insert-bar[hidden]{display:none!important}
+.tree-dnd-insert-bar::before,.tree-dnd-insert-bar::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--moss);border:1.5px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.22)}
+.tree-dnd-insert-bar.is-vertical::before{left:50%;top:-4px;transform:translateX(-50%)}
+.tree-dnd-insert-bar.is-vertical::after{left:50%;bottom:-4px;transform:translateX(-50%)}
+.tree-dnd-insert-bar.is-horizontal::before{top:50%;left:-4px;transform:translateY(-50%)}
+.tree-dnd-insert-bar.is-horizontal::after{top:50%;right:-4px;transform:translateY(-50%)}
+.tree-dnd-hud{position:fixed;top:calc(var(--hh,52px) + 10px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:min(760px,calc(100vw - 24px));padding:7px 12px;border-radius:12px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--line) 88%,transparent);box-shadow:0 10px 28px rgba(0,0,0,.18);color:var(--ink);font-size:12px;line-height:1.3;pointer-events:none}
+.tree-dnd-hud-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tree-dnd-hud-title{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.tree-dnd-hud-sub{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-dnd-root-zone{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;border:1.5px dashed color-mix(in srgb,var(--gold) 68%,var(--line));background:color-mix(in srgb,var(--gold) 8%,var(--card));color:var(--ink);font-size:11.5px;font-weight:600;white-space:nowrap;transition:background .12s ease,border-color .12s ease,color .12s ease,transform .12s ease}
+.tree-dnd-root-zone[hidden]{display:none!important}
+.tree-dnd-root-zone.is-hot{border-style:solid;border-color:var(--gold);background:var(--gold);color:#fff;transform:scale(1.03);box-shadow:0 4px 14px color-mix(in srgb,var(--gold) 44%,transparent)}
+.tree-dnd-kbd{flex:none;font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--soft) 65%,var(--card));color:var(--mute)}
+.tree-dnd-ghost{position:fixed;left:0;top:0;min-width:176px;max-width:258px;padding:8px 11px;border-radius:11px;background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid var(--moss);box-shadow:0 14px 32px rgba(0,0,0,.24),0 2px 8px rgba(0,0,0,.1);color:var(--ink);pointer-events:none;will-change:transform;transition:border-color .1s ease}
+.tree-dnd-ghost.is-idle{border-color:color-mix(in srgb,var(--line) 95%,transparent)}
+.tree-dnd-ghost.is-root{border-color:var(--gold)}
+.tree-dnd-ghost.is-invalid{border-color:#c23b2b}
+.tree-dnd-ghost-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tree-dnd-ghost-name{font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tree-dnd-ghost-meta{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--mute)}
+.tree-dnd-ghost-chip{padding:1px 5px;border-radius:5px;background:color-mix(in srgb,var(--soft) 78%,var(--card));border:1px solid color-mix(in srgb,var(--line) 72%,transparent);white-space:nowrap}
+.tree-dnd-ghost-chip.is-sub{color:var(--moss);border-color:color-mix(in srgb,var(--moss) 36%,var(--line));background:color-mix(in srgb,var(--moss) 10%,var(--card))}
+.tree-dnd-ghost-status{margin-top:5px;padding-top:4px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--moss);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-dnd-ghost.is-idle .tree-dnd-ghost-status{color:var(--mute);font-weight:500}
+.tree-dnd-ghost.is-root .tree-dnd-ghost-status{color:var(--gold)}
+.tree-dnd-ghost.is-invalid .tree-dnd-ghost-status{color:#c23b2b}
+.tree-dnd-ghost-dot{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.tree-dnd-ghost-status-txt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tree-dnd-sr-only{position:fixed;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body.old-mode .tree-dnd-hud,body.old-mode .tree-dnd-ghost{box-shadow:var(--old-shadow);border-color:var(--line)}
+body.old-mode .tree-dnd-ghost:not(.is-idle):not(.is-invalid):not(.is-root){border-color:var(--moss)}
+body.mint-mode .tree-dnd-hud,body.mint-mode .tree-dnd-ghost{box-shadow:var(--mint-shadow),var(--mint-inset);border-color:#D0DDD1}
+body.mint-mode .tree-dnd-ghost:not(.is-idle):not(.is-invalid):not(.is-root){border-color:var(--moss)}
+body.clean-mode .tree-dnd-hud,body.clean-mode .tree-dnd-ghost{box-shadow:var(--clean-shadow);border-color:var(--line)}
+body.clean-mode .tree-dnd-ghost:not(.is-idle):not(.is-invalid):not(.is-root){border-color:var(--moss)}
+@media(max-width:600px){
+  .tree-dnd-hud{flex-wrap:wrap;justify-content:center;gap:6px;padding:6px 10px;top:calc(var(--hh,48px) + 6px)}
+  .tree-dnd-hud-sub,.tree-dnd-kbd{display:none}
+  .tree-dnd-root-zone{padding:5px 10px;font-size:11px}
+  .tree-dnd-ghost{max-width:214px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tree-dnd-edge-preview,#cv .node.is-dnd-settled rect,#cv .node.hnode.is-dnd-settled .hnode-bg,#cv .node.snode.is-dnd-settled .snode-bg{animation:none!important}
+  #cv .node.is-dnd-source,#cv .node.is-dnd-subtree,#cv .edge.is-dnd-subtree,.tree-dnd-root-zone,.tree-dnd-ghost{transition:none!important}
+}
+/* ============ /TREE NODE DRAG & DROP ============ */
 /* ============ v1.4.0: PWA, Verification Workflow, Research Analytics & Public Read-Only Mode ============ */
 #pwaIosModal,#publicSharem{position:fixed;inset:0;background:rgba(15,23,24,.54);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:16px;z-index:62}
 #pwaIosModal.open,#publicSharem.open{display:flex}
@@ -6191,6 +6271,7 @@ body.public-readonly.public-is-static #treeDashboardBtn{display:none!important}
           <button type="button" data-a="foldSubtree" title="Thu gọn hoặc mở toàn bộ hậu duệ của vị đang chọn" data-sb-keywords="thu gon nhanh hau due"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.8v6.4a2 2 0 0 0 2 2h4.2"/><circle cx="4.5" cy="2.8" r="1.2"/><circle cx="11.8" cy="11.2" r="1.2"/><path d="M4.5 6.8h4.5"/></svg><span class="sb-item-lbl">Thu gọn nhánh</span></button>
           <button type="button" data-a="manageFolds" data-sb-keywords="thu gon doi khoang doi"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.2h10M3 8h10M3 11.8h10"/><path d="M11 6.2 8 8l3 1.8"/></svg><span class="sb-item-lbl">Thu gọn đời</span></button>
           <button type="button" data-a="expandAllTree" title="Mở toàn bộ các nhánh và khoảng đời đang thu gọn" data-sb-keywords="mo tat ca nhanh doi"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8H2.8V6M10 2.8h3.2V6M6 13.2H2.8V10M10 13.2h3.2V10"/></svg><span class="sb-item-lbl">Mở tất cả nhánh</span></button>
+          <button type="button" id="sbTreeDndBtn" data-a="toggleTreeNodeDnd" aria-pressed="true" title="Kéo trực tiếp thẻ thành viên trên cây để đổi Bổn sư hoặc sắp xếp thứ tự huynh đệ" data-sb-keywords="keo tha sap xep doi bon su di chuyen nhanh drag drop"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="4" r=".9" fill="currentColor" stroke="none"/><circle cx="10.5" cy="4" r=".9" fill="currentColor" stroke="none"/><circle cx="5.5" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="10.5" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="5.5" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="10.5" cy="12" r=".9" fill="currentColor" stroke="none"/></svg><span class="sb-item-lbl">Kéo thả nhánh</span><span id="sbTreeDndTrail" class="sb-item-trail" aria-hidden="true">Bật</span></button>
           <hr class="tool-menu-divider" aria-hidden="true">
           <button type="button" id="sbGroupHoanTucBtn" data-a="toggleGroupHoanTuc" aria-pressed="true" title="Đang bật tự động gom nhóm Hoàn tục tách khỏi nhánh Xuất gia" data-sb-keywords="hoan tuc xuat gia gom nhom tach nhanh phan loai"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="2.6" width="5" height="4" rx="1"/><rect x="8.8" y="2.6" width="5" height="4" rx="1" stroke-dasharray="2 1.2"/><path d="M4.7 6.6v3.2h6.6V6.6"/><circle cx="8" cy="12.2" r="1.4"/></svg><span class="sb-item-lbl">Gom nhóm Hoàn tục</span><span class="sb-item-trail" aria-hidden="true">Bật</span></button>
           <button type="button" id="sbFormerLineageBtn" class="sb-former-btn" data-a="cycleFormerLineageMode" aria-pressed="false" title="Chuyển chế độ hiển thị đệ tử đã rời nhánh Bổn sư (Hoàn tục / Xuất gia lại / Chuyển chùa)" data-sb-keywords="roi nhanh net dut hoan tuc chuyen chua xuat gia lai chinh thong lich su"><svg class="sb-item-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3" r="1.3"/><circle cx="4" cy="12.8" r="1.3"/><circle cx="12" cy="12.8" r="1.3"/><path d="M8 4.3v3H4v4.2"/><path d="M8 7.3h4v4.2" stroke-dasharray="1.8 1.8"/></svg><span class="sb-item-lbl">Đệ tử rời nhánh</span><span id="sbFormerLineageTrail" class="sb-item-trail" aria-hidden="true">Nét đứt</span></button>
@@ -6703,6 +6784,32 @@ body.public-readonly.public-is-static #treeDashboardBtn{display:none!important}
 <div id="nodeCtxBackdrop" class="node-ctx-backdrop" hidden></div>
 <section id="nodeCtxMenu" class="node-ctx-menu" role="menu" aria-label="Menu ngữ cảnh thẻ thành viên" hidden></section>
 <div id="nodeLpRing" class="node-lp-ring" hidden aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="node-lp-track" cx="24" cy="24" r="19"/><circle class="node-lp-arc" cx="24" cy="24" r="19"/></svg></div>
+<div id="treeDndLayer" class="tree-dnd-layer" hidden aria-hidden="true">
+  <svg id="treeDndPreviewSvg" class="tree-dnd-svg"><path id="treeDndPreviewPath" class="tree-dnd-edge-preview" d=""/><circle id="treeDndPreviewDotA" class="tree-dnd-edge-dot" r="3.6" cx="-99" cy="-99"/><circle id="treeDndPreviewDotB" class="tree-dnd-edge-dot" r="3.6" cx="-99" cy="-99"/></svg>
+  <div id="treeDndInsertBar" class="tree-dnd-insert-bar" hidden></div>
+  <div id="treeDndHud" class="tree-dnd-hud" role="status">
+    <div class="tree-dnd-hud-copy">
+      <div id="treeDndHudTitle" class="tree-dnd-hud-title"></div>
+      <div id="treeDndHudSub" class="tree-dnd-hud-sub"></div>
+    </div>
+    <div id="treeDndRootZone" class="tree-dnd-root-zone" hidden>
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3.8" r="2"/><path d="M8 5.8v7.4M4.8 9.2 8 6l3.2 3.2"/></svg>
+      <span id="treeDndRootZoneLabel">Đặt làm Tổ đầu dòng</span>
+    </div>
+    <span class="tree-dnd-kbd">Esc</span>
+  </div>
+  <div id="treeDndGhost" class="tree-dnd-ghost is-idle">
+    <div class="tree-dnd-ghost-head">
+      <span id="treeDndGhostName" class="tree-dnd-ghost-name" data-no-i18n></span>
+      <span id="treeDndGhostMeta" class="tree-dnd-ghost-meta"></span>
+    </div>
+    <div class="tree-dnd-ghost-status">
+      <span class="tree-dnd-ghost-dot" aria-hidden="true"></span>
+      <span id="treeDndGhostStatus" class="tree-dnd-ghost-status-txt"></span>
+    </div>
+  </div>
+</div>
+<div id="treeDndLive" class="tree-dnd-sr-only" aria-live="polite" aria-atomic="true"></div>
 <section id="dailyFeatureBanner" class="daily-banner" role="region" aria-label="Thông báo cập nhật phiên bản" aria-live="polite" hidden>
   <div class="daily-banner-head">
     <button type="button" id="dailyBannerToggle" class="daily-banner-trigger" data-a="dailyBannerToggle" aria-expanded="false" aria-controls="dailyBannerBody">
@@ -7422,6 +7529,7 @@ const UI_I18N_EN={
   'Đã tái xuất gia':'Re-ordained',
   'Nhóm Hoàn tục':'Returned-to-lay group',
   'Gom nhóm Hoàn tục':'Group Hoàn tục branches',
+  'Kéo thả nhánh':'Drag-and-drop branches',
   'Bật':'On',
   'Tắt':'Off',
   'Đang gom':'Grouped',
@@ -8093,6 +8201,7 @@ const UI_I18N_ZH_HANT={
   'Đã tái xuất gia':'已再出家',
   'Nhóm Hoàn tục':'返俗組別',
   'Gom nhóm Hoàn tục':'返俗分組歸類',
+  'Kéo thả nhánh':'拖曳調整支脈',
   'Bật':'開啟',
   'Tắt':'關閉',
   'Đang gom':'已分組',
@@ -8764,6 +8873,7 @@ const UI_I18N_ZH_HANS={
   'Đã tái xuất gia':'已再出家',
   'Nhóm Hoàn tục':'还俗分组',
   'Gom nhóm Hoàn tục':'还俗分组归类',
+  'Kéo thả nhánh':'拖拽调整支脉',
   'Bật':'开启',
   'Tắt':'关闭',
   'Đang gom':'已分组',
@@ -9500,7 +9610,7 @@ function evaluateHoverPeekAtPoint(clientX,clientY,target,buttons=0){
   if(!canDesktopHoverPeek())return;
   const active=isTreeChromeActive(),modalOpen=hasBlockingModalForPeek();
   if(!active||modalOpen){closeAllHoverPeeks(true);return}
-  const isDrag=buttons!==0||(typeof drag!=='undefined'&&!!drag)||(typeof panState!=='undefined'&&!!panState)||(typeof navDragging!=='undefined'&&!!navDragging);
+  const isDrag=buttons!==0||(typeof drag!=='undefined'&&!!drag)||(typeof panState!=='undefined'&&!!panState)||(typeof navDragging!=='undefined'&&!!navDragging)||(typeof treeNodeDrag!=='undefined'&&!!treeNodeDrag&&!!treeNodeDrag.active);
   const sidebar=$('#treeLeftSidebar'),toggle=$('#treeSidebarToggle'),mainEl=document.querySelector('main');
   const sbRect=sidebar&&!sidebar.hidden?sidebar.getBoundingClientRect():null;
   const toggleRect=toggle&&!toggle.hidden?toggle.getBoundingClientRect():null;
@@ -14237,7 +14347,7 @@ const LOCK_ICON_SVG={
   locked:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="7.2" width="9.6" height="6.4" rx="1.6"/><path d="M5.4 7.2V5.3a2.6 2.6 0 0 1 5.2 0v1.9"/><circle cx="8" cy="10.4" r=".75" fill="currentColor" stroke="none"/></svg>',
   unlocked:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="7.2" width="9.6" height="6.4" rx="1.6"/><path d="M5.4 7.2V5.3a2.6 2.6 0 0 1 4.85-1.3"/><circle cx="8" cy="10.4" r=".75" fill="currentColor" stroke="none"/></svg>'
 };
-function syncCurrentLineLockUI(){const locked=isLineLocked(),protectedLine=lineHasPassword(cur),lockState=!protectedLine?'unset':locked?'locked':'unlocked',status=$('#viewOnlyStatus');if(status){status.hidden=!cur;status.dataset.l=cur||'';status.dataset.a='openPasswordMenu';status.dataset.lockState=lockState;status.innerHTML=LOCK_ICON_SVG[lockState];status.title=!protectedLine?'Mật khẩu · nhấn để chọn Khoá trên app hoặc Khóa dữ liệu':locked?'Đang khóa trên app · nhấn để mở khóa hoặc Khóa dữ liệu':'Đang mở khóa · nhấn để chọn Khoá trên app hoặc Khóa dữ liệu';status.setAttribute('aria-label',status.title)}document.querySelectorAll('[data-a="addroot"],[data-a="ed"],[data-a="add"],[data-a="del"],[data-a="duplicateLine"],[data-a="importLine"],[data-a="bk"],[data-a="diffJson"]').forEach(button=>{button.disabled=locked});document.querySelectorAll('#pn [data-a="ed"],#pn [data-a="add"],#pn [data-a="del"]').forEach(button=>{button.disabled=locked})}
+function syncCurrentLineLockUI(){const locked=isLineLocked(),protectedLine=lineHasPassword(cur),lockState=!protectedLine?'unset':locked?'locked':'unlocked',status=$('#viewOnlyStatus');if(status){status.hidden=!cur;status.dataset.l=cur||'';status.dataset.a='openPasswordMenu';status.dataset.lockState=lockState;status.innerHTML=LOCK_ICON_SVG[lockState];status.title=!protectedLine?'Mật khẩu · nhấn để chọn Khoá trên app hoặc Khóa dữ liệu':locked?'Đang khóa trên app · nhấn để mở khóa hoặc Khóa dữ liệu':'Đang mở khóa · nhấn để chọn Khoá trên app hoặc Khóa dữ liệu';status.setAttribute('aria-label',status.title)}document.querySelectorAll('[data-a="addroot"],[data-a="ed"],[data-a="add"],[data-a="del"],[data-a="duplicateLine"],[data-a="importLine"],[data-a="bk"],[data-a="diffJson"]').forEach(button=>{button.disabled=locked});document.querySelectorAll('#pn [data-a="ed"],#pn [data-a="add"],#pn [data-a="del"]').forEach(button=>{button.disabled=locked});if(typeof syncTreeNodeDndUI==='function')syncTreeNodeDndUI()}
 function closeLineLockDialog(){$('#lockm').classList.remove('open');lineLockMode='';lineLockTarget=''}
 async function submitLineLock(operation){const line=LN.find(x=>String(x.id)===lineLockTarget);if(!line)return;const current=$('#lockCurrentPassword').value,newPassword=$('#lockNewPassword').value,confirm=$('#lockConfirmPassword').value;try{if(operation==='unlock'){const result=await deriveLinePasswordHash(current,line.passwordSalt);if(result.hash!==line.passwordHash){toast('Mật khẩu chưa đúng','err');$('#lockCurrentPassword').focus();return}unlockedLineIds.add(String(line.id));closeLineLockDialog();homeDraw();syncCurrentLineLockUI();toast('Đã mở khóa “'+line.name+'”');return}if(operation==='remove'){const result=await deriveLinePasswordHash(current,line.passwordSalt);if(result.hash!==line.passwordHash){toast('Mật khẩu hiện tại chưa đúng','err');$('#lockCurrentPassword').focus();return}delete line.passwordHash;delete line.passwordSalt;unlockedLineIds.delete(String(line.id));save();closeLineLockDialog();homeDraw();if(cur===String(line.id))syncCurrentLineLockUI();toast('Đã gỡ mật khẩu')}else{if(newPassword.length<6){toast('Mật khẩu cần có ít nhất 6 ký tự','err');$('#lockNewPassword').focus();return}if(newPassword!==confirm){toast('Hai lần nhập mật khẩu chưa khớp','err');$('#lockConfirmPassword').focus();return}if(operation==='change'){const verified=await deriveLinePasswordHash(current,line.passwordSalt);if(verified.hash!==line.passwordHash){toast('Mật khẩu hiện tại chưa đúng','err');$('#lockCurrentPassword').focus();return}}const result=await deriveLinePasswordHash(newPassword);line.passwordSalt=result.salt;line.passwordHash=result.hash;if(operation==='set')unlockedLineIds.delete(String(line.id));save();closeLineLockDialog();homeDraw();if(cur===String(line.id))syncCurrentLineLockUI();toast(operation==='set'?'Đã đặt mật khẩu; dòng hiện đã khóa':'Đã đổi mật khẩu')}}catch(error){toast(error?.message||'Không thể xử lý mật khẩu','err')}}
 
@@ -20216,7 +20326,7 @@ function renderLineageNetworkView(){
 
 function renderVisualizationPanel(){if(visualizationMode!=='research'&&typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();if(visualizationMode==='table')renderMemberTable();else if(visualizationMode==='branch-report')renderBranchReportView();else if(visualizationMode==='lineage-book')renderLineageBookView();else if(visualizationMode==='ebook')renderEbookView();else if(visualizationMode==='temple')renderTempleDirectoryView('temple');else if(visualizationMode==='hermitage')renderTempleDirectoryView('hermitage');else if(visualizationMode==='hometown')renderHometownDirectoryView();else if(visualizationMode==='temple-history')renderTempleHistoryView();else if(visualizationMode==='temple-abbots')renderTempleAbbotsView();else if(visualizationMode==='timeline')renderLifespanTimeline();else if(visualizationMode==='map')renderLineageMap();else if(visualizationMode==='graph3d')renderGraph3D();else if(visualizationMode==='lineage-network')renderLineageNetworkView();else if(visualizationMode==='research')renderResearchView()}
 function closeProfileSheetOnMobile(allowWhenEditing=false){if(window.innerWidth>760)return;if(ed&&!allowWhenEditing)return;const profile=$('#pn');if(!sel&&!ed&&(!profile||!profile.classList.contains('open')))return;if(allowWhenEditing)ed=null;sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(node=>node.classList.remove('sel'));if(profile){profile.className='';profile.innerHTML=''}syncTreeBottomBarMetrics()}
-function setVisualizationMode(mode){if(!['tree','horizontal','sprout','table','branch-report','lineage-book','ebook','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','lineage-network','research'].includes(mode))return;const prevMode=visualizationMode;visualizationMode=mode;if(mode!=='ebook'&&typeof ebookUiState!=='undefined')ebookUiState.menuOpen=false;if(!(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode())){try{localStorage.setItem(VISUALIZATION_KEY,mode)}catch(e){}}const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;document.querySelectorAll('[data-a="vizMode"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));if(mode!=='map'&&leafletMap){leafletMap.remove();leafletMap=null;mapRenderSequence++}if(mode!=='graph3d')destroyGraph3D();if(mode!=='lineage-network')destroyLineageNetwork();if(mode!=='research'&&typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();closeProfileSheetOnMobile(true);if(typeof setTreeSidebarOpen==='function'&&window.innerWidth<=760&&!['tree','horizontal','sprout'].includes(mode))setTreeSidebarOpen(false);draw();updateSearchHighlights({hideResults:true});if(!['tree','horizontal','sprout','graph3d'].includes(mode)&&prevMode!==mode){const vp=$('#visualizationPanel');if(vp)vp.scrollTop=0}if((mode==='horizontal'||mode==='sprout')&&prevMode!==mode){const cv=$('#cv');if(cv){const selNode=sel&&cv.querySelector(`.node[data-id="${CSS.escape(String(sel))}"]`);if(selNode)selNode.scrollIntoView({block:'center',inline:'center'});else if(mode==='sprout'){const svg=cv.querySelector('svg'),sw=parseFloat(svg?.getAttribute('width')||'0'),sh=parseFloat(svg?.getAttribute('height')||'0');cv.scrollTo({left:Math.max(0,(sw-cv.clientWidth)/2),top:Math.max(0,sh-cv.clientHeight)})}else cv.scrollTo({left:0,top:0})}}}
+function setVisualizationMode(mode){if(!['tree','horizontal','sprout','table','branch-report','lineage-book','ebook','temple','hermitage','hometown','temple-history','temple-abbots','timeline','map','graph3d','lineage-network','research'].includes(mode))return;const prevMode=visualizationMode;visualizationMode=mode;if(mode!=='ebook'&&typeof ebookUiState!=='undefined')ebookUiState.menuOpen=false;if(!(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode())){try{localStorage.setItem(VISUALIZATION_KEY,mode)}catch(e){}}const color=$('#treeColorMode'),edgeSel=$('#treeEdgeStyle'),size=$('#cardSizeMode');if(color)color.value=treeColorMode;if(edgeSel)edgeSel.value=treeEdgeStyle;if(size)size.value=cardSizeMode;document.querySelectorAll('[data-a="vizMode"]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));if(mode!=='map'&&leafletMap){leafletMap.remove();leafletMap=null;mapRenderSequence++}if(mode!=='graph3d')destroyGraph3D();if(mode!=='lineage-network')destroyLineageNetwork();if(mode!=='research'&&typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();closeProfileSheetOnMobile(true);if(typeof setTreeSidebarOpen==='function'&&window.innerWidth<=760&&!['tree','horizontal','sprout'].includes(mode))setTreeSidebarOpen(false);draw();updateSearchHighlights({hideResults:true});if(!['tree','horizontal','sprout','graph3d'].includes(mode)&&prevMode!==mode){const vp=$('#visualizationPanel');if(vp)vp.scrollTop=0}if((mode==='horizontal'||mode==='sprout')&&prevMode!==mode){const cv=$('#cv');if(cv){const selNode=sel&&cv.querySelector(`.node[data-id="${CSS.escape(String(sel))}"]`);if(selNode)selNode.scrollIntoView({block:'center',inline:'center'});else if(mode==='sprout'){const svg=cv.querySelector('svg'),sw=parseFloat(svg?.getAttribute('width')||'0'),sh=parseFloat(svg?.getAttribute('height')||'0');cv.scrollTo({left:Math.max(0,(sw-cv.clientWidth)/2),top:Math.max(0,sh-cv.clientHeight)})}else cv.scrollTo({left:0,top:0})}}if(typeof syncTreeNodeDndUI==='function')syncTreeNodeDndUI()}
 document.addEventListener('input',e=>{if(e.target.id==='vizTableSearchInput'){vizTableQuery=e.target.value;updateMemberTableContent();return}if(e.target.id==='hometownSearch'){const q=e.target.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.hometown-card').forEach(card=>card.hidden=!!q&&!card.dataset.search.includes(q));return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);const label=$('#vizMapYearLabel');if(label)label.value=String(lineageMapYear);return}if(e.target.id==='ebookEditorSearch'&&typeof ebookUiState!=='undefined'){ebookUiState.editorSearch=e.target.value;const listEl=$('#ebookEditorList');if(listEl&&typeof getCurrentVizDocumentScope==='function'&&typeof buildEbookDocument==='function'&&typeof renderEbookEditorListMarkup==='function'){const scope=getCurrentVizDocumentScope(),evOpt=typeof getCurrentVizEvidenceOptions==='function'?getCurrentVizEvidenceOptions():{detail:'sources',placement:'none'};const doc=scope.people.length?buildEbookDocument(scope,evOpt,{interactive:true}):{rawChapters:[],allScopePeople:[],allTempleRows:[],customObjects:[]};listEl.innerHTML=renderEbookEditorListMarkup(doc,scope)}return}if(e.target.dataset&&e.target.dataset.ebookMeta){const k=e.target.dataset.ebookMeta;if(typeof ebookPrefs!=='undefined'&&k in ebookPrefs){ebookPrefs[k]=e.target.value;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof refreshEbookContentOnly==='function')refreshEbookContentOnly()}}});document.addEventListener('keydown',e=>{if(e.target?.id==='vizTableSearchInput'&&e.key==='Escape'){e.preventDefault();e.stopPropagation();if(vizTableQuery){vizTableQuery='';e.target.value='';updateMemberTableContent()}}else if((e.target?.id==='vizTableGenFrom'||e.target?.id==='vizTableGenTo')&&e.key==='Escape'){if(vizTableGenFrom||vizTableGenTo){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent()}}else if(visualizationMode==='ebook'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const tag=e.target?.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||e.target?.isContentEditable)return;if(document.querySelector('.modal.open,.pop.open'))return;e.preventDefault();if(typeof stepEbookReader==='function')stepEbookReader(e.key==='ArrowRight'?1:-1)}});document.addEventListener('change',e=>{if(e.target.id==='vizTableGenFrom'||e.target.id==='vizTableGenTo'){setVizTableGenRange(e.target.id);return}if(e.target.id==='vizMapYear'){lineageMapYear=Number(e.target.value);renderLineageMap();return}if(e.target.id==='ebEdPerGender'){const r=$('#ebEdPerRank');if(r&&typeof rankOpts==='function')r.innerHTML=rankOpts(e.target.value,r.value);return}if(e.target.dataset&&e.target.dataset.ebookSelect){const k=e.target.dataset.ebookSelect;if(typeof ebookPrefs!=='undefined'&&k in ebookPrefs){ebookPrefs[k]=e.target.value;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}}});
 document.addEventListener('click',e=>{if(typeof ebookUiState!=='undefined'&&ebookUiState.menuOpen&&!(e.target.closest&&e.target.closest('.ebook-menu-wrap'))){ebookUiState.menuOpen=false;const ebMenuPop=document.querySelector('#visualizationPanel .ebook-menu-popover'),ebMenuBtn=document.querySelector('#visualizationPanel [data-a="ebookToggleMenu"]');if(ebMenuPop)ebMenuPop.hidden=true;if(ebMenuBtn){ebMenuBtn.classList.remove('is-active');ebMenuBtn.setAttribute('aria-expanded','false')}}const tocLink=e.target.closest&&e.target.closest('#visualizationPanel .viz-book-sheet a[href^="#viz-book-"],#visualizationPanel .ebook-sheet a[href^="#viz-ebook-"],#visualizationPanel .ebook-jump-rail a[href^="#viz-ebook-"]');if(tocLink){e.preventDefault();e.stopPropagation();const targetId=tocLink.getAttribute('href').slice(1);if(targetId.startsWith('viz-ebook-')&&typeof jumpToEbookTarget==='function'){jumpToEbookTarget(targetId);return}const targetEl=targetId?document.getElementById(targetId):null;if(targetEl)targetEl.scrollIntoView({behavior:'smooth',block:'start'});return}const ebBtn=e.target.closest&&e.target.closest('[data-a=ebookToggleStudio],[data-a=ebookToggleSection],[data-a=ebookLayoutToggle],[data-a=ebookResetMeta],[data-a=ebookCoverOpen],[data-a=ebookFlipPrev],[data-a=ebookFlipNext],[data-a=ebookGoCover]');if(ebBtn){e.preventDefault();e.stopPropagation();const ea=ebBtn.dataset.a;if(ea==='ebookCoverOpen'){if(typeof goToEbookSpread==='function')goToEbookSpread(1,'next',0);return}if(ea==='ebookFlipPrev'){if(typeof stepEbookReader==='function')stepEbookReader(-1);return}if(ea==='ebookFlipNext'){if(typeof stepEbookReader==='function')stepEbookReader(1);return}if(ea==='ebookGoCover'){if(typeof goToEbookSpread==='function')goToEbookSpread(0,'prev',0);return}if(ea==='ebookToggleStudio'){ebookPrefs.studioOpen=!ebookPrefs.studioOpen;if(typeof ebookUiState!=='undefined')ebookUiState.menuOpen=false;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}else if(ea==='ebookToggleSection'){const sk=ebBtn.dataset.section;if(sk&&sk in ebookPrefs){ebookPrefs[sk]=!ebookPrefs[sk];if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}}else if(ea==='ebookLayoutToggle'){ebookPrefs.layout=ebookPrefs.layout==='single'?'spread':'single';if(typeof ebookReaderState!=='undefined')ebookReaderState.subPage=0;if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}else if(ea==='ebookResetMeta'){ebookPrefs.titleOverride='';ebookPrefs.subtitleOverride='';ebookPrefs.authorOverride='';ebookPrefs.dedicationOverride='';ebookPrefs.prefaceOverride='';ebookPrefs.colophonOverride='';if(typeof saveEbookPrefs==='function')saveEbookPrefs();if(typeof renderEbookView==='function')renderEbookView()}return}const ebActBtn=e.target.closest&&e.target.closest('[data-a^="ebook"]');if(ebActBtn&&typeof handleEbookAction==='function'){e.preventDefault();e.stopPropagation();handleEbookAction(ebActBtn.dataset.a,ebActBtn);return}const button=e.target.closest&&e.target.closest('[data-a=vizMode],[data-a=lnwRetry],[data-a=vizOpen],[data-a=vizSort],[data-a=vizTableClear],[data-a=vizTableGenClear],[data-a=vizTableClearAll],[data-a=vizDocPrint],[data-a=vizDocHtml],[data-a=vizDocMd]');if(!button){const ebPage=e.target.closest&&e.target.closest('#visualizationPanel .ebook-page, #visualizationPanel .ebook-page-full');if(ebPage&&visualizationMode==='ebook'){if(e.target.closest('a,button,input,select,textarea,label,[data-a]'))return;if(window.getSelection&&String(window.getSelection()).trim())return;const singleView=typeof isEbookSinglePageView==='function'?isEbookSinglePageView():false;if(singleView||ebPage.classList.contains('ebook-page-full')){const rect=ebPage.getBoundingClientRect();const isPrevZone=rect.width?e.clientX<rect.left+rect.width*0.42:false;if(typeof stepEbookReader==='function')stepEbookReader(isPrevZone?-1:1)}else{if(typeof stepEbookReader==='function')stepEbookReader(ebPage.classList.contains('ebook-page-left')?-1:1)}}return}const action=button.dataset.a;if(action==='lnwRetry'){e.preventDefault();e.stopPropagation();lnwLoadPromise=null;lnwLoadError='';renderLineageNetworkView();return}if(action==='vizMode'){e.preventDefault();e.stopPropagation();setVisualizationMode(button.dataset.mode);return}if(action==='vizDocPrint'||action==='vizDocHtml'||action==='vizDocMd'){e.preventDefault();e.stopPropagation();if(typeof ebookUiState!=='undefined'&&ebookUiState.menuOpen){ebookUiState.menuOpen=false;const ebMenuPop=document.querySelector('#visualizationPanel .ebook-menu-popover'),ebMenuBtn=document.querySelector('#visualizationPanel [data-a="ebookToggleMenu"]');if(ebMenuPop)ebMenuPop.hidden=true;if(ebMenuBtn){ebMenuBtn.classList.remove('is-active');ebMenuBtn.setAttribute('aria-expanded','false')}}handleVizDocumentExport(action);return}if(action==='vizTableClear'){e.preventDefault();e.stopPropagation();vizTableQuery='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizTableGenClear'){e.preventDefault();e.stopPropagation();vizTableGenFrom='';vizTableGenTo='';updateMemberTableContent();$('#vizTableGenFrom')?.focus();return}if(action==='vizTableClearAll'){e.preventDefault();e.stopPropagation();vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';const input=$('#vizTableSearchInput');if(input){input.value='';input.focus()}updateMemberTableContent();return}if(action==='vizOpen'){e.preventDefault();e.stopPropagation();open(button.dataset.id);const profile=$('#pn');if(profile)profile.classList.add('open');document.querySelectorAll('.viz-table tr.selected').forEach(row=>row.classList.remove('selected'));const row=button.closest('.viz-table tr');if(row)row.classList.add('selected');document.querySelectorAll('.viz-table [aria-current="true"],#visualizationPanel .viz-doc-person-btn[aria-current="true"],#visualizationPanel .viz-book-person-btn[aria-current="true"],#visualizationPanel .ebook-person-btn[aria-current="true"]').forEach(item=>item.setAttribute('aria-current','false'));document.querySelectorAll(`.viz-table button[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .viz-doc-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .viz-book-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"],#visualizationPanel .ebook-person-btn[data-id="${CSS.escape(String(button.dataset.id))}"]`).forEach(item=>item.setAttribute('aria-current','true'));return}if(action==='vizSort'){e.preventDefault();e.stopPropagation();const key=button.dataset.key;if(!VIZ_SORT_KEYS.includes(key))return;if(vizSortKey===key)vizSortDirection*=-1;else{vizSortKey=key;vizSortDirection=1}saveVizSortState();renderMemberTable()}});
 function buildTreeEdgePath(x1,y1,x2,y2,yBus,style=treeEdgeStyle){
@@ -22117,7 +22227,7 @@ function applyDiscipleFilterOrderToTree(p){
   toast('Đã lưu thứ tự đệ tử mới lên sơ đồ');
   return true;
 }
-function panel(){
+function panel(){if(typeof syncTreeNodeDndUI==='function')syncTreeNodeDndUI();
   const a=$('#pn');
   if(ed){
     a.className='open';
@@ -24443,7 +24553,7 @@ async function makeShareFile(lineId=cur){
   const seedData={[peopleKey]:people,[linesKey]:[line],[colorsKey]:GC,[branchColorsKey]:{[line.id]:currentBranchColors(line.id)},[foldsKey]:{[line.id]:sharedFolds},[peerFoldsKey]:{[line.id]:sharedPeerFolds},[lastKey]:line.id};
   const seedPayload=encodeURIComponent(JSON.stringify(seedData)),seedOpen='<scr'+'ipt>',seedClose='</scr'+'ipt>';
   const seed=seedOpen+'(function(){var d=JSON.parse(decodeURIComponent("'+seedPayload+'"));window.__TRUYENTHUA_SHARE_DATA__=d;window.__TRUYENTHUA_SHARE_LINE_ID__=d["'+lastKey+'"]||null;try{Object.keys(d).forEach(function(k){if(localStorage.getItem(k)===null)localStorage.setItem(k,k==="'+lastKey+'"?String(d[k]):JSON.stringify(d[k]))})}catch(e){}})();'+seedClose;
-  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#jsonImportm,#gedcomImportModal,#gdriveConfirmModal,#addrNormm,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem,#hanvietm').forEach(el=>el.classList.remove('open'));page.querySelectorAll('.is-ctx-target,.is-lp-pressing').forEach(el=>el.classList.remove('is-ctx-target','is-lp-pressing'));const sharedCtxMenu=page.querySelector('#nodeCtxMenu'),sharedCtxBackdrop=page.querySelector('#nodeCtxBackdrop'),sharedLpRing=page.querySelector('#nodeLpRing');if(sharedCtxMenu){sharedCtxMenu.hidden=true;sharedCtxMenu.classList.remove('is-open');sharedCtxMenu.replaceChildren()}if(sharedCtxBackdrop){sharedCtxBackdrop.hidden=true;sharedCtxBackdrop.classList.remove('is-open','is-sheet')}if(sharedLpRing){sharedLpRing.hidden=true;sharedLpRing.classList.remove('is-active','is-complete')}const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideLunarResult','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveFolderBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveBrowseBar','#gdriveFileList','#gdriveLegacyBox','#gdriveStatus','#jsonImportAuthBox','#jsonImportFileList','#jsonImportLegacyList','#jsonImportStatus','#gedcomImportSheet','#refMainMemorialBox','#refCompareMemorialBox','#hvResultGrid','#hvSyllablesList','#hvCharsList'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox'||s==='#guideLunarResult')el.hidden=true}});['#hvTargetBanner','#hvAltBanner','#hvSyllablesSec','#hvCharsSec','#hvInsertCombinedBtn'].forEach(s=>{const el=page.querySelector(s);if(el)el.hidden=true});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const hvQ=page.querySelector('#hvQuery');if(hvQ)hvQ.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
+  const page=document.documentElement.cloneNode(true);page.querySelectorAll('#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#jsonImportm,#gedcomImportModal,#gdriveConfirmModal,#addrNormm,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem,#hanvietm').forEach(el=>el.classList.remove('open'));page.querySelectorAll('.is-ctx-target,.is-lp-pressing,.is-dnd-source,.is-dnd-subtree,.is-dnd-target-child,.is-dnd-target-sibling,.is-dnd-target-invalid,.is-dnd-unfolding,.is-dnd-settled').forEach(el=>el.classList.remove('is-ctx-target','is-lp-pressing','is-dnd-source','is-dnd-subtree','is-dnd-target-child','is-dnd-target-sibling','is-dnd-target-invalid','is-dnd-unfolding','is-dnd-settled'));const sharedDndLayer=page.querySelector('#treeDndLayer');if(sharedDndLayer)sharedDndLayer.hidden=true;const sharedCtxMenu=page.querySelector('#nodeCtxMenu'),sharedCtxBackdrop=page.querySelector('#nodeCtxBackdrop'),sharedLpRing=page.querySelector('#nodeLpRing');if(sharedCtxMenu){sharedCtxMenu.hidden=true;sharedCtxMenu.classList.remove('is-open');sharedCtxMenu.replaceChildren()}if(sharedCtxBackdrop){sharedCtxBackdrop.hidden=true;sharedCtxBackdrop.classList.remove('is-open','is-sheet')}if(sharedLpRing){sharedLpRing.hidden=true;sharedLpRing.classList.remove('is-active','is-complete')}const sharedTour=page.querySelector('#azTourLayer');if(sharedTour)sharedTour.hidden=true;['#cv','#pn','#hm','#guideLunarResult','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveFolderBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveBrowseBar','#gdriveFileList','#gdriveLegacyBox','#gdriveStatus','#jsonImportAuthBox','#jsonImportFileList','#jsonImportLegacyList','#jsonImportStatus','#gedcomImportSheet','#refMainMemorialBox','#refCompareMemorialBox','#hvResultGrid','#hvSyllablesList','#hvCharsList'].forEach(s=>{const el=page.querySelector(s);if(el){el.replaceChildren();if(s==='#refMainMemorialBox'||s==='#refCompareMemorialBox'||s==='#guideLunarResult')el.hidden=true}});['#hvTargetBanner','#hvAltBanner','#hvSyllablesSec','#hvCharsSec','#hvInsertCombinedBtn'].forEach(s=>{const el=page.querySelector(s);if(el)el.hidden=true});const gsi=page.querySelector('#guideSearchInput');if(gsi)gsi.value='';const hvQ=page.querySelector('#hvQuery');if(hvQ)hvQ.value='';const navPanel=page.querySelector('#navMap'),navSvg=page.querySelector('#navSvg');if(navPanel)navPanel.hidden=true;if(navSvg)navSvg.replaceChildren();const backup=page.querySelector('#bt'),info=page.querySelector('#infoBody');if(backup){backup.value='';backup.textContent=''}if(info)info.innerHTML='';const milestoneList=page.querySelector('#milestoneList'),milestoneForm=page.querySelector('#milestoneForm');if(milestoneList)milestoneList.replaceChildren();if(milestoneForm)milestoneForm.hidden=true;const diff=page.querySelector('#diffResult');if(diff)diff.textContent='';
   let html='<!DOCTYPE html>\n'+page.outerHTML;
   html=html.replace("const KEY='truyenthua-v1'",`const KEY='${peopleKey}'`);
   html=html.replace("const LK='truyenthua-lines'",`const LK='${linesKey}'`);
@@ -24870,11 +24980,12 @@ async function makePublicReadOnlyHtmlFile(opts={}){
   const page=document.documentElement.cloneNode(true);
   page.querySelectorAll('#publicSharem,#pwaIosModal,#em,#guidem,#notifm,#settingm,#changelogm,#aboutm,#backupm,#gdrivem,#jsonImportm,#gedcomImportModal,#gdriveConfirmModal,#addrNormm,#integritym,#memberImportModal,#memberImportConfirmModal,#referencem,#hanvietm,#audm,#notesm,#infom,#md,#cm,#lm,#im,#gm,#rm,#tm,#relm,#jm,#exportPreview,#personCardModal').forEach(el=>el.classList.remove('open'));
   ['#dailyFeatureBanner','#pwaOfflineIndicator'].forEach(s=>{const el=page.querySelector(s);if(el)el.hidden=true});
-  page.querySelectorAll('.is-ctx-target,.is-lp-pressing').forEach(el=>el.classList.remove('is-ctx-target','is-lp-pressing'));
-  const ctxM=page.querySelector('#nodeCtxMenu'),ctxB=page.querySelector('#nodeCtxBackdrop'),lpR=page.querySelector('#nodeLpRing'),tour=page.querySelector('#azTourLayer');
+  page.querySelectorAll('.is-ctx-target,.is-lp-pressing,.is-dnd-source,.is-dnd-subtree,.is-dnd-target-child,.is-dnd-target-sibling,.is-dnd-target-invalid,.is-dnd-unfolding,.is-dnd-settled').forEach(el=>el.classList.remove('is-ctx-target','is-lp-pressing','is-dnd-source','is-dnd-subtree','is-dnd-target-child','is-dnd-target-sibling','is-dnd-target-invalid','is-dnd-unfolding','is-dnd-settled'));
+  const ctxM=page.querySelector('#nodeCtxMenu'),ctxB=page.querySelector('#nodeCtxBackdrop'),lpR=page.querySelector('#nodeLpRing'),tour=page.querySelector('#azTourLayer'),dndL=page.querySelector('#treeDndLayer');
   if(ctxM){ctxM.hidden=true;ctxM.classList.remove('is-open');ctxM.replaceChildren()}
   if(ctxB){ctxB.hidden=true;ctxB.classList.remove('is-open','is-sheet')}
   if(lpR){lpR.hidden=true;lpR.classList.remove('is-active','is-complete')}
+  if(dndL)dndL.hidden=true;
   if(tour)tour.hidden=true;
   ['#cv','#pn','#hm','#visualizationPanel','#guideLunarResult','#guideSections','#notifStorageViz','#notifStats','#notifBody','#settingBody','#gdriveAuthBox','#gdriveAutoBox','#gdrivePrimaryActions','#gdriveFileList','#gdriveStatus','#refMainMemorialBox','#refCompareMemorialBox','#hvResultGrid','#hvSyllablesList','#hvCharsList','#milestoneList'].forEach(s=>{const el=page.querySelector(s);if(el)el.replaceChildren()});
   const bodyEl=page.querySelector('body');
@@ -29483,6 +29594,7 @@ else if(a==='closeFolds'){$('#gm').classList.remove('open')}
 else if(a==='foldPeers'){if(ed){toast('Hãy lưu hoặc hủy phần đang sửa trước','err');return}if(!sel){toast('Chọn một vị trên cây trước để thu gọn các vị cùng đời','err');return}const p=by(sel),life=gen(p)+1,count=P.filter(x=>gen(x)===life-1).length;if(count<2){toast('Đời này không có thành viên khác để thu gọn');return}if(peerFolds[life]===p.id)delete peerFolds[life];else peerFolds[life]=p.id;savePeerFoldState();draw();toast(peerFolds[life]?'Đã thu gọn thành viên cùng đời':'Đã hiện lại thành viên cùng đời')}
 else if(a==='foldSubtree'){if(ed){toast('Hãy lưu hoặc hủy phần đang sửa trước','err');return}if(!sel){toast('Chọn một vị trên cây trước','err');return}if(!displayDesc(sel).size){toast('Vị này chưa có hậu duệ','err');return}col.has(sel)?col.delete(sel):col.add(sel);draw()}
 else if(a==='expandAllTree'){if(!cur){toast('Mở một dòng truyền thừa trước','err');return}const hadCollapsed=col.size>0||foldRanges.length>0||Object.keys(peerFolds).length>0||Object.keys(expandedGroupedChild).length>0;col.clear();if(foldRanges.length)setFoldRanges([]);if(Object.keys(peerFolds).length){peerFolds={};savePeerFoldState()}if(Object.keys(expandedGroupedChild).length)expandedGroupedChild={};draw();toast(hadCollapsed?'Đã mở toàn bộ các nhánh và đời đang thu gọn':'Toàn bộ cây hiện đã được mở đầy đủ')}
+else if(a==='toggleTreeNodeDnd'){if(typeof toggleTreeNodeDnd==='function')toggleTreeNodeDnd()}
 else if(a==='importLine'){if(ed){toast('Hãy lưu hoặc hủy phần đang sửa trước khi nhập','err');return}openJsonImportModal({mode:'line'})}
 else if(a==='share'){openPublicShareModal({scope:'tree'})}
 else if(a==='invite'){if(!cur){toast('Mở một dòng truyền thừa trước khi mời','err');return}$('#im').classList.add('open');$('#inviteEmail').focus()}
@@ -29830,7 +29942,7 @@ document.addEventListener('click',e=>{
   const guideJump=e.target.closest&&e.target.closest('[data-guide-go]');if(guideJump){e.preventDefault();executeGuideJump(guideJump.dataset.guideGo);return}
   const info=$('#pn');
   if(!sel||ed||!info.classList.contains('open')||info.contains(e.target)||(typeof e.composedPath==='function'&&e.composedPath().includes(info)))return;
-  if(e.target.closest&&e.target.closest('.node,.chip,.pn-disciple-row,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeLeftSidebar,#treeDashboardBtn,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#addrNormm,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#jsonImportm,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#authm,#schemaDocm,#gedcomImportModal,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#publicSharem,#pwaIosModal,#pwaOfflineIndicator,#publicViewBar,#azTourLayer,#dailyFeatureBanner,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
+  if(e.target.closest&&e.target.closest('.node,.chip,.pn-disciple-row,#navMap,#nodeCtxMenu,#nodeCtxBackdrop,#treeDndLayer,#treeLeftSidebar,#treeDashboardBtn,#treeSidebarToggle,#treeBottomDock,#treeBottomBar,#advBottomBar,#quickCreateWrap,#searchWrap,#headerSearchRow,#visualizationPanel,#searchResults,#md,#cm,#lm,#templem,#addrNormm,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#jsonImportm,#gdriveConfirmModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#sgm,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#authm,#schemaDocm,#gedcomImportModal,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#personCardModal,#publicSharem,#pwaIosModal,#pwaOfflineIndicator,#publicViewBar,#azTourLayer,#dailyFeatureBanner,[data-a="deathOpen"],[data-a="timelineOpen"],[data-a="auditOpen"]'))return;
   if(document.querySelector('#md.open,#cm.open,#lm.open,#templem.open,#addrNormm.open,#hometownm.open,#em.open,#im.open,#gm.open,#infom.open,#rm.open,#tm.open,#audm.open,#jm.open,#backupm.open,#gdrivem.open,#jsonImportm.open,#gdriveConfirmModal.open,#changelogm.open,#aboutm.open,#guidem.open,#notifm.open,#settingm.open,#integritym.open,#sgm.open,#relm.open,#referencem.open,#hanvietm.open,#lockm.open,#lockChoiceModal.open,#encryptJsonModal.open,#decryptJsonModal.open,#authm.open,#schemaDocm.open,#gedcomImportModal.open,#yishiPlacementModal.open,#memberImportModal.open,#memberImportConfirmModal.open,#exportPreview.open,#notesm.open,#personCardModal.open,#publicSharem.open,#pwaIosModal.open,#nodeCtxMenu:not([hidden])'))return;
   sel=null;photo=null;document.querySelectorAll('#cv .node.sel').forEach(n=>n.classList.remove('sel'));panel();updatePathButton();applyRelationHighlight();updateNavMap();if(visualizationMode==='graph3d')syncGraph3DHighlight();
 });
@@ -30890,9 +31002,9 @@ document.addEventListener('change',e=>{
     if(HOME_LINE_SORTS.includes(next)&&homeLineSort!==next){homeLineSort=next;saveHomePrefs();rerenderHomeLineagesSection()}
   }
 });
-function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;if(typeof closeNodeCtxMenu==='function')closeNodeCtxMenu(true);cancelHomeMiniQueue();setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();destroyLineageNetwork();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter=createEmptyAdvFilter();advMatchIndex=0;pathMode=false;vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();if(typeof clearSidebarToolFilter==='function'&&($('#sbToolFilter')?.value||'').trim())clearSidebarToolFilter(false);treeSidebarOpen=window.innerWidth>760?!!sidebarPrefs.pinnedOpen:false;document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();if(!(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode())){try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}}
+function openLine(id){const l=LN.find(x=>x.id===id);if(!l)return;if(typeof cancelTreeNodeDrag==='function')cancelTreeNodeDrag();if(typeof closeNodeCtxMenu==='function')closeNodeCtxMenu(true);cancelHomeMiniQueue();setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();destroyLineageNetwork();if(cur)save();cur=id;P=ALL.filter(p=>p.lin===id);ensureDefaultGenerationColors();generationWindow={from:'',to:''};branchWindowId='';expandedGroupedChild={};foldRanges=mergeFoldRanges(Array.isArray(FC[id])?FC[id]:[]);peerFolds=PF[id]&&typeof PF[id]==='object'?{...PF[id]}:{};sel=null;ed=null;photo=null;advFilter=createEmptyAdvFilter();advMatchIndex=0;pathMode=false;vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';q='';_queryCache=null;$('#q').value='';syncSearchToggleState();undoStack=[];redoStack=[];invalidateIndex();if(typeof clearSidebarToolFilter==='function'&&($('#sbToolFilter')?.value||'').trim())clearSidebarToolFilter(false);treeSidebarOpen=window.innerWidth>760?!!sidebarPrefs.pinnedOpen:false;document.body.classList.remove('home');syncTreeToolsVisibility();$('#ttl').textContent=l.name;draw();panel();$('#cv').scrollTo(0,0);syncCurrentLineLockUI();ensureAdminDataForCurrentData();if(!(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode())){try{localStorage.setItem('tt-last',id)}catch(x){}azTourHandleAppChange('open_empty_line')}}
 function goTreeHome(){if(typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();if(typeof closeNodeCtxMenu==='function')closeNodeCtxMenu(true);setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();if(!cur){if(LN.length)openLine(LN[0].id);return}document.body.classList.remove('home');document.querySelectorAll('#md,#cm,#lm,#templem,#addrNormm,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#jsonImportm,#gdriveConfirmModal,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#authm,#schemaDocm,#gedcomImportModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#publicSharem,#pwaIosModal').forEach(m=>m.classList.remove('open'));setVisualizationMode('tree');syncTreeToolsVisibility()}
-function goHome(){if(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode()){if(publicReadOnlyState.mode==='static')return;exitPublicReadOnlyMode();return}if(typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();if(typeof closeNodeCtxMenu==='function')closeNodeCtxMenu(true);setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();destroyLineageNetwork();expandedGroupedChild={};branchWindowId='';vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#addrNormm,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#jsonImportm,#gdriveConfirmModal,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#authm,#schemaDocm,#gedcomImportModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#publicSharem,#pwaIosModal').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
+function goHome(){if(typeof cancelTreeNodeDrag==='function')cancelTreeNodeDrag();if(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode()){if(publicReadOnlyState.mode==='static')return;exitPublicReadOnlyMode();return}if(typeof stopResearchMapPlayback==='function')stopResearchMapPlayback();if(typeof closeNodeCtxMenu==='function')closeNodeCtxMenu(true);setSidebarSaveOpen(false,true);setSidebarZoomOpen(false,true);setQuickCreateOpen(false,true);setHomeToolsOpen(false,true);setSearchOpen(false);closeNotes();closeSiblingGroup();destroyGraph3D();destroyLineageNetwork();expandedGroupedChild={};branchWindowId='';vizTableQuery='';vizTableGenFrom='';vizTableGenTo='';if(cur)save();cur=null;P=[];foldRanges=[];peerFolds={};sel=null;ed=null;photo=null;invalidateIndex();const visualizationPanel=$('#visualizationPanel');if(visualizationPanel){visualizationPanel.hidden=true;visualizationPanel.replaceChildren()}document.body.classList.add('home');syncTreeToolsVisibility();updateGenerationRail();document.querySelectorAll('#md,#cm,#lm,#templem,#addrNormm,#hometownm,#em,#im,#gm,#infom,#rm,#tm,#audm,#relm,#referencem,#hanvietm,#jm,#backupm,#gdrivem,#jsonImportm,#gdriveConfirmModal,#lockm,#lockChoiceModal,#encryptJsonModal,#decryptJsonModal,#authm,#schemaDocm,#gedcomImportModal,#changelogm,#aboutm,#guidem,#notifm,#settingm,#integritym,#yishiPlacementModal,#memberImportModal,#memberImportConfirmModal,#exportPreview,#notesm,#publicSharem,#pwaIosModal').forEach(m=>m.classList.remove('open'));setHomeHeading();homeDraw();panel();try{localStorage.removeItem('tt-last')}catch(x){}azTourHandleAppChange('go_home')}
 let ldArm=null,le=null;
 function duplicateLine(id,openCopy){
   const source=LN.find(l=>l.id===id);if(!source){toast('Không tìm thấy dòng cần nhân đôi','err');return}if(!requireLineUnlocked(id))return
@@ -31977,6 +32089,695 @@ function handleNodeCtxPick(pickVal){
   });
 })();
 /* ============ /NODE CONTEXT MENU ============ */
+
+/* ============ TREE NODE DRAG & DROP ============ */
+const TREE_DND_STORAGE_KEY='tt-tree-node-dnd';
+const TREE_DND_MOUSE_THRESHOLD_PX=8;
+const TREE_DND_TOUCH_THRESHOLD_PX=12;
+const TREE_DND_EDGE_RATIO=0.24;
+const TREE_DND_EDGE_MIN_PX=18;
+const TREE_DND_EDGE_MAX_PX=46;
+const TREE_DND_AUTOPAN_MARGIN_PX=48;
+const TREE_DND_AUTOPAN_MAX_SPEED=14;
+const TREE_DND_UNFOLD_DELAY_MS=750;
+let treeNodeDndEnabled=(()=>{try{const v=localStorage.getItem(TREE_DND_STORAGE_KEY);return v===null?true:v!=='0'}catch(x){return true}})();
+let treeNodeDrag=null,_treeDndAutoPanRaf=0,_treeDndUnfoldTimer=0,_treeDndUnfoldId='',_treeDndSettleTimer=0;
+
+function dndUi(vi,en,zhHant,zhHans){
+  return typeof ttUiText==='function'?ttUiText(vi,en,zhHant,zhHans):vi;
+}
+function cleanupTeacherDiscipleRoles(teacher,childId){
+  if(!teacher||childId===undefined||childId===null)return false;
+  const cid=String(childId);
+  let changed=false;
+  if(String(teacher.leadDisciple||'')===cid){delete teacher.leadDisciple;changed=true}
+  if(String(teacher.successorDisciple||'')===cid){delete teacher.successorDisciple;changed=true}
+  if(Array.isArray(teacher.dharmaExpansionDisciples)){
+    const next=teacher.dharmaExpansionDisciples.filter(id=>String(id)!==cid);
+    if(next.length!==teacher.dharmaExpansionDisciples.length){
+      if(next.length)teacher.dharmaExpansionDisciples=next;
+      else delete teacher.dharmaExpansionDisciples;
+      changed=true;
+    }
+  }
+  return changed;
+}
+function computeReorderedPeopleArray(people,dragId,refId,position){
+  const list=Array.isArray(people)?people.slice():[];
+  const dId=String(dragId||''),rId=String(refId||'');
+  if(!dId||!rId||dId===rId)return {nextPeople:list,changed:false};
+  const fromIdx=list.findIndex(p=>p&&String(p.id)===dId);
+  const refIdxInitial=list.findIndex(p=>p&&String(p.id)===rId);
+  if(fromIdx<0||refIdxInitial<0)return {nextPeople:list,changed:false};
+  const [item]=list.splice(fromIdx,1);
+  const refIdx=list.findIndex(p=>p&&String(p.id)===rId);
+  if(refIdx<0)return {nextPeople:people.slice(),changed:false};
+  const insertIdx=position==='after'?refIdx+1:refIdx;
+  list.splice(insertIdx,0,item);
+  const changed=list.some((p,i)=>p!==people[i]);
+  return {nextPeople:list,changed};
+}
+function canReparentNode(dragId,targetId,opts={}){
+  const lookup=opts.byFn||(id=>by(id));
+  const descFn=opts.descFn||(id=>getTeacherDescendantIds(id));
+  const loopFn=opts.loopFn||((a,b)=>wouldDisplayParentLoop(a,b));
+  const yishiFn=opts.isYishiFn||(p=>isYishiTreePlacement(p));
+  const dId=String(dragId||''),tId=String(targetId||'');
+  const dragged=dId?lookup(dId):null;
+  if(!dragged)return {ok:false,reason:'missing'};
+  if(!tId){
+    const hasParent=!!String(dragged.teacher||'')||yishiFn(dragged);
+    if(!hasParent&&!dragged.teacherStatus)return {ok:false,reason:'already-root'};
+    return {ok:true,reason:''};
+  }
+  if(tId===dId)return {ok:false,reason:'self'};
+  const target=lookup(tId);
+  if(!target)return {ok:false,reason:'missing'};
+  const desc=descFn(dId);
+  if(desc&&desc.has(tId))return {ok:false,reason:'cycle'};
+  if(loopFn(dId,tId))return {ok:false,reason:'cycle'};
+  return {ok:true,reason:''};
+}
+function getTreeDndOrientation(mode){
+  if(mode==='horizontal')return 'horizontal';
+  if(mode==='fan')return 'radial';
+  return 'vertical';
+}
+function computeTreeDropIntent(params){
+  const {dragId,targetId,targetKind='node',clientX=0,clientY=0,rect=null,orientation='vertical',isRootZone=false}=params||{};
+  const lookup=params?.byFn||(id=>by(id));
+  const canFn=params?.canReparentFn||((a,b)=>canReparentNode(a,b,params));
+  const dispParentFn=params?.displayParentFn||(p=>displayParentId(p));
+  const yishiFn=params?.isYishiFn||(p=>isYishiTreePlacement(p));
+  const dId=String(dragId||'');
+  if(!dId)return null;
+  if(isRootZone){
+    const check=canFn(dId,'');
+    return {mode:'root',targetId:'',nextParentId:'',valid:check.ok,reason:check.reason,targetKind:'root-zone'};
+  }
+  const tId=String(targetId||'');
+  if(!tId)return null;
+  if(targetKind==='sibling-group'){
+    const dragged=lookup(dId);
+    const check=canFn(dId,tId);
+    if(!check.ok)return {mode:'child',targetId:tId,nextParentId:tId,valid:false,reason:check.reason,targetKind};
+    const sameDirect=dragged&&String(dragged.teacher||'')===tId&&!yishiFn(dragged);
+    if(sameDirect)return {mode:'child',targetId:tId,nextParentId:tId,valid:false,reason:'same-parent',targetKind};
+    return {mode:'child',targetId:tId,nextParentId:tId,valid:true,reason:'',targetKind};
+  }
+  if(tId===dId)return null;
+  const dragged=lookup(dId),target=lookup(tId);
+  if(!dragged||!target)return null;
+  let mode='child';
+  if(rect&&orientation!=='radial'){
+    const span=orientation==='horizontal'?Math.max(1,rect.height):Math.max(1,rect.width);
+    const offset=orientation==='horizontal'?(clientY-rect.top):(clientX-rect.left);
+    const edgePx=Math.min(TREE_DND_EDGE_MAX_PX,Math.max(TREE_DND_EDGE_MIN_PX,span*TREE_DND_EDGE_RATIO));
+    if(span>=edgePx*2.4){
+      if(offset<=edgePx)mode='before';
+      else if(offset>=span-edgePx)mode='after';
+    }
+  }
+  if(mode==='child'){
+    const check=canFn(dId,tId);
+    if(!check.ok)return {mode:'child',targetId:tId,nextParentId:tId,valid:false,reason:check.reason,targetKind:'node'};
+    const sameDirect=String(dragged.teacher||'')===tId&&!yishiFn(dragged);
+    if(sameDirect)return {mode:'child',targetId:tId,nextParentId:tId,valid:false,reason:'same-parent',targetKind:'node'};
+    return {mode:'child',targetId:tId,nextParentId:tId,valid:true,reason:'',targetKind:'node'};
+  }
+  // Sibling insertion ('before' | 'after')
+  const targetCheck=canFn(dId,tId);
+  if(!targetCheck.ok&&targetCheck.reason==='cycle'){
+    return {mode,targetId:tId,nextParentId:String(dispParentFn(target)||''),valid:false,reason:'cycle',targetKind:'node'};
+  }
+  const nextParentId=String(dispParentFn(target)||'');
+  if(nextParentId){
+    const parentCheck=canFn(dId,nextParentId);
+    if(!parentCheck.ok){
+      return {mode,targetId:tId,nextParentId,valid:false,reason:parentCheck.reason,targetKind:'node'};
+    }
+  }
+  return {mode,targetId:tId,nextParentId,valid:true,reason:'',targetKind:'node'};
+}
+function isTreeDndPriorityMember(parent,memberId){
+  if(!parent||!memberId)return false;
+  const mid=String(memberId);
+  return String(parent.leadDisciple||'')===mid||String(parent.successorDisciple||'')===mid||(Array.isArray(parent.dharmaExpansionDisciples)&&parent.dharmaExpansionDisciples.some(id=>String(id)===mid));
+}
+function applyTreeNodeDrop(dragId,intent){
+  if(!intent||!intent.valid)return {applied:false,reason:intent?.reason||'invalid'};
+  if(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode())return {applied:false,reason:'readonly'};
+  if(typeof isLineLocked==='function'&&isLineLocked())return {applied:false,reason:'locked'};
+  if(typeof ed!=='undefined'&&ed)return {applied:false,reason:'editing'};
+  const person=by(dragId);
+  if(!person)return {applied:false,reason:'missing'};
+  const oldTeacherId=String(person.teacher||'');
+  const wasYishi=isYishiTreePlacement(person);
+  const oldDisplayParentId=String(displayParentId(person)||'');
+  const nextParentId=intent.mode==='root'?'':String(intent.nextParentId||'');
+  if(nextParentId){
+    const check=canReparentNode(person.id,nextParentId);
+    if(!check.ok)return {applied:false,reason:check.reason};
+  }
+  const keepYishiSiblingOrder=wasYishi&&(intent.mode==='before'||intent.mode==='after')&&nextParentId===oldDisplayParentId;
+  const parentChanged=keepYishiSiblingOrder?false:(oldTeacherId!==nextParentId||wasYishi||(intent.mode==='root'&&!!person.teacherStatus));
+  let orderChanged=false;
+  let nextPeople=P;
+  let expansionReordered=false;
+  let nextExpansion=null;
+  if(intent.mode==='before'||intent.mode==='after'){
+    const reordered=computeReorderedPeopleArray(P,person.id,intent.targetId,intent.mode);
+    nextPeople=reordered.nextPeople;
+    // Check whether relative order among effective siblings under nextParentId actually changed
+    const filterSibs=arr=>arr.filter(x=>x&&(String(x.id)===String(person.id)||String(displayParentId(x)||'')===nextParentId)).map(x=>String(x.id));
+    const beforeSibs=filterSibs(P),afterSibs=filterSibs(nextPeople);
+    orderChanged=beforeSibs.length!==afterSibs.length||beforeSibs.some((id,i)=>id!==afterSibs[i]);
+    if(!parentChanged&&nextParentId){
+      const parentObj=by(nextParentId);
+      if(parentObj&&Array.isArray(parentObj.dharmaExpansionDisciples)){
+        const exp=parentObj.dharmaExpansionDisciples.map(String);
+        const dPos=exp.indexOf(String(person.id)),rPos=exp.indexOf(String(intent.targetId));
+        if(dPos>=0&&rPos>=0&&dPos!==rPos){
+          const copy=exp.slice();
+          const [mv]=copy.splice(dPos,1);
+          const nr=copy.indexOf(String(intent.targetId));
+          copy.splice(intent.mode==='after'?nr+1:nr,0,mv);
+          if(copy.some((id,i)=>id!==exp[i])){nextExpansion=copy;expansionReordered=true}
+        }
+      }
+    }
+  }
+  if(!parentChanged&&!orderChanged&&!expansionReordered){
+    return {applied:false,reason:'noop'};
+  }
+  pushUndo();
+  if(!keepYishiSiblingOrder){
+    if(oldTeacherId&&oldTeacherId!==nextParentId){
+      cleanupTeacherDiscipleRoles(by(oldTeacherId),person.id);
+    }
+    person.teacher=nextParentId;
+    delete person.teacherStatus;
+    if(wasYishi){
+      delete person.yishiPlacement;
+      delete person.yishiPlacementTargetId;
+    }
+  }
+  if((intent.mode==='before'||intent.mode==='after')&&(orderChanged||parentChanged)){
+    P=nextPeople;
+  }
+  if(expansionReordered&&nextExpansion&&nextParentId){
+    const parentObj=by(nextParentId);
+    if(parentObj)parentObj.dharmaExpansionDisciples=nextExpansion;
+  }
+  if(nextParentId)col.delete(nextParentId);
+  const manualGenKept=parentChanged&&Number.isInteger(Number(person.generation))&&Number(person.generation)>=1;
+  const parentObj=nextParentId?by(nextParentId):null;
+  const refObj=intent.targetId?by(intent.targetId):null;
+  const priorityNote=!parentChanged&&!expansionReordered&&parentObj&&(isTreeDndPriorityMember(parentObj,person.id)!==isTreeDndPriorityMember(parentObj,intent.targetId)||(String(parentObj.leadDisciple||'')===String(person.id)||String(parentObj.leadDisciple||'')===String(intent.targetId)||String(parentObj.successorDisciple||'')===String(person.id)||String(parentObj.successorDisciple||'')===String(intent.targetId)));
+  invalidateIndex();
+  save();
+  if(typeof refreshDataIntegrityReport==='function')refreshDataIntegrityReport({prompt:false});
+  const pName=person.name||dndUi('Thành viên','Member','成員','成员');
+  const tName=parentObj?.name||dndUi('Bổn sư','Master','本師','本师');
+  const rName=refObj?.name||'';
+  let recentVerb='',recentKind='role',recentDetail='',msg='';
+  if(intent.mode==='root'){
+    recentVerb='Đổi Bổn sư';
+    recentDetail='Tổ đầu dòng';
+    msg=dndUi(`Đã đặt ${pName} làm Tổ đầu dòng · Ctrl+Z để hoàn tác`,`Set ${pName} as root ancestor · Ctrl+Z to undo`,`已將 ${pName} 設為開山祖師 · Ctrl+Z 復原`,`已将 ${pName} 设为开山祖师 · Ctrl+Z 撤销`);
+  }else if(parentChanged){
+    recentVerb='Đổi Bổn sư';
+    recentDetail=nextParentId?tName:'Tổ đầu dòng';
+    msg=nextParentId
+      ?dndUi(`Đã chuyển ${pName} sang nhánh ${tName}`,`Moved ${pName} under ${tName}`,`已將 ${pName} 移至 ${tName} 支脈`,`已将 ${pName} 移至 ${tName} 支脉`)
+      :dndUi(`Đã đặt ${pName} làm Tổ đầu dòng`,`Set ${pName} as root ancestor`,`已將 ${pName} 設為開山祖師`,`已将 ${pName} 设为开山祖师`);
+    if(manualGenKept)msg+=dndUi(' (giữ đời gán tay)',' (manual generation kept)','（保留手動世次）','（保留手动世次）');
+    msg+=dndUi(' · Ctrl+Z để hoàn tác',' · Ctrl+Z to undo',' · Ctrl+Z 復原',' · Ctrl+Z 撤销');
+  }else{
+    recentKind='reorder';
+    recentVerb='Xếp';
+    recentDetail=rName?((intent.mode==='before'?'Trước ':'Sau ')+rName):'Thứ tự huynh đệ';
+    msg=intent.mode==='before'
+      ?dndUi(`Đã đặt ${pName} trước ${rName}`,`Placed ${pName} before ${rName}`,`已將 ${pName} 移至 ${rName} 之前`,`已将 ${pName} 移至 ${rName} 之前`)
+      :dndUi(`Đã đặt ${pName} sau ${rName}`,`Placed ${pName} after ${rName}`,`已將 ${pName} 移至 ${rName} 之後`,`已将 ${pName} 移至 ${rName} 之后`);
+    if(priorityNote)msg+=dndUi(' (vị trí ưu tiên Đại đệ tử/Kế thế giữ đầu nhánh)',' (priority disciple badges stay first)','（大弟子/繼世徽章維持置前）','（大弟子/继世徽章维持置前）');
+  }
+  if(typeof recordRecentEdit==='function'){
+    recordRecentEdit({action:'edit',kind:recentKind,verb:recentVerb,entityType:'member',entityId:person.id,entityName:pName,detail:recentDetail});
+  }
+  draw();
+  if(nextParentId&&typeof aggregatePlans!=='undefined'&&aggregatePlans.get){
+    const plan=aggregatePlans.get(nextParentId);
+    if(plan&&plan.hiddenIds&&plan.hiddenIds.has(person.id)){
+      expandedGroupedChild[nextParentId]=person.id;
+      draw();
+    }
+  }
+  if($('#pn')?.classList.contains('open')&&!ed)panel();
+  const live=$('#treeDndLive');
+  if(live)live.textContent=msg;
+  flashSettledTreeNode(person.id);
+  toast(msg);
+  return {applied:true,parentChanged,orderChanged:orderChanged||expansionReordered,nextParentId,mode:intent.mode};
+}
+function flashSettledTreeNode(personId){
+  clearTimeout(_treeDndSettleTimer);
+  document.querySelectorAll('#cv .node.is-dnd-settled').forEach(el=>el.classList.remove('is-dnd-settled'));
+  if(!personId)return;
+  const el=document.querySelector(`#cv .node[data-id="${CSS.escape(String(personId))}"]`);
+  if(!el)return;
+  el.classList.add('is-dnd-settled');
+  _treeDndSettleTimer=setTimeout(()=>{el.classList.remove('is-dnd-settled')},780);
+}
+function canUseTreeNodeDnd(){
+  if(!treeNodeDndEnabled)return false;
+  if(!cur||document.body.classList.contains('home')||presentationMode)return false;
+  if(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode())return false;
+  if(typeof isLineLocked==='function'&&isLineLocked())return false;
+  if(typeof ed!=='undefined'&&ed)return false;
+  return visualizationMode==='tree'||visualizationMode==='horizontal'||visualizationMode==='sprout'||visualizationMode==='fan';
+}
+function syncTreeNodeDndUI(){
+  const locked=(typeof isLineLocked==='function'&&isLineLocked())||(typeof isPublicReadOnlyMode==='function'&&isPublicReadOnlyMode());
+  const ready=canUseTreeNodeDnd();
+  document.body.classList.toggle('is-tree-dnd-ready',ready);
+  if(!ready&&treeNodeDrag)cancelTreeNodeDrag();
+  const btn=$('#sbTreeDndBtn'),trail=$('#sbTreeDndTrail');
+  if(btn){
+    btn.disabled=!!locked;
+    btn.setAttribute('aria-pressed',String(!!treeNodeDndEnabled&&!locked));
+    btn.title=locked
+      ?dndUi('Dòng đang khóa · mở khóa để kéo thả sắp xếp nhánh','Lineage locked · unlock to drag and drop nodes','宗脈已鎖定 · 解鎖後方可拖曳調整','宗脉已锁定 · 解锁后方可拖拽调整')
+      :(treeNodeDndEnabled
+        ?dndUi('Đang bật kéo thả thẻ trên cây · nhấn để tắt','Tree node drag-and-drop is On · click to disable','拖曳調整支脈已開啟 · 點擊關閉','拖拽调整支脉已开启 · 点击关闭')
+        :dndUi('Đang tắt kéo thả thẻ trên cây · nhấn để bật','Tree node drag-and-drop is Off · click to enable','拖曳調整支脈已關閉 · 點擊開啟','拖拽调整支脉已关闭 · 点击开启'));
+  }
+  if(trail){
+    trail.textContent=(treeNodeDndEnabled&&!locked)?dndUi('Bật','On','開啟','开启'):dndUi('Tắt','Off','關閉','关闭');
+  }
+}
+function toggleTreeNodeDnd(){
+  if(!requireLineUnlocked())return;
+  treeNodeDndEnabled=!treeNodeDndEnabled;
+  try{localStorage.setItem(TREE_DND_STORAGE_KEY,treeNodeDndEnabled?'1':'0')}catch(x){}
+  syncTreeNodeDndUI();
+  toast(treeNodeDndEnabled
+    ?dndUi('Đã bật kéo thả thẻ trực tiếp trên sơ đồ','Enabled direct node drag-and-drop on the tree','已開啟樹圖直接拖曳調整','已开启树图直接拖拽调整')
+    :dndUi('Đã tắt kéo thả thẻ trên sơ đồ','Disabled direct node drag-and-drop on the tree','已關閉樹圖直接拖曳調整','已关闭树图直接拖拽调整'));
+}
+function clearTreeDndVisuals(){
+  clearTimeout(_treeDndUnfoldTimer);_treeDndUnfoldTimer=0;_treeDndUnfoldId='';
+  if(_treeDndAutoPanRaf){cancelAnimationFrame(_treeDndAutoPanRaf);_treeDndAutoPanRaf=0}
+  document.body.classList.remove('is-tree-dnd-active','is-tree-dnd-invalid');
+  document.querySelectorAll('#cv .is-dnd-source,#cv .is-dnd-subtree,#cv .is-dnd-target-child,#cv .is-dnd-target-sibling,#cv .is-dnd-target-invalid,#cv .is-dnd-unfolding').forEach(el=>{
+    el.classList.remove('is-dnd-source','is-dnd-subtree','is-dnd-target-child','is-dnd-target-sibling','is-dnd-target-invalid','is-dnd-unfolding');
+  });
+  const layer=$('#treeDndLayer'),bar=$('#treeDndInsertBar'),path=$('#treeDndPreviewPath'),dotA=$('#treeDndPreviewDotA'),dotB=$('#treeDndPreviewDotB'),rz=$('#treeDndRootZone');
+  if(layer)layer.hidden=true;
+  if(bar)bar.hidden=true;
+  if(rz)rz.classList.remove('is-hot');
+  if(path){path.setAttribute('d','');path.classList.remove('is-invalid','is-root')}
+  if(dotA){dotA.setAttribute('cx','-99');dotA.setAttribute('cy','-99');dotA.classList.remove('is-invalid','is-root')}
+  if(dotB){dotB.setAttribute('cx','-99');dotB.setAttribute('cy','-99');dotB.classList.remove('is-invalid','is-root')}
+}
+function applyTreeDndSourceClasses(st){
+  if(!st||!st.active)return;
+  const dId=String(st.personId);
+  const srcEl=document.querySelector(`#cv .node[data-id="${CSS.escape(dId)}"]`);
+  if(srcEl)srcEl.classList.add('is-dnd-source');
+  const subIds=st.subtreeIds;
+  document.querySelectorAll('#cv .node[data-id]').forEach(el=>{
+    const id=String(el.dataset.id||'');
+    if(id&&subIds.has(id))el.classList.add('is-dnd-subtree');
+  });
+  document.querySelectorAll('#cv .edge[data-child-id],#cv .sprout-leaf[data-child-id]').forEach(el=>{
+    const cid=String(el.dataset.childId||'');
+    if(cid===dId||subIds.has(cid))el.classList.add('is-dnd-subtree');
+  });
+  document.querySelectorAll('#cv .xl[data-rel-from]').forEach(el=>{
+    const from=String(el.dataset.relFrom||''),to=String(el.dataset.relTo||'');
+    if(from===dId||to===dId||subIds.has(from)||subIds.has(to))el.classList.add('is-dnd-subtree');
+  });
+}
+function cancelTreeNodeDrag(suppressClick=false){
+  const wasActive=!!(treeNodeDrag&&treeNodeDrag.active);
+  if(treeNodeDrag&&treeNodeDrag.capturedEl){
+    try{if(treeNodeDrag.capturedEl.hasPointerCapture(treeNodeDrag.pointerId))treeNodeDrag.capturedEl.releasePointerCapture(treeNodeDrag.pointerId)}catch(x){}
+  }
+  treeNodeDrag=null;
+  clearTreeDndVisuals();
+  if(wasActive||suppressClick){
+    suppressTreeClickUntil=Date.now()+420;
+    suppressNodeCtxClickUntil=Date.now()+420;
+  }
+}
+function updateTreeDndPreviewEdge(intent,targetEl,clientX,clientY,orientation){
+  const path=$('#treeDndPreviewPath'),dotA=$('#treeDndPreviewDotA'),dotB=$('#treeDndPreviewDotB');
+  if(!path||!dotA||!dotB)return;
+  const hide=()=>{
+    path.setAttribute('d','');
+    dotA.setAttribute('cx','-99');dotA.setAttribute('cy','-99');
+    dotB.setAttribute('cx','-99');dotB.setAttribute('cy','-99');
+  };
+  if(!intent||intent.mode==='root'||!intent.nextParentId){
+    hide();return;
+  }
+  const parentEl=document.querySelector(`#cv .node[data-id="${CSS.escape(String(intent.nextParentId))}"]`);
+  if(!parentEl){hide();return}
+  const pr=parentEl.getBoundingClientRect();
+  let x1=pr.left+pr.width/2,y1=pr.bottom;
+  let x2=clientX,y2=clientY;
+  if(orientation==='horizontal'){
+    x1=pr.right;y1=pr.top+pr.height/2;
+  }else if(orientation==='radial'){
+    x1=pr.left+pr.width/2;y1=pr.top+pr.height/2;
+  }
+  if(intent.mode==='before'||intent.mode==='after'){
+    if(targetEl){
+      const tr=targetEl.getBoundingClientRect();
+      if(orientation==='horizontal'){
+        x2=tr.left;
+        y2=intent.mode==='before'?tr.top-7:tr.bottom+7;
+      }else{
+        x2=intent.mode==='before'?tr.left-7:tr.right+7;
+        y2=tr.top;
+      }
+    }
+  }
+  const dx=x2-x1,dy=y2-y1;
+  let d='';
+  if(orientation==='horizontal'){
+    const ctrl=Math.max(36,Math.abs(dx)*0.48);
+    d=`M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1+ctrl).toFixed(1)} ${y1.toFixed(1)},${(x2-ctrl).toFixed(1)} ${y2.toFixed(1)},${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  }else{
+    const ctrl=Math.max(32,Math.abs(dy)*0.48);
+    d=`M${x1.toFixed(1)} ${y1.toFixed(1)} C${x1.toFixed(1)} ${(y1+ctrl).toFixed(1)},${x2.toFixed(1)} ${(y2-ctrl).toFixed(1)},${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  }
+  const invalid=!intent.valid;
+  path.setAttribute('d',d);
+  path.classList.toggle('is-invalid',invalid);
+  path.classList.remove('is-root');
+  dotA.setAttribute('cx',x1.toFixed(1));dotA.setAttribute('cy',y1.toFixed(1));
+  dotB.setAttribute('cx',x2.toFixed(1));dotB.setAttribute('cy',y2.toFixed(1));
+  dotA.classList.toggle('is-invalid',invalid);dotA.classList.remove('is-root');
+  dotB.classList.toggle('is-invalid',invalid);dotB.classList.remove('is-root');
+}
+function scheduleTreeDndHoverUnfold(targetId,targetEl){
+  const tid=String(targetId||'');
+  if(!tid||!col.has(tid)){
+    if(_treeDndUnfoldTimer){clearTimeout(_treeDndUnfoldTimer);_treeDndUnfoldTimer=0}
+    if(_treeDndUnfoldId){
+      document.querySelectorAll('#cv .node.is-dnd-unfolding').forEach(el=>el.classList.remove('is-dnd-unfolding'));
+      _treeDndUnfoldId='';
+    }
+    return;
+  }
+  if(_treeDndUnfoldId===tid)return;
+  clearTimeout(_treeDndUnfoldTimer);
+  document.querySelectorAll('#cv .node.is-dnd-unfolding').forEach(el=>el.classList.remove('is-dnd-unfolding'));
+  _treeDndUnfoldId=tid;
+  if(targetEl)targetEl.classList.add('is-dnd-unfolding');
+  _treeDndUnfoldTimer=setTimeout(()=>{
+    _treeDndUnfoldTimer=0;
+    const st=treeNodeDrag;
+    if(!st||!st.active||_treeDndUnfoldId!==tid)return;
+    _treeDndUnfoldId='';
+    col.delete(tid);
+    draw();
+    applyTreeDndSourceClasses(st);
+    evaluateTreeNodeDragTarget(st);
+  },TREE_DND_UNFOLD_DELAY_MS);
+}
+function evaluateTreeNodeDragTarget(st){
+  if(!st||!st.active)return;
+  const x=st.lastX,y=st.lastY;
+  const ghost=$('#treeDndGhost'),statusEl=$('#treeDndGhostStatus'),bar=$('#treeDndInsertBar'),rz=$('#treeDndRootZone');
+  if(ghost){
+    const gw=ghost.offsetWidth||210,gh=ghost.offsetHeight||64;
+    let gx=x+16,gy=y+16;
+    if(gx+gw>window.innerWidth-10)gx=Math.max(10,x-gw-14);
+    if(gy+gh>window.innerHeight-10)gy=Math.max(10,y-gh-14);
+    ghost.style.transform=`translate3d(${Math.round(gx)}px,${Math.round(gy)}px,0)`;
+  }
+  document.querySelectorAll('#cv .is-dnd-target-child,#cv .is-dnd-target-sibling,#cv .is-dnd-target-invalid').forEach(el=>{
+    el.classList.remove('is-dnd-target-child','is-dnd-target-sibling','is-dnd-target-invalid');
+  });
+  if(bar){bar.hidden=true;bar.classList.remove('is-vertical','is-horizontal')}
+  if(rz)rz.classList.remove('is-hot');
+
+  let overRootZone=false;
+  if(rz&&!rz.hidden){
+    const rr=rz.getBoundingClientRect();
+    if(x>=rr.left-10&&x<=rr.right+10&&y>=rr.top-10&&y<=rr.bottom+10)overRootZone=true;
+  }
+  const orientation=getTreeDndOrientation(visualizationMode);
+  let intent=null,targetEl=null;
+  if(overRootZone){
+    intent=computeTreeDropIntent({dragId:st.personId,isRootZone:true,orientation});
+  }else{
+    const hit=document.elementFromPoint(x,y);
+    const nodeHit=hit?.closest?.('#cv .node[data-id]');
+    const groupHit=!nodeHit?hit?.closest?.('#cv .sibling-group[data-group-parent]'):null;
+    if(nodeHit){
+      targetEl=nodeHit;
+      const tid=nodeHit.dataset.id;
+      const rect=nodeHit.getBoundingClientRect();
+      intent=computeTreeDropIntent({dragId:st.personId,targetId:tid,targetKind:'node',clientX:x,clientY:y,rect,orientation});
+    }else if(groupHit){
+      targetEl=groupHit;
+      const gid=groupHit.dataset.groupParent;
+      intent=computeTreeDropIntent({dragId:st.personId,targetId:gid,targetKind:'sibling-group',clientX:x,clientY:y,orientation});
+    }
+  }
+  st.intent=intent;
+  document.body.classList.toggle('is-tree-dnd-invalid',!!(intent&&!intent.valid&&intent.reason==='cycle'));
+
+  if(ghost){
+    ghost.classList.remove('is-idle','is-root','is-invalid');
+    if(!intent){
+      ghost.classList.add('is-idle');
+      if(statusEl)statusEl.textContent=dndUi('Kéo vào thẻ khác để đổi Bổn sư / xếp thứ tự','Drop on a card to reparent or reorder','拖至其他卡片以更換本師或排序','拖至其他卡片以更换本师或排序');
+    }else if(intent.mode==='root'){
+      ghost.classList.add(intent.valid?'is-root':'is-idle');
+      if(rz&&intent.valid)rz.classList.add('is-hot');
+      if(statusEl)statusEl.textContent=intent.valid
+        ?dndUi('Thả để đặt làm Tổ đầu dòng','Drop to set as root ancestor','放開設為開山祖師','放开设为开山祖师')
+        :dndUi('Đã là Tổ đầu dòng','Already a root ancestor','已是開山祖師','已是开山祖师');
+    }else if(!intent.valid){
+      if(intent.reason==='same-parent'){
+        ghost.classList.add('is-idle');
+        if(statusEl)statusEl.textContent=dndUi('Đang là đệ tử trực tiếp của vị này','Already a direct disciple here','已是此位直屬弟子','已是此位直属弟子');
+      }else{
+        ghost.classList.add('is-invalid');
+        if(targetEl)targetEl.classList.add('is-dnd-target-invalid');
+        if(statusEl)statusEl.textContent=dndUi('Không thể thả vào hậu duệ (tạo vòng lặp)','Cannot drop onto a descendant (cycle)','無法移入後代（會形成循環）','无法移入后代（会形成循环）');
+      }
+    }else if(intent.mode==='child'){
+      const tObj=by(intent.targetId);
+      const tLabel=tObj?.name||dndUi('vị này','this member','此位','此位');
+      if(targetEl)targetEl.classList.add('is-dnd-target-child');
+      if(statusEl)statusEl.textContent=dndUi(`Làm đệ tử của ${tLabel}`,`Move under ${tLabel}`,`移為 ${tLabel} 弟子`,`移为 ${tLabel} 弟子`);
+    }else{
+      const rObj=by(intent.targetId);
+      const rLabel=rObj?.name||'';
+      const pObj=intent.nextParentId?by(intent.nextParentId):null;
+      const curParentId=String(displayParentId(by(st.personId))||'');
+      const movingBranch=intent.nextParentId!==curParentId;
+      if(targetEl){
+        targetEl.classList.add('is-dnd-target-sibling');
+        const tr=targetEl.getBoundingClientRect();
+        if(bar){
+          bar.hidden=false;
+          if(orientation==='horizontal'){
+            const byPos=intent.mode==='before'?tr.top-7:tr.bottom+4;
+            bar.classList.add('is-horizontal');
+            bar.style.width=Math.max(44,Math.round(tr.width))+'px';
+            bar.style.height='3px';
+            bar.style.transform=`translate3d(${Math.round(tr.left)}px,${Math.round(byPos)}px,0)`;
+          }else{
+            const bxPos=intent.mode==='before'?tr.left-7:tr.right+4;
+            bar.classList.add('is-vertical');
+            bar.style.width='3px';
+            bar.style.height=Math.max(40,Math.round(tr.height))+'px';
+            bar.style.transform=`translate3d(${Math.round(bxPos)}px,${Math.round(tr.top)}px,0)`;
+          }
+        }
+      }
+      if(statusEl){
+        if(movingBranch&&pObj){
+          statusEl.textContent=intent.mode==='before'
+            ?dndUi(`Sang nhánh ${pObj.name} · trước ${rLabel}`,`To ${pObj.name} · before ${rLabel}`,`移至 ${pObj.name} · 在 ${rLabel} 前`,`移至 ${pObj.name} · 在 ${rLabel} 前`)
+            :dndUi(`Sang nhánh ${pObj.name} · sau ${rLabel}`,`To ${pObj.name} · after ${rLabel}`,`移至 ${pObj.name} · 在 ${rLabel} 後`,`移至 ${pObj.name} · 在 ${rLabel} 后`);
+        }else if(movingBranch&&!pObj){
+          statusEl.textContent=intent.mode==='before'
+            ?dndUi(`Tách Tổ đầu dòng · trước ${rLabel}`,`Root ancestor · before ${rLabel}`,`獨立祖師 · 在 ${rLabel} 前`,`独立祖师 · 在 ${rLabel} 前`)
+            :dndUi(`Tách Tổ đầu dòng · sau ${rLabel}`,`Root ancestor · after ${rLabel}`,`獨立祖師 · 在 ${rLabel} 後`,`独立祖师 · 在 ${rLabel} 后`);
+        }else{
+          statusEl.textContent=intent.mode==='before'
+            ?dndUi(`Đặt trước ${rLabel}`,`Place before ${rLabel}`,`置於 ${rLabel} 之前`,`置于 ${rLabel} 之前`)
+            :dndUi(`Đặt sau ${rLabel}`,`Place after ${rLabel}`,`置於 ${rLabel} 之後`,`置于 ${rLabel} 之后`);
+        }
+      }
+    }
+  }
+  if(intent&&intent.mode==='child'&&intent.valid&&intent.targetKind==='node'){
+    scheduleTreeDndHoverUnfold(intent.targetId,targetEl);
+  }else{
+    scheduleTreeDndHoverUnfold('',null);
+  }
+  updateTreeDndPreviewEdge(intent,targetEl,x,y,orientation);
+}
+function runTreeDndAutoPan(){
+  _treeDndAutoPanRaf=0;
+  const st=treeNodeDrag;
+  if(!st||!st.active)return;
+  const cv=$('#cv');
+  if(!cv)return;
+  const r=cv.getBoundingClientRect();
+  const m=TREE_DND_AUTOPAN_MARGIN_PX;
+  let vx=0,vy=0;
+  if(st.lastX<r.left+m)vx=-Math.ceil(((r.left+m-st.lastX)/m)*TREE_DND_AUTOPAN_MAX_SPEED);
+  else if(st.lastX>r.right-m)vx=Math.ceil(((st.lastX-(r.right-m))/m)*TREE_DND_AUTOPAN_MAX_SPEED);
+  if(st.lastY<r.top+m)vy=-Math.ceil(((r.top+m-st.lastY)/m)*TREE_DND_AUTOPAN_MAX_SPEED);
+  else if(st.lastY>r.bottom-m)vy=Math.ceil(((st.lastY-(r.bottom-m))/m)*TREE_DND_AUTOPAN_MAX_SPEED);
+  if(vx||vy){
+    const prevL=cv.scrollLeft,prevT=cv.scrollTop;
+    cv.scrollLeft+=vx;cv.scrollTop+=vy;
+    if(cv.scrollLeft!==prevL||cv.scrollTop!==prevT){
+      evaluateTreeNodeDragTarget(st);
+    }
+    _treeDndAutoPanRaf=requestAnimationFrame(runTreeDndAutoPan);
+  }
+}
+function startActiveTreeNodeDrag(st){
+  const person=by(st.personId);
+  if(!person){cancelTreeNodeDrag();return}
+  st.active=true;
+  if(typeof cancelNodeLongPress==='function')cancelNodeLongPress();
+  if(typeof closeNodeCtxMenu==='function'&&nodeCtxState?.open)closeNodeCtxMenu(true);
+  if(typeof closeAllHoverPeeks==='function')closeAllHoverPeeks(true);
+  const subSet=new Set();
+  const tDesc=getTeacherDescendantIds(person.id);
+  tDesc.forEach(id=>subSet.add(String(id)));
+  const dDesc=displayDescSet(person.id);
+  dDesc.forEach(id=>subSet.add(String(id)));
+  subSet.delete(String(person.id));
+  st.subtreeIds=subSet;
+  document.body.classList.add('is-tree-dnd-active');
+  const layer=$('#treeDndLayer'),hudTitle=$('#treeDndHudTitle'),hudSub=$('#treeDndHudSub'),rz=$('#treeDndRootZone'),rzLbl=$('#treeDndRootZoneLabel'),gName=$('#treeDndGhostName'),gMeta=$('#treeDndGhostMeta');
+  const displayName=`${rankPrefix(person)}${person.name||dndUi('Chưa rõ','Unnamed','未詳','未详')}`;
+  const life=gen(person)+1;
+  const subCount=subSet.size;
+  const hasParent=!!String(person.teacher||'')||isYishiTreePlacement(person)||!!person.teacherStatus;
+  if(hudTitle){
+    hudTitle.innerHTML=`<span>${esc(dndUi('Đang di chuyển:','Moving:','正在移動：','正在移动：'))}</span><span data-no-i18n>${esc(displayName)}</span>${subCount?`<span class="tree-dnd-ghost-chip is-sub">+${subCount} ${esc(dndUi('hậu duệ','desc.','後代','后代'))}</span>`:''}`;
+  }
+  if(hudSub){
+    hudSub.textContent=visualizationMode==='fan'
+      ?dndUi('Thả lên thẻ khác để đổi Bổn sư · Esc để hủy','Drop on another card to change master · Esc to cancel','拖至他卡更換本師 · Esc 取消','拖至他卡更换本师 · Esc 取消')
+      :dndUi('Thả giữa thẻ: đổi Bổn sư · Thả mép thẻ: xếp thứ tự · Giữ trên nhánh thu gọn để mở','Center: change master · Edge: reorder · Hold over folded node to expand','卡片中央：更換本師 · 邊緣：排序 · 停留於摺疊節點可展開','卡片中央：更换本师 · 边缘：排序 · 停留于折叠节点可展开');
+  }
+  if(rz){rz.hidden=!hasParent;rz.classList.remove('is-hot')}
+  if(rzLbl)rzLbl.textContent=dndUi('Đặt làm Tổ đầu dòng','Set as root ancestor','設為開山祖師','设为开山祖师');
+  if(gName)gName.textContent=displayName;
+  if(gMeta){
+    gMeta.innerHTML=`<span class="tree-dnd-ghost-chip">${esc(dndUi(`Đời ${life}`,`Gen ${life}`,`第${life}世`,`第${life}世`))}</span>${subCount?`<span class="tree-dnd-ghost-chip is-sub">+${subCount}</span>`:''}`;
+  }
+  if(layer)layer.hidden=false;
+  applyTreeDndSourceClasses(st);
+  evaluateTreeNodeDragTarget(st);
+  if(!_treeDndAutoPanRaf)_treeDndAutoPanRaf=requestAnimationFrame(runTreeDndAutoPan);
+}
+(function initTreeNodeDragAndDrop(){
+  const cv=$('#cv');
+  if(!cv)return;
+  cv.addEventListener('pointerdown',e=>{
+    if(!canUseTreeNodeDnd())return;
+    if(nodeCtxState?.open)return;
+    if(e.pointerType==='touch'){
+      if(touchPointers.size>=2){cancelTreeNodeDrag();return}
+    }else if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey){
+      return;
+    }
+    if(e.target.closest&&e.target.closest('.tg,.sibling-group,[data-t],[data-group-parent],.fold-row'))return;
+    const nodeEl=e.target.closest&&e.target.closest('.node[data-id]');
+    if(!nodeEl||!nodeEl.dataset.id)return;
+    const pid=String(nodeEl.dataset.id);
+    if(!by(pid))return;
+    treeNodeDrag={
+      pointerId:e.pointerId,
+      pointerType:e.pointerType||'mouse',
+      personId:pid,
+      startX:e.clientX,
+      startY:e.clientY,
+      lastX:e.clientX,
+      lastY:e.clientY,
+      threshold:e.pointerType==='touch'?TREE_DND_TOUCH_THRESHOLD_PX:TREE_DND_MOUSE_THRESHOLD_PX,
+      active:false,
+      intent:null,
+      subtreeIds:new Set(),
+      capturedEl:null
+    };
+  });
+  document.addEventListener('pointermove',e=>{
+    const st=treeNodeDrag;
+    if(!st)return;
+    if(st.pointerType==='touch'&&touchPointers.size>=2){cancelTreeNodeDrag();return}
+    if(e.pointerId!==st.pointerId)return;
+    st.lastX=e.clientX;st.lastY=e.clientY;
+    if(!st.active){
+      if(nodeCtxState?.open||!canUseTreeNodeDnd()){cancelTreeNodeDrag();return}
+      const dist=Math.hypot(e.clientX-st.startX,e.clientY-st.startY);
+      if(dist<st.threshold)return;
+      if(st.pointerType!=='touch'){
+        try{cv.setPointerCapture(st.pointerId);st.capturedEl=cv}catch(x){}
+      }
+      startActiveTreeNodeDrag(st);
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    evaluateTreeNodeDragTarget(st);
+    if(!_treeDndAutoPanRaf)_treeDndAutoPanRaf=requestAnimationFrame(runTreeDndAutoPan);
+  },{passive:false});
+  document.addEventListener('pointerup',e=>{
+    const st=treeNodeDrag;
+    if(!st||e.pointerId!==st.pointerId)return;
+    const wasActive=st.active;
+    const dragId=st.personId;
+    const intent=st.intent;
+    cancelTreeNodeDrag(wasActive);
+    if(!wasActive||!intent)return;
+    if(!intent.valid){
+      if(intent.reason==='cycle'){
+        toast(dndUi('Không thể chuyển vào hậu duệ vì sẽ tạo vòng lặp','Cannot move member under their own descendant','無法移入自身後代，否則會形成循環','无法移入自身后代，否则会形成循环'),'err');
+      }
+      return;
+    }
+    applyTreeNodeDrop(dragId,intent);
+  });
+  document.addEventListener('pointercancel',e=>{
+    if(treeNodeDrag&&e.pointerId===treeNodeDrag.pointerId)cancelTreeNodeDrag(treeNodeDrag.active);
+  });
+  document.addEventListener('contextmenu',e=>{
+    if(treeNodeDrag&&treeNodeDrag.active){
+      e.preventDefault();
+      cancelTreeNodeDrag(true);
+    }
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&treeNodeDrag&&treeNodeDrag.active){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      cancelTreeNodeDrag(true);
+      const live=$('#treeDndLive');
+      if(live)live.textContent=dndUi('Đã hủy kéo thả','Drag cancelled','已取消拖曳','已取消拖拽');
+    }
+  },true);
+  window.addEventListener('blur',()=>{if(treeNodeDrag)cancelTreeNodeDrag(treeNodeDrag.active)});
+  syncTreeNodeDndUI();
+})();
+/* ============ /TREE NODE DRAG & DROP ============ */
 
 /* ============ TRÌNH CHỈNH SỬA THẺ CÁ NHÂN (WYSIWYG) ============ */
 (()=>{
