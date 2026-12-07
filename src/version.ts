@@ -12,9 +12,20 @@ export interface AppVersionMeta {
 }
 
 export const APP_VERSION_META: AppVersionMeta = {
-  version: '1.4.0',
-  updatedAt: '2026-12-06',
+  version: '1.5.0',
+  updatedAt: '2026-12-07',
   changelog: [
+    {
+      version: '1.5.0',
+      updatedAt: '2026-12-07',
+      headline: 'Mạng lưới Truyền thừa, Ebook & Hệ phả',
+      changes: [
+        'Mạng lưới Truyền thừa (D3): Bổ sung chế độ trực quan hóa mật độ liên kết giữa các chùa và các dòng truyền thừa (đồ thị lực D3 kèm đường đồng mức mật độ và Ma trận mật độ), hỗ trợ lọc theo dòng/nhánh, bật đường truyền thừa chéo và bảng chi tiết.',
+        'Ebook ấn bản sách & biên tập trực tiếp: Bổ sung trình đọc Ebook lật trang đôi khổ A4/A5 đóng sách kèm tùy chỉnh bìa, mục lục theo thế hệ/thập kỷ/chùa, văn bản căn đều giữ ngắt đoạn, thanh công cụ gọn nhẹ và chỉnh sửa/thêm/ẩn/xóa đối tượng trực tiếp.',
+        'Bảng Nhánh & Hệ phả: Gom nhóm menu Bảng (Bảng thành viên, Nhánh, Hệ phả, Kiểm tra & duyệt hồ sơ, Thống kê & Nghiên cứu); trình bày hồ sơ chi tiết theo nhánh hoặc toàn hệ phả và hỗ trợ xuất In / PDF / HTML / Markdown.',
+        'Tối ưu hiển thị & đồng bộ ngoại tuyến: Cân đối thanh công cụ trên từng kích thước thiết bị, chuẩn hóa đối chiếu tên chùa không dấu/bỏ tiền tố trong mạng lưới và bổ sung tài nguyên mới vào bộ nhớ đệm Service Worker.',
+      ],
+    },
     {
       version: '1.4.0',
       updatedAt: '2026-12-06',

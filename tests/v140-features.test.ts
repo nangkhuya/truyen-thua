@@ -35,12 +35,14 @@ async function run() {
     passed += 1;
   };
 
-  await test('1. Version 1.4.0 đồng bộ với package.json & changelog', () => {
+  await test('1. Version 1.5.0 đồng bộ với package.json & giữ nguyên changelog v1.4.0', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-    assert.equal(APP_VERSION_META.version, '1.4.0');
-    assert.equal(pkg.version, '1.4.0');
-    assert.equal(APP_VERSION_META.changelog[0].version, '1.4.0');
+    assert.equal(APP_VERSION_META.version, '1.5.0');
+    assert.equal(pkg.version, APP_VERSION_META.version);
+    assert.equal(APP_VERSION_META.changelog[0].version, '1.5.0');
     assert.ok(APP_VERSION_META.changelog[0].changes.length >= 4);
+    const v140 = APP_VERSION_META.changelog.find((e) => e.version === '1.4.0');
+    assert.ok(v140 && v140.changes.length >= 4, 'Phải giữ nguyên mục changelog v1.4.0');
   });
 
   await test('2. PWA manifest, 4 icon PNG, service worker & detectIsIOSFromUA', () => {

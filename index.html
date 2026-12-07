@@ -1583,6 +1583,7 @@ body.clean-mode button.hm-att-tab,body.old-mode button.hm-att-tab,body.mint-mode
 .changelog-entry.is-latest{border-color:var(--moss)}
 .changelog-entry-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .changelog-ver{font-weight:700;color:var(--moss);font-size:13.5px}
+.changelog-headline{margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--ink)}
 .changelog-entry ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--ink) 88%,var(--mute))}
 .changelog-kw{color:var(--ink);font-weight:600}
 .changelog-entry li+li{margin-top:4px}
@@ -12716,7 +12717,7 @@ function renderSettingsModal(){
       ${(()=>{
         const _w=typeof window!=='undefined'?window:null;
         const pwa=_w?.TTPWA?.getState?.()||null;
-        const appVer=(_w?.__APP_META__?.version||pwa?.swVersion||'1.4.0');
+        const appVer=((typeof APP_VERSION==='string'&&APP_VERSION)||_w?.__APP_META__?.version||pwa?.swVersion||'1.5.0');
         const modeTxt=pwa?.isStandalone?'Đang chạy dạng ứng dụng đã cài (standalone)':pwa?.isInstalled?'Đã cài trên thiết bị':pwa?.isEmbeddedShare?'Bản HTML tĩnh chia sẻ':'Đang chạy trên trình duyệt';
         const swTxt=pwa?.swStatus==='ready'?'Sẵn sàng ngoại tuyến':pwa?.swStatus==='registering'?'Đang kích hoạt…':pwa?.swStatus==='skipped'?'Không dùng cho tệp tĩnh':pwa?.swStatus==='unsupported'?'Trình duyệt chưa hỗ trợ':'Chưa kích hoạt';
         const netTxt=pwa&&!pwa.isOnline?'Đang ngoại tuyến':'Đang trực tuyến';
@@ -30388,7 +30389,7 @@ function rerenderHomeLineagesSection(){
 }
 function syncAppVersionUI(){const label='v'+APP_VERSION,updated=formatVersionDate(APP_UPDATED_AT),badge=$('#appVersionBadge'),curEl=$('#changelogCurrentVersion'),updEl=$('#changelogUpdatedAt'),aboutUpd=$('#aboutUpdatedAt');if(badge){badge.textContent=label;badge.title=updated?'Cập nhật: '+updated:'Phiên bản hiện tại'}if(curEl)curEl.textContent=label;if(updEl)updEl.textContent=updated?`· Cập nhật ${updated}`:'';if(aboutUpd)aboutUpd.textContent=updated?`Phiên bản ${label} · Cập nhật ${updated}`:`Phiên bản ${label}`}
 function formatChangelogItem(item){const text=String(item||'').trim(),idx=text.indexOf(':');if(idx>1&&idx<=40){const kw=text.slice(0,idx).trim(),rest=text.slice(idx+1).trim();if(kw&&rest)return `<strong class="changelog-kw">${esc(kw)}:</strong> ${esc(rest)}`}return esc(text)}
-function openChangelogModal(){syncAppVersionUI();const list=$('#changelogList');if(list){list.innerHTML=APP_CHANGELOG.map((entry,idx)=>{const items=Array.isArray(entry.changes)?entry.changes:(Array.isArray(entry.items)?entry.items:[]),dt=formatVersionDate(entry.updatedAt||entry.date||'');return `<section class="changelog-entry${idx===0?' is-latest':''}"><div class="changelog-entry-head"><span class="changelog-ver">v${esc(entry.version)}</span><span class="note">${esc(dt)}</span></div><ul>${items.map(item=>`<li>${formatChangelogItem(item)}</li>`).join('')}</ul></section>`}).join('')}$('#changelogm')?.classList.add('open')}
+function openChangelogModal(){syncAppVersionUI();const list=$('#changelogList');if(list){list.innerHTML=APP_CHANGELOG.map((entry,idx)=>{const items=Array.isArray(entry.changes)?entry.changes:(Array.isArray(entry.items)?entry.items:[]),dt=formatVersionDate(entry.updatedAt||entry.date||''),hl=typeof entry.headline==='string'&&entry.headline.trim()?`<div class="changelog-headline">${esc(entry.headline.trim())}</div>`:'';return `<section class="changelog-entry${idx===0?' is-latest':''}"><div class="changelog-entry-head"><span class="changelog-ver">v${esc(entry.version)}</span><span class="note">${esc(dt)}</span></div>${hl}<ul>${items.map(item=>`<li>${formatChangelogItem(item)}</li>`).join('')}</ul></section>`}).join('')}$('#changelogm')?.classList.add('open')}
 function openAboutMeModal(){syncAppVersionUI();const modal=$('#aboutm');if(!modal)return;modal.classList.add('open');requestAnimationFrame(()=>$('#aboutCloseBtn')?.focus())}
 function closeAboutMeModal(restoreFocus=true){const modal=$('#aboutm');if(!modal||!modal.classList.contains('open'))return;modal.classList.remove('open');if(restoreFocus&&document.body.classList.contains('home'))requestAnimationFrame(()=>$('#homeAboutBtn')?.focus())}
 function homeDraw(){

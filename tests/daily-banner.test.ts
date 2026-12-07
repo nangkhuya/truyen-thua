@@ -479,22 +479,26 @@ async function runTests() {
     const day1 = new Date(2026, 11, 6, 9, 0, 0);
     const day1Later = new Date(2026, 11, 6, 15, 0, 0);
 
-    // Chế độ release mặc định lấy đúng v1.4.0 từ APP_CHANGELOG
+    // Chế độ release mặc định lấy đúng phiên bản mới nhất từ APP_CHANGELOG (v1.5.0)
+    const latestEntry = APP_VERSION_META.changelog[0];
+    assert.ok(latestEntry && latestEntry.version === APP_VERSION_META.version);
+    const v140Entry = APP_VERSION_META.changelog.find((e) => e.version === '1.4.0');
+    assert.ok(v140Entry, 'Thiếu mục changelog 1.4.0 trong lịch sử phiên bản');
     assert.equal(mod.api.showDailyFeatureBanner({ date: day1, withSound: false }), true);
     assert.equal(mod.banner.classList.contains('is-update-ready'), false);
     assert.equal(mod.verEl.textContent, `v${APP_VERSION_META.version}`);
-    assert.equal(mod.titleEl.textContent, 'PWA ngoại tuyến, Chia sẻ & Thống kê');
+    assert.equal(mod.titleEl.textContent, latestEntry.headline || '');
     assert.ok(!mod.titleEl.textContent.includes('tháng nhuần'));
     const liMatches = mod.bodyContentEl.innerHTML.match(/<li[\s>]/g) || [];
-    assert.equal(liMatches.length, 4, 'Phải render tối đa 4 điểm nổi bật của v1.4.0');
+    assert.equal(liMatches.length, Math.min(4, latestEntry.changes.length), 'Phải render tối đa 4 điểm nổi bật của bản mới nhất');
     assert.equal(mod.api.shouldShowDailyFeatureBanner(day1Later), false, 'Cùng ngày & cùng phiên bản không hiện lại');
 
-    // Khi tăng lên phiên bản 1.5.0 ngay trong cùng ngày -> phải tự hiện lại & tự rút tiêu đề khi thiếu headline
-    mod.ctx.APP_VERSION = '1.5.0';
+    // Khi tăng lên phiên bản 1.5.1 ngay trong cùng ngày -> phải tự hiện lại & tự rút tiêu đề khi thiếu headline
+    mod.ctx.APP_VERSION = '1.5.1';
     mod.ctx.APP_CHANGELOG = [
       {
-        version: '1.5.0',
-        date: '2026-12-06',
+        version: '1.5.1',
+        date: '2026-12-07',
         changes: [
           'Tìm kiếm toàn văn nâng cao: Hỗ trợ tìm không dấu trên toàn bộ bia ký.',
           'Xuất PDF độ nét cao: Tự chia trang thông minh theo thế hệ.',
@@ -504,7 +508,7 @@ async function runTests() {
     ];
     assert.equal(mod.api.shouldShowDailyFeatureBanner(day1Later), true, 'Lên phiên bản mới trong cùng ngày phải hiện lại banner');
     assert.equal(mod.api.showDailyFeatureBanner({ date: day1Later, withSound: false }), true);
-    assert.equal(mod.verEl.textContent, 'v1.5.0');
+    assert.equal(mod.verEl.textContent, 'v1.5.1');
     assert.ok(
       mod.titleEl.textContent.includes('Tìm kiếm toàn văn nâng cao'),
       `Tiêu đề tự rút chưa đúng: ${mod.titleEl.textContent}`,
