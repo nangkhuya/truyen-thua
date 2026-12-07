@@ -400,28 +400,73 @@ function runTests(): void {
     for (const cssHost of [html, doc.fullHtml]) {
       assert.ok(cssHost.includes('--eb-m-gutter:'), 'Thiếu biến lề gáy sách --eb-m-gutter');
       assert.ok(cssHost.includes('--eb-m-outer:'), 'Thiếu biến lề ngoài --eb-m-outer');
-      assert.ok(cssHost.includes('.ebook-page-footer-l') && cssHost.includes('.ebook-page-footer-r'), 'Footer trang đôi Chronicle phải tách trái/phải khỏi gáy sách');
+      assert.ok(cssHost.includes('.ebook-chronicle-page'), 'Chronicle phải dùng từng .ebook-page độc lập tách rời qua gáy sách');
       assert.ok(cssHost.includes('.ebook-seal-kicker') && cssHost.includes('.ebook-seal-roman'), 'Con dấu Chương phải tách 2 dòng để không đụng viền tròn');
       const datesCssMatch = cssHost.match(/\.ebook-tree-dates\{[^}]*\}/);
       assert.ok(datesCssMatch && !datesCssMatch[0].includes('white-space:nowrap'), '.ebook-tree-dates không được ép nowrap làm nát cột tên');
       assert.ok(cssHost.includes('.ebook-tree-place{'), 'Phải có style riêng cho dòng địa danh .ebook-tree-place');
+      assert.ok(cssHost.includes('.ebook-prose-lbl{'), 'Phải tách nhãn .ebook-prose-lbl để dropcap không xé đôi chữ CỐNG HIẾN');
     }
 
-    // 2. Trang đôi Chronicle tách sạch 2 nửa qua gáy sách
+    // 2. Mọi trang đôi Chronicle tách sạch thành 2 nửa .ebook-page-left + .ebook-page, tuyệt đối không dùng .ebook-page-full
     assert.ok(doc.bodyHtml.includes('data-ebook-paper="a4-spread"'), 'Phải gắn data-ebook-paper lên .ebook-sheet');
-    assert.ok(doc.bodyHtml.includes('<div class="ebook-horizon-rule"><span></span><span></span></div>'), 'Đường kẻ chân trời phải ngắt quãng qua gáy sách');
-    assert.ok(doc.bodyHtml.includes('class="ebook-focal-col ebook-focal-col-l"') && doc.bodyHtml.includes('class="ebook-focal-col ebook-focal-col-r"'), 'Thẻ tiêu điểm phải chia 2 vùng trái/phải độc lập');
-    assert.ok(doc.bodyHtml.includes('class="ebook-strip-half ebook-strip-half-l"') && doc.bodyHtml.includes('class="ebook-strip-half ebook-strip-half-r"'), 'Dải niên biểu phải chia 2 vùng trái/phải qua gáy sách');
+    assert.equal(doc.bodyHtml.includes('ebook-page-full'), false, 'Không được dùng .ebook-page-full bắc cầu qua gáy sách');
+    assert.ok(doc.bodyHtml.includes('ebook-chronicle-page-l') && doc.bodyHtml.includes('ebook-chronicle-page-r'), 'Trang đôi Chronicle phải tách 2 trang trái/phải độc lập');
+    assert.ok(doc.bodyHtml.includes('viewBox="0 0 560 260"') && doc.bodyHtml.includes('viewBox="560 0 560 260"'), 'SVG dòng chảy phải cắt đôi sạch theo viewBox từng trang');
     assert.ok(doc.bodyHtml.includes('class="ebook-seal-kicker"') && doc.bodyHtml.includes('class="ebook-seal-roman"'), 'Markup con dấu phải dùng .ebook-seal-kicker + .ebook-seal-roman');
 
-    // 3. Sơ đồ truyền thừa dùng cấu trúc 2 tầng và phân trang <= 9 mục/trang
+    // 3. Sơ đồ truyền thừa dùng cấu trúc 2 tầng và phân trang <= 8 mục/trang
     const treeOutlines = doc.bodyHtml.match(/<ul class="ebook-tree-outline">[\s\S]*?<\/ul>/g) || [];
     assert.ok(treeOutlines.length >= 2, `11 nhân vật phả hệ phải chia ít nhất 2 trang (hiện có ${treeOutlines.length})`);
     treeOutlines.forEach((ulHtml: string) => {
       const nodeCount = (ulHtml.match(/class="ebook-tree-node"/g) || []).length;
-      assert.ok(nodeCount >= 1 && nodeCount <= 9, `Mỗi trang phả hệ chỉ chứa <= 9 dòng để thoáng và không tràn mép, thực tế ${nodeCount}`);
+      assert.ok(nodeCount >= 1 && nodeCount <= 8, `Mỗi trang phả hệ chỉ chứa <= 8 dòng để nằm gọn trên trang, thực tế ${nodeCount}`);
     });
     assert.ok(doc.bodyHtml.includes('class="ebook-tree-row"') && doc.bodyHtml.includes('class="ebook-tree-place"'), 'Mục phả hệ phải dùng bố cục 2 tầng .ebook-tree-row và .ebook-tree-place');
+  });
+
+  test('6. Gom giai đoạn thưa, ghép chương 1-2 vị thành 1 trang đôi gọn gàng & sửa Dropcap Cống hiến', () => {
+    const docSlice = extractSlice(src, 'function getCurrentVizDocumentScope(){', '\nfunction svgForExport(){');
+    const ancientPeople = [
+      { id: 'a1', name: 'Tổ Hưng Hóa', born: '820', contrib: '- có công sưu tập và biên soạn bộ Lâm Tế Ngữ Lục.' },
+      { id: 'a2', name: 'Tổ Nghĩa Huyền', teacher: 'a1', born: '860', contrib: 'Khai sáng tông phong Lâm Tế.' },
+      { id: 'm1', name: 'Tổ Đạo Minh', teacher: 'a2', born: '1725', contrib: 'Truyền thừa tại Việt Nam.' },
+    ];
+    const line = { id: 'l-sparse', name: 'Tổ Đình Linh Phong', desc: '', sources: [], temples: [], hermitages: [] };
+    const ctx = vm.createContext({
+      cur: 'l-sparse', LN: [line], P: ancientPeople, sel: 'a1', showEvidence: false,
+      branchWindowId: '', generationWindow: { from: '', to: '' }, formerLineageViewMode: 'dashed', visualizationMode: 'ebook',
+      $: () => null,
+      by: (id: string) => ancientPeople.find((x) => x.id === id) || null,
+      filteredVizPeople: () => ancientPeople.slice(),
+      generationWindowBounds: () => ({ from: 1, to: 10 }),
+      hasAdvancedFilter: () => false,
+      esc: (v: unknown) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
+      gen: (p: any) => (p.id === 'a1' ? 0 : p.id === 'a2' ? 1 : 2),
+      rankPrefix: () => '', degTxt: () => '', exportSectResidenceCountry: () => 'Việt Nam',
+      structuredDateText: (d: string) => d || '', formatDateCalSupHtml: (s: string) => String(s || ''),
+      discipleRoleMarkup: () => '', discipleRoleLabels: () => [],
+      normalizedParents: () => ({ father: {}, mother: {} }), normalizedMonasticEvents: () => [],
+      allLinePlaces: () => [], getPersonTempleStays: () => [], monasticEventSummary: () => '', contribEventSummary: () => '',
+      personDisplayRelations: () => [], evidenceExportMarkup: () => '', evidenceIndexMarkup: () => '', evidenceIndexMarkdown: () => '',
+      sanitize: (s: string) => String(s || ''), resolveDiscipleLineageState: () => ({ isFormer: false }),
+      exportBranchGroups: (list: any[]) => [{ root: ancientPeople[0], people: list, isRoot: true, marked: false }],
+      exportDiscipleGroups: () => [], exportTreeCompare: () => 0,
+      buildTreeOutlineMarkdown: () => '', personBiographyMarkdown: () => '', htmlToMarkdown: (s: string) => s,
+      memberReportMarkdown: () => '', lineageBookMarkdown: () => '', scopeFileName: () => 'sparse.html',
+      openExportPreview() {}, downloadNoteFile() {}, downloadMarkdownFile() {},
+      Blob: class MockBlob { constructor(public parts: any[]) {} }, toast() {},
+      DOMParser: class MockDOMParser { parseFromString(str: string) { return { body: { textContent: str } }; } },
+    });
+    vm.runInContext(docSlice + '\nthis.api = { buildEbookDocument, getCurrentVizDocumentScope };', ctx);
+    const api = ctx.api as any;
+    const doc = api.buildEbookDocument(api.getCurrentVizDocumentScope(), { detail: 'sources', placement: 'none' }, { interactive: true });
+
+    assert.equal(doc.chapters.length, 2, `820 và 860 thưa phải gom thành 1 chương (tổng 2 chương, thực tế ${doc.chapters.length})`);
+    assert.ok(doc.chapters[0].titleStrong.includes('820 – 879'), 'Chương gom phải hiển thị đúng khoảng niên đại 820 – 879');
+    assert.equal(doc.bodyHtml.includes('Tiết lục CHƯƠNG'), false, 'Chương ngắn 1–2 vị ghép trực tiếp Chronicle+Bio không sinh trang Tiết lục trống');
+    assert.equal(doc.bodyHtml.includes('ebook-dropcap"><b>'), false, 'Dropcap không được đặt lên thẻ <b>Cống hiến:</b>');
+    assert.ok(doc.bodyHtml.includes('<div class="ebook-prose-lbl">Cống hiến</div><p class="ebook-prose ebook-dropcap">có công sưu tập'), 'Dropcap phải áp dụng lên chữ đầu nội dung và lọc bỏ gạch đầu dòng');
   });
 
   console.log(`\nTất cả ${passed} kiểm thử tính năng Ebook đều ĐẠT.`);
