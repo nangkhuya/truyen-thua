@@ -2009,6 +2009,11 @@ body.home .header-primary,body.home .header-canvas-tools,body.home .header-main-
 .temple-norm-button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;font-weight:500;padding:7px 11px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .temple-norm-button:hover:not(:disabled){border-color:var(--moss);color:var(--moss)}
 .addr-norm-status{margin:6px 0 8px;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:color-mix(in srgb,var(--soft) 50%,var(--card));font-size:12px;color:var(--mute)}
+#addrNormm .integrity-toolbar{align-items:center;gap:8px 12px}
+#addrNormm .integrity-toolbar-actions{margin-left:auto}
+.addr-norm-filter-wrap{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.addr-norm-filter-wrap label{font-size:12px;color:var(--mute);font-weight:600;margin:0;white-space:nowrap}
+.addr-norm-province-select{width:auto;max-width:min(260px,100%);font-size:12px;padding:5px 8px;margin:0}
 .addr-norm-edit-row{margin-left:24px;display:grid;gap:4px}
 .addr-norm-edit-row label{font-size:11.5px;color:var(--moss);font-weight:600;margin:0}
 .addr-norm-edit-row input{font-size:12.5px;padding:6px 9px}
@@ -6036,7 +6041,7 @@ body.public-readonly.public-is-static #treeDashboardBtn{display:none!important}
 <div id="integritym" role="dialog" aria-modal="true" aria-labelledby="integrityTitle"><div><button type="button" class="modal-close-x" data-a="closeIntegrity" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="integrityTitle" class="serif" style="font-size:18px">Cảnh báo toàn vẹn dữ liệu</b><div class="integrity-lead">Ứng dụng chỉ <b>phát hiện và cảnh báo</b> — dữ liệu gốc của bạn (kể cả tham chiếu thiếu, mã trùng hoặc vòng lặp thầy–trò) vẫn được <b>giữ nguyên hoàn toàn</b>. Nếu muốn xử lý, hãy tích chọn từng mục bên dưới rồi xác nhận áp dụng.</div><div id="integrityLockNotice" class="integrity-lock-notice" hidden></div><div class="integrity-toolbar"><div id="integritySummary" class="filterCount" style="margin:0"></div><div class="integrity-toolbar-actions"><span id="integritySelectedCount" class="integrity-selected-count">Đã chọn 0 mục</span><button type="button" data-a="integritySelectAll">Chọn tất cả</button><button type="button" data-a="integrityClearAll">Bỏ chọn</button></div></div><ul id="integrityList" class="integrity-list"></ul><div class="btns"><button type="button" class="pri" id="integrityApplyBtn" data-a="applyIntegrityFixes" disabled>Áp dụng các mục đã chọn</button><button type="button" data-a="closeIntegrity">Giữ nguyên (Đóng)</button></div></div></div>
 <div id="lm"><div><button type="button" class="modal-close-x" data-a="lcl" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="lt">Dòng truyền thừa</b><label>Tên dòng</label><input id="ln1"><label>Mô tả (tông phái, nguồn gốc…)</label><textarea id="ld" rows="3"></textarea><div class="btns"><button class="pri" data-a="lsv">Lưu</button><button data-a="lcl">Hủy</button></div></div></div>
 <div id="templem" role="dialog" aria-modal="true" aria-labelledby="templeModalTitle"><div><button type="button" class="modal-close-x" data-a="templeClose" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="templeModalTitle" class="serif" style="font-size:18px">Chùa / Địa điểm</b><p class="note">Thông tin chi tiết về thực thể chùa, tổ đình, tự viện hoặc trú xứ trong dòng truyền thừa.</p><form id="templeForm" onsubmit="return false;"><input type="hidden" id="templeEditId"><div class="advgrid"><div><label for="templeKindSelect">Danh mục</label><select id="templeKindSelect" disabled><option value="temple">Cơ sở Chùa / Tổ đình</option><option value="hermitage">Cơ sở Tịnh thất / Niệm Phật Đường</option></select></div><div style="grid-column:1/-1"><label for="templeNameInput">Tên địa điểm *</label><input id="templeNameInput" required placeholder="Ví dụ: Chùa Linh Sơn, Tổ đình Thập Tháp"></div><div style="grid-column:1/-1"><label for="templeAddressInput">Địa chỉ</label><input id="templeAddressInput" placeholder="Ví dụ: Xã Tân Hải, Thị xã Phú Mỹ, Tỉnh Bà Rịa - Vũng Tàu"></div><div class="temple-geo-row"><div><label for="templeAreaInput">Diện tích</label><input id="templeAreaInput" placeholder="Ví dụ: 2.500 m²"></div><div><label for="templeLatInput">Vĩ độ (Latitude)</label><input id="templeLatInput" type="number" step="any" placeholder="Ví dụ: 10.5123"></div><div><label for="templeLonInput">Kinh độ (Longitude)</label><input id="templeLonInput" type="number" step="any" placeholder="Ví dụ: 107.1234"></div></div><div><label for="templeFoundedYearInput">Năm thành lập / Khai sơn</label><input id="templeFoundedYearInput" placeholder="Ví dụ: 1840 hoặc Thời Hậu Lê"></div><div><label for="templeBranchInput">Tông phong / Nhánh</label><input id="templeBranchInput" placeholder="Ví dụ: Lâm Tế Chánh Tông, Liễu Quán, Chúc Thánh"></div><div style="grid-column:1/-1"><label for="templeFounderInput">Vị khai sơn / Tổ đình</label><input id="templeFounderInput" placeholder="Ví dụ: Thiền sư Thích Tịnh Quang"></div><div style="grid-column:1/-1"><label for="templeNotesInput">Ghi chú &amp; Lịch sử chùa</label><textarea id="templeNotesInput" rows="3" placeholder="Lịch sử hình thành, trùng tu, đặc điểm kiến trúc, văn bia..."></textarea></div></div><div class="btns"><button type="button" class="pri" data-a="templeSave">Lưu thông tin địa điểm</button><button type="button" data-a="templeClose">Hủy</button></div></form></div></div>
-<div id="addrNormm" role="dialog" aria-modal="true" aria-labelledby="addrNormTitle"><div><button type="button" class="modal-close-x" data-a="closeAddressNormalize" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="addrNormTitle" class="serif" style="font-size:18px">Chuẩn hóa địa chỉ Chùa &amp; Tịnh thất</b><div class="integrity-lead">Đối chiếu địa chỉ của tất cả <b>Chùa / Tổ đình</b> và <b>Tịnh thất / Niệm Phật Đường</b> theo quy chuẩn hành chính của từng quốc gia: <b>Việt Nam</b> áp dụng cơ cấu hành chính 2 cấp mới sau sáp nhập theo thứ tự địa phương → lớn hơn (<b>TDP / Thôn, Phường / Xã / Đặc khu, Tỉnh / Thành phố</b>); các quốc gia khác tuân theo thứ tự và cấp hành chính đặc thù riêng. Bạn có thể kiểm tra, chỉnh sửa từng dòng hoặc bỏ chọn trước khi áp dụng.</div><div id="addrNormCatalogStatus" class="addr-norm-status"></div><div class="integrity-toolbar"><div id="addrNormSummary" class="filterCount" style="margin:0"></div><div class="integrity-toolbar-actions"><span id="addrNormSelectedCount" class="integrity-selected-count">Đã chọn 0 mục</span><button type="button" data-a="addrNormSelectAll">Chọn tất cả</button><button type="button" data-a="addrNormClearAll">Bỏ chọn</button></div></div><ul id="addrNormList" class="integrity-list"></ul><div class="btns"><button type="button" class="pri" id="addrNormApplyBtn" data-a="applyAddressNormalize" disabled>Áp dụng chuẩn hóa</button><button type="button" data-a="closeAddressNormalize">Đóng</button></div></div></div>
+<div id="addrNormm" role="dialog" aria-modal="true" aria-labelledby="addrNormTitle"><div><button type="button" class="modal-close-x" data-a="closeAddressNormalize" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="addrNormTitle" class="serif" style="font-size:18px">Chuẩn hóa địa chỉ Chùa &amp; Tịnh thất</b><div class="integrity-lead">Đối chiếu địa chỉ của tất cả <b>Chùa / Tổ đình</b> và <b>Tịnh thất / Niệm Phật Đường</b> theo quy chuẩn hành chính của từng quốc gia: <b>Việt Nam</b> áp dụng cơ cấu hành chính 2 cấp mới sau sáp nhập theo thứ tự địa phương → lớn hơn (<b>TDP / Thôn, Phường / Xã / Đặc khu, Tỉnh / Thành phố</b>); các quốc gia khác tuân theo thứ tự và cấp hành chính đặc thù riêng. Bạn có thể kiểm tra, chỉnh sửa từng dòng hoặc bỏ chọn trước khi áp dụng.</div><div id="addrNormCatalogStatus" class="addr-norm-status"></div><div class="integrity-toolbar"><div id="addrNormSummary" class="filterCount" style="margin:0"></div><div class="addr-norm-filter-wrap"><label for="addrNormProvinceFilter">Tỉnh/TP:</label><select id="addrNormProvinceFilter" class="addr-norm-province-select" aria-label="Lọc theo tỉnh/thành phố"><option value="">Tất cả tỉnh/thành</option></select></div><div class="integrity-toolbar-actions"><span id="addrNormSelectedCount" class="integrity-selected-count">Đã chọn 0 mục</span><button type="button" data-a="addrNormSelectAll">Chọn tất cả</button><button type="button" data-a="addrNormClearAll">Bỏ chọn</button></div></div><ul id="addrNormList" class="integrity-list"></ul><div class="btns"><button type="button" class="pri" id="addrNormApplyBtn" data-a="applyAddressNormalize" disabled>Áp dụng chuẩn hóa</button><button type="button" data-a="closeAddressNormalize">Đóng</button></div></div></div>
 <div id="hometownm" role="dialog" aria-modal="true" aria-labelledby="hometownModalTitle"><div><button type="button" class="modal-close-x" data-a="hometownClose" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="hometownModalTitle" class="serif" style="font-size:18px">Thêm Quê quán</b><p class="note">Tạo một quê quán hiện nay. Nếu trùng một mục đã có, tên mới và địa chỉ cũ sẽ được gộp vào mục đó sau khi bạn xác nhận.</p><label for="hometownNameInput">Tên Quê quán *</label><input id="hometownNameInput" required placeholder="Ví dụ: làng An Hải, tỉnh Khánh Hòa"><label for="hometownOldAddressesInput">Tên / địa chỉ hành chính cũ (mỗi dòng một mục)</label><textarea id="hometownOldAddressesInput" rows="4" placeholder="Nhập từng địa chỉ cũ trên một dòng"></textarea><label for="hometownNotesInput">Ghi chú</label><textarea id="hometownNotesInput" rows="3" placeholder="Thông tin bổ sung nếu có"></textarea><div class="btns"><button type="button" class="pri" data-a="hometownSave">Lưu Quê quán</button><button type="button" data-a="hometownClose">Hủy</button></div></div></div>
 <div id="backupm" role="dialog" aria-modal="true" aria-labelledby="backupTitle"><div><button type="button" class="modal-close-x" data-a="closeRecovery" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="backupTitle" class="serif" style="font-size:18px">Điểm khôi phục</b><p class="note">Bản sao được lưu riêng trong bộ nhớ của trình duyệt này. Ứng dụng tự tạo bản sao định kỳ khi có thay đổi, và trước khi thay thế hoặc gộp JSON. Hãy tải thêm file sao lưu để giữ một bản ngoài thiết bị.</p><div class="ttd-panel"><label><input type="checkbox" id="abOn"> Tự động sao lưu</label><label>mỗi <select id="abMin"><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option><option value="180">3 giờ</option></select></label><button type="button" id="ttdPersistBtn">Yêu cầu lưu bền</button><div id="ttdStatus" class="note" aria-live="polite"></div></div><div class="btns"><button class="pri" data-a="createRecovery">Tạo bản sao ngay</button><button id="backupmDriveBtn" data-a="openGDriveBackup"><svg class="tt-drive-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#tt-ico-drive"/></svg><span>Sao lưu Google Drive…</span></button></div><div id="recoveryStatus" class="note" aria-live="polite"></div><ul id="recoveryList" class="recovery-list"></ul></div></div>
 <div id="gdrivem" role="dialog" aria-modal="true" aria-labelledby="gdriveModalTitle"><div><button type="button" class="modal-close-x" data-a="closeGDriveBackup" aria-label="Đóng" title="Đóng (Esc)">×</button><b id="gdriveModalTitle" class="serif" style="font-size:18px"><svg class="tt-drive-icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><use href="#tt-ico-drive"/></svg><span>Sao lưu lên Google Drive</span></b><p class="note">Mỗi dòng truyền thừa có một thư mục riêng trên Google Drive cá nhân của bạn (nhận diện theo mã dòng). Ứng dụng chỉ tạo và quản lý các thư mục, tệp sao lưu do chính ứng dụng tạo ra.</p><p id="gdrivePrivacyNote" class="gdrive-privacy-note">Kết nối Drive được lưu an toàn bằng cookie mã hóa trên trình duyệt này; dữ liệu sao lưu được trình duyệt tải thẳng lên Google Drive, không đi qua máy chủ của ứng dụng.</p><div id="gdriveAuthBox" class="gdrive-account-card" aria-live="polite"></div><div id="gdriveFolderBox" class="gdrive-folder-card" aria-live="polite"></div><div id="gdriveAutoBox" class="gdrive-auto-card"></div><div class="btns" id="gdrivePrimaryActions"></div><div id="gdriveStatus" class="gdrive-status-banner" aria-live="polite"></div><div id="gdriveListSection"><div class="gdrive-list-head"><b style="font-size:14px">Các bản sao lưu trên Google Drive</b><button type="button" id="gdriveRefreshBtn" data-a="gdriveRefresh">Làm mới danh sách</button></div><div id="gdriveBrowseBar" class="gdrive-browse-bar"></div><ul id="gdriveFileList" class="recovery-list"></ul><div id="gdriveLegacyBox" class="gdrive-legacy-box" hidden></div></div></div></div>
@@ -18648,6 +18653,17 @@ function standardizeFacilityAddress(place,line=LN.find(x=>String(x.id)===String(
     migrationNote:notes.join(' · ')
   };
 }
+function addrNormItemProvinceGroup(item){
+  const info=directoryProvinceInfo(item?.after||item?.before||'',item?.adminPath||[],item?.countryCode||'');
+  const rawName=String(info?.name||'').trim();
+  const code=String(info?.countryCode||item?.countryCode||'').trim().toLowerCase();
+  if(!rawName)return {key:'__unknown__',label:'Chưa xác định tỉnh/thành'};
+  const cLabel=(code&&code!=='vn')?canonicalCountryDisplay('',code):'';
+  return {
+    key:(code||'')+'|'+rawName,
+    label:cLabel?`${rawName} (${cLabel})`:rawName
+  };
+}
 function planFacilityAddressNormalization(line=LN.find(x=>String(x.id)===String(cur))){
   if(!line)return {totalPlaces:0,items:[],hasFullCatalog:false,hasAnyCatalog:false};
   ensureLineTemples(line);
@@ -18659,7 +18675,7 @@ function planFacilityAddressNormalization(line=LN.find(x=>String(x.id)===String(
     if(res.countryCode&&(adminCountryData?.[res.countryCode]||offlineAdminFallbackData(res.countryCode)))hasAnyCatalog=true;
     if(res.hasFullCatalog)hasFullCatalog=true;
     if(res.changed){
-      items.push({
+      const item={
         id:String(place.id),
         kind:place.kind==='hermitage'?'hermitage':'temple',
         name:String(place.name||'').trim(),
@@ -18672,29 +18688,115 @@ function planFacilityAddressNormalization(line=LN.find(x=>String(x.id)===String(
         ruleLabel:res.ruleLabel,
         formatHint:res.formatHint,
         migrationNote:res.migrationNote,
-      });
+      };
+      const prov=addrNormItemProvinceGroup(item);
+      item.provinceKey=prov.key;
+      item.provinceLabel=prov.label;
+      items.push(item);
     }
   });
   return {totalPlaces:all.length,items,hasFullCatalog,hasAnyCatalog};
 }
-let addrNormState={items:[],selectedIds:new Set(),customAfter:{}};
+let addrNormState={items:[],selectedIds:new Set(),customAfter:{},provinceFilter:'',totalPlaces:0,provinceGroups:[]};
 function closeAddressNormalizeModal(){
   $('#addrNormm')?.classList.remove('open');
+}
+function buildAddressNormalizeProvinceGroups(items=addrNormState.items||[]){
+  const groups=new Map();
+  items.forEach(it=>{
+    const prov=(it.provinceKey&&it.provinceLabel)?{key:it.provinceKey,label:it.provinceLabel}:addrNormItemProvinceGroup(it);
+    if(!groups.has(prov.key))groups.set(prov.key,{key:prov.key,label:prov.label,count:0});
+    groups.get(prov.key).count++;
+  });
+  return [...groups.values()].sort((a,b)=>{
+    if(a.key==='__unknown__')return 1;
+    if(b.key==='__unknown__')return -1;
+    return a.label.localeCompare(b.label,'vi');
+  });
+}
+function getFilteredAddressNormalizeItems(){
+  const items=addrNormState.items||[];
+  const fk=String(addrNormState.provinceFilter||'');
+  if(!fk)return items;
+  return items.filter(it=>(it.provinceKey||addrNormItemProvinceGroup(it).key)===fk);
+}
+function syncAddressNormalizeInputs(){
+  document.querySelectorAll('[data-addr-norm-input]').forEach(inp=>{
+    const id=inp.dataset.addrNormInput;
+    if(id)addrNormState.customAfter[id]=inp.value;
+  });
 }
 function updateAddressNormalizeSelectionUI(){
   const count=addrNormState.selectedIds.size;
   const countEl=$('#addrNormSelectedCount'),applyBtn=$('#addrNormApplyBtn');
-  if(countEl)countEl.textContent=`Đã chọn ${count} mục`;
+  if(countEl){
+    if(addrNormState.provinceFilter){
+      const visible=getFilteredAddressNormalizeItems();
+      const visibleSelected=visible.filter(it=>addrNormState.selectedIds.has(it.id)).length;
+      countEl.textContent=`Đã chọn ${count} mục (${visibleSelected}/${visible.length} đang lọc)`;
+    }else{
+      countEl.textContent=`Đã chọn ${count} mục`;
+    }
+  }
   if(applyBtn){
     applyBtn.disabled=!count||isLineLocked();
     applyBtn.textContent=count?`Áp dụng chuẩn hóa (${count})`:'Áp dụng chuẩn hóa';
   }
 }
+function renderAddressNormalizeProvinceOptions(){
+  const selEl=$('#addrNormProvinceFilter');
+  if(!selEl)return;
+  const total=(addrNormState.items||[]).length;
+  const groups=addrNormState.provinceGroups||[];
+  selEl.innerHTML=[
+    `<option value="">Tất cả tỉnh/thành (${total})</option>`,
+    ...groups.map(g=>`<option value="${esc(g.key)}">${esc(g.label)} (${g.count})</option>`)
+  ].join('');
+  selEl.value=groups.some(g=>g.key===addrNormState.provinceFilter)?addrNormState.provinceFilter:'';
+  addrNormState.provinceFilter=selEl.value;
+}
+function renderAddressNormalizeList(){
+  const listEl=$('#addrNormList'),summaryEl=$('#addrNormSummary');
+  if(!listEl||!summaryEl)return;
+  const allItems=addrNormState.items||[];
+  const visible=getFilteredAddressNormalizeItems();
+  const activeGroup=(addrNormState.provinceGroups||[]).find(g=>g.key===addrNormState.provinceFilter);
+  summaryEl.textContent=activeGroup
+    ?`Đang lọc ${visible.length}/${allItems.length} cơ sở cần chuẩn hóa thuộc ${activeGroup.label}.`
+    :`Tìm thấy ${allItems.length}/${addrNormState.totalPlaces||allItems.length} cơ sở (Chùa & Tịnh thất) có địa chỉ cần chuẩn hóa theo quy chuẩn từng quốc gia.`;
+  listEl.innerHTML=visible.map(it=>{
+    const kindLbl=it.kind==='hermitage'?'Tịnh thất / NPĐ':'Chùa / Tổ đình';
+    const checked=addrNormState.selectedIds.has(it.id);
+    const val=(addrNormState.customAfter&&Object.prototype.hasOwnProperty.call(addrNormState.customAfter,it.id))?addrNormState.customAfter[it.id]:it.after;
+    const badges=[
+      `<span class="integrity-badge">${esc(kindLbl)}</span>`,
+      it.ruleLabel?`<span class="integrity-badge">${esc(it.ruleLabel)}</span>`:'',
+      it.catalogMatched?'<span class="integrity-badge">Khớp danh mục</span>':'',
+      it.migrationNote?`<span class="integrity-badge">${esc(it.migrationNote)}</span>`:'',
+      it.usedEmbedded?'<span class="integrity-badge">Tách từ tên cơ sở</span>':''
+    ].filter(Boolean).join('');
+    return `<li class="integrity-item"><div class="integrity-item-head"><label class="integrity-item-check"><input type="checkbox" class="addr-norm-checkbox" data-addr-norm-id="${esc(it.id)}"${checked?' checked':''}><span><span class="integrity-item-title">${esc(it.name)}</span><div class="integrity-item-badges">${badges}</div></span></label></div><div class="integrity-item-detail"><b>Trước:</b> ${esc(it.before||'Chưa có trường địa chỉ riêng')}</div><div class="addr-norm-edit-row"><label for="addrNormInput-${esc(it.id)}">Sau chuẩn hóa (${esc(it.formatHint||'theo quy chuẩn quốc gia')}):</label><input id="addrNormInput-${esc(it.id)}" type="text" data-addr-norm-input="${esc(it.id)}" value="${esc(val)}"></div></li>`;
+  }).join('');
+  updateAddressNormalizeSelectionUI();
+}
+function setAddressNormalizeProvinceFilter(value=''){
+  syncAddressNormalizeInputs();
+  addrNormState.provinceFilter=String(value||'');
+  renderAddressNormalizeList();
+}
 function renderAddressNormalizeModal(plan){
+  const items=(plan.items||[]).map(it=>{
+    if(it.provinceKey&&it.provinceLabel)return it;
+    const prov=addrNormItemProvinceGroup(it);
+    return {...it,provinceKey:prov.key,provinceLabel:prov.label};
+  });
   addrNormState={
-    items:plan.items||[],
-    selectedIds:new Set((plan.items||[]).map(it=>it.id)),
-    customAfter:Object.fromEntries((plan.items||[]).map(it=>[it.id,it.after])),
+    items,
+    selectedIds:new Set(items.map(it=>it.id)),
+    customAfter:Object.fromEntries(items.map(it=>[it.id,it.after])),
+    provinceFilter:'',
+    totalPlaces:plan.totalPlaces||items.length,
+    provinceGroups:buildAddressNormalizeProvinceGroups(items),
   };
   const listEl=$('#addrNormList'),summaryEl=$('#addrNormSummary'),statusEl=$('#addrNormCatalogStatus');
   if(!listEl||!summaryEl)return;
@@ -18703,19 +18805,8 @@ function renderAddressNormalizeModal(plan){
       ?'Đang đối chiếu với danh mục hành chính đầy đủ (Việt Nam 34 Tỉnh/TP · Xã/Phường sau sáp nhập, cùng quy chuẩn riêng của từng quốc gia).'
       :'Đang đối chiếu với danh mục hành chính ngoại tuyến, bảng sáp nhập hành chính Việt Nam mới và quy chuẩn riêng của từng quốc gia.';
   }
-  summaryEl.textContent=`Tìm thấy ${plan.items.length}/${plan.totalPlaces} cơ sở (Chùa & Tịnh thất) có địa chỉ cần chuẩn hóa theo quy chuẩn từng quốc gia.`;
-  listEl.innerHTML=plan.items.map(it=>{
-    const kindLbl=it.kind==='hermitage'?'Tịnh thất / NPĐ':'Chùa / Tổ đình';
-    const badges=[
-      `<span class="integrity-badge">${esc(kindLbl)}</span>`,
-      it.ruleLabel?`<span class="integrity-badge">${esc(it.ruleLabel)}</span>`:'',
-      it.catalogMatched?'<span class="integrity-badge">Khớp danh mục</span>':'',
-      it.migrationNote?`<span class="integrity-badge">${esc(it.migrationNote)}</span>`:'',
-      it.usedEmbedded?'<span class="integrity-badge">Tách từ tên cơ sở</span>':''
-    ].filter(Boolean).join('');
-    return `<li class="integrity-item"><div class="integrity-item-head"><label class="integrity-item-check"><input type="checkbox" class="addr-norm-checkbox" data-addr-norm-id="${esc(it.id)}" checked><span><span class="integrity-item-title">${esc(it.name)}</span><div class="integrity-item-badges">${badges}</div></span></label></div><div class="integrity-item-detail"><b>Trước:</b> ${esc(it.before||'Chưa có trường địa chỉ riêng')}</div><div class="addr-norm-edit-row"><label for="addrNormInput-${esc(it.id)}">Sau chuẩn hóa (${esc(it.formatHint||'theo quy chuẩn quốc gia')}):</label><input id="addrNormInput-${esc(it.id)}" type="text" data-addr-norm-input="${esc(it.id)}" value="${esc(it.after)}"></div></li>`;
-  }).join('');
-  updateAddressNormalizeSelectionUI();
+  renderAddressNormalizeProvinceOptions();
+  renderAddressNormalizeList();
   $('#addrNormm')?.classList.add('open');
 }
 async function openAddressNormalizeModal(){
@@ -27769,8 +27860,8 @@ else if(a==='keepDuplicateSeparate'){const clusterEl=b.closest('.dir-dedup-clust
 else if(a==='restoreDuplicateHints'){restoreDuplicateHints(b.dataset.kind||'temple')}
 else if(a==='openAddressNormalize'){openAddressNormalizeModal()}
 else if(a==='closeAddressNormalize'){closeAddressNormalizeModal()}
-else if(a==='addrNormSelectAll'){addrNormState.selectedIds=new Set((addrNormState.items||[]).map(it=>it.id));document.querySelectorAll('.addr-norm-checkbox').forEach(cb=>cb.checked=true);updateAddressNormalizeSelectionUI()}
-else if(a==='addrNormClearAll'){addrNormState.selectedIds.clear();document.querySelectorAll('.addr-norm-checkbox').forEach(cb=>cb.checked=false);updateAddressNormalizeSelectionUI()}
+else if(a==='addrNormSelectAll'){getFilteredAddressNormalizeItems().forEach(it=>addrNormState.selectedIds.add(it.id));document.querySelectorAll('.addr-norm-checkbox').forEach(cb=>cb.checked=true);updateAddressNormalizeSelectionUI()}
+else if(a==='addrNormClearAll'){getFilteredAddressNormalizeItems().forEach(it=>addrNormState.selectedIds.delete(it.id));document.querySelectorAll('.addr-norm-checkbox').forEach(cb=>cb.checked=false);updateAddressNormalizeSelectionUI()}
 else if(a==='applyAddressNormalize'){applyAddressNormalizeModal()}
 else if(a==='viewTempleHistory'){const t=b.dataset.id?findTempleByIdOrName(b.dataset.id):(b.dataset.name?findTempleByIdOrName(b.dataset.name):null);if(t)selectedTempleId=t.id;setVisualizationMode('temple-history')}
 else if(a==='viewTempleAbbots'){const t=b.dataset.id?findTempleByIdOrName(b.dataset.id):(b.dataset.name?findTempleByIdOrName(b.dataset.name):null);if(t)selectedTempleId=t.id;setVisualizationMode('temple-abbots')}
@@ -27995,9 +28086,9 @@ document.addEventListener('change',e=>{
   if(t.id==='settingShowEvidence'){showEvidence=t.checked;syncEvidenceToggle();if(sel)panel();if(visualizationMode!=='tree')renderVisualizationPanel();return}
   if(t.id==='settingGroupHoanTuc'){setGroupHoanTucBranches(!!t.checked);return}
   if(t.id==='settingPhotoEdge'){photoMaxEdge=[128,160,240].includes(Number(t.value))?Number(t.value):160;try{localStorage.setItem(PHOTO_KEY,String(photoMaxEdge))}catch(x){}if($('#photoMaxEdge'))$('#photoMaxEdge').value=String(photoMaxEdge);updateStorageUsage();return}
-  if(e.target.matches?.('[data-dedup-radio]')){const clusterEl=e.target.closest('.dir-dedup-cluster'),nameInp=clusterEl?.querySelector('[data-dedup-name-input]'),splitBtn=clusterEl?.querySelector('[data-a="splitDedupFacilityName"]');if(nameInp)nameInp.value=e.target.dataset.targetName||'';if(splitBtn)splitBtn.hidden=splitEmbeddedFacilityParts(nameInp?.value||'').segs.length===0;return}if(e.target.classList?.contains('addr-norm-checkbox')){const id=e.target.dataset.addrNormId;if(id){if(e.target.checked)addrNormState.selectedIds.add(id);else addrNormState.selectedIds.delete(id);updateAddressNormalizeSelectionUI()}return}if(e.target.classList?.contains('integrity-item-checkbox')){const key=e.target.dataset.integrityKey;if(key){if(e.target.checked)integritySelectedKeys.add(key);else integritySelectedKeys.delete(key);updateIntegritySelectionUI()}return}if(e.target.classList?.contains('integrity-loop-select')){const key=e.target.dataset.integrityLoopSelect,issue=(dataIntegrityReport.issues||[]).find(item=>item.key===key);if(issue)issue.selectedBreakId=e.target.value;return}if(e.target.id==='templeSelectDropdown'||e.target.dataset.a==='changeTemple'){selectedTempleId=e.target.value;renderVisualizationPanel();return}if(e.target.id==='siblingGroupSort'){siblingGroupSort=e.target.value;if(siblingGroupModalParent)openSiblingGroup(siblingGroupModalParent,siblingGroupModalGender);return}if(e.target.id==='siblingGroupThreshold'){const value=Number(e.target.value);if([2,3,4,5,6,8,10,15].includes(value)){siblingGroupThreshold=value;try{localStorage.setItem(SIBLING_GROUP_THRESHOLD_KEY,String(value))}catch(x){}draw()}return}if(e.target.id==='formerLineageModeSelect'){setFormerLineageViewMode(e.target.value);return}if(e.target.id==='treeColorMode'){treeColorMode=e.target.value;try{localStorage.setItem(TREE_COLOR_KEY,treeColorMode)}catch(x){}if($('#settingTreeColorMode'))$('#settingTreeColorMode').value=treeColorMode;if($('#g3dColorMode'))$('#g3dColorMode').value=treeColorMode;draw();return}if(e.target.id==='treeEdgeStyle'){treeEdgeStyle=e.target.value==='curve'?'curve':'ortho';try{localStorage.setItem(TREE_EDGE_STYLE_KEY,treeEdgeStyle)}catch(x){}if($('#settingTreeEdgeStyle'))$('#settingTreeEdgeStyle').value=treeEdgeStyle;draw();return}if(e.target.id==='cardSizeMode'){cardSizeMode=e.target.value;try{localStorage.setItem(CARD_SIZE_KEY,cardSizeMode)}catch(x){}activeCardDensity='';draw();return}if(e.target.id==='generationFrom'||e.target.id==='generationTo'){setGenerationWindowFromControls(e.target.id);return}if(['advGeneration','advGenTo','advGender','advSite','advLiveness','advReliability','advRank','advDegree','advCountry','advAdmin','advBranch','advRoleType','advEventType','advLineageStatus','advCompleteness','advMedia','advBornFrom','advBornTo','advDiedFrom','advDiedTo'].includes(e.target.id)){clearTimeout(_advInputTimer);applyAdvanced({toast:false});return}if(e.target.closest?.('#pn')&&(e.target.dataset?.f==='teacher'||String(e.target.dataset?.f||'').startsWith('lineage')||e.target.dataset?.eventField)){if(typeof syncPnLineageEditorPreview==='function')syncPnLineageEditorPreview()}if(['deathMonth','deathYear','deathCalendar','deathOrder'].includes(e.target.id))updateDeathList();if(e.target.id==='reminderEventType')renderAnnualReminders();if(e.target.id==='milestoneFilterType'||e.target.id==='milestoneOrder')renderMilestones();if(['timelineType','timelineOrder','auditFilter'].includes(e.target.id)){if(e.target.id.startsWith('timeline'))renderTimeline();else renderAudit()}});
+  if(e.target.matches?.('[data-dedup-radio]')){const clusterEl=e.target.closest('.dir-dedup-cluster'),nameInp=clusterEl?.querySelector('[data-dedup-name-input]'),splitBtn=clusterEl?.querySelector('[data-a="splitDedupFacilityName"]');if(nameInp)nameInp.value=e.target.dataset.targetName||'';if(splitBtn)splitBtn.hidden=splitEmbeddedFacilityParts(nameInp?.value||'').segs.length===0;return}if(e.target.id==='addrNormProvinceFilter'){setAddressNormalizeProvinceFilter(e.target.value);return}if(e.target.classList?.contains('addr-norm-checkbox')){const id=e.target.dataset.addrNormId;if(id){if(e.target.checked)addrNormState.selectedIds.add(id);else addrNormState.selectedIds.delete(id);updateAddressNormalizeSelectionUI()}return}if(e.target.classList?.contains('integrity-item-checkbox')){const key=e.target.dataset.integrityKey;if(key){if(e.target.checked)integritySelectedKeys.add(key);else integritySelectedKeys.delete(key);updateIntegritySelectionUI()}return}if(e.target.classList?.contains('integrity-loop-select')){const key=e.target.dataset.integrityLoopSelect,issue=(dataIntegrityReport.issues||[]).find(item=>item.key===key);if(issue)issue.selectedBreakId=e.target.value;return}if(e.target.id==='templeSelectDropdown'||e.target.dataset.a==='changeTemple'){selectedTempleId=e.target.value;renderVisualizationPanel();return}if(e.target.id==='siblingGroupSort'){siblingGroupSort=e.target.value;if(siblingGroupModalParent)openSiblingGroup(siblingGroupModalParent,siblingGroupModalGender);return}if(e.target.id==='siblingGroupThreshold'){const value=Number(e.target.value);if([2,3,4,5,6,8,10,15].includes(value)){siblingGroupThreshold=value;try{localStorage.setItem(SIBLING_GROUP_THRESHOLD_KEY,String(value))}catch(x){}draw()}return}if(e.target.id==='formerLineageModeSelect'){setFormerLineageViewMode(e.target.value);return}if(e.target.id==='treeColorMode'){treeColorMode=e.target.value;try{localStorage.setItem(TREE_COLOR_KEY,treeColorMode)}catch(x){}if($('#settingTreeColorMode'))$('#settingTreeColorMode').value=treeColorMode;if($('#g3dColorMode'))$('#g3dColorMode').value=treeColorMode;draw();return}if(e.target.id==='treeEdgeStyle'){treeEdgeStyle=e.target.value==='curve'?'curve':'ortho';try{localStorage.setItem(TREE_EDGE_STYLE_KEY,treeEdgeStyle)}catch(x){}if($('#settingTreeEdgeStyle'))$('#settingTreeEdgeStyle').value=treeEdgeStyle;draw();return}if(e.target.id==='cardSizeMode'){cardSizeMode=e.target.value;try{localStorage.setItem(CARD_SIZE_KEY,cardSizeMode)}catch(x){}activeCardDensity='';draw();return}if(e.target.id==='generationFrom'||e.target.id==='generationTo'){setGenerationWindowFromControls(e.target.id);return}if(['advGeneration','advGenTo','advGender','advSite','advLiveness','advReliability','advRank','advDegree','advCountry','advAdmin','advBranch','advRoleType','advEventType','advLineageStatus','advCompleteness','advMedia','advBornFrom','advBornTo','advDiedFrom','advDiedTo'].includes(e.target.id)){clearTimeout(_advInputTimer);applyAdvanced({toast:false});return}if(e.target.closest?.('#pn')&&(e.target.dataset?.f==='teacher'||String(e.target.dataset?.f||'').startsWith('lineage')||e.target.dataset?.eventField)){if(typeof syncPnLineageEditorPreview==='function')syncPnLineageEditorPreview()}if(['deathMonth','deathYear','deathCalendar','deathOrder'].includes(e.target.id))updateDeathList();if(e.target.id==='reminderEventType')renderAnnualReminders();if(e.target.id==='milestoneFilterType'||e.target.id==='milestoneOrder')renderMilestones();if(['timelineType','timelineOrder','auditFilter'].includes(e.target.id)){if(e.target.id.startsWith('timeline'))renderTimeline();else renderAudit()}});
   document.addEventListener('change',e=>{if(e.target.id==='branchWindowSelect')setBranchWindowFromControls()});
-document.addEventListener('input',e=>{if(e.target.id==='pnDiscipleSearchInput'){pnDiscipleOrder.query=e.target.value||'';refreshPnDiscipleSection({preserveSearch:true});return}if(e.target.matches?.('[data-dedup-name-input]')){const clusterEl=e.target.closest('.dir-dedup-cluster'),splitBtn=clusterEl?.querySelector('[data-a="splitDedupFacilityName"]');if(splitBtn)splitBtn.hidden=splitEmbeddedFacilityParts(e.target.value||'').segs.length===0}if(e.target.id==='guideSearchInput')renderGuideModal(e.target.value);if(e.target.id==='deathYear')updateDeathList();if(e.target.id==='timelineFrom'||e.target.id==='timelineTo'||e.target.id==='timelineSearch')renderTimeline();if(e.target.id==='auditSearch')renderAudit();if(['advKeyword','advBornFrom','advBornTo','advDiedFrom','advDiedTo'].includes(e.target.id))scheduleAdvInputApply();if(e.target.closest?.('#pn')&&(String(e.target.dataset?.f||'').startsWith('lineage')||e.target.dataset?.eventField)){if(typeof syncPnLineageEditorPreview==='function')syncPnLineageEditorPreview()}if(azTourState.active&&(e.target.id==='ln1'||e.target.id==='ld'||e.target.closest?.('#pn')))scheduleAZTourSync()});
+document.addEventListener('input',e=>{if(e.target.matches?.('[data-addr-norm-input]')){const id=e.target.dataset.addrNormInput;if(id)addrNormState.customAfter[id]=e.target.value;return}if(e.target.id==='pnDiscipleSearchInput'){pnDiscipleOrder.query=e.target.value||'';refreshPnDiscipleSection({preserveSearch:true});return}if(e.target.matches?.('[data-dedup-name-input]')){const clusterEl=e.target.closest('.dir-dedup-cluster'),splitBtn=clusterEl?.querySelector('[data-a="splitDedupFacilityName"]');if(splitBtn)splitBtn.hidden=splitEmbeddedFacilityParts(e.target.value||'').segs.length===0}if(e.target.id==='guideSearchInput')renderGuideModal(e.target.value);if(e.target.id==='deathYear')updateDeathList();if(e.target.id==='timelineFrom'||e.target.id==='timelineTo'||e.target.id==='timelineSearch')renderTimeline();if(e.target.id==='auditSearch')renderAudit();if(['advKeyword','advBornFrom','advBornTo','advDiedFrom','advDiedTo'].includes(e.target.id))scheduleAdvInputApply();if(e.target.closest?.('#pn')&&(String(e.target.dataset?.f||'').startsWith('lineage')||e.target.dataset?.eventField)){if(typeof syncPnLineageEditorPreview==='function')syncPnLineageEditorPreview()}if(azTourState.active&&(e.target.id==='ln1'||e.target.id==='ld'||e.target.closest?.('#pn')))scheduleAZTourSync()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='advKeyword'){e.preventDefault();clearTimeout(_advInputTimer);applyAdvanced({toast:false});focusAdvMatch(0)}else if(e.key==='Enter'&&e.target?.id==='advPresetNameInput'){e.preventDefault();confirmAdvPresetSave()}else if(e.key==='Escape'&&e.target?.id==='advPresetNameInput'){e.preventDefault();const box=$('#advPresetSaveBox');if(box)box.hidden=true;syncTreeBottomBarMetrics()}});
 document.addEventListener('focusin',()=>{if(azTourState.active){scheduleAZTourSync();setTimeout(scheduleAZTourSync,220)}});
 document.addEventListener('focusout',()=>{if(azTourState.active){scheduleAZTourSync();setTimeout(scheduleAZTourSync,220)}});

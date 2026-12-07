@@ -30,7 +30,7 @@ interface LineRecord {
   hometowns: Array<Record<string, unknown>>;
 }
 
-function createAddrNormTestEnv(options: { readOnly?: boolean; locked?: boolean } = {}) {
+function createAddrNormTestEnv(options: { readOnly?: boolean; locked?: boolean; withModalDom?: boolean } = {}) {
   const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
   const match = html.match(/<script type="text\/plain" id="tt-main">([\s\S]*?)<\/script>/);
   assert.ok(match && match[1], 'Không tìm thấy #tt-main trong index.html');
@@ -105,6 +105,36 @@ function createAddrNormTestEnv(options: { readOnly?: boolean; locked?: boolean }
     adminCountryData: {},
   };
 
+  const makeModalEl = () => ({
+    innerHTML: '',
+    textContent: '',
+    value: '',
+    disabled: false,
+    classList: {
+      classes: new Set<string>(),
+      add(c: string) {
+        this.classes.add(c);
+      },
+      remove(c: string) {
+        this.classes.delete(c);
+      },
+      contains(c: string) {
+        return this.classes.has(c);
+      },
+    },
+  });
+  const modalEls: Record<string, ReturnType<typeof makeModalEl>> | null = options.withModalDom
+    ? {
+        '#addrNormm': makeModalEl(),
+        '#addrNormList': makeModalEl(),
+        '#addrNormSummary': makeModalEl(),
+        '#addrNormCatalogStatus': makeModalEl(),
+        '#addrNormProvinceFilter': makeModalEl(),
+        '#addrNormSelectedCount': makeModalEl(),
+        '#addrNormApplyBtn': makeModalEl(),
+      }
+    : null;
+
   const sandbox: Record<string, unknown> = {
     SAMPLE_TEMPLES: [],
     adminCountries: [
@@ -117,7 +147,8 @@ function createAddrNormTestEnv(options: { readOnly?: boolean; locked?: boolean }
     ],
     localStorage: { getItem: () => null, setItem: () => {} },
     document: { querySelectorAll: () => [], querySelector: () => null },
-    $: () => null,
+    modalEls,
+    $: (sel: string) => (modalEls ? modalEls[sel] || null : null),
     esc: (s: unknown) =>
       String(s ?? '')
         .replace(/&/g, '&amp;')
@@ -484,4 +515,51 @@ test('4. Lập kế hoạch và áp dụng chuẩn hóa hàng loạt (tách từ
     'vn',
   ) as { name: string };
   assert.equal(provHcm.name, 'TP. Hồ Chí Minh');
+});
+
+test('5. Bộ lọc theo tỉnh/thành phố bên trong #addrNormm .integrity-toolbar hoạt động chính xác', () => {
+  const env = createAddrNormTestEnv({ withModalDom: true });
+  env.state.adminCountryData = { vn: makeMockVnPostMerger2LevelCatalog() };
+  assert.match(env.html, /<div id="addrNormm"[\s\S]*<div class="integrity-toolbar">[\s\S]*id="addrNormProvinceFilter"[\s\S]*<\/div><ul id="addrNormList"/);
+
+  env.state.LN[0].temples = [
+    { id: 't-kh1', kind: 'temple', name: 'Chùa Linh Phong', address: 'TDP Tiên Du, Phường Hòa Thắng, Thị xã Ninh Hòa, Khánh Hòa' },
+    { id: 't-kh2', kind: 'temple', name: 'Chùa Bắc Nha Trang', address: 'Phường Bắc Nha Trang, TP. Nha Trang, Khánh Hòa' },
+  ];
+  env.state.LN[0].hermitages = [
+    { id: 'h-hcm1', kind: 'hermitage', name: 'Tịnh thất Tân Hải', address: 'Phường Tân Hải, Thị xã Phú Mỹ, Bà Rịa - Vũng Tàu' },
+    { id: 'h-us1', kind: 'hermitage', name: 'NPĐ California', country: 'us', address: 'California, Westminster, 123 Bolsa Ave' },
+  ];
+
+  const plan = env.ctx.planFacilityAddressNormalization(env.state.LN[0]) as {
+    items: Array<{ id: string; provinceKey: string; provinceLabel: string }>;
+  };
+  assert.equal(plan.items.length, 4);
+  env.ctx.renderAddressNormalizeModal(plan);
+
+  const modalEls = (env.ctx as unknown as { modalEls: Record<string, { innerHTML: string; textContent: string; value: string }> }).modalEls;
+  assert.match(modalEls['#addrNormProvinceFilter'].innerHTML, /Tất cả tỉnh\/thành \(4\)/);
+  assert.match(modalEls['#addrNormProvinceFilter'].innerHTML, /Khánh Hòa \(2\)/);
+  assert.match(modalEls['#addrNormProvinceFilter'].innerHTML, /TP\. Hồ Chí Minh \(1\)/);
+  assert.match(modalEls['#addrNormProvinceFilter'].innerHTML, /California \(Hoa Kỳ\) \(1\)/);
+  assert.ok(modalEls['#addrNormm'] && (modalEls['#addrNormm'] as unknown as { classList: { contains: (c: string) => boolean } }).classList.contains('open'));
+
+  const khItem = plan.items.find((x) => x.id === 't-kh1');
+  assert.ok(khItem);
+  env.ctx.setAddressNormalizeProvinceFilter(khItem.provinceKey);
+  assert.match(modalEls['#addrNormSummary'].textContent, /Đang lọc 2\/4 cơ sở cần chuẩn hóa thuộc Khánh Hòa/);
+  assert.match(modalEls['#addrNormSelectedCount'].textContent, /Đã chọn 4 mục \(2\/2 đang lọc\)/);
+  assert.match(modalEls['#addrNormList'].innerHTML, /Chùa Linh Phong/);
+  assert.doesNotMatch(modalEls['#addrNormList'].innerHTML, /Tịnh thất Tân Hải/);
+
+  const visibleFiltered = env.ctx.getFilteredAddressNormalizeItems() as Array<{ id: string }>;
+  assert.deepEqual(
+    Array.from(visibleFiltered, (x) => x.id),
+    ['t-kh1', 't-kh2'],
+  );
+
+  env.ctx.setAddressNormalizeProvinceFilter('');
+  assert.match(modalEls['#addrNormSummary'].textContent, /Tìm thấy 4\/4 cơ sở/);
+  assert.equal(modalEls['#addrNormSelectedCount'].textContent, 'Đã chọn 4 mục');
+  assert.match(modalEls['#addrNormList'].innerHTML, /Tịnh thất Tân Hải/);
 });
