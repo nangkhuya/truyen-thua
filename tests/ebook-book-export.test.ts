@@ -469,6 +469,173 @@ function runTests(): void {
     assert.ok(doc.bodyHtml.includes('<div class="ebook-prose-lbl">Cống hiến</div><p class="ebook-prose ebook-dropcap">có công sưu tập'), 'Dropcap phải áp dụng lên chữ đầu nội dung và lọc bỏ gạch đầu dòng');
   });
 
+  test('7. Canh đều (justify), giữ ngắt đoạn HTML, gom Menu & trình Edit/Thêm/Xóa/Ẩn đối tượng Ebook', () => {
+    const docSlice = extractSlice(src, 'function getCurrentVizDocumentScope(){', '\nfunction svgForExport(){');
+
+    const p1 = {
+      id: 'j1',
+      name: 'Tổ Thiệt Diệu – Liễu Quán',
+      generation: 35,
+      born: '1667',
+      died: '1742',
+      place: 'Chùa Thiền Tôn',
+      role: 'Sơ tổ Thiền phái Liễu Quán',
+      contrib: '<div>Khai sáng thiền phái Liễu Quán.</div><div>Hoằng hóa tại Thuận Hóa – Phú Xuân.</div>',
+      notes: '<div>Thọ 76 tuổi, 52 hạ lạp.</div><div>Quê quán: Làng Bạch Mã, huyện Đồng Xuân, phủ Phú Yên.</div><div>Theo phả hệ phổ biến:<br>Đời 31: Mộc Trần Đạo Mân<br>Đời 32: Nguyên Thiều Siêu Bạch</div>',
+    };
+    const p2 = {
+      id: 'j2',
+      name: 'Thích Tế Nhơn',
+      teacher: 'j1',
+      generation: 36,
+      born: '1700',
+      place: 'Chùa Viên Thông',
+      role: 'Trụ trì',
+      notes: 'Đệ tử nối pháp trực tiếp.',
+    };
+    const people = [p1, p2];
+    const line = {
+      id: 'l-edit',
+      name: 'Thiền Phái Liễu Quán',
+      desc: 'Tư liệu truyền thừa chuẩn hóa.',
+      sources: [],
+      temples: [{ id: 't1', name: 'Chùa Thiền Tôn', address: 'Huế', kind: 'temple' }],
+      hermitages: [],
+    };
+    const panelEl: any = { innerHTML: '', classList: { add() {}, remove() {} } };
+    const domInputs: Record<string, any> = {};
+    let readOnlyFlag = false;
+
+    const ctx = vm.createContext({
+      cur: 'l-edit',
+      LN: [line],
+      P: people,
+      sel: 'j1',
+      showEvidence: false,
+      branchWindowId: '',
+      generationWindow: { from: '', to: '' },
+      formerLineageViewMode: 'dashed',
+      visualizationMode: 'ebook',
+      isPublicReadOnlyMode: () => readOnlyFlag,
+      document: { getElementById: (id: string) => domInputs[id] || null },
+      $: (s: string) => (s === '#visualizationPanel' ? panelEl : null),
+      by: (id: string) => people.find((x) => x.id === id) || null,
+      filteredVizPeople: () => people.slice(),
+      generationWindowBounds: () => ({ from: 35, to: 36 }),
+      hasAdvancedFilter: () => false,
+      esc: (v: unknown) =>
+        String(v ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;'),
+      gen: (p: any) => Math.max(0, Number(p.generation || 1) - 1),
+      rankPrefix: () => '',
+      rankOpts: () => '<option value="">— Chưa chọn —</option>',
+      degTxt: () => '',
+      exportSectResidenceCountry: (p: any) => p.place || '',
+      structuredDateText: (d: string) => d || '',
+      formatDateCalSupHtml: (s: string) => String(s || ''),
+      discipleRoleMarkup: () => '',
+      discipleRoleLabels: () => [],
+      normalizedParents: () => ({ father: {}, mother: {} }),
+      normalizedMonasticEvents: () => [],
+      allLinePlaces: (l: any) => [...(l.temples || [])],
+      getPersonTempleStays: (p: any) => (p.place ? [{ temple: p.place, role: p.role || 'Trú xứ', isAbbot: true }] : []),
+      monasticEventSummary: () => '',
+      contribEventSummary: () => '',
+      personDisplayRelations: () => [],
+      evidenceExportMarkup: () => '',
+      evidenceIndexMarkup: () => '',
+      evidenceIndexMarkdown: () => '',
+      sanitize: (s: string) => String(s || ''),
+      resolveDiscipleLineageState: () => ({ isFormer: false }),
+      exportBranchGroups: (list: any[]) => [{ root: people[0], people: list, isRoot: true, marked: false }],
+      exportDiscipleGroups: () => [{ key: 'tang', label: 'Đệ tử Tăng', people: [p2] }],
+      exportTreeCompare: (a: any, b: any) => a.generation - b.generation,
+      buildTreeOutlineMarkdown: () => '- Tổ Thiệt Diệu – Liễu Quán',
+      personBiographyMarkdown: (p: any) => `### ${p.name}`,
+      htmlToMarkdown: (s: string) => s,
+      memberReportMarkdown: () => '',
+      lineageBookMarkdown: () => '',
+      scopeFileName: () => 'edit-test.html',
+      openExportPreview() {},
+      downloadNoteFile() {},
+      downloadMarkdownFile() {},
+      Blob: class MockBlob { constructor(public parts: any[]) {} },
+      toast() {},
+      DOMParser: class MockDOMParser {
+        parseFromString(str: string) {
+          return { body: { textContent: str.replace(/<[^>]+>/g, '') } };
+        }
+      },
+    });
+
+    vm.runInContext(
+      docSlice +
+        '\nthis.api = { ebookPrefs, ebookUiState, ebookPlainText, buildEbookDocument, getCurrentVizDocumentScope, renderEbookView, handleEbookAction };',
+      ctx
+    );
+
+    const api = ctx.api as any;
+
+    // 1. Giữ ngắt đoạn khi chuyển HTML ghi chú / cống hiến sang văn bản thuần
+    const plain = api.ebookPlainText(p1.notes);
+    assert.ok(/52 hạ lạp\.\n+Quê quán:/.test(plain), 'Không được dính liền câu khi có </div><div>');
+    assert.ok(/phổ biến:\n+Đời 31:/.test(plain), 'Không được dính liền dòng khi có <br>');
+
+    const scope = api.getCurrentVizDocumentScope();
+    const doc = api.buildEbookDocument(scope, { detail: 'sources', placement: 'none' }, { interactive: true });
+
+    // 2. Canh đều văn bản (text-align:justify) trong CSS chính & bản xuất HTML + chia đoạn .ebook-prose-cont
+    for (const cssHost of [html, doc.fullHtml]) {
+      assert.ok(cssHost.includes('text-align:justify;text-justify:inter-word'), 'Thiếu quy tắc canh đều text-align:justify');
+      assert.ok(cssHost.includes('.ebook-prose-cont{'), 'Thiếu style .ebook-prose-cont cho các đoạn tiếp nối');
+    }
+    assert.ok(doc.bodyHtml.includes('class="ebook-prose ebook-prose-cont">Quê quán:'), 'Thẻ tiểu sử phải tách đoạn ghi chú thành nhiều đoạn rõ ràng');
+
+    // 3. Thanh công cụ gom gọn: nút Edit icon-only & nút Menu icon-only chứa Màu, Tùy chỉnh Bìa, Xuất
+    api.renderEbookView();
+    const barSlice = panelEl.innerHTML.slice(0, panelEl.innerHTML.indexOf('class="ebook-studio-drawer"'));
+    assert.ok(barSlice.includes('data-a="ebookToggleEditor"'), 'Thanh công cụ phải có nút Edit icon-only');
+    assert.ok(barSlice.includes('data-a="ebookToggleMenu"'), 'Thanh công cụ phải có nút Menu icon-only');
+    assert.equal(barSlice.includes('id="ebookPaletteSel"'), false, 'Không được để select Màu rời ngoài thanh công cụ');
+    assert.ok(panelEl.innerHTML.includes('class="ebook-menu-popover"'), 'Phải có popover Menu Ebook');
+    const popSlice = panelEl.innerHTML.slice(panelEl.innerHTML.indexOf('class="ebook-menu-popover"'), panelEl.innerHTML.indexOf('class="ebook-editor-panel"'));
+    assert.ok(popSlice.includes('data-a="ebookSetPalette"'), 'Menu phải chứa chọn Màu');
+    assert.ok(popSlice.includes('data-a="ebookToggleStudio"'), 'Menu phải chứa Tùy chỉnh Bìa');
+    assert.ok(popSlice.includes('data-a="vizDocPrint"') && popSlice.includes('data-a="vizDocHtml"') && popSlice.includes('data-a="vizDocMd"'), 'Menu Xuất phải chứa PDF, HTML và .md');
+
+    // 4. Hành động thêm/sửa/ẩn đối tượng Ebook qua handleEbookAction
+    api.handleEbookAction('ebookSetPalette', { dataset: { palette: 'zen-parchment' } });
+    assert.equal(api.ebookPrefs.palette, 'zen-parchment');
+    assert.equal(api.ebookUiState.menuOpen, false);
+
+    domInputs.ebEdObjTitle = { value: 'Lời Phi Lộ Mới' };
+    domInputs.ebEdObjKicker = { value: 'PHI LỘ' };
+    domInputs.ebEdObjKind = { value: 'quote' };
+    domInputs.ebEdObjPlacement = { value: 'front' };
+    domInputs.ebEdObjMeta = { value: 'Ban Biên Tập' };
+    domInputs.ebEdObjBody = { value: 'Đoạn thứ nhất.\n\nĐoạn thứ hai.' };
+    api.handleEbookAction('ebookSaveCustomObj', { dataset: { id: '' } });
+
+    const docWithObj = api.buildEbookDocument(api.getCurrentVizDocumentScope(), { detail: 'sources', placement: 'none' }, { interactive: true });
+    assert.equal(docWithObj.customObjects.length, 1);
+    assert.ok(docWithObj.bodyHtml.includes('Lời Phi Lộ Mới'), 'Mục tùy chỉnh mới phải hiển thị trong Ebook');
+    assert.ok(docWithObj.markdown.includes('## Lời Phi Lộ Mới'), 'Mục tùy chỉnh mới phải xuất hiện trong Markdown');
+
+    // Ẩn 1 hồ sơ khỏi Ebook -> chỉ còn 1 vị hiển thị nhưng allScopePeople vẫn giữ 2 vị để bỏ ẩn lại
+    api.handleEbookAction('ebookToggleHidePerson', { dataset: { id: 'j2' } });
+    const docHidden = api.buildEbookDocument(api.getCurrentVizDocumentScope(), { detail: 'sources', placement: 'none' }, { interactive: true });
+    assert.equal(docHidden.stats.peopleCount, 1);
+    assert.equal(docHidden.allScopePeople.length, 2);
+
+    // Chế độ chỉ đọc công khai không hiển thị nút Edit
+    readOnlyFlag = true;
+    api.renderEbookView();
+    assert.equal(panelEl.innerHTML.includes('data-a="ebookToggleEditor"'), false, 'Chế độ chỉ đọc không được hiển thị nút Edit');
+  });
+
   console.log(`\nTất cả ${passed} kiểm thử tính năng Ebook đều ĐẠT.`);
 }
 
