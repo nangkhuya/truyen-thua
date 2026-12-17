@@ -1,6 +1,6 @@
 /* Service Worker for Truyền thừa tông môn — offline-first shell cache & controlled updates */
 const SW_VERSION = '__SW_VERSION__';
-const CACHE_REV = 'r3';
+const CACHE_REV = 'r4';
 const CACHE_PREFIX = 'tt-pwa-';
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${SW_VERSION}-${CACHE_REV}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${SW_VERSION}-${CACHE_REV}`;
@@ -147,10 +147,8 @@ self.addEventListener('install', (event) => {
     (async () => {
       const cache = await caches.open(SHELL_CACHE);
       await Promise.allSettled(CORE_ASSETS.map((url) => precacheUrl(cache, url)));
-      const recovered = await purgePoisonedLegacyCaches();
-      if (recovered) {
-        await self.skipWaiting();
-      }
+      await purgePoisonedLegacyCaches();
+      await self.skipWaiting();
     })()
   );
 });
