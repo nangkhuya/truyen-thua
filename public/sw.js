@@ -42,6 +42,7 @@ const EXTERNAL_CACHE_ORIGINS = new Set([
 const BYPASS_ORIGINS = new Set([
   'https://identitytoolkit.googleapis.com',
   'https://securetoken.googleapis.com',
+  'https://firestore.googleapis.com',
 ]);
 
 const NON_HTML_EXT_RE = /\.(?:js|mjs|cjs|css|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf|wav|mp3|mp4|webm|json|webmanifest)$/i;
