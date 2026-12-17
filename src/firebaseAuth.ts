@@ -30,6 +30,7 @@ import {
   type Timestamp
 } from 'firebase/firestore';
 import defaultFirebaseConfig from '../firebase-applet-config.json';
+import { initSyncCode } from './syncCode';
 
 export const PHAT_SU_PROJECT_ID = 'gen-lang-client-0291103872';
 export const BOOTSTRAP_ADMIN_EMAILS = ['gacungtu912@gmail.com'] as const;
@@ -844,6 +845,7 @@ function mountCloudPanel(): void {
 
 export function initFirebaseAuth(): void {
   if (typeof window === 'undefined') return;
+  initSyncCode();
   onAuthStateChanged(auth, async (user) => {
     const admin = user ? await resolvePhatSuAdmin(user) : false;
     ready = true;
