@@ -11437,8 +11437,9 @@ async function gdSignIn({pendingAction='openModal',pendingMeta={}}={}){
     if(isImportOpen)renderJsonImportModal();
     return;
   }
-  if(!gdriveState.auth?.ready){
-    await bridge.checkStatus();
+  if(!gdHasCloudServer()){
+    const st=await bridge.checkStatus();
+    if(st&&typeof st==='object')gdriveState.auth=st;
   }
   if(!gdHasCloudServer()){
     setErr('Chức năng Google Drive không khả dụng ở phiên bản này. Bạn có thể dùng “Tải từ thiết bị”.');
