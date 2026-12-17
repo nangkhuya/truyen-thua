@@ -1,6 +1,6 @@
 /* Service Worker for Truyền thừa tông môn — offline-first shell cache & controlled updates */
 const SW_VERSION = '__SW_VERSION__';
-const CACHE_REV = 'r5';
+const CACHE_REV = 'r6';
 const CACHE_PREFIX = 'tt-pwa-';
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${SW_VERSION}-${CACHE_REV}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${SW_VERSION}-${CACHE_REV}`;

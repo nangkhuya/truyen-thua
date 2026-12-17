@@ -35,8 +35,10 @@ export function handleDriveStatus(
   const cookies = parseCookies(req);
   const rawRt = cookies[RT_COOKIE_NAME];
   const connected = !!(rawRt && decryptCookieValue(RT_COOKIE_NAME, rawRt, cfg.sessionSecret));
+  const appIdMatch = String(cfg.clientId || '').match(/^(\d+)-/);
+  const appId = appIdMatch ? appIdMatch[1] : '';
 
-  sendJson(res, 200, { configured: true, connected });
+  sendJson(res, 200, appId ? { configured: true, connected, appId } : { configured: true, connected });
 }
 
 export default function handler(req: IncomingMessage, res: ServerResponse): void {

@@ -11856,11 +11856,23 @@ async function gdOpenGooglePicker(){
     const view=new pickerApi.DocsView(pickerApi.ViewId.DOCS)
       .setIncludeFolders(true)
       .setMimeTypes('application/json,text/json,text/plain');
-    const picker=new pickerApi.PickerBuilder()
+    let appId=String(gdriveState.appId||gdriveState.auth?.appId||'').trim();
+    if(!appId){
+      try{
+        const stRes=await fetch('/api/drive/status',{method:'GET',cache:'no-store',credentials:'same-origin'});
+        if(stRes.ok){
+          const stJson=await stRes.json();
+          if(stJson?.appId){appId=String(stJson.appId).trim();gdriveState.appId=appId;}
+        }
+      }catch(e){}
+    }
+    const pickerBuilder=new pickerApi.PickerBuilder()
       .addView(view)
       .setOAuthToken(token)
       .setOrigin(pickerOrigin)
-      .setTitle('Chọn file JSON sao lưu từ Google Drive')
+      .setTitle('Chọn file JSON sao lưu từ Google Drive');
+    if(appId&&typeof pickerBuilder.setAppId==='function')pickerBuilder.setAppId(appId);
+    const picker=pickerBuilder
       .setCallback(data=>{
         if(!data)return;
         if(data.action===pickerApi.Action.PICKED){
@@ -11928,7 +11940,10 @@ async function gdHandleDriveImportSelection(fileId,fileName='drive-backup.json')
     }
     closeJsonImportModal();
   }catch(err){
-    const msg=err?.message||'Không thể tải hoặc xử lý tệp JSON từ Google Drive. Dữ liệu hiện tại không thay đổi.';
+    const rawMsg=String(err?.message||'');
+    const msg=(err?.status===404||/file not found/i.test(rawMsg))
+      ?`Không đọc được tệp trên Google Drive (${rawMsg||'404'}). Hãy bấm “Chọn file khác từ Drive…” để cấp lại quyền cho tệp (hoặc dùng “Tải từ thiết bị…”).`
+      :(rawMsg||'Không thể tải hoặc xử lý tệp JSON từ Google Drive. Dữ liệu hiện tại không thay đổi.');
     jiSetStatus(msg,'err');
     toast(msg,'err');
   }finally{
