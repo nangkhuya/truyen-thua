@@ -6073,6 +6073,11 @@ body.public-readonly.public-is-static #treeDashboardBtn{display:none!important}
   .ged-prev-table{min-width:640px}
   .ged-search{flex:1 1 100%;max-width:none}
 }
+.tt-parent-home-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;border-radius:999px;border:1px solid rgba(40,62,48,.18);background:rgba(255,255,255,.78);color:#2d4a3a;text-decoration:none;flex:0 0 auto;margin-right:10px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:background .15s ease,border-color .15s ease,transform .12s ease}
+.tt-parent-home-btn:hover{background:#fff;border-color:rgba(40,62,48,.34);transform:translateY(-1px)}
+.tt-parent-home-btn:active{transform:translateY(0)}
+.tt-parent-home-btn svg{display:block;width:18px;height:18px}
+body:not(.home) .tt-parent-home-btn{margin-right:6px}
 </style>
 </head>
 <body class="home">
@@ -6083,6 +6088,7 @@ body.public-readonly.public-is-static #treeDashboardBtn{display:none!important}
     <button type="button" id="treeDashboardBtn" class="tree-dashboard-btn" data-a="goDashboard" aria-label="Trở về trang tổng quan" title="Trở về trang tổng quan" hidden><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2 5.4 8l4.8 4.8"/></svg></button>
     <button type="button" id="treeSidebarToggle" class="tree-sidebar-toggle" data-a="toggleTreeSidebar" aria-expanded="false" aria-controls="treeLeftSidebar" aria-label="Mở thanh công cụ bên trái" title="Mở thanh công cụ bên trái" hidden>☰</button>
   </div>
+  <a id="ttParentHomeBtn" class="tt-parent-home-btn" href="/?tab=tu-vien-tong-mon&amp;kind=tu-lieu&amp;sub=sub-mon-truyen-thua" aria-label="Về lại Chùa Linh Phong (Cây Truyền Thừa)" title="Về lại Chùa Linh Phong (Cây Truyền Thừa)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg></a>
   <div class="header-identity">
     <div class="header-title-wrap">
       <h1 id="ttl"><span class="home-ttl-sub">Công cụ biên tập</span><span class="home-ttl-main">TRUYỀN THỪA TÔNG MÔN</span></h1>
