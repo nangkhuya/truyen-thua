@@ -619,7 +619,7 @@ function mountCloudPanel(): void {
   btn.title = 'Kho chung dòng truyền thừa (Firestore Phật Sự — chỉ trực tuyến)';
   btn.textContent = 'Kho Phật Sự';
   btn.style.cssText =
-    'position:fixed;right:14px;bottom:14px;z-index:9900;padding:8px 13px;border-radius:999px;' +
+    'position:fixed;right:14px;bottom:54px;z-index:9900;padding:8px 13px;border-radius:999px;' +
     'border:1px solid rgba(63,98,72,0.35);background:#3f6248;color:#fff;font:600 12px/1.2 system-ui,sans-serif;' +
     'box-shadow:0 6px 18px rgba(0,0,0,0.18);cursor:pointer;display:flex;align-items:center;gap:6px;';
 
@@ -627,7 +627,7 @@ function mountCloudPanel(): void {
   drawer.id = 'ttCloudPanelDrawer';
   drawer.hidden = true;
   drawer.style.cssText =
-    'position:fixed;right:14px;bottom:56px;z-index:9901;width:min(380px,calc(100vw - 28px));max-height:70vh;' +
+    'position:fixed;right:14px;bottom:98px;z-index:9901;width:min(380px,calc(100vw - 28px));max-height:70vh;' +
     'overflow:auto;background:#fffdfa;color:#1f2a2e;border:1px solid rgba(63,98,72,0.28);border-radius:14px;' +
     'box-shadow:0 16px 40px rgba(0,0,0,0.22);padding:14px;font:13px/1.45 system-ui,sans-serif;';
 
