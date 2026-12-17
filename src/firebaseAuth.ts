@@ -54,8 +54,9 @@ const runtimeOverride: FirebaseWebConfig | null =
     ? (window as unknown as { __PHAT_SU_FIREBASE_CONFIG__?: FirebaseWebConfig }).__PHAT_SU_FIREBASE_CONFIG__ || null
     : null;
 
-const firebaseConfig: FirebaseWebConfig = runtimeOverride && runtimeOverride.apiKey && runtimeOverride.projectId
-  ? runtimeOverride
+const hasRuntimePhatSuConfig = Boolean(runtimeOverride && runtimeOverride.apiKey && runtimeOverride.projectId);
+const firebaseConfig: FirebaseWebConfig = hasRuntimePhatSuConfig
+  ? (runtimeOverride as FirebaseWebConfig)
   : (defaultFirebaseConfig as FirebaseWebConfig);
 
 const databaseId = (firebaseConfig.firestoreDatabaseId || '(default)').trim() || '(default)';
@@ -611,6 +612,7 @@ function notifyToast(msg: string, kind?: string): void {
 }
 
 function mountCloudPanel(): void {
+  if (!hasRuntimePhatSuConfig) return;
   if (typeof document === 'undefined' || document.getElementById('ttCloudPanelBtn')) return;
 
   const btn = document.createElement('button');
