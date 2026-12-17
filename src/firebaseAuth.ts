@@ -528,7 +528,7 @@ export async function pushCloudLineage(
   const payload: Record<string, unknown> = {
     id,
     name: String(line.name || 'Dòng truyền thừa').trim().slice(0, 200),
-    hidden: Boolean(line.hidden ?? false),
+    hidden: Boolean(line.hidden ?? true),
     memberCount: list.length,
     chunkCount: chunks.length,
     updatedBy: updatedBy.slice(0, 160),
@@ -760,12 +760,12 @@ function mountCloudPanel(): void {
             id: String(lineObj.id),
             name: String(lineObj.name || 'Dòng truyền thừa'),
             description: typeof lineObj.desc === 'string' ? lineObj.desc : undefined,
-            hidden: false,
+            hidden: true,
             meta: lineObj
           },
           people
         );
-        renderDrawer(`Đã đẩy “${String(lineObj.name || curId)}” (${people.length} vị) lên kho chung.`);
+        renderDrawer(`Đã đẩy “${String(lineObj.name || curId)}” (${people.length} vị) lên kho chung ở chế độ Đang ẩn. Bấm “Hiện” khi muốn công bố.`);
         notifyToast('Đã đồng bộ dòng truyền thừa lên Firestore Phật Sự');
       } catch (e) {
         renderDrawer(e instanceof Error ? e.message : 'Lỗi đẩy dữ liệu.');
